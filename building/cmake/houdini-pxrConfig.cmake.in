@@ -98,7 +98,7 @@ endforeach()
 
 set(_houdini_required_targets usd hd usdImaging ar sdr)
 # USD 26 merged ndr into sdr.
-if(PXR_VERSION LESS 2605)
+if(PXR_VERSION LESS 2603)
     list(APPEND _houdini_required_targets ndr)
 endif()
 foreach(_required_target IN LISTS _houdini_required_targets)

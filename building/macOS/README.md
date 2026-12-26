@@ -10,7 +10,6 @@ profiles, presets, and directory layout, see [Building MoonRay](../README.md).
 | `macos-vfx2026` | CY2026 standalone CPU + Metal XPU |
 | `macos-vfx2025` | CY2025 standalone CPU + Metal XPU |
 | `macos-vfx2025-houdini21` | CY2025 Houdini 21, CPU + Metal XPU |
-| `macos-vfx2026-houdini22` | CY2026 Houdini 22, CPU + Metal XPU; not yet validated |
 
 The year selects the VFX Reference Platform dependency baseline. Metal XPU is
 included automatically; there is no separate macOS XPU preset. Standalone profiles
@@ -90,21 +89,6 @@ cmake -S building --preset "$profile" \
 Adjust `HOUDINI_INSTALL_DIR` to your installation. Compilation does not require a
 Houdini license; launching Houdini and running the Houdini render check do.
 
-### Houdini 22
-
-The steps are the same as for Houdini 21. Install an Apple silicon build of Houdini
-22.0, which ships Python 3.13 and USD 0.26.5, and select its profile. Configuration
-has been checked with Houdini 22.0.508; building and rendering have not.
-
-```bash
-profile=macos-vfx2026-houdini22
-export HOUDINI_INSTALL_DIR=/Applications/Houdini/Houdini22.0.508
-```
-
-Then run the same `cmake -S building --preset "$profile"` command as above. Rebuild
-MoonRay after installing a different Houdini build: the plugin records the location
-of the Houdini it was built against.
-
 ### Build the selected profile
 
 After configuration succeeds:
@@ -138,7 +122,7 @@ environment. To use MoonRay directly in your shell:
 source "$MOONRAY_WORK_ROOT/install/${profile}-moonray-release/scripts/setup.sh"
 ```
 
-### Houdini 21 and 22
+### Houdini 21
 
 Use a fresh shell without a standalone MoonRay environment. Set the work root
 and Houdini location used for your build:
@@ -148,8 +132,6 @@ export MOONRAY_WORK_ROOT="$HOME/moonray-work"
 export HOUDINI_INSTALL_DIR=/Applications/Houdini/Houdini21.0.833
 profile=macos-vfx2025-houdini21
 ```
-
-For Houdini 22, use its install directory and `profile=macos-vfx2026-houdini22`.
 
 From the checkout root, run the headless plugin and rendering check with a working
 Houdini runtime license:
