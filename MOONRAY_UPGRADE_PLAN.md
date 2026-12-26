@@ -2,7 +2,7 @@
 
 Written 2026-12-26. Updated as each topic lands.
 
-**Stage 1 is merged, not built. Nothing has been compiled, rendered or pushed.**
+**Stages 1 to 4 are merged, not built. MoonRay has not been compiled or rendered, and nothing has been pushed.**
 
 ## Progress
 
@@ -15,7 +15,25 @@ Written 2026-12-26. Updated as each topic lands.
 | Signing path | scene_rdl2 `fix/ispc-util-codesign-path` | `e0a262f` | Merged, not built |
 | macOS library paths | materialx_shaders `fix/macos-install-rpath` | `7665d65` | Merged, not built |
 | Obsolete warning flag | moonray, scene_rdl2 `cleanup/alignof-flag` | `a8c5494`, `ff200d3` | Merged, not built |
-| Stages 2 to 6 | | | Not started |
+| USD 26.05 shader plugins | moonray_sdr_plugins `fix/usd26-module-deps` | `5955073` | Merged, not built |
+| Houdini 22 build profile | openmoonray `feature/houdini22-profile` | `9c8384a` | Merged, not built |
+| Arras shutdown order | arras4_core `fix/client-teardown-order` | `1491091`, `7e2a7ce` | Merged, not built |
+| AOV buffer reset | hdMoonray `fix/aov-buffer-allocation` | `0b46af2` | Merged, not built |
+| Renderer session: reconnect, shutdown, failures | hdMoonray `fix/arras-session-lifecycle` | `cbe3f00`, `8e53c68`, `a9bb018`, `645caa7`, `5a39834`, `cb8295b` | Merged, not built |
+| Keep the viewport live | hdMoonray `fix/houdini22-viewport-settings` | `5a8238b` | Merged, not built |
+| Render again after convergence (needs `fix/houdini22-viewport-settings`) | hdMoonray `fix/viewport-restart-after-convergence` | `67f89aa` | Merged, not built |
+| Light linking (needs `fix/viewport-restart-after-convergence`) | hdMoonray `fix/light-link-refresh` | `bab7145` | Merged, not built |
+| AOV routing (needs `fix/houdini22-viewport-settings`) | hdMoonray `feature/client-aov-buffers` | `a7c3e06` | Merged, not built |
+| Light filters | hdMoonray `feature/houdini-plugin-light-filters` | `44b331d` | Merged, not built |
+| Stage units | hdMoonray `feature/stage-units-scene-scale` | `6aad0b0` | Merged, not built |
+| Polygon mesh resolution | hdMoonray `fix/polygon-mesh-resolution` | `772ca38` | Merged, not built |
+| `P` and `N` in AttributeMap | hdMoonray `fix/attribute-map-position-normal` | `cfbd075` | Merged, not built |
+| Unresolved asset paths | hdMoonray `fix/unresolved-asset-paths` | `c1956ce` | Merged, not built |
+| Ramp interpolation names | hdMoonray `feature/ramp-interpolation-names` | `2a2852b` | Merged, not built |
+| Unit tests (needs all the hdMoonray topics) | hdMoonray `feature/unit-tests` | `79acfd0` | Merged, not built |
+| Scene scale default in the UI | moonray_dcc_plugins `feature/houdini-metre-scene-scale` | `3cfd06b` | Merged, not built |
+| Stage 3: OCIO lookup in the setup script | | | Not started, goes with stage 5 |
+| Stages 5 and 6 | | | Not started |
 
 Changes made while porting stage 1:
 
@@ -23,6 +41,18 @@ Changes made while porting stage 1:
 - The float part of the integer fix is shorter: its range check could never fail, and it called a function upstream removed.
 - The logging fix sits on upstream's newer Boost code.
 - `afe804d` is split into the signing path and the warning flag.
+
+Checks so far, none of which replace a build:
+
+- All 38 hdMoonray source files pass a compiler syntax check against the Houdini 22.0.508 headers, in C++17. The three unit tests do too, but have not been run.
+- The Houdini 22 build profile configures against the real Houdini 22.0.508. Only the configure step was run.
+- The build system's own tests pass.
+
+Not ported, on purpose:
+
+- **Python 3.13 startup hook** (`1081be1`, dcc_plugins #8). Houdini 22 has its own version of the function it replaces, and the hook would remove Houdini's "Husk" parameter folder. My later `a3f26e8` had already stopped installing it. Kept on `dropped/python313-startup-hook`.
+- **Python framework lookup** (`7e5764f`, scene_rdl2 #26). The build profile now handles this for every tool.
+- **Motion-sampled points** (`025118b`). Upstream has the same fix; only the test was ported.
 
 Known gap, not changed: `Long` attributes still do not accept `long long` values.
 
@@ -133,7 +163,7 @@ The H22 stack exists twice in git: once before the sign-off rewrite and once aft
 | `f0185fa` / `346494e` / `e8baaa6` | Same half-float fix in `PackTiles.cc` | **Keep** (#25) |
 | (new) | The same bug is in `cmd/mcrt_cmd/shmFbDump/main.cc:27`, which I never fixed | **Keep**, add to #25 |
 | `afe804d` | Correct path when signing `rdl2_ispc_util`, plus the warning flag cleanup | **Keep**, split in two |
-| `7e5764f` | Lets build tools find Houdini's Python framework | **Keep** (#26), recheck against the new build recipe |
+| `7e5764f` | Lets build tools find Houdini's Python framework | **Superseded** (#26) by the build profile |
 | `d57e500` / `b7aa377` | Scene scale default 0.01 → 1.0 | **Superseded** by stage units, see section 7 |
 | `729d874` | Python version text for Houdini 20.5 | **Superseded** (#16) |
 
@@ -222,7 +252,7 @@ Upstream still lists `ndr` in two `moduleDeps.cpp` files, and Houdini 22 has no 
 | Commit | What it does | Status |
 |---|---|---|
 | `4682bd1` | HDA generation with USD 26 | **Keep** (#7), compare with upstream's own edit |
-| `1081be1` | Startup hook for Python 3.13 | **Keep** (#8) |
+| `1081be1` | Startup hook for Python 3.13 | **Dropped** (#8), see Progress |
 | `a3f26e8`, `a7e72df`, `73c2187` | Native material builder | **Keep** (#9), combine |
 | `3d542dc` | Spotlight controls | **Keep** (#10) |
 | `3a01503` | Nine light filter HDAs | **Keep** (#6) |
@@ -289,10 +319,11 @@ Nothing gets closed or commented on without my OK.
 | moonray #37 | Close: upstream |
 | moonray #16 | Decide |
 | scene_rdl2 #25 | Refresh and add `shmFbDump` |
-| scene_rdl2 #26 | Split: signing path and Python framework |
+| scene_rdl2 #26 | Refresh with the signing path only |
 | scene_rdl2 #16 | Close |
 | arras4_core #11 | Refresh |
-| dcc_plugins #6, #7, #8, #9, #10, #11 | Refresh on `1f90953` |
+| dcc_plugins #6, #7, #9, #10, #11 | Refresh on `1f90953` |
+| dcc_plugins #8 | Close: not needed with Houdini 22 |
 | dcc_plugins #3 | Close |
 | materialx_shaders #2 | Close; new small PR for `106d617` |
 | sdr_plugins #4, #6 | Close; possible new PR for the leftover `ndr` lines |
@@ -321,13 +352,33 @@ Nothing gets closed or commented on without my OK.
 
 **What replaced what.** On 29–30 August I tried forced refreshes, full scene reloads, pausing, serialised messages and queue draining. All were reverted once the two real causes were found: blocking logging and the one-shot render path.
 
-### Guesses: plausible, not proven
+### Found while porting stage 4 (by reading the code, not reproduced)
 
-- **Abort on shutdown ("Pure virtual function called").** `ArrasRenderer` may destroy its lock before its message thread stops. An old explicit shutdown step was not carried into H22.
-- **Final frame that carries only a status message** may be missed or counted too early. The old `34d2d7e` handled this; H22 and the release do not.
-- **Denoiser choice** may be lost after a reconnect.
-- **Remote (non-local) sessions** may wait forever on first render.
-- **Light linking** may not refresh with upstream's per-object method. Test by switching a light A → B → A.
+| Problem in the release | Fixed in |
+|---|---|
+| **Freeze on reconnect.** The old session's message thread was joined while holding a lock that thread needs | `fix/arras-session-lifecycle` |
+| **Crash on exit.** Locks and client objects were destroyed while threads could still use them. Likely the cause of "Pure virtual function called" | `fix/arras-session-lifecycle`, arras4_core `fix/client-teardown-order` |
+| **Crash on a bad frame.** A decoding error left the message thread, which ends the application | `fix/arras-session-lifecycle` |
+| **Endless wait after a failure.** Lost connection, crashed renderer, failed send or no more retries | `fix/arras-session-lifecycle` |
+| **Endless relaunch** of a renderer that exits at startup | `fix/arras-session-lifecycle` |
+| Denoiser reset to OptiX after a reconnect, which macOS does not have | `fix/arras-session-lifecycle` |
+| Execution mode and frame rate changes ignored until the next scene edit | `fix/arras-session-lifecycle` |
+| Late exit status of the old process reported against the new session | arras4_core `fix/client-teardown-order` |
+
+After the retry limit, the viewport stays stopped and shows the last error until "Restart Arras" is used or a session setting changes.
+
+The earlier guess about a final frame carrying only a status message was wrong: the release handles it.
+
+### Lifecycle tests to run after the first build
+
+1. Edit lights, materials and geometry repeatedly while rendering and after it finishes.
+2. Change execution mode, frame rate and denoiser in an idle viewport.
+3. Use "Restart Arras" while rendering and while paused.
+4. Kill the render process: the viewport should show the reason, and the next edit should recover.
+5. Break the renderer path on purpose: it should give up after a few attempts.
+6. Switch a light link A, B, A. Add and remove the last light.
+7. Close the viewport and quit Houdini while rendering, 20 times, and check for crash reports.
+8. Render with `husk`, with and without AOVs, and kill the renderer during one render.
 
 ### Known limits from my notes
 
@@ -378,8 +429,8 @@ One branch per topic per repo. My authorship is kept and every commit is signed 
 
 | # | Repo | Topic | Source |
 |---|---|---|---|
-| 8 | dcc_plugins | Python 3.13 startup hook | `1081be1` |
-| 9 | scene_rdl2 | Python framework lookup, if still needed | `7e5764f` |
+| 8 | dcc_plugins | Python 3.13 startup hook: **dropped** | `1081be1` |
+| 9 | scene_rdl2 | Python framework lookup: **not needed** | `7e5764f` |
 | 10 | sdr_plugins | Remove leftover `ndr` lines | from `d063076` |
 
 ### Stage 3: Mac build setup
@@ -389,7 +440,7 @@ One branch per topic per repo. My authorship is kept and every commit is signed 
 | 11 | openmoonray | `macos-vfx2026-houdini22` profile: Houdini 22, Python 3.13, Houdini's own USD and TBB | rewritten |
 | 12 | openmoonray | OCIO lookup in the setup script, build notes | `80dffdb`, notes |
 
-Risk: the release pins MoonRay to C++17, while my Houdini 22 build used C++20. Whether Houdini 22's headers accept C++17 is unknown until the first build.
+C++17: the release uses it, while my Houdini 22 build used C++20. The Houdini 22 headers that hdMoonray needs accept C++17.
 
 ### Stage 4: hdMoonray lifecycle
 
@@ -438,7 +489,7 @@ Items 22–24 change a shared function signature, so they must land together.
 
 ## 9. What has not been checked
 
-- Nothing was compiled or rendered, including stage 1. All "still there" and "fixed" statements come from reading code.
+- MoonRay has not been compiled or rendered. All "still there" and "fixed" statements come from reading code.
 - Items marked "compare" or "confirm" have not been compared line by line.
 - Whether the installed MoonRay still runs in Houdini 22.0.508.
 - Disk space for a full build. About 24 GB is free; this checkout uses about 500 MB.
