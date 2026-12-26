@@ -43,7 +43,7 @@ Written 2026-12-26. Updated as each topic lands.
 | RenderVars node | moonray_dcc_plugins `feature/houdini-rendervars-node` | `301e498` | Merged, not built. Nodes tested in Houdini 22.0.508's Python |
 | Ramps with any number of points | hdMoonray `fix/ramp-point-count` | `d7a1878` | Merged, not built |
 | Authored subdivision settings, one-element arrays | hdMoonray `fix/geometry-setting-overrides` | `1414c28`, `b8eeff3` | Merged, not built |
-| Render Settings node (from H20.5) | moonray_dcc_plugins `feature/houdini-render-settings-node` | `7365a19` | Merged, not built. Node tested in Houdini 22.0.508's Python |
+| Render Settings node (from H20.5) | moonray_dcc_plugins `cleanup/custom-render-settings-node` | `009286f` | Added in `7365a19`, then removed. Houdini's own Render Settings has all of its MoonRay settings |
 | Camera controls (from H20.5) | moonray_dcc_plugins `feature/houdini-camera-controls` | `90bd607` | Merged, not built. Panel tested in Houdini 22.0.508's Python |
 | SpotLight panel, dome light settings, valid light classes (needs `feature/houdini-native-vops`) | moonray_dcc_plugins `fix/houdini22-light-panel` | `db5b044`, `82a4c53` | Merged, not built. Panel tested in Houdini 22.0.508's Python |
 | Hex and tiled textures, UDIM in vector mode | materialx_shaders `fix/tiled-texture-lookups` | `3df9d50`, `5524938`, `2e0e243` | Merged, not built. Shaders compiled and rendered in scratch |
@@ -52,6 +52,11 @@ Written 2026-12-26. Updated as each topic lands.
 | Viewport clock (needs `fix/arras-session-lifecycle`) | hdMoonray `fix/viewport-elapsed-time` | `71bdee6` | Merged, not built |
 | Shader outputs and bool defaults in the USD registry | moonray_sdr_plugins `fix/shader-outputs-and-bool-defaults` | `3cda014` | Merged, not built. Plugin tested in Houdini 22.0.508's Python |
 | MaterialX texture nodes in the material builder (needs `feature/houdini-material-builder`) | moonray_dcc_plugins `feature/material-builder-texture-nodes` | `3e7114e` | Merged, not built. Tested in Houdini 22.0.508's Python |
+| Black subsurface: vector mode, overlapping meshes, meter scenes | moonray `fix/overlapping-random-walk-sss` | `5eecea0`, `cecd7ab`, `05b8c9b` | Merged, not built. Random walk rendered in scratch; the diffusion radius change only compiled |
+| UsdLux light normalization, SpotLight size | hdMoonray `fix/usdlux-light-normalization` | `ef67c5c`, `3235168` | Merged, not built. The same values match Karma within about 1% on the installed build |
+| Scene scale off for normalized lights in the UI | moonray_dcc_plugins `fix/usdlux-normalize-panel-default` | `cd2e463` | Merged, not built. Panel tested in Houdini 22.0.508's Python |
+| MaterialX build order (Nicolas Popravka, openmoonray PR 275) | openmoonray `fix/materialx-build-order` | `75b5338` | Merged, not built |
+| Shader plugins without Python modules (Nicolas Popravka, moonray_sdr_plugins PR 5) | moonray_sdr_plugins `fix/skip-python-shader-modules` | `9fc104f` | Merged, not built |
 
 Changes made while porting stage 1:
 
@@ -516,7 +521,7 @@ Items 22–24 change a shared function signature, so they must land together.
 
 - The installed Houdini 22 build crashes in vector mode on hex-tiled nodes (its `libmoonray_mtlx_map` lacks the vector functions), and its `ProjectCameraNormalMap` and `ProjectPlanarNormalMap` do not match its libraries. Both should go away with a full rebuild.
 - hdMoonray does not pass the color space authored on a MaterialX `file` input to the shader. Color images always use the OCIO file rules, so hex-tiled data maps such as roughness get color converted. Undecided.
-- MoonRay has not been compiled or rendered. All "still there" and "fixed" statements come from reading code.
+- This MoonRay has not been built. Unless the Progress table says otherwise, all "still there" and "fixed" statements come from reading code.
 - Items marked "compare" or "confirm" have not been compared line by line.
 - Whether the installed MoonRay still runs in Houdini 22.0.508.
 - Disk space for a full build. About 24 GB is free; this checkout uses about 500 MB.
