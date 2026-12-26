@@ -41,6 +41,10 @@ Written 2026-12-26. Updated as each topic lands.
 | Light filter nodes | moonray_dcc_plugins `feature/houdini-light-filter-nodes` | `e5e44ad` | Merged, not built |
 | Material builder | moonray_dcc_plugins `feature/houdini-material-builder` | `9956afc`, `51f5cb7`, `bc23902` | Merged, not built. Nodes tested in Houdini 22.0.508's Python |
 | RenderVars node | moonray_dcc_plugins `feature/houdini-rendervars-node` | `301e498` | Merged, not built. Nodes tested in Houdini 22.0.508's Python |
+| Ramps with any number of points | hdMoonray `fix/ramp-point-count` | `d7a1878` | Merged, not built |
+| Authored subdivision settings, one-element arrays | hdMoonray `fix/geometry-setting-overrides` | `1414c28`, `b8eeff3` | Merged, not built |
+| Render Settings node (from H20.5) | moonray_dcc_plugins `feature/houdini-render-settings-node` | `7365a19` | Merged, not built. Node tested in Houdini 22.0.508's Python |
+| Camera controls (from H20.5) | moonray_dcc_plugins `feature/houdini-camera-controls` | `90bd607` | Merged, not built. Panel tested in Houdini 22.0.508's Python |
 
 Changes made while porting stage 1:
 
@@ -61,6 +65,7 @@ Not ported, on purpose:
 
 - **Python 3.13 startup hook** (`1081be1`, dcc_plugins #8). Houdini 22 has its own version of the function it replaces, and the hook would remove Houdini's "Husk" parameter folder. My later `a3f26e8` had already stopped installing it. Kept on `dropped/python313-startup-hook`.
 - **Python framework lookup** (`7e5764f`, scene_rdl2 #26). The build profile now handles this for every tool.
+- **Skipping zero displacement** (part of `f40147f`). In Houdini 22 the mesh is not told when displacement is turned up from zero, so the edit could be missed in IPR.
 - **Motion-sampled points** (`025118b`). Upstream has the same fix; only the test was ported.
 
 Known gap, not changed: `Long` attributes still do not accept `long long` values.
