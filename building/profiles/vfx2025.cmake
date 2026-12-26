@@ -16,6 +16,7 @@ set(MOONRAY_CUDA_VERSION 12.8)          # XPU only: CUDA toolkit; 12.8 is the ne
 set(MOONRAY_OSX_DEPLOYMENT_TARGET 14.0) # macOS: oldest macOS the build runs on
 set(MOONRAY_CXX_STANDARD 17)            # dependencies
 set(MOONRAY_MOONRAY_CXX_STANDARD 17)    # MoonRay itself must stay at C++17
+set(MOONRAY_HOUDINI_VERSION 21.0)       # Houdini profiles: the release built on this platform year
 
 # ---- Built from git tags (no checksum: the tag is the pin) -------------------
 # A recipe uses <NAME>_VERSION to form the upstream tag.

@@ -89,6 +89,15 @@
       }
     },
     {
+      "name": "macos-vfx2026-houdini22",
+      "displayName": "macOS (Apple silicon), CY2026, Houdini 22 USD",
+      "inherits": "macos-vfx2026",
+      "cacheVariables": {
+        "MOONRAY_PROFILE": "macos-vfx2026-houdini22",
+        "MOONRAY_USE_HOUDINI_USD": "ON"
+      }
+    },
+    {
       "name": "rocky9-vfx2026-xpu",
       "displayName": "Rocky 9, VFX Reference Platform CY2026, XPU (CUDA/OptiX)",
       "inherits": "rocky9-vfx2026",

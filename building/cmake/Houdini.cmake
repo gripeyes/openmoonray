@@ -3,7 +3,7 @@
 
 function(_moonray_houdini_require_sdk_file path)
     if(NOT EXISTS "${path}")
-        message(FATAL_ERROR "Houdini 21 SDK file not found: ${path}")
+        message(FATAL_ERROR "Houdini SDK file not found: ${path}")
     endif()
 endfunction()
 
@@ -15,7 +15,6 @@ function(
         path
         "${usd_include}/pxr/pxr.h"
         "${library_dir}/libpxr_ar${suffix}"
-        "${library_dir}/libpxr_ndr${suffix}"
         "${library_dir}/libpxr_usd${suffix}"
         "${library_dir}/libpxr_sdr${suffix}"
         "${library_dir}/libpxr_hd${suffix}"
@@ -35,8 +34,9 @@ function(_moonray_houdini_read_versions sdk_root)
     _moonray_houdini_require_sdk_file("${config}")
     file(READ "${config}" config_text)
 
-    if(NOT config_text MATCHES "VERSION=\"21\\.0\\.[0-9]+\"")
-        message(FATAL_ERROR "Expected Houdini 21.0 metadata in ${config}")
+    string(REPLACE "." "\\." version_regex "${MOONRAY_HOUDINI_VERSION}")
+    if(NOT config_text MATCHES "VERSION=\"${version_regex}\\.[0-9]+\"")
+        message(FATAL_ERROR "Expected Houdini ${MOONRAY_HOUDINI_VERSION} metadata in ${config}")
     endif()
     if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT config_text MATCHES "_GLIBCXX_USE_CXX11_ABI=1")
         message(FATAL_ERROR "Expected Houdini's Linux SDK to use _GLIBCXX_USE_CXX11_ABI=1")
@@ -67,18 +67,20 @@ function(moonray_configure_houdini_usd)
         return()
     endif()
 
-    if(NOT MOONRAY_REFERENCE_PLATFORM STREQUAL "CY2025")
-        message(FATAL_ERROR "Houdini USD requires a CY2025 profile")
+    if(NOT MOONRAY_HOUDINI_VERSION)
+        message(FATAL_ERROR "Profile ${MOONRAY_PROFILE} does not support Houdini USD")
     endif()
 
     if(NOT HOUDINI_INSTALL_DIR OR NOT IS_DIRECTORY "${HOUDINI_INSTALL_DIR}")
         message(
             FATAL_ERROR
-                "Set HOUDINI_INSTALL_DIR to a Houdini 21 installation to use its USD libraries"
+                "Set HOUDINI_INSTALL_DIR to a Houdini ${MOONRAY_HOUDINI_VERSION} installation to use its USD libraries"
         )
     endif()
 
     cmake_path(ABSOLUTE_PATH HOUDINI_INSTALL_DIR NORMALIZE OUTPUT_VARIABLE install_dir)
+    # Houdini ships the Python version of its reference platform.
+    string(REGEX MATCH "^[0-9]+\\.[0-9]+" python_mm "${PYTHON_VERSION}")
 
     if(APPLE)
         set(houdini_framework "${install_dir}/Frameworks/Houdini.framework")
@@ -87,19 +89,19 @@ function(moonray_configure_houdini_usd)
         set(library_dir "${houdini_framework}/Libraries")
 
         # sysconfig may report SideFX build-machine paths; use the installed framework.
-        set(python_root "${install_dir}/Frameworks/Python.framework/Versions/3.11")
-        set(interpreter "${python_root}/bin/python3.11")
-        set(python_include "${python_root}/include/python3.11")
-        set(python_library "${python_root}/lib/libpython3.11.dylib")
+        set(python_root "${install_dir}/Frameworks/Python.framework/Versions/${python_mm}")
+        set(interpreter "${python_root}/bin/python${python_mm}")
+        set(python_include "${python_root}/include/python${python_mm}")
+        set(python_library "${python_root}/lib/libpython${python_mm}.dylib")
         set(suffix ".dylib")
     elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
         set(sdk_root "${install_dir}")
         set(usd_include "${install_dir}/toolkit/include")
         set(library_dir "${install_dir}/dsolib")
-        set(python_include "${usd_include}/python3.11")
-        set(python_library "${install_dir}/python/lib/libpython3.11.so")
+        set(python_include "${usd_include}/python${python_mm}")
+        set(python_library "${install_dir}/python/lib/libpython${python_mm}.so")
         find_program(
-            interpreter NAMES python3.11 python3 PATHS "${install_dir}/python/bin"
+            interpreter NAMES python${python_mm} python3 PATHS "${install_dir}/python/bin"
             NO_DEFAULT_PATH NO_CACHE REQUIRED
         )
         set(suffix ".so")
@@ -107,22 +109,29 @@ function(moonray_configure_houdini_usd)
         message(FATAL_ERROR "Houdini SDK integration supports only macOS and Linux")
     endif()
 
+    # Check the release first, so a wrong Houdini is reported as such.
+    _moonray_houdini_read_versions("${sdk_root}")
     _moonray_houdini_validate_sdk(
         "${usd_include}" "${library_dir}" "${python_include}" "${python_library}" "${interpreter}"
         "${suffix}"
     )
-    _moonray_houdini_read_versions("${sdk_root}")
 
     _moonray_houdini_require_sdk_file("${python_include}/patchlevel.h")
     file(READ "${python_include}/patchlevel.h" python_header)
-    if(NOT python_header MATCHES "#define[ \t]+PY_VERSION[ \t]+\"3\\.11\\.")
-        message(FATAL_ERROR "Expected Houdini Python 3.11 headers")
+    string(REPLACE "." "\\." python_regex "${python_mm}")
+    if(NOT python_header MATCHES "#define[ \t]+PY_VERSION[ \t]+\"${python_regex}\\.")
+        message(FATAL_ERROR "Expected Houdini Python ${python_mm} headers")
     endif()
 
     set(MOONRAY_HOUDINI_USD_INCLUDE_DIR "${usd_include}")
     set(MOONRAY_HOUDINI_LIBRARY_DIR "${library_dir}")
     set(MOONRAY_HOUDINI_PYTHON_INCLUDE_DIR "${python_include}")
     set(MOONRAY_HOUDINI_PYTHON_LIBRARY "${python_library}")
+    # On macOS the library's install name is @rpath/Python, relative to this directory.
+    set(MOONRAY_HOUDINI_PYTHON_RPATH "")
+    if(APPLE)
+        set(MOONRAY_HOUDINI_PYTHON_RPATH "${python_root}")
+    endif()
 
     if(APPLE)
         include("${MOONRAY_BUILDING_DIR}/cmake/HoudiniTBB.cmake")

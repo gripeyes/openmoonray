@@ -46,9 +46,9 @@ option(MOONRAY_USE_OPTIX "Build MoonRay with XPU (CUDA/OptiX) support" OFF)
 # B008: see building/MAINTAINERS.md#b008 (external SDK locations).
 set(OPTIX_ROOT "" CACHE PATH "OptiX SDK directory (contains include/optix.h); required for XPU")
 
-option(MOONRAY_USE_HOUDINI_USD "Build against USD bundled with Houdini 21" OFF)
+option(MOONRAY_USE_HOUDINI_USD "Build against USD bundled with Houdini" OFF)
 # B002: see building/MAINTAINERS.md#b002 (Houdini SDK adapter).
-set(HOUDINI_INSTALL_DIR "" CACHE PATH "Houdini 21 installation directory")
+set(HOUDINI_INSTALL_DIR "" CACHE PATH "Houdini installation directory")
 
 include(${MOONRAY_BUILDING_DIR}/profiles/${MOONRAY_PROFILE_FILE})
 set(CUDAToolkit_ROOT /usr/local/cuda-${MOONRAY_CUDA_VERSION}

@@ -311,45 +311,53 @@ class HoudiniLoaderContracts(unittest.TestCase):
 
 
 class HoudiniSDKContracts(unittest.TestCase):
+    # Houdini release: (platform year, USD minor and patch, Python)
+    RELEASES = {"21.0.833": (2025, (25, 5), "3.11"), "22.0.508": (2026, (26, 5), "3.13")}
+    # Linux has no Houdini 22 profile yet.
+    SDKS = (("Darwin", "21.0.833"), ("Linux", "21.0.833"), ("Darwin", "22.0.508"))
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.base = Path(temporary.name).resolve()
 
-    def make_sdk(self, platform):
-        self.executed = self.base / platform / "interpreter-executed"
-        self.install = self.base / platform / "Houdini SDK"
+    def make_sdk(self, platform, houdini="21.0.833"):
+        year, (usd_minor, usd_patch), python = self.RELEASES[houdini]
+        base = self.base / f"{platform}-{houdini}"
+        self.executed = base / "interpreter-executed"
+        self.install = base / "Houdini SDK"
         if platform == "Darwin":
             framework = self.install / "Frameworks/Houdini.framework"
             self.sdk_root = framework / "Versions/Current/Resources"
             libraries = framework / "Libraries"
-            python_root = self.install / "Frameworks/Python.framework/Versions/3.11"
-            self.python_include = python_root / "include/python3.11"
+            python_root = self.install / "Frameworks/Python.framework/Versions" / python
+            self.python_include = python_root / f"include/python{python}"
             suffix = ".dylib"
         else:
             self.sdk_root = self.install
             libraries = self.install / "dsolib"
             python_root = self.install / "python"
-            self.python_include = self.sdk_root / "toolkit/include/python3.11"
+            self.python_include = self.sdk_root / f"toolkit/include/python{python}"
             suffix = ".so"
-        self.python_library = python_root / f"lib/libpython3.11{suffix}"
-        self.interpreter = python_root / "bin/python3.11"
+        self.python_library = python_root / f"lib/libpython{python}{suffix}"
+        self.interpreter = python_root / f"bin/python{python}"
         self.config = self.sdk_root / "toolkit/cmake/HoudiniConfig.cmake"
         self.usd_header = self.sdk_root / "toolkit/include/pxr/pxr.h"
         self.python_header = self.python_include / "patchlevel.h"
         files = {
-            self.config: 'set(_houdini_defines VERSION="21.0.833";_GLIBCXX_USE_CXX11_ABI=1)\n',
+            self.config: f'set(_houdini_defines VERSION="{houdini}";_GLIBCXX_USE_CXX11_ABI=1)\n',
             self.usd_header: (
                 "#define PXR_MAJOR_VERSION 0\n"
-                "#define PXR_MINOR_VERSION 25\n"
-                "#define PXR_PATCH_VERSION 5\n"
+                f"#define PXR_MINOR_VERSION {usd_minor}\n"
+                f"#define PXR_PATCH_VERSION {usd_patch}\n"
             ),
-            self.python_header: '#define PY_VERSION "3.11.7"\n',
+            self.python_header: f'#define PY_VERSION "{python}.7"\n',
             self.python_include / "Python.h": "",
             self.python_include / "pyconfig.h": "",
             self.python_library: "",
         }
-        for component in ("ar", "ndr", "usd", "sdr", "hd", "usdImaging"):
+        # USD 26 has no ndr library.
+        for component in ("ar", "usd", "sdr", "hd", "usdImaging") + (("ndr",) if usd_minor < 26 else ()):
             files[libraries / f"libpxr_{component}{suffix}"] = ""
         if platform == "Darwin":
             files[self.sdk_root / "toolkit/include/tbb/tbb.h"] = ""
@@ -361,7 +369,9 @@ class HoudiniSDKContracts(unittest.TestCase):
             )
             for component in ("tbb", "tbbmalloc", "tbbmalloc_proxy"):
                 files[libraries / f"lib{component}.dylib"] = ""
-            files[self.config] = 'set(_houdini_defines VERSION="21.0.833";H_PYTHON_VERSION=3.11)\n'
+            files[self.config] = (
+                f'set(_houdini_defines VERSION="{houdini}";H_PYTHON_VERSION={python})\n'
+            )
         for path, text in files.items():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text)
@@ -371,15 +381,15 @@ class HoudiniSDKContracts(unittest.TestCase):
                 f"#!/bin/sh\nprintf invoked > {shlex.quote(str(self.executed))}\nexit 91\n"
             )
             executable.chmod(0o755)
-        self.script = self.base / platform / "configure.cmake"
-        self.selected = self.base / platform / "selected-python"
-        self.work = self.base / platform / "work"
+        self.script = base / "configure.cmake"
+        self.selected = base / "selected-python"
+        self.work = base / "work"
         self.script.write_text(textwrap.dedent(f"""\
             cmake_minimum_required(VERSION 3.24)
             set(CMAKE_SYSTEM_NAME "{platform}")
             set(APPLE {"TRUE" if platform == "Darwin" else "FALSE"})
             set(MOONRAY_USE_HOUDINI_USD ON)
-            set(MOONRAY_REFERENCE_PLATFORM CY2025)
+            include("{REPO}/building/profiles/vfx{year}.cmake")
             set(HOUDINI_INSTALL_DIR "{self.install}")
             set(MOONRAY_BUILDING_DIR "{REPO}/building")
             set(MOONRAY_WORK_ROOT "{self.work}")
@@ -399,9 +409,10 @@ class HoudiniSDKContracts(unittest.TestCase):
         )
 
     def test_sdk_configuration_does_not_execute_python(self):
-        for platform in ("Darwin", "Linux"):
-            with self.subTest(platform=platform):
-                self.make_sdk(platform)
+        for platform, houdini in self.SDKS:
+            with self.subTest(platform=platform, houdini=houdini):
+                self.make_sdk(platform, houdini)
+                _, (minor, patch_version), _ = self.RELEASES[houdini]
                 result = self.configure_sdk()
                 self.assertFalse(self.executed.exists(), "SDK configuration executed an interpreter")
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -409,24 +420,34 @@ class HoudiniSDKContracts(unittest.TestCase):
                     str(self.interpreter), str(self.python_include), str(self.python_library),
                 ])
                 config = (self.work / "context/test/houdini-pxr/pxrConfig.cmake").read_text()
-                self.assertIn('set(pxr_VERSION "0.25.5")', config)
-                self.assertIn("set(PXR_VERSION 2505)", config)
+                self.assertIn(f'set(pxr_VERSION "0.{minor}.{patch_version}")', config)
+                self.assertIn(f"set(PXR_VERSION {minor * 100 + patch_version})", config)
+                rpath = f"LINKER:-rpath,{self.python_library.parents[1]}"
+                self.assertEqual(rpath in config, platform == "Darwin")
 
     def test_sdk_metadata_rejects_incompatible_versions(self):
-        for platform in ("Darwin", "Linux"):
-            self.make_sdk(platform)
+        for platform, houdini in self.SDKS:
+            self.make_sdk(platform, houdini)
+            _, (minor, _), python = self.RELEASES[houdini]
             for path, old, new, message in (
-                (self.config, "21.0.833", "20.5.999", "Expected Houdini 21.0"),
-                (self.usd_header, "PXR_PATCH_VERSION 5", "PXR_PATCH_VERSION 4", "too old"),
-                (self.python_header, "3.11.7", "3.10.7", "Expected Houdini Python 3.11"),
+                (self.config, houdini, "20.5.999", f"Expected Houdini {houdini.rsplit('.', 1)[0]}"),
+                (self.usd_header, f"PXR_MINOR_VERSION {minor}", "PXR_MINOR_VERSION 24", "too old"),
+                (self.python_header, f"{python}.7", "3.10.7", f"Expected Houdini Python {python}"),
             ):
-                with self.subTest(platform=platform, metadata=path.name):
+                with self.subTest(platform=platform, houdini=houdini, metadata=path.name):
                     original = path.read_text()
                     path.write_text(original.replace(old, new))
                     result = self.configure_sdk()
                     path.write_text(original)
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn(message, result.stdout + result.stderr)
+
+    def test_sdk_must_match_the_profile_year(self):
+        self.make_sdk("Darwin", "22.0.508")
+        self.script.write_text(self.script.read_text().replace("vfx2026.cmake", "vfx2025.cmake"))
+        result = self.configure_sdk()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Expected Houdini 21.0", result.stdout + result.stderr)
 
     def test_linux_sdk_still_requires_cxx11_abi(self):
         self.make_sdk("Linux")

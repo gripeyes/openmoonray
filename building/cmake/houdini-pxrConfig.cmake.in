@@ -1,4 +1,4 @@
-# Minimal imported-target config for the USD SDK bundled with Houdini 21.
+# Minimal imported-target config for the USD SDK bundled with Houdini.
 # B002: see building/MAINTAINERS.md#b002 (Python usage and recovered link graph).
 
 set(PXR_MAJOR_VERSION @MOONRAY_HOUDINI_PXR_MAJOR_VERSION@)
@@ -42,6 +42,14 @@ foreach(_houdini_pxr_library IN LISTS _houdini_pxr_libraries)
                 IMPORTED_LOCATION "${_houdini_pxr_library}" INTERFACE_INCLUDE_DIRECTORIES
                                                             "${PXR_INCLUDE_DIRS}"
                 INTERFACE_LINK_LIBRARIES Python::Python
+        )
+    endif()
+    # Every USD library brings in Houdini's Python framework, whose install name is
+    # @rpath/Python. Library-directory rpaths do not cover it, so record its location.
+    if(APPLE AND NOT "@MOONRAY_HOUDINI_PYTHON_RPATH@" STREQUAL "")
+        set_property(
+            TARGET "${_houdini_pxr_target}"
+            PROPERTY INTERFACE_LINK_OPTIONS "LINKER:-rpath,@MOONRAY_HOUDINI_PYTHON_RPATH@"
         )
     endif()
     list(APPEND PXR_LIBRARIES "${_houdini_pxr_target}")
@@ -88,7 +96,12 @@ foreach(_houdini_pxr_target IN LISTS PXR_LIBRARIES)
     endforeach()
 endforeach()
 
-foreach(_required_target usd hd usdImaging ar ndr sdr)
+set(_houdini_required_targets usd hd usdImaging ar sdr)
+# USD 26 merged ndr into sdr.
+if(PXR_VERSION LESS 2605)
+    list(APPEND _houdini_required_targets ndr)
+endif()
+foreach(_required_target IN LISTS _houdini_required_targets)
     if(NOT TARGET "${_required_target}")
         message(FATAL_ERROR "Houdini USD is missing required library target '${_required_target}'")
     endif()

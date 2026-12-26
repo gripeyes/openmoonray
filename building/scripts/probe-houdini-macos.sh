@@ -15,7 +15,7 @@ if [[ -n "${HOUDINI_INSTALL_DIR:-}" ]]; then
 else
     candidate_count=0
     candidates=""
-    for candidate in /Applications/Houdini/Houdini21.0*; do
+    for candidate in /Applications/Houdini/Houdini2[12].0*; do
         if [[ -d "${candidate}" ]]; then
             candidate_count=$((candidate_count + 1))
             candidates="${candidates}${candidates:+$'\n'}${candidate}"
@@ -23,7 +23,7 @@ else
         fi
     done
     if [[ "${candidate_count}" -ne 1 ]]; then
-        echo "::error::Expected exactly one Houdini 21.0 install under /Applications/Houdini; found ${candidate_count}."
+        echo "::error::Expected exactly one Houdini 21.0 or 22.0 install under /Applications/Houdini; found ${candidate_count}."
         if [[ -n "${candidates}" ]]; then
             printf '  %s\n' "${candidates}"
         fi

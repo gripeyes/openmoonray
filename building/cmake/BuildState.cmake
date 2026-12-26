@@ -64,7 +64,7 @@ function(moonray_check_build_state out_fingerprint)
             "${sdk_root}/Frameworks/Houdini.framework/Versions/Current/Resources/toolkit/include/oneapi/tbb/version.h"
             "${sdk_root}/Frameworks/Houdini.framework/Versions/Current/Resources/toolkit/cmake/HoudiniConfig.cmake"
             "${sdk_root}/Frameworks/Houdini.framework/Versions/Current/Resources/Info.plist"
-            "${sdk_root}/Frameworks/Python.framework/Versions/3.11/include/python3.11/patchlevel.h"
+            "${sdk_root}/Frameworks/Python.framework/Versions/3.*/include/python3.*/patchlevel.h"
         )
     endif()
 
