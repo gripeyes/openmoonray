@@ -50,6 +50,8 @@ option(MOONRAY_USE_HOUDINI_USD "Build against USD bundled with Houdini" OFF)
 # B002: see building/MAINTAINERS.md#b002 (Houdini SDK adapter).
 set(HOUDINI_INSTALL_DIR "" CACHE PATH "Houdini installation directory")
 
+option(BUILD_MATERIALX_SHADERS "Build the MaterialX map shaders" OFF)
+
 include(${MOONRAY_BUILDING_DIR}/profiles/${MOONRAY_PROFILE_FILE})
 set(CUDAToolkit_ROOT /usr/local/cuda-${MOONRAY_CUDA_VERSION}
     CACHE PATH "CUDA toolkit directory; required for XPU"
