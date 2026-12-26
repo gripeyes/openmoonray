@@ -28,6 +28,25 @@ if [[ ! -d "${houdini_libraries}" ]]; then
     return 1 2>/dev/null || exit 1
 fi
 
+# Houdini's process environment is authoritative.  Standalone MoonRay tools do
+# not run through Houdini's package loader, so ask Houdini to resolve its own
+# package/user default only when the caller did not explicitly supply OCIO.
+if [[ -z "${OCIO+x}" ]]; then
+    if [[ -x "${HFS}/bin/hython" ]]; then
+        houdini_package_ocio=$(env -u OCIO "${HFS}/bin/hython" -c \
+            'import os; print("__MOONRAY_OCIO__=" + os.environ.get("OCIO", ""))' 2>/dev/null | \
+            sed -n 's/^__MOONRAY_OCIO__=//p' | tail -n 1)
+        if [[ -n "${houdini_package_ocio}" ]]; then
+            export OCIO="${houdini_package_ocio}"
+        else
+            echo "MoonRay: Houdini did not resolve an OCIO package default; legacy color handling remains available." >&2
+        fi
+        unset houdini_package_ocio
+    else
+        echo "MoonRay: cannot query Houdini OCIO default; hython was not found at ${HFS}/bin/hython." >&2
+    fi
+fi
+
 old_pythonpath="${PYTHONPATH:-}"
 source "${omr_install_dir}/scripts/setup.sh" || return 1 2>/dev/null || exit 1
 export PYTHONPATH="${old_pythonpath}"
