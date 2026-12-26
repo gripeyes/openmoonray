@@ -62,6 +62,13 @@ Written 2026-12-26. Updated as each topic lands.
 | Secondary specular lobe, rough clearcoat blurs the layers below | moonshine `feature/dwa-secondary-specular` | `b3e52be`, `ced3a80` | Merged, not built. Shaders compiled and rendered in scratch; default looks are unchanged |
 | Node settings for the above (needs `feature/houdini-native-vops`) | moonray_dcc_plugins `feature/dwa-secondary-specular-nodes` | `e202d97` | Merged, not built |
 | Light Filter LOP with viewport handles (needs `feature/houdini-light-filter-nodes`) | moonray_dcc_plugins `feature/houdini-light-filter-lop` | `cc01c44` | Merged, not built. All handles dragged in Houdini 22.0.508; outlines checked against renders from the installed build |
+| Instanced lights: position, live edits, no ghosts after deleting | hdMoonray `fix/stale-instances` | `359df6b` | Merged, not built. Placement maths matches Karma |
+| Camera lens follows the scene scale, live camera edits (needs `feature/stage-units-scene-scale`, `fix/orthographic-camera-width`) | hdMoonray `fix/camera-live-updates` | `fd93379`, `add7e20` | Merged, not built. The same lens values match Karma on the installed build |
+| Displacement, volume shaders and VDB files update live (needs `fix/light-link-refresh`) | hdMoonray `fix/material-volume-live-updates` | `1c1bd54` | Merged, not built |
+| Global settings restart the render, removed settings revert (needs `fix/geometry-setting-overrides`) | hdMoonray `fix/removed-setting-overrides` | `4b367b9`, `8d51157` | Merged, not built |
+| Triangle, gaussian and Blackman-Harris pixel filters | scene_rdl2, moonray, moonray_dcc_plugins `feature/pixel-filters` | `c399e09`, `2c8a33f`, `6fc154f` | Merged, not built. Filter shapes match OpenImageIO in a scratch test |
+| Clearcoat darkening (needs `feature/dwa-secondary-specular`) | moonshine `feature/dwa-clearcoat-darkening` | `1282a2f` | Merged, not built. Shaders compiled and rendered in scratch; off by default |
+| Node setting for the above (needs `feature/dwa-secondary-specular-nodes`) | moonray_dcc_plugins `feature/dwa-clearcoat-darkening-nodes` | `731d966` | Merged, not built |
 
 Changes made while porting stage 1:
 
