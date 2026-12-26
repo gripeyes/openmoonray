@@ -1,0 +1,444 @@
+# MoonRay upgrade plan: v2026.51.0
+
+Written 2026-12-26. Updated as each topic lands.
+
+**Stage 1 is merged, not built. Nothing has been compiled, rendered or pushed.**
+
+## Progress
+
+| Topic | Repo and branch | Commits | State |
+|---|---|---|---|
+| Half-float conversion | moonray `fix/arm-half-conversion` | `d4cf52f` | Merged, not built |
+| Half-float conversion | scene_rdl2 `fix/arm-half-conversion` | `138e1e0`, `a2b508d` | Merged, not built |
+| Non-blocking logging | arras4_core `fix/nonblocking-udp-logging` | `1906011` | Merged, not built |
+| 64-bit integers | hdMoonray `fix/int64-values` | `536e97d`, `b148081` | Merged, not built |
+| Signing path | scene_rdl2 `fix/ispc-util-codesign-path` | `e0a262f` | Merged, not built |
+| macOS library paths | materialx_shaders `fix/macos-install-rpath` | `7665d65` | Merged, not built |
+| Obsolete warning flag | moonray, scene_rdl2 `cleanup/alignof-flag` | `a8c5494`, `ff200d3` | Merged, not built |
+| Stages 2 to 6 | | | Not started |
+
+Changes made while porting stage 1:
+
+- `shmFbDump` had the same half-float bug and is fixed too.
+- The float part of the integer fix is shorter: its range check could never fail, and it called a function upstream removed.
+- The logging fix sits on upstream's newer Boost code.
+- `afe804d` is split into the signing path and the warning flag.
+
+Known gap, not changed: `Long` attributes still do not accept `long long` values.
+
+## How the branches work
+
+- `mac-houdini22` is the main line, in this repo and in every submodule. It starts at v2026.51.0.
+- Each topic has its own branch in its own repo, started from the release commit. It contains only that topic, so it can become a PR as it is.
+- A finished topic is merged into `mac-houdini22`, followed by one commit here that moves the pin.
+- This file lives only on `mac-houdini22` and never goes into a PR.
+
+- Base: tag `v2026.51.0` (`b123489`, released 2026-12-18), the newest release.
+- `origin/main` is two commits ahead of the tag: a CI disk-space fix and a newer `moonray_sdr_plugins` pin.
+- Source of my work: `test/houdini22-clean-build` (`aa4182d`, PR openmoonray#276) and the older `Moonray-Houdini21-macOS` (PR openmoonray#228) with its `h20.5-*` / `h21-*` submodule branches.
+
+Status words used below:
+
+| Word | Meaning |
+|---|---|
+| **Keep** | Still needed; port it |
+| **Upstream** | The release already has it |
+| **Superseded** | Replaced by later work of mine or by a different upstream solution |
+| **Noise** | Debugging, reverts, or commits that only move submodule pins |
+| **Unsure** | Needs a decision or a test |
+
+---
+
+## 1. Main points
+
+1. **Most of the H22 work is still needed.** The largest pieces are colour management, the Houdini nodes and the render-update fixes in hdMoonray.
+2. **The new build system does not support Houdini 22.** `building/cmake/Houdini.cmake` accepts only Houdini 21.0, Python 3.11 and the CY2025 profile. The old macOS build files were deleted upstream, so that work has to be rewritten as a Houdini 22 profile, not merged.
+3. **The upstream crash fix covers half of my AOV buffer fix.** The other half is hdMoonray#26, which is still needed.
+4. **The main cause of "IPR stops updating" is still in the release.** So is the blocking network logging that stalled Arras.
+5. **PR openmoonray#276 cannot be checked out by anyone else.** It pins scene_rdl2 `d57e500`, which exists only on this Mac.
+6. **The Houdini version the installed MoonRay was built for is gone.** Only 22.0.508 is installed. The `hd_moonray` plugin and `libhydramoonray` list library paths in 22.0.440, and `hdMoonrayAdapters` lists 22.0.408. I have not tested whether the installed build still loads.
+
+---
+
+## 2. Safety
+
+### Commits that exist only on this Mac
+
+| Repo | Commit | What it is |
+|---|---|---|
+| scene_rdl2 | `d57e500` | Scene scale default 0.01 → 1.0. Pinned by PR #276 |
+| moonray_gui | `cdde7ca` | GUI build off by default. No fork of this repo exists |
+| super, hdMoonray, dcc_plugins, materialx_shaders | `backup/pre-dco-*-20260921` | Old copies without sign-off. File contents identical to the current branches |
+| several | reflog-only commits | Replaced versions of rewritten commits |
+
+arras4_core `6e6d6ce`, `8f2f663`, `91da600` and the four mcrt_computation commits looked local but are on the fork.
+
+### Backup
+
+`/Applications/MoonRay/backup/pre-v2026.51.0-20261226/` (205 MB): 21 git bundles including reflogs, plus ref lists and submodule pins. All 21 pass `git bundle verify`. Four were test-restored and the Mac-only commits were recovered.
+
+It is on the same disk as the originals, so it does not protect against disk failure.
+
+### Suggested backup pushes (not done, need my OK)
+
+| Repo | Commit | Suggested branch on my fork |
+|---|---|---|
+| scene_rdl2 | `d57e500` | `backup/scene-scale-default` |
+| moonray_gui | `cdde7ca` | `backup/gui-off-by-default` (needs a fork created first) |
+
+The pre-DCO branches do not need pushing.
+
+---
+
+## 3. Real merge conflicts
+
+Checked with in-memory trial merges.
+
+| Repo | Conflicts | How to resolve |
+|---|---|---|
+| openmoonray | **17** (an earlier check wrongly said 0) | 8 are submodule pins. 9 are files upstream deleted and I changed. Rewrite for the new build system |
+| moonray | 1, `BasicTexture.cc` | Keep upstream's include change, add my logging include |
+| scene_rdl2 | 0 | |
+| moonshine | 0 | |
+| arras4_core | 1, `UdpSyslog_boost.h` | Take upstream's Boost code, re-add non-blocking send |
+| hdMoonray | 8 | By hand, see section 6 |
+| materialx_shaders | 26 | Take upstream. It fixes the same calls with `scene_rdl2::math::`. Then re-apply two small changes |
+| moonray_sdr_plugins | 9 | Take upstream. It covers the same USD change and also keeps older USD working |
+| moonray_dcc_plugins | 122: 120 HDAs, `README.md`, `update_hdas.py` | Port scripts by hand, regenerate the HDAs |
+
+**A clean merge is not proof of correctness.** moonray's `UsdUVTexture.cc` merges without conflict, but upstream added about 120 lines (ray derivatives) next to my colour code. It needs a careful read.
+
+---
+
+## 4. Inventory by repo
+
+The H22 stack exists twice in git: once before the sign-off rewrite and once after. Both copies have the same contents. Only the current hashes are listed; the older twins are **Superseded**.
+
+### moonray
+
+| Commit | What it does | Status |
+|---|---|---|
+| `a536214` / `dc664c4` / `f030bea` | Fixes half-float conversion in `RenderOutputWriter.cc` on Apple Silicon. The release writes 16 bytes into a 4-byte value | **Keep** (#36) |
+| `9343b32` / `78c4a95` | Removes one obsolete compiler warning flag. The title "USD 26 and oneTBB compatibility" is misleading | **Keep**, cleanup (#38) |
+| `2aea790` / `a395b45` | `std::atomic` in the Metal map | **Upstream** (`df74102`, #37) |
+| `09665be` | OCIO texture colour management, with tests | **Keep** |
+| `e403e80`, `67ae54f` | Earlier OCIO versions | **Superseded** by `09665be` |
+| `e58cc78` | Unit test for dielectric Fresnel energy | **Unsure**: optional extra, not in the H22 stack |
+| `263f4c4` | Skips primitive data whose count matches no rate, instead of guessing | **Unsure** (#16): changes behaviour, not in the H22 stack |
+
+### scene_rdl2
+
+| Commit | What it does | Status |
+|---|---|---|
+| `f0185fa` / `346494e` / `e8baaa6` | Same half-float fix in `PackTiles.cc` | **Keep** (#25) |
+| (new) | The same bug is in `cmd/mcrt_cmd/shmFbDump/main.cc:27`, which I never fixed | **Keep**, add to #25 |
+| `afe804d` | Correct path when signing `rdl2_ispc_util`, plus the warning flag cleanup | **Keep**, split in two |
+| `7e5764f` | Lets build tools find Houdini's Python framework | **Keep** (#26), recheck against the new build recipe |
+| `d57e500` / `b7aa377` | Scene scale default 0.01 → 1.0 | **Superseded** by stage units, see section 7 |
+| `729d874` | Python version text for Houdini 20.5 | **Superseded** (#16) |
+
+### arras4_core
+
+| Commit | What it does | Status |
+|---|---|---|
+| `91da600` / `54b3a7e` | Network logging can no longer block rendering | **Keep** (#11) |
+| `8f2f663` | First attempt: only avoided an abort on send errors | **Superseded** by `91da600` |
+| `6e6d6ce` | Newer Boost networking API | **Upstream** (`4559a5f`) |
+
+### mcrt_computation
+
+| Commit | What it does | Status |
+|---|---|---|
+| `74e393f`, `6c19ac5`, `9e554c2`, `6ca1617` | Update-queue logging and an experiment, both reverted. Net change is zero | **Noise** |
+
+### hdMoonray: current H22 stack
+
+| Commit | What it does | Status |
+|---|---|---|
+| `9c367ab` (also `0db9374`, `cea4442`) | Accepts 64-bit integers from Houdini and checks their range | **Keep** (#4) |
+| `9240ba7` | Keeps the Solaris viewport live instead of rendering once | **Keep** (#17) |
+| `78a7dbd` | Houdini light filters | **Keep** (#27, already rebased) |
+| `6b817a0` and variants | AOV buffer allocation | **Keep** as #26, the reduced version |
+| `46ae29a` | Restarts convergence after edits and refreshes light assignments | **Keep**, split in two |
+| `62a9c95` | At least six fixes in one commit | **Keep**, split (section 6) |
+| `83cc689` | Uses the stage's units for scene scale | **Keep** |
+| `513a33d` | OCIO for Hydra colours | **Keep**. The hard-coded 22.0.440 path must become a setting |
+| `025118b` | Motion-sampled points on timeline changes | **Upstream** (`98dc130`). My test is an optional extra |
+| `e9d5937` | USD 26 renderer plugin API | **Upstream** |
+| `457a8cd` | C++20 fixes | **Upstream** in effect |
+| `10c1e23` | Moves documentation | **Superseded** |
+| `c32b412`, `e1ad892`, `3ea73db`, `993ea59`, `d2c993d`, `6914de1`, `dc498e9`, `c3fb536`, `fab5f4b` | IPR workarounds, logging and their reverts, 29–30 August | **Noise** |
+
+### hdMoonray: older H20.5 / H21 work
+
+| Commit | What it does | Status |
+|---|---|---|
+| `77a673e` | H20.5 build, primitive type aliases (including `DomeLight_1`), primvar changes | **Superseded** mostly (#8). **Unsure**: the release has no `DomeLight_1` alias |
+| `d85ec55` | Lets authored subdivision settings win over the automatic ones | **Unsure**: the release does this for resolution and adaptive error only, not `is_subd` or `subd_scheme` |
+| `24bac7e` | Accepts 64-bit integers for float settings | **Keep**: `9c367ab` only fixed integer settings. Same small PR |
+| `65e457b`, `4396439`, `27201a4`, `f5331a8` | Shaped USD lights become SpotLights | **Upstream** |
+| `2ec7848`, `ad9442d` | Light filter lifecycle and links | **Upstream** |
+| `636c69f` | Light filter exposure and adapter | **Superseded** by #27; confirm in the light filter test |
+| `f3d66dc` | Expands light filter ramps to the number of authored points | **Unsure**: the H22 version only uses the default length, so ramps with extra points may regress |
+| `2eb0808`, `2909d44`, `4234f27` | Beauty and AOV output for the USD Render ROP | **Superseded** by `62a9c95` and #26 |
+| `c7bbd30`, `34d2d7e`, `95175df` | Earlier OCIO work | **Superseded** by `513a33d`. `34d2d7e` also skips deleting the renderer, which hides a crash by leaking. Do not port that |
+| `f40147f` | Displacement and subdivision fixes | **Unsure**: upstream `35fabd3` targets the same binding problem. Single-value array handling is not upstream |
+| `deab184` | Namespaced UV names and a guard for empty UVs | **Unsure**: not upstream, not in H22 |
+| `89cadc9` | H21 USD alignment | **Superseded** |
+| `82a80fb`, `2a52294`, `85f5f75`, `aa61f76`, `557e618`, `ccab930` | April experiments converting MaterialX surfaces and tiled images into MoonRay materials. Unfinished: messages include "tiling-not-working" and "not-working-still" | **Noise**, kept in the backup |
+| `8d1ded4`, `688868e`, `8d15dc0`, `e9499af`, `f371e9a` | Documentation of the H20.5 state | **Superseded** |
+
+### moonshine, moonshine_usd
+
+| Commit | What it does | Status |
+|---|---|---|
+| moonshine `00a958f` | Passes each texture's colour space through | **Keep** |
+| moonshine `5bec7a4`, `ee3c84c` | Earlier OCIO versions | **Superseded** |
+| moonshine `c28fe13` / `1a6ad00` | C++20 fix in DwaBase | **Upstream** (#8) |
+| moonshine_usd `495000e`, `071c2bc` | H20.5 comments, and removal of an old include | **Superseded** (#4) |
+
+### materialx_shaders
+
+| Commit | What it does | Status |
+|---|---|---|
+| `7285eff` | OCIO for MaterialX textures | **Keep** |
+| `106d617` | Fixes library lookup on macOS. The release still uses the Linux-only `$ORIGIN`. The title mentions shader definitions, but it only changes library paths | **Keep** |
+| `eec5e28`, `6f7666d`, `7d38d8f` | Math function and linker fixes | **Superseded** by upstream (#2). Check one leftover: calling the Python script through the configured Python |
+
+Upstream now leaves `BUILD_MATERIALX_SHADERS` **off** by default. My build has to turn it on.
+
+### moonray_sdr_plugins
+
+| Commit | What it does | Status |
+|---|---|---|
+| `d063076` / `a53ef93` | USD 26.05 shader registry port | **Superseded** by `701586b` and `bd8a0d2` (#6) |
+| part of `d063076`, `5d104e7` | Links Houdini's `libpxr_python` | **Unsure**: port only if the build fails without it |
+| `643f962`, `3c7f9b6` | H20.5 Python stubs and type metadata | **Superseded** (#4) |
+
+Upstream still lists `ndr` in two `moduleDeps.cpp` files, and Houdini 22 has no `ndr` library. My port removed those lines. This is a possible small upstream PR.
+
+### moonray_dcc_plugins: current H22 stack
+
+| Commit | What it does | Status |
+|---|---|---|
+| `4682bd1` | HDA generation with USD 26 | **Keep** (#7), compare with upstream's own edit |
+| `1081be1` | Startup hook for Python 3.13 | **Keep** (#8) |
+| `a3f26e8`, `a7e72df`, `73c2187` | Native material builder | **Keep** (#9), combine |
+| `3d542dc` | Spotlight controls | **Keep** (#10) |
+| `3a01503` | Nine light filter HDAs | **Keep** (#6) |
+| `70da0d3`, `505798c` | Correct node outputs: script changes plus 120 HDAs each | **Keep the scripts, regenerate the HDAs** |
+| `09c4242` | Node validation script | **Keep**, with the outputs change |
+| `699d0bf` | Colour space menus | **Keep**, with colour management |
+| `fe2a90b` | RenderVars node | **Keep** |
+| `711d7da`, `ff68857` | Documentation | **Keep** (#11), put with the feature described |
+| `ed0e2c3` | Scene scale default of 1.0 in the UI | **Keep**, with stage units |
+
+### moonray_dcc_plugins: older H20.5 / H21 work
+
+| Commit | What it does | Status |
+|---|---|---|
+| `c92d89a` "init" | Bulk regeneration of all HDAs, plus stray `.DS_Store` files | **Superseded** |
+| `4ad28a6`, `952eea3` | Regenerated HDAs and the first material builder | **Superseded** (#3) |
+| `12bc2f4` | Restores a Python 3.9 folder dropped by mistake | **Superseded** |
+| `0111d46`, `cbbf504` | Python 3.11 startup hook for Houdini 21 | **Superseded** |
+| `9cfd73f`, `dbf22fa`, `b01d7e0`, `9bf4945` | Dome light and spotlight UI | **Superseded** by `3d542dc`; compare the dome light part |
+| `f97e96f`, `ff3f904`, `0eab698`, `5aff92a`, `cff423d` | Steps in exposing light filters and ramps | **Superseded** by `3a01503`; compare the ramp controls |
+| `37d0ef8`, `ece65c7` | Earlier colour controls | **Superseded** by `699d0bf` |
+| `78ca757` | Subdivision controls in the geometry UI | **Unsure**: the release already has subdivision settings in that file; compare |
+| `6f167d8` | Float defaults in the settings UI | **Unsure**: small, compare |
+| `b12bd04` | Camera controls (186 lines) | **Unsure**: not in H22 |
+| `8c995f8`, `5f96be9`, `68d7bc5`, `6cd0361`, `6890b91`, `e919e16`, `d066388`, `2a88d6e`, `e1980e5`, `467fcff`, `e2a56b6`, `03c8186`, `c0269b6`, `7364f54` | **MoonRay Render Settings node** and its fixes, including two "timedependency" commits that stop the node from marking static scenes as animated | **Unsure**: a complete feature that was never brought to H22 |
+
+### Small repos
+
+| Commit | What it does | Status |
+|---|---|---|
+| cmake_modules `a570357` | Boost version 1.82 | **Superseded** (#1). The new profiles set 1.88; confirm the old value is not used |
+| render_profile_viewer `5b183d4` | Python version text | **Superseded** (#3) |
+| moonray_gui `cdde7ca` | GUI off by default | **Superseded**: the new recipe sets `BUILD_QT_APPS=OFF` |
+
+### openmoonray (super-repo)
+
+| Commits | What they do | Status |
+|---|---|---|
+| `80dffdb`, `0591bd3` | OCIO pins, `docs/houdini-color-management.md`, OCIO lookup in the setup script | **Keep** the document and the lookup |
+| `11c63bf`, `942bf38`, `fc694da`, `cda2718`, `f39e146`, `75eead4`, `d1fb025`, `35ef919`, `92d128d` | Houdini 22 toolchain, dependency versions, Python paths | **Superseded** as code. Requirements go into the new H22 profile |
+| `98a0208`, `a39b768`, `4bf7b90`, `da274bc` | `Houdini22_build_notes.md` | **Keep** the findings, rewrite the build steps |
+| `aa4182d`, `1d53b86`, `e22b02a`, `4c909c3`, `0b3942b`, `9010cbf`, `5dc6717`, `26f64ce` | Pins for the features above | **Noise** |
+| `5b038bc`, `8a947de`, `ff44700`, `d855666`, `8bebbad`, `85dbf3a`, `f3135f6`, `f49fd8c`, `26c0bed`, `9f64bc3`, `962d63f`, `d2e03ba`, `d5ce80e`, `daa7bc1` | Pins for the features above | **Noise** |
+| `1f27201`, `d8e2f20`, `e20cfa7`, `3cae76c`, `e80122b`, `c393320`, `445d726`, `6f00ac9`, `42747e2` | Pins for the IPR debugging | **Noise** |
+| `9ee3070` | Fresnel audit document | **Unsure**: belongs with `e58cc78` |
+| `63570f0`, `63298dc`, `aefd23b`, `9ee53f2`, `a2216e1`, `f18e671`, `cc25a18`, `4b9bb50`, `74a5cef` | H20.5 / H21 build and setup-script fixes | **Superseded** by the new build system |
+| `1a299f5`, `e43cc0b`, `179ea83`, `202fbaf` | H20.5 / H21 documentation | **Superseded** |
+| `7d241b1`, `2e0e09b`, `55e5e6b`, `6878c2e` and the other June "Pin", "Checkpoint" and "Update ... pin" commits | Pins for the older branches | **Noise** |
+
+---
+
+## 5. Existing PRs
+
+Nothing gets closed or commented on without my OK.
+
+| PR | Proposal |
+|---|---|
+| hdMoonray #26, #27 | Keep. Already rebased; both merge cleanly |
+| hdMoonray #16, #18 | Close, replaced by #26 and #27 |
+| hdMoonray #4 | Refresh with `9c367ab` and `24bac7e` |
+| hdMoonray #17 | Refresh on the release |
+| hdMoonray #15, #8 | Close: upstream or superseded |
+| moonray #36, #38 | Refresh |
+| moonray #37 | Close: upstream |
+| moonray #16 | Decide |
+| scene_rdl2 #25 | Refresh and add `shmFbDump` |
+| scene_rdl2 #26 | Split: signing path and Python framework |
+| scene_rdl2 #16 | Close |
+| arras4_core #11 | Refresh |
+| dcc_plugins #6, #7, #8, #9, #10, #11 | Refresh on `1f90953` |
+| dcc_plugins #3 | Close |
+| materialx_shaders #2 | Close; new small PR for `106d617` |
+| sdr_plugins #4, #6 | Close; possible new PR for the leftover `ndr` lines |
+| moonshine_usd #4, render_profile_viewer #3, cmake_modules #1 | Close |
+| openmoonray #276 | Keep until replaced, then close |
+| openmoonray #228, #272, #273, #274, #277, #278, #279 | Close: superseded by the new build system or by submodule PRs |
+| moonshine #8 | Already closed |
+
+---
+
+## 6. Lifecycle issues
+
+### Evidence: read directly from the release code (not run)
+
+| Problem | State in v2026.51.0 | What fixes it |
+|---|---|---|
+| Solaris viewport renders once, then ignores edits | **Still there.** An active RenderSettings prim uses the one-shot path. The release checks only `houdini:interactive`; Houdini 22 also has `houdini:viewport` (present in 22.0.508) | `9240ba7` |
+| Rendering stalls while logging | **Still there.** Network logging blocks and retries | `91da600` |
+| Resized AOV buffer can stay black | **Half fixed.** The buffer is now reallocated, but the "nothing changed" counter is not reset | hdMoonray#26 |
+| Crash from late buffer allocation | **Fixed** upstream (`02ae5f4`), related to my #16 | Nothing |
+| Viewport reports "finished" while an edit is waiting | **Still there** | `46ae29a` |
+| Batch render waits forever if the renderer stops | **Still there.** The wait loop never sees the stop | part of `62a9c95` |
+| Extra restarts from redundant material bindings | **Fixed** upstream (HDM-424) | My ports must not bring back `_clearBinding` |
+| Points wrong when scrubbing the timeline | **Fixed** upstream (`98dc130`) | Nothing |
+| Light edits under native Hydra 2.0 | **At risk.** The release calls the old change tracker on every object. Houdini's USD library contains the error "Calling method on HdChangeTracker that requires emulation" | My guard in the light code |
+
+**What replaced what.** On 29–30 August I tried forced refreshes, full scene reloads, pausing, serialised messages and queue draining. All were reverted once the two real causes were found: blocking logging and the one-shot render path.
+
+### Guesses: plausible, not proven
+
+- **Abort on shutdown ("Pure virtual function called").** `ArrasRenderer` may destroy its lock before its message thread stops. An old explicit shutdown step was not carried into H22.
+- **Final frame that carries only a status message** may be missed or counted too early. The old `34d2d7e` handled this; H22 and the release do not.
+- **Denoiser choice** may be lost after a reconnect.
+- **Remote (non-local) sessions** may wait forever on first render.
+- **Light linking** may not refresh with upstream's per-object method. Test by switching a light A → B → A.
+
+### Known limits from my notes
+
+Of 40 RenderVar test scenes, 30 exited cleanly, 8 aborted on shutdown after writing their image, and 2 crashed. Cryptomatte is not supported on this path. `husk` can report success after a renderer failure.
+
+### Splitting `62a9c95`
+
+1. Stop waiting when the renderer fails
+2. AOV routing, plus `aovsupport` in `UsdRenderers.json`
+3. Asset-path strings
+4. Ramp interpolation names
+5. `P` and `N` in AttributeMap
+6. Mesh resolution of 1 for plain polygons
+
+---
+
+## 7. Decisions
+
+Row 1 is decided. The others are recommendations.
+
+| # | Question | Recommendation |
+|---|---|---|
+| 1 | Scene scale | **Decided: metres, as in Houdini/Solaris/Hydra.** Use the stage's units (`83cc689`), so a Solaris stage in metres gives 1.0 and a centimetre stage gives 0.01. An explicit Scene Scale still wins. Set the Houdini UI value to 1.0 (`ed0e2c3`). MoonRay's own default for non-Houdini scenes stays at 0.01, so `d57e500` is dropped |
+| 2 | Bring back the Render Settings node and camera controls? | **Later**, as separate PRs after the core works |
+| 3 | Small older fixes: UV names, subdivision overrides, long light filter ramps, `DomeLight_1` | **Test first** on the new build, port only what still fails |
+| 4 | Strict primitive data (moonray #16) and the Fresnel test | **Leave out** for now |
+| 5 | Which Houdini to target? | **22.0.508**, the only one installed, with the path as a setting |
+
+---
+
+## 8. Proposed PR order
+
+One branch per topic per repo. My authorship is kept and every commit is signed off. Every item will be marked "merged, not built".
+
+### Stage 1: Apple Silicon and compiler fixes (independent, merged, not built)
+
+| # | Repo | Topic | Source |
+|---|---|---|---|
+| 1 | moonray | Half-float conversion | `a536214` |
+| 2 | scene_rdl2 | Half-float conversion, plus `shmFbDump` | `f0185fa` + new |
+| 3 | arras4_core | Non-blocking network logging | `91da600` |
+| 4 | hdMoonray | 64-bit integers | `9c367ab`, `24bac7e` |
+| 5 | scene_rdl2 | Signing path | `afe804d` |
+| 6 | materialx_shaders | macOS library paths | `106d617` |
+| 7 | moonray, scene_rdl2 | Remove the obsolete warning flag | `9343b32`, `afe804d` |
+
+### Stage 2: Houdini 22 / USD compatibility
+
+| # | Repo | Topic | Source |
+|---|---|---|---|
+| 8 | dcc_plugins | Python 3.13 startup hook | `1081be1` |
+| 9 | scene_rdl2 | Python framework lookup, if still needed | `7e5764f` |
+| 10 | sdr_plugins | Remove leftover `ndr` lines | from `d063076` |
+
+### Stage 3: Mac build setup
+
+| # | Repo | Topic | Source |
+|---|---|---|---|
+| 11 | openmoonray | `macos-vfx2026-houdini22` profile: Houdini 22, Python 3.13, Houdini's own USD and TBB | rewritten |
+| 12 | openmoonray | OCIO lookup in the setup script, build notes | `80dffdb`, notes |
+
+Risk: the release pins MoonRay to C++17, while my Houdini 22 build used C++20. Whether Houdini 22's headers accept C++17 is unknown until the first build.
+
+### Stage 4: hdMoonray lifecycle
+
+| # | Topic | Source | Depends on |
+|---|---|---|---|
+| 13 | AOV buffer reset | #26 | |
+| 14 | Keep the viewport live | `9240ba7` | |
+| 15 | Restart convergence after edits | `46ae29a` | 14 |
+| 16 | Refresh light assignments, native Hydra 2.0 guard | `46ae29a` | 15 |
+| 17 | Stop waiting when the renderer fails | `62a9c95` | 14 |
+| 18 | Light filters | #27 | |
+| 19 | AOV routing | `62a9c95` | 13, 17 |
+| 20 | Asset paths, ramps, `P`/`N`, polygon resolution (one commit each) | `62a9c95` | 18 |
+| 21 | Stage units, plus the UI default in dcc_plugins | `83cc689`, `ed0e2c3` | |
+
+### Stage 5: colour management (behaviour unchanged)
+
+Items 22–24 change a shared function signature, so they must land together.
+
+| # | Repo | Source |
+|---|---|---|
+| 22 | moonray | `09665be` |
+| 23 | moonshine | `00a958f` |
+| 24 | materialx_shaders | `7285eff` |
+| 25 | hdMoonray | `513a33d` |
+| 26 | dcc_plugins, menus | `699d0bf` |
+| 27 | openmoonray, document | `0591bd3` |
+
+### Stage 6: Houdini nodes
+
+| # | Topic | Source |
+|---|---|---|
+| 28 | HDA generation script, outputs and validation | `4682bd1`, `70da0d3`, `505798c`, `09c4242` |
+| 29 | Light filter HDAs | `3a01503` |
+| 30 | Material builder | `a3f26e8`, `a7e72df`, `73c2187` |
+| 31 | Spotlight controls | `3d542dc` |
+| 32 | RenderVars node | `fe2a90b` |
+
+**HDAs.** Keep the nine light filter files and the RenderVars node. Regenerate the other 120 with `scripts/update_hdas.py` after the first successful build. Until then the release's versions stay in place, so the colour space menu and corrected outputs will be missing from those nodes.
+
+### After stage 6
+
+`mac-houdini22` then holds everything with matching submodule pins. Next come the PR texts, the build and test checklist, and the material plan comparison (steps 6–8 of the brief).
+
+---
+
+## 9. What has not been checked
+
+- Nothing was compiled or rendered, including stage 1. All "still there" and "fixed" statements come from reading code.
+- Items marked "compare" or "confirm" have not been compared line by line.
+- Whether the installed MoonRay still runs in Houdini 22.0.508.
+- Disk space for a full build. About 24 GB is free; this checkout uses about 500 MB.
