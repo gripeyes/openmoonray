@@ -15,8 +15,8 @@ Written 2026-12-26. Updated as each topic lands.
 | Signing path | scene_rdl2 `fix/ispc-util-codesign-path` | `e0a262f` | Merged, not built |
 | macOS library paths | materialx_shaders `fix/macos-install-rpath` | `7665d65` | Merged, not built |
 | Obsolete warning flag | moonray, scene_rdl2 `cleanup/alignof-flag` | `a8c5494`, `ff200d3` | Merged, not built |
-| USD 26.05 shader plugins | moonray_sdr_plugins `fix/usd26-module-deps` | `5955073` | Merged, not built |
-| Houdini 22 build profile | openmoonray `feature/houdini22-profile` | `9c8384a` | Merged, not built |
+| `ndr` removal in USD 26.03 and later | moonray_sdr_plugins `fix/usd26-module-deps` | `5955073`, `492cb66` | Merged, not built |
+| Houdini 22 build profile | openmoonray `feature/houdini22-profile` | `9c8384a`, `1f548a8`, `8dfbdc3` | Merged, not built |
 | Arras shutdown order | arras4_core `fix/client-teardown-order` | `1491091`, `7e2a7ce` | Merged, not built |
 | AOV buffer reset | hdMoonray `fix/aov-buffer-allocation` | `0b46af2` | Merged, not built |
 | Renderer session: reconnect, shutdown, failures | hdMoonray `fix/arras-session-lifecycle` | `cbe3f00`, `8e53c68`, `a9bb018`, `645caa7`, `5a39834`, `cb8295b` | Merged, not built |
@@ -46,7 +46,9 @@ Checks so far, none of which replace a build:
 
 - All 38 hdMoonray source files pass a compiler syntax check against the Houdini 22.0.508 headers, in C++17. The three unit tests do too, but have not been run.
 - The Houdini 22 build profile configures against the real Houdini 22.0.508. Only the configure step was run.
-- The build system's own tests pass.
+- The build system's own 92 tests pass. Four CI workflow tests fail, because the studio's CI file does not list the Houdini 22 profile. I left that file as upstream has it; `9c8384a` has a version that lists it, for a future PR.
+
+Upstream's documentation and CI files are unchanged. This file is the only document added.
 
 Not ported, on purpose:
 
@@ -64,7 +66,7 @@ Known gap, not changed: `Long` attributes still do not accept `long long` values
 - This file lives only on `mac-houdini22` and never goes into a PR.
 
 - Base: tag `v2026.51.0` (`b123489`, released 2026-12-18), the newest release.
-- `origin/main` is two commits ahead of the tag: a CI disk-space fix and a newer `moonray_sdr_plugins` pin.
+- Upstream `main` is also merged, up to `4d9c3df` (2026-12-23). It adds a CI disk-space fix and a newer `moonray_sdr_plugins`.
 - Source of my work: `test/houdini22-clean-build` (`aa4182d`, PR openmoonray#276) and the older `Moonray-Houdini21-macOS` (PR openmoonray#228) with its `h20.5-*` / `h21-*` submodule branches.
 
 Status words used below:
