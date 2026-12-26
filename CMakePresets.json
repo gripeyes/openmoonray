@@ -154,6 +154,15 @@
                 "MOONRAY_DEPENDENCY_CONTEXT": "$env{MOONRAY_WORK_ROOT}/context/macos-vfx2025-houdini21/moonray-context.cmake",
                 "CMAKE_INSTALL_PREFIX": "$env{MOONRAY_WORK_ROOT}/install/macos-vfx2025-houdini21-moonray-release"
             }
+        },
+        {
+            "name": "macos-vfx2026-houdini22-release",
+            "displayName": "macOS (Apple silicon), CY2026, Houdini 22 USD, Release",
+            "inherits": "moonray-macos",
+            "cacheVariables": {
+                "MOONRAY_DEPENDENCY_CONTEXT": "$env{MOONRAY_WORK_ROOT}/context/macos-vfx2026-houdini22/moonray-context.cmake",
+                "CMAKE_INSTALL_PREFIX": "$env{MOONRAY_WORK_ROOT}/install/macos-vfx2026-houdini22-moonray-release"
+            }
         }
     ],
     "buildPresets": [
@@ -168,6 +177,7 @@
         {"name": "rocky9-vfx2025-xpu-release", "configurePreset": "rocky9-vfx2025-xpu-release", "targets": ["install"]},
         {"name": "macos-vfx2025-release",  "configurePreset": "macos-vfx2025-release",  "configuration": "Release", "targets": ["install"]},
         {"name": "macos-vfx2025-houdini21-release", "configurePreset": "macos-vfx2025-houdini21-release", "configuration": "Release", "targets": ["install"]},
+        {"name": "macos-vfx2026-houdini22-release", "configurePreset": "macos-vfx2026-houdini22-release", "configuration": "Release", "targets": ["install"]},
         {"name": "macos-vfx2025-debug",    "configurePreset": "macos-vfx2025-debug",    "configuration": "Debug",   "targets": ["install"]}
     ]
 }

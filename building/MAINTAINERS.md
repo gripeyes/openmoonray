@@ -273,6 +273,17 @@ not `hython`. Interpreter, header, and library paths are derived from
 `HOUDINI_INSTALL_DIR`; explicit library paths avoid stale build-machine paths
 reported by Python's `sysconfig`.
 
+Each platform-year profile names the Houdini release built on it
+(`MOONRAY_HOUDINI_VERSION`), and that release's Python version follows from the
+profile's `PYTHON_VERSION`. Supporting another Houdini release should mean updating
+the profile rather than the adapter. USD 26.05 merged `ndr` into `sdr`, so the
+adapter requires `ndr` only for older versions.
+
+On macOS, Houdini's USD libraries load Python as `@rpath/Python`. The adapter adds
+the Python framework directory to consumers' rpaths, because CMake would otherwise
+record only the framework's `lib` directory and programs started outside Houdini
+would fail to load.
+
 Revisit the adapter when SideFX changes the SDK layout or supplies suitable CMake
 package metadata.
 

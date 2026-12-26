@@ -39,6 +39,10 @@ on:
         required: false
         default: false
         type: boolean
+      macos_vfx2026_houdini22:
+        required: false
+        default: false
+        type: boolean
       rocky9_vfx2025_houdini21:
         required: false
         default: false
@@ -87,6 +91,11 @@ on:
         required: false
         default: false
         type: boolean
+      macos_vfx2026_houdini22:
+        description: 'macos-vfx2026-houdini22 (licensed runtime checks)'
+        required: false
+        default: false
+        type: boolean
       rocky9_vfx2025_houdini21:
         description: 'rocky9-vfx2025-houdini21 (build checks; renders when licensed)'
         required: false
@@ -126,16 +135,18 @@ jobs:
           if [ "${{ inputs.macos_vfx2025 }}" = true ]; then items+=('{"os":"macOS","year":"vfx2025","xpu":false}'); fi
           if [ "${{ inputs.rocky9_vfx2026_xpu }}" = true ]; then items+=('{"os":"Linux","year":"vfx2026","xpu":true}'); fi
           if [ "${{ inputs.rocky9_vfx2025_xpu }}" = true ]; then items+=('{"os":"Linux","year":"vfx2025","xpu":true}'); fi
-          houdini_macos="${{ inputs.macos_vfx2025_houdini21 }}"
+          houdini_macos_items=()
+          if [ "${{ inputs.macos_vfx2025_houdini21 }}" = true ]; then houdini_macos_items+=('{"profile":"macos-vfx2025-houdini21","houdini":"21.0.833"}'); fi
+          if [ "${{ inputs.macos_vfx2026_houdini22 }}" = true ]; then houdini_macos_items+=('{"profile":"macos-vfx2026-houdini22","houdini":"22.0.508"}'); fi
           houdini_linux="${{ inputs.rocky9_vfx2025_houdini21 }}"
           if [ "${#items[@]}" -eq 0 ] && [ "${#container_items[@]}" -eq 0 ] && \
-              [ "$houdini_macos" != true ] && [ "$houdini_linux" != true ]; then
+              [ "${#houdini_macos_items[@]}" -eq 0 ] && [ "$houdini_linux" != true ]; then
             echo "::error::Select at least one profile."
             exit 1
           fi
           echo "matrix={\"include\":[$(IFS=,; echo "${items[*]}")]}" >> "$GITHUB_OUTPUT"
           echo "container_matrix={\"include\":[$(IFS=,; echo "${container_items[*]}")]}" >> "$GITHUB_OUTPUT"
-          echo "houdini_macos=$houdini_macos" >> "$GITHUB_OUTPUT"
+          echo "houdini_macos={\"include\":[$(IFS=,; echo "${houdini_macos_items[*]}")]}" >> "$GITHUB_OUTPUT"
           echo "houdini_linux=$houdini_linux" >> "$GITHUB_OUTPUT"
 
   # Linux CPU-only: runs the community prerequisite installer in a fresh rockylinux:9
@@ -267,12 +278,16 @@ jobs:
 
   houdini-macos:
     needs: plan
-    if: ${{ needs.plan.outputs.houdini_macos == 'true' }}
-    name: Houdini 21 (macOS)
+    if: ${{ fromJSON(needs.plan.outputs.houdini_macos).include[0] != null }}
+    name: Houdini ${{ matrix.houdini }} (macOS)
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.plan.outputs.houdini_macos) }}
     runs-on: [self-hosted, macOS, ARM64]
     timeout-minutes: 360
     env:
-      HOUDINI_INSTALL_DIR: /Applications/Houdini/Houdini21.0.833
+      HOUDINI_INSTALL_DIR: /Applications/Houdini/Houdini${{ matrix.houdini }}
     steps:
       - name: Prepare isolated community checkout
         shell: bash
@@ -285,23 +300,23 @@ jobs:
               -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw+json" \
               "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/building/scripts/prepare-ci-workspace.py?ref=$GITHUB_SHA" \
               -o "$helper"
-          python3 "$helper" macos-vfx2025-houdini21 --checkout --clean "${{ inputs.clean }}"
+          python3 "$helper" ${{ matrix.profile }} --checkout --clean "${{ inputs.clean }}"
       - name: Check build maintenance contracts
         working-directory: ${{ env.MOONRAY_CHECKOUT }}
         run: |
           python3 -B -m unittest discover -s building/tests
           python3 -B -m unittest discover -s .github/workflows/tests
-      - name: Configure Houdini 21 profile
+      - name: Configure Houdini profile
         working-directory: ${{ env.MOONRAY_CHECKOUT }}/building
         run: |
-          cmake --preset macos-vfx2025-houdini21 \
-              -B "${MOONRAY_WORK_ROOT}/build/macos-vfx2025-houdini21" \
+          cmake --preset ${{ matrix.profile }} \
+              -B "${MOONRAY_WORK_ROOT}/build/${{ matrix.profile }}" \
               -DMOONRAY_WORK_ROOT="${MOONRAY_WORK_ROOT}" \
               -DHOUDINI_INSTALL_DIR="${HOUDINI_INSTALL_DIR}"
       - name: Build MoonRay and run unit tests
         working-directory: ${{ env.MOONRAY_CHECKOUT }}
         run: |
-          cmake --build "${MOONRAY_WORK_ROOT}/build/macos-vfx2025-houdini21" \
+          cmake --build "${MOONRAY_WORK_ROOT}/build/${{ matrix.profile }}" \
               --target moonray
       - name: Check root preset configuration
         working-directory: ${{ env.MOONRAY_CHECKOUT }}
@@ -312,25 +327,25 @@ jobs:
         timeout-minutes: 20
         shell: bash
         env:
-          HOUDINI_LOADER_DIAGNOSTICS_DIR: ${{ env.MOONRAY_WORK_ROOT }}/logs/macos-vfx2025-houdini21/loader
+          HOUDINI_LOADER_DIAGNOSTICS_DIR: ${{ env.MOONRAY_WORK_ROOT }}/logs/${{ matrix.profile }}/loader
           HOUDINI_REQUIRE_SDK_TBB: '1'
         run: |
           bash building/scripts/smoke-test-houdini.sh \
-              "${MOONRAY_WORK_ROOT}/install/macos-vfx2025-houdini21-moonray-release" \
-              "${RUNNER_TEMP}/moonray-houdini-renders-${GITHUB_RUN_ID}" \
+              "${MOONRAY_WORK_ROOT}/install/${{ matrix.profile }}-moonray-release" \
+              "${RUNNER_TEMP}/moonray-houdini-renders-${{ matrix.profile }}-${GITHUB_RUN_ID}" \
               scalar vectorized auto xpu \
-              2>&1 | tee "${MOONRAY_WORK_ROOT}/logs/macos-vfx2025-houdini21/houdini-smoke.log"
+              2>&1 | tee "${MOONRAY_WORK_ROOT}/logs/${{ matrix.profile }}/houdini-smoke.log"
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
         with:
-          name: moonray-houdini-renders-${{ github.run_id }}
-          path: ${{ runner.temp }}/moonray-houdini-renders-${{ github.run_id }}
+          name: moonray-houdini-renders-${{ matrix.profile }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/moonray-houdini-renders-${{ matrix.profile }}-${{ github.run_id }}
           if-no-files-found: ignore
           retention-days: 7
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
         with:
-          name: moonray-houdini-build-logs-${{ github.run_id }}
+          name: moonray-houdini-build-logs-${{ matrix.profile }}-${{ github.run_id }}
           path: ${{ env.MOONRAY_WORK_ROOT }}/logs/${{ env.MOONRAY_CI_PROFILE }}
           if-no-files-found: ignore
           retention-days: 7

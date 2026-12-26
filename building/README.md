@@ -34,7 +34,7 @@ Follow one guide for the profile list, prerequisites, build commands, and runtim
 | Guide | Build choices |
 |---|---|
 | [Rocky Linux 9 (x86_64)](Rocky9/README.md) | CY2025/CY2026 standalone CPU or CUDA/OptiX XPU; experimental CY2025 Houdini 21 build-only support |
-| [macOS (Apple silicon)](macOS/README.md) | CY2025/CY2026 standalone with Metal XPU included; CY2025 Houdini 21 integration |
+| [macOS (Apple silicon)](macOS/README.md) | CY2025/CY2026 standalone with Metal XPU included; CY2025 Houdini 21 and CY2026 Houdini 22 integration |
 
 ## Two sets of CMake presets
 

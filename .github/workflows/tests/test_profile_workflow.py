@@ -96,9 +96,11 @@ class ProfileWorkflowContracts(unittest.TestCase):
                     f'rocky9-{item["year"]}'
                     for item in json.loads(plan["container_matrix"])["include"]
                 )
-                for platform, output in (("macos", "houdini_macos"), ("rocky9", "houdini_linux")):
-                    if plan[output] == "true":
-                        profiles.append(f"{platform}-vfx2025-houdini21")
+                profiles.extend(
+                    item["profile"] for item in json.loads(plan["houdini_macos"])["include"]
+                )
+                if plan["houdini_linux"] == "true":
+                    profiles.append("rocky9-vfx2025-houdini21")
                 self.assertEqual(set(profiles), selected)
                 self.assertEqual(len(profiles), len(set(profiles)))
 
