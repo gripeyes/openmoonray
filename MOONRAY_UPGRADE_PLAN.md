@@ -46,6 +46,12 @@ Written 2026-12-26. Updated as each topic lands.
 | Render Settings node (from H20.5) | moonray_dcc_plugins `feature/houdini-render-settings-node` | `7365a19` | Merged, not built. Node tested in Houdini 22.0.508's Python |
 | Camera controls (from H20.5) | moonray_dcc_plugins `feature/houdini-camera-controls` | `90bd607` | Merged, not built. Panel tested in Houdini 22.0.508's Python |
 | SpotLight panel, dome light settings, valid light classes (needs `feature/houdini-native-vops`) | moonray_dcc_plugins `fix/houdini22-light-panel` | `db5b044`, `82a4c53` | Merged, not built. Panel tested in Houdini 22.0.508's Python |
+| Hex and tiled textures, UDIM in vector mode | materialx_shaders `fix/tiled-texture-lookups` | `3df9d50`, `5524938`, `2e0e243` | Merged, not built. Shaders compiled and rendered in scratch |
+| MaterialX default values, paired mix types | materialx_shaders `fix/materialx-shader-defaults` | `120a9e0`, `2fa6d5c` | Merged, not built. Shaders compiled in scratch |
+| MaterialX normal maps, no gamma on data textures | materialx_shaders `fix/materialx-normal-maps` | `0d4a2ed`, `1cb1fb7` | Merged, not built. Shaders compiled and rendered in scratch |
+| Viewport clock (needs `fix/arras-session-lifecycle`) | hdMoonray `fix/viewport-elapsed-time` | `71bdee6` | Merged, not built |
+| Shader outputs and bool defaults in the USD registry | moonray_sdr_plugins `fix/shader-outputs-and-bool-defaults` | `3cda014` | Merged, not built. Plugin tested in Houdini 22.0.508's Python |
+| MaterialX texture nodes in the material builder (needs `feature/houdini-material-builder`) | moonray_dcc_plugins `feature/material-builder-texture-nodes` | `3e7114e` | Merged, not built. Tested in Houdini 22.0.508's Python |
 
 Changes made while porting stage 1:
 
@@ -508,6 +514,8 @@ Items 22–24 change a shared function signature, so they must land together.
 
 ## 9. What has not been checked
 
+- The installed Houdini 22 build crashes in vector mode on hex-tiled nodes (its `libmoonray_mtlx_map` lacks the vector functions), and its `ProjectCameraNormalMap` and `ProjectPlanarNormalMap` do not match its libraries. Both should go away with a full rebuild.
+- hdMoonray does not pass the color space authored on a MaterialX `file` input to the shader. Color images always use the OCIO file rules, so hex-tiled data maps such as roughness get color converted. Undecided.
 - MoonRay has not been compiled or rendered. All "still there" and "fixed" statements come from reading code.
 - Items marked "compare" or "confirm" have not been compared line by line.
 - Whether the installed MoonRay still runs in Houdini 22.0.508.
