@@ -2,7 +2,7 @@
 
 Written 2026-12-26. Updated as each topic lands.
 
-**Stages 1 to 4 are merged, not built. MoonRay has not been compiled or rendered, and nothing has been pushed.**
+**All six stages are merged, not built. MoonRay has not been compiled or rendered, and nothing has been pushed.**
 
 ## Progress
 
@@ -16,7 +16,7 @@ Written 2026-12-26. Updated as each topic lands.
 | macOS library paths | materialx_shaders `fix/macos-install-rpath` | `7665d65` | Merged, not built |
 | Obsolete warning flag | moonray, scene_rdl2 `cleanup/alignof-flag` | `a8c5494`, `ff200d3` | Merged, not built |
 | `ndr` removal in USD 26.03 and later | moonray_sdr_plugins `fix/usd26-module-deps` | `5955073`, `492cb66` | Merged, not built |
-| Houdini 22 build profile | openmoonray `feature/houdini22-profile` | `9c8384a`, `1f548a8`, `8dfbdc3` | Merged, not built |
+| Houdini 22 build profile | openmoonray `feature/houdini22-profile` | `9c8384a`, `1f548a8`, `8dfbdc3`, `1e53746` | Merged, not built |
 | Arras shutdown order | arras4_core `fix/client-teardown-order` | `1491091`, `7e2a7ce` | Merged, not built |
 | AOV buffer reset | hdMoonray `fix/aov-buffer-allocation` | `0b46af2` | Merged, not built |
 | Renderer session: reconnect, shutdown, failures | hdMoonray `fix/arras-session-lifecycle` | `cbe3f00`, `8e53c68`, `a9bb018`, `645caa7`, `5a39834`, `cb8295b` | Merged, not built |
@@ -32,8 +32,15 @@ Written 2026-12-26. Updated as each topic lands.
 | Ramp interpolation names | hdMoonray `feature/ramp-interpolation-names` | `2a2852b` | Merged, not built |
 | Unit tests (needs all the hdMoonray topics) | hdMoonray `feature/unit-tests` | `79acfd0` | Merged, not built |
 | Scene scale default in the UI | moonray_dcc_plugins `feature/houdini-metre-scene-scale` | `3cfd06b` | Merged, not built |
-| Stage 3: OCIO lookup in the setup script | | | Not started, goes with stage 5 |
-| Stages 5 and 6 | | | Not started |
+| Texture colour management | moonray `feature/ocio-textures` | `10bb24c`, `f0eba54` | Merged, not built |
+| Texture colour management | moonshine `feature/ocio-textures` | `62aa397` | Merged, not built |
+| Texture colour management | materialx_shaders `feature/ocio-textures` | `1d1b565` | Merged, not built |
+| Hydra colour management (needs the hdMoonray topics) | hdMoonray `feature/ocio-color-management` | `ca11f5b` | Merged, not built |
+| Houdini's OCIO library and default config | openmoonray `feature/houdini-ocio` | `c7ef886` | Merged, not built |
+| Node outputs, spotlight, colour space menus, validation | moonray_dcc_plugins `feature/houdini-native-vops` | `f386842`, `615885e`, `3cc21d3`, `badf606`, `83f1921`, `b412295` | Merged, not built. Nodes tested in Houdini 22.0.508's Python |
+| Light filter nodes | moonray_dcc_plugins `feature/houdini-light-filter-nodes` | `e5e44ad` | Merged, not built |
+| Material builder | moonray_dcc_plugins `feature/houdini-material-builder` | `9956afc`, `51f5cb7`, `bc23902` | Merged, not built. Nodes tested in Houdini 22.0.508's Python |
+| RenderVars node | moonray_dcc_plugins `feature/houdini-rendervars-node` | `301e498` | Merged, not built. Nodes tested in Houdini 22.0.508's Python |
 
 Changes made while porting stage 1:
 
@@ -44,7 +51,7 @@ Changes made while porting stage 1:
 
 Checks so far, none of which replace a build:
 
-- All 38 hdMoonray source files pass a compiler syntax check against the Houdini 22.0.508 headers, in C++17. The three unit tests do too, but have not been run.
+- All 39 hdMoonray source files pass a compiler syntax check against the Houdini 22.0.508 headers, in C++17. The three unit tests do too, but have not been run.
 - The Houdini 22 build profile configures against the real Houdini 22.0.508. Only the configure step was run.
 - The build system's own 92 tests pass. Four CI workflow tests fail, because the studio's CI file does not list the Houdini 22 profile. I left that file as upstream has it; `9c8384a` has a version that lists it, for a future PR.
 
@@ -136,7 +143,7 @@ Checked with in-memory trial merges.
 | hdMoonray | 8 | By hand, see section 6 |
 | materialx_shaders | 26 | Take upstream. It fixes the same calls with `scene_rdl2::math::`. Then re-apply two small changes |
 | moonray_sdr_plugins | 9 | Take upstream. It covers the same USD change and also keeps older USD working |
-| moonray_dcc_plugins | 122: 120 HDAs, `README.md`, `update_hdas.py` | Port scripts by hand, regenerate the HDAs |
+| moonray_dcc_plugins | 122: 120 HDAs, `README.md`, `update_hdas.py` | Only `README.md` and one CMake file in practice. The release's HDAs match the ones my commits started from, so mine apply as they are |
 
 **A clean merge is not proof of correctness.** moonray's `UsdUVTexture.cc` merges without conflict, but upstream added about 120 lines (ray derivatives) next to my colour code. It needs a careful read.
 
@@ -237,7 +244,7 @@ The H22 stack exists twice in git: once before the sign-off rewrite and once aft
 | `106d617` | Fixes library lookup on macOS. The release still uses the Linux-only `$ORIGIN`. The title mentions shader definitions, but it only changes library paths | **Keep** |
 | `eec5e28`, `6f7666d`, `7d38d8f` | Math function and linker fixes | **Superseded** by upstream (#2). Check one leftover: calling the Python script through the configured Python |
 
-Upstream now leaves `BUILD_MATERIALX_SHADERS` **off** by default. My build has to turn it on.
+Upstream now leaves `BUILD_MATERIALX_SHADERS` **off** by default. The Houdini 22 profile turns it on.
 
 ### moonray_sdr_plugins
 
@@ -258,7 +265,7 @@ Upstream still lists `ndr` in two `moduleDeps.cpp` files, and Houdini 22 has no 
 | `a3f26e8`, `a7e72df`, `73c2187` | Native material builder | **Keep** (#9), combine |
 | `3d542dc` | Spotlight controls | **Keep** (#10) |
 | `3a01503` | Nine light filter HDAs | **Keep** (#6) |
-| `70da0d3`, `505798c` | Correct node outputs: script changes plus 120 HDAs each | **Keep the scripts, regenerate the HDAs** |
+| `70da0d3`, `505798c` | Correct node outputs: script changes plus 120 HDAs each | **Keep**, HDAs included |
 | `09c4242` | Node validation script | **Keep**, with the outputs change |
 | `699d0bf` | Colour space menus | **Keep**, with colour management |
 | `fe2a90b` | RenderVars node | **Keep** |
@@ -293,7 +300,7 @@ Upstream still lists `ndr` in two `moduleDeps.cpp` files, and Houdini 22 has no 
 
 | Commits | What they do | Status |
 |---|---|---|
-| `80dffdb`, `0591bd3` | OCIO pins, `docs/houdini-color-management.md`, OCIO lookup in the setup script | **Keep** the document and the lookup |
+| `80dffdb`, `0591bd3` | OCIO pins, `docs/houdini-color-management.md`, OCIO lookup in the setup script | **Keep** the lookup. The document is not ported |
 | `11c63bf`, `942bf38`, `fc694da`, `cda2718`, `f39e146`, `75eead4`, `d1fb025`, `35ef919`, `92d128d` | Houdini 22 toolchain, dependency versions, Python paths | **Superseded** as code. Requirements go into the new H22 profile |
 | `98a0208`, `a39b768`, `4bf7b90`, `da274bc` | `Houdini22_build_notes.md` | **Keep** the findings, rewrite the build steps |
 | `aa4182d`, `1d53b86`, `e22b02a`, `4c909c3`, `0b3942b`, `9010cbf`, `5dc6717`, `26f64ce` | Pins for the features above | **Noise** |
@@ -469,7 +476,7 @@ Items 22–24 change a shared function signature, so they must land together.
 | 24 | materialx_shaders | `7285eff` |
 | 25 | hdMoonray | `513a33d` |
 | 26 | dcc_plugins, menus | `699d0bf` |
-| 27 | openmoonray, document | `0591bd3` |
+| 27 | openmoonray, OCIO library and lookup | `80dffdb` |
 
 ### Stage 6: Houdini nodes
 
@@ -481,7 +488,7 @@ Items 22–24 change a shared function signature, so they must land together.
 | 31 | Spotlight controls | `3d542dc` |
 | 32 | RenderVars node | `fe2a90b` |
 
-**HDAs.** Keep the nine light filter files and the RenderVars node. Regenerate the other 120 with `scripts/update_hdas.py` after the first successful build. Until then the release's versions stay in place, so the colour space menu and corrected outputs will be missing from those nodes.
+**HDAs.** All of mine are in. Nothing has to be regenerated.
 
 ### After stage 6
 
