@@ -90,6 +90,7 @@ ExternalProject_Add(
         -UCMAKE_ISPC_COMPILER
         # B035: see building/MAINTAINERS.md#b035 (renderer build without Qt).
         -DBUILD_QT_APPS=OFF
+        -DBUILD_MATERIALX_SHADERS=${BUILD_MATERIALX_SHADERS}
         ${_moonray_extra_args}
     # MoonRay's own sources change between runs; its build is incremental, so always run it.
     # B010: see building/MAINTAINERS.md#b010.

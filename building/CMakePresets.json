@@ -94,6 +94,7 @@
       "inherits": "macos-vfx2026",
       "cacheVariables": {
         "MOONRAY_PROFILE": "macos-vfx2026-houdini22",
+        "BUILD_MATERIALX_SHADERS": "ON",
         "MOONRAY_USE_HOUDINI_USD": "ON"
       }
     },
