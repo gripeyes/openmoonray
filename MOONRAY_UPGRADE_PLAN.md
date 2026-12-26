@@ -45,6 +45,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Authored subdivision settings, one-element arrays | hdMoonray `fix/geometry-setting-overrides` | `1414c28`, `b8eeff3` | Merged, not built |
 | Render Settings node (from H20.5) | moonray_dcc_plugins `feature/houdini-render-settings-node` | `7365a19` | Merged, not built. Node tested in Houdini 22.0.508's Python |
 | Camera controls (from H20.5) | moonray_dcc_plugins `feature/houdini-camera-controls` | `90bd607` | Merged, not built. Panel tested in Houdini 22.0.508's Python |
+| SpotLight panel, dome light settings, valid light classes (needs `feature/houdini-native-vops`) | moonray_dcc_plugins `fix/houdini22-light-panel` | `db5b044`, `82a4c53` | Merged, not built. Panel tested in Houdini 22.0.508's Python |
 
 Changes made while porting stage 1:
 
@@ -66,6 +67,10 @@ Not ported, on purpose:
 - **Python 3.13 startup hook** (`1081be1`, dcc_plugins #8). Houdini 22 has its own version of the function it replaces, and the hook would remove Houdini's "Husk" parameter folder. My later `a3f26e8` had already stopped installing it. Kept on `dropped/python313-startup-hook`.
 - **Python framework lookup** (`7e5764f`, scene_rdl2 #26). The build profile now handles this for every tool.
 - **Skipping zero displacement** (part of `f40147f`). In Houdini 22 the mesh is not told when displacement is turned up from zero, so the edit could be missed in IPR.
+- **`primvars:st` names and empty UV guard** (`deab184`). Hydra passes primvar names without the prefix, and MoonRay already ignores an empty UV list.
+- **Skipping mismatched primitive data** (`263f4c4`, moonray #16). The release already handles it safely by truncating, with a warning.
+- **Float defaults** (`6f167d8`). `10` and `10.0` are the same value.
+- **Fresnel test** (`e58cc78`). Only a test, no fix.
 - **Motion-sampled points** (`025118b`). Upstream has the same fix; only the test was ported.
 
 Known gap, not changed: `Long` attributes still do not accept `long long` values.
