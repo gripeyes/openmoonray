@@ -57,6 +57,11 @@ Written 2026-12-26. Updated as each topic lands.
 | Scene scale off for normalized lights in the UI | moonray_dcc_plugins `fix/usdlux-normalize-panel-default` | `cd2e463` | Merged, not built. Panel tested in Houdini 22.0.508's Python |
 | MaterialX build order (Nicolas Popravka, openmoonray PR 275) | openmoonray `fix/materialx-build-order` | `75b5338` | Merged, not built |
 | Shader plugins without Python modules (Nicolas Popravka, moonray_sdr_plugins PR 5) | moonray_sdr_plugins `fix/skip-python-shader-modules` | `9fc104f` | Merged, not built |
+| Live light filter and MoonRay light edits | hdMoonray `fix/light-filter-live-updates` | `27e941f` | Merged, not built. Light part tested in scratch |
+| Orthographic cameras showed 10 times too much | hdMoonray `fix/orthographic-camera-width` | `de9b7d1` | Merged, not built |
+| Secondary specular lobe, rough clearcoat blurs the layers below | moonshine `feature/dwa-secondary-specular` | `b3e52be`, `ced3a80` | Merged, not built. Shaders compiled and rendered in scratch; default looks are unchanged |
+| Node settings for the above (needs `feature/houdini-native-vops`) | moonray_dcc_plugins `feature/dwa-secondary-specular-nodes` | `e202d97` | Merged, not built |
+| Light Filter LOP with viewport handles (needs `feature/houdini-light-filter-nodes`) | moonray_dcc_plugins `feature/houdini-light-filter-lop` | `cc01c44` | Merged, not built. All handles dragged in Houdini 22.0.508; outlines checked against renders from the installed build |
 
 Changes made while porting stage 1:
 
