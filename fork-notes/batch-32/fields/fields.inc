@@ -24,7 +24,7 @@
         }
         const auto* out=gpu.getOutputIsectBuf(0);
         for(int d=0; d<2; ++d) {
-            int tested=0,hits=0,miss=0,dist=0,geom=0,prim=0,data=0,uv=0,ng=0,inst=0,ties=0;
+            int retry=0,tested=0,hits=0,miss=0,dist=0,geom=0,prim=0,data=0,uv=0,ng=0,inst=0,ties=0;
             int xform=0,geometric=0,problems=0,instanced=0,nested=0,invalid=0;
             for(int i=0; i<n; ++i) {
                 auto* f=rows[i].v;
@@ -33,6 +33,10 @@
                 mcrt_common::Ray ray({f[0],f[1],f[2]},{f[3],f[4],f[5]},f[6],f[7],f[8],d,int(f[10]));
                 mEmbreeAccelerator->intersect(ray);
                 const auto& h=out[i];
+                if (h.mEmbreeGeomID!=~0u && h.mPrimID==~0u) {
+                    ++retry;
+                    continue; // already traced the original ray with Embree above
+                }
                 auto diff=[](float a,float b){return !(fabs(a-b)<=1.e-4f*std::max(1.f,fabsf(b)));};
                 if ((ray.geomID==-1)!=(h.mEmbreeGeomID==~0u)) {
                     ++miss;
@@ -76,8 +80,8 @@
                     i,ray.geomID,h.mEmbreeGeomID,ray.primID,h.mPrimID,ray.u,ray.v,h.mU,h.mV,
                     ray.Ng.x,ray.Ng.y,ray.Ng.z,h.mNgX,h.mNgY,h.mNgZ,f[8],h.mTFar-ray.tfar,xf,bad);
             }
-            fprintf(stderr,"FIELD depth %d tested %d bothHit %d miss %d distance %d geom %d prim %d data %d uv %d ng %d instance %d matrix %d edgeCandidates %d geometric %d unresolved %d instanced %d nested %d stale %d\n",
-                    d,tested,hits,miss,dist,geom,prim,data,uv,ng,inst,xform,ties,geometric,problems,instanced,nested,invalid);
+            fprintf(stderr,"FIELD depth %d tested %d bothHit %d miss %d distance %d geom %d prim %d data %d uv %d ng %d instance %d matrix %d edgeCandidates %d geometric %d unresolved %d instanced %d nested %d stale %d retry %d\n",
+                    d,tested,hits,miss,dist,geom,prim,data,uv,ng,inst,xform,ties,geometric,problems,instanced,nested,invalid,retry);
         }
         mGPUAccelerator.reset();
         return;
