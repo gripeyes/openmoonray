@@ -1,0 +1,19 @@
+# Solaris live viewport
+
+[Connection design](viewport-design.md)
+
+## Initial fixes
+
+- `cf58d1b` checks positional RDL attribute lookups and reports unsafe records. The incident showed a Vec3f array lookup crash while decoding the backup scene. Five scratch BinaryReader tests passed, including schema mismatch and existing delta and binding coverage.
+- `2fab9da` names the failed scene target and sync ID before the dispatcher ends that session. The affected source passed a targeted compiler check.
+- `e49dd91` rejects stale local image payloads before they mutate the framebuffer. The policy test passed, and the isolated handler returned credit for all six inputs.
+- `3a9d551` uses Houdini's delegate retirement setting on renderer changes. The test worker exited when the viewport switched away in the scratch build.
+- `7b77162` keeps the first MCRT snapshot STARTED even when the frame already completed, so the receiver can reset before FINISHED. The extracted source regression reproduced the failure on the old branch and passed three sequences after the fix.
+
+The debug renderer comparison did not close normally. The two scratch Houdini sessions and their workers were closed before continuing with command-line and source work.
+
+## Scene
+
+The scratch Veiled Face Controls scene starts with DwaBase assigned. The MoonRay Controls null switches back to the original sculpture material and operates the optional test light, texture gains and relief checks. The cloth retains its original material. The disconnected RenderMan controls are labelled. The installed Houdini definitions warned about newer `_ui_*` folder-state parameters on load. The scene and source changes are preserved for the final compatibility check.
+
+[SideFX delegate retirement setting](https://www.sidefx.com/docs/hdk/_h_d_k__u_s_d_hydra.html)

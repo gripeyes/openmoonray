@@ -8,9 +8,9 @@ Use the active Solaris pane with the owner's packages and the same scene in vect
 
 ## Update and display
 
-The delegate owns the authoritative scene on Houdini's update thread. Each finished edit batch advances the desired revision. Keep a single scene update in flight and one pending indication of a newer desired state. The pending indication covers all edits since the in-flight revision, including assignments, deletions and restored defaults. Form its delta only when the previous update has been accepted. Send a full authoritative scene on reconnect. Credits and control messages remain a separate kind of work in the same serialized transport.
+The delegate owns the authoritative scene on Houdini's update thread. Each finished edit batch advances the desired revision. Keep one scene update in flight until it reaches its first rough picture and one pending indication of a newer desired state. The pending indication covers all edits since the in-flight revision, including assignments, deletions and restored defaults. Form its delta only when the previous update has been accepted. Send a full authoritative scene on reconnect. Credits and control messages remain a separate kind of work in the same serialized transport.
 
-A frame carries a session identifier and scene revision through the worker, decoder and viewport buffer. Accept images for the current desired revision and active session. Obsolete images still return their credit. On submission invalidate the previous film for display, and expose an explicit updating status until the first current image arrives. Preserve STARTED and FINISHED as distinct events, including renders which finish before the first snapshot.
+A frame carries a session identifier and scene revision through the worker, decoder and viewport buffer. Show every image from the active session that advances the displayed revision, even if a newer edit is already waiting. Same-revision snapshots refine that image. Keep the last picture through an edit or reconnect. Reject packets that would take the viewport backwards, and still return their credit. Preserve STARTED and FINISHED as distinct events, including renders which finish before the first snapshot.
 
 ## Lifecycle
 
