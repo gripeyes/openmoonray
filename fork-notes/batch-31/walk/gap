@@ -1,0 +1,5 @@
+gpu=$(ioreg -r -c AGXAccelerator -d 1 | grep 'PerformanceStatistics' | grep -Eo '"Device Utilization %"=[0-9]+' | head -1 | cut -d= -f2)
+echo "GPU $gpu"
+test "${gpu:-100}" -le 100 || exit 1
+if ps -Ao %cpu,command |awk '(/[p]ainterly-ofx/ || /[S]pektraSynthetic/ )&&$1>3&&$0~/(swift|clang|xcodebuild|ninja|[Mm]etal|[Rr]ender|Spektra|cmake)/&&$0!~/awk/{busy=1} END{exit !busy}';then echo busy;exit 1;fi
+if ps -Ao command | grep -Eq '^([^ ]*/)?Spektra (--headless|--test)|^([^ ]*/)?spektrasynthetic_render[^ ]* ';then echo "qualification active";exit 1;fi

@@ -1,0 +1,11 @@
+set -eu
+C=$HOME/coding/moonray-dev/batch-31c
+export TMPDIR=$C
+J=/Applications/MoonRay/installs/openmoonray
+cd "$C"
+o=$1/librendering_pbr.dylib
+test -L "$1/sdk-pbr.dylib" || ln -s "$J/lib/librendering_pbr.dylib" "$1/sdk-pbr.dylib"
+clang++ -dynamiclib -Wl,-headerpad_max_install_names -Wl,-undefined,dynamic_lookup -Wl,-reexport_library,$J/lib/librendering_pbr.dylib -install_name @rpath/walk-probe.dylib obj/{PathIntegrator,PathIntegratorUtil,ShadeBundleHandler,ispc}.o obj/$2.o -o "$o"
+install_name_tool -change @rpath/librendering_pbr.dylib @loader_path/sdk-pbr.dylib "$o"
+codesign --force -s - "$o"
+otool -L "$o"|head -9

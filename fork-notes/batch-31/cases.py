@@ -48,11 +48,34 @@ local density = NoiseMap_v2("density") {
 }"""
 
 
+def shell(r):
+    # Closed, outward facing latitude mesh with one vertex per pole.
+    from math import sin,cos,pi
+    w,h=48,24
+    points=[(0,-r,0)]
+    faces=[]
+    def vertex(j,k):
+        return 1+(j-1)*w+k%w
+    for j in range(1,h):
+        t=pi*(j/h-.5)
+        for k in range(w):
+            a=2*pi*k/w
+            points.append((r*cos(t)*cos(a),r*sin(t),-r*cos(t)*sin(a)))
+            if j==1: faces.append([0,vertex(j,k+1),vertex(j,k)])
+            else: faces.append([vertex(j-1,k),vertex(j-1,k+1),vertex(j,k+1),vertex(j,k)])
+    for k in range(w):faces.append([vertex(h-1,k),vertex(h-1,k+1),len(points)])
+    points.append((0,r,0))
+    return ('local object = RdlMeshGeometry("sample"){is_subd=false,smooth_normal=true,vertex_list_0={'+
+        ','.join('Vec3(%.8g,%.8g,%.8g)'%v for v in points)+'},face_vertex_count={'+
+        ','.join(str(len(f)) for f in faces)+'},vertices_by_index={'+
+        ','.join(str(i) for f in faces for i in f)+'}}')
+
+
 def scene(case, frame, size, pixel_samples):
     *_, radius, camera_z = CASES[case]
     geometry = (
         WEDGE if radius is None
-        else f'local object = SphereGeometry("sample") {{radius = {radius}}}'
+        else shell(radius)
     )
     furnace = case == "white-furnace"
     thin_edge = case == "thin-edge"
@@ -82,7 +105,7 @@ def scene(case, frame, size, pixel_samples):
     max_depth = 3, max_diffuse_depth = 1
 }}
 PerspectiveCamera("cam") {{
-    node_xform = translate(0,0,{camera_z}), focal = 40, film_width_aperture = 24
+    node_xform = translate(0,0,{camera_z}), focal = 40, film_width_aperture = 24, near = 0.001
 }}
 {geometry}
 GeometrySet("geo") {{object}}

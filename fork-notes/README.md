@@ -20,7 +20,7 @@ Renders, logs, binaries, paper PDFs and the texture builder stay out, so some li
 
 At the end of a batch add its report, maps and final tables here, failures included. No renders, logs, binaries, PDFs or private paths.
 
-Batch 31B adds the [CPU test matrix and walk profiling instructions](batch-31/31B.md).
+Batches 31B and 31C include the [CPU measurements and rejected walk trials](batch-31/31B.md).
 
 Batch 32 adds [Metal ray comparisons and the standalone shading test](batch-32/REPORT.md).
 

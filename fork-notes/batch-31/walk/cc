@@ -1,0 +1,17 @@
+set -eu
+B=$HOME/coding/moonray-dev/batch-31c
+export TMPDIR=$B
+I=/Applications/MoonRay/installs
+J=$I/openmoonray
+D=$HOME/coding/moonray-dev
+S=$B/src/lib/rendering/pbr
+inc=(-I$B/overlay -I$D/batch-30/src/include -I$D/batch-02 -I$J/include -I$PWD/moonray/scene_rdl2/include -I$I/include -I$I/include/Imath)
+for x in "$@"; do
+src=$B/obj/${x##*/}.cc; if test -f "$S/$x.cc";then cp "$S/$x.cc" "$src";fi
+out=$B/obj/${x##*/}
+case $x in
+ispc) $I/bin/ispc --arch=aarch64 --target=neon-i32x4 --target-os=macos -D__aarch64__=1 -D__ARM_NEON__=1 --wno-perf -O2 "${inc[@]}" "$S/integrator/PathIntegratorBundled.ispc" -o $out.o >$out.log 2>&1 || head -15 $out.log; continue;;
+walk*) src=$B/$x.cc;;
+esac
+clang++ -O3 -DNDEBUG -fPIC -std=c++17 -DPLATFORM_APPLE -DTBB_ONEAPI -DMOONRAY_USE_METAL -fms-extensions -w -include OpenImageIO/detail/farmhash.h  -I$D/batch-30/src/lib/rendering/pbr/handlers -I$D/batch-30/src/lib/rendering/pbr/integrator $(find $J/include/moonray -name "*_ispc_stubs.h" | sed "s@/[^/]*\$@@;s@^@-I@" | sort -u) "${inc[@]}" -c "$src" -o $out.o >$out.log 2>&1 || grep -m5 'error:' $out.log
+done
