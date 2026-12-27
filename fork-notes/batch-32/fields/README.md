@@ -1,0 +1,9 @@
+# Closest hits, continued
+
+No matched pictures yet. The installed PBR uses a different intersect ABI. Only rendering_rt and the shader library are replaced for field replay. The probe drops the accelerator before returning to old PBR. Claude owns the matched build.
+
+**Numerically tested.** The [14 exceptions](condition.tsv) on f9a3841 are consistent with float precision. Twelve rays meet triangles at absolute normal cosines 0.00964–0.10052. The other triangle has minimum altitude 0.000229. The point has radius 0.03 and cosine 0.00357. A surface displacement is magnified by the reciprocal cosine along the ray, then by reciprocal altitude in UV or reciprocal radius in normal. Run condition.py on outliers.tsv and verify.py on its saved output. Double reconstruction bounds both backends independently. The worst ray-to-surface residual was 5.60 single-precision spacings at scene-coordinate magnitude.
+
+Keep 1e-4 absolute or relative for an ordinary comparison. Only accept mesh UV or point normal exceptions below 0.001 with matching identity, transform and distance, and both reconstructed positions within eight spacings of their own ray points. That allows roundoff in vertex interpolation, surface reconstruction and ray evaluation. A primID disagreement on an edge remains a candidate for inspection. This is a test criterion only.
+
+90dde09 adds mesh and point motion, sphere and box callbacks. [Initial fields](first.tsv) use the captured mesh camera and bounce rays in these three scenes. c74ddc4 adds instance paths and transforms. The combined shader and RT compiled in scratch. **Source only** for combined instances pending a free GPU. Changing linear transform parts fall back because Metal's matrix interpolation can disagree with rotation interpolation. Curves and volumes stay on CPU. Keep feature/metal-regular-rays unmerged from 3a06cda. No main pin change.

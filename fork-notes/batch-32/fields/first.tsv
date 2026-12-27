@@ -1,0 +1,7 @@
+scene	depth	tested	bothHit	miss	distance	geom	prim	data	uv	ng	instance	matrix	edgeCandidates	geometric	unresolved	instanced	nested	stale
+deformqtest	0	16384	15741	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+deformqtest	1	16384	3277	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+movingpointsqtest	0	16384	16167	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+movingpointsqtest	1	16384	6277	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+quadqtest	0	16384	15504	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+quadqtest	1	16384	1796	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
