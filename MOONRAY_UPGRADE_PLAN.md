@@ -75,6 +75,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Shape area emission with a soft cone and focus | moonray `feature/area-emission-shaping` | b53f31e | Merged, not built |
 | Map UsdLux area shaping (needs fix/usdlux-light-normalization) | hdMoonray `feature/area-emission-shaping` | ba22d4d | Merged, not built |
 | Generate area shaping panels (needs fix/usdlux-normalize-panel-default) | moonray_dcc_plugins `feature/area-emission-panel` | 41137b1 | Merged, not built |
+| Expose optional near-normal coat blur on DWA nodes (needs feature/dwa-clearcoat-darkening-nodes) | moonray_dcc_plugins `feature/dwa-coat-refraction-width-nodes` | 720387f | Merged, not built |
 
 Changes made while porting stage 1:
 
