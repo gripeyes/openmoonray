@@ -141,6 +141,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Porous diffuse (VMF Diffuse with an energy conserving tail), off by default | moonray and moonshine `feature/porous-diffuse`, moonray_dcc_plugins `feature/porous-diffuse-nodes` | `cde670d`, `a0f9d51`, `91d2065` | Merged, not built |
 | Hex tiling in the triplanar color and normal maps, off by default, and the swap ST angle fix | moonshine `feature/triplanar-hex-tiling`, moonray_dcc_plugins `feature/triplanar-hex-tiling-nodes` | `61f239f`, `13e172d` | Merged, not built |
 | Normal maps use authored tangents and follow rotated and mirrored textures. Changes scenes with rotated or mirrored normal maps, or reversed normals | moonray, moonshine, materialx_shaders and hdMoonray `feature/normal-map-tangents` | `3375be2`, `f44182c`, `192876f`, `6992443` | Merged, not built |
+| Dwa materials: `microfacet_normals` for strong relief and a `directional` normal AA strategy fed by the new NormalVarianceMap. CombineNormalMap can add slopes. All off by default | moonray and moonshine `feature/bump-shading`, moonray_dcc_plugins `feature/bump-shading-nodes` | `f0ce56f`, `919a802`, `deba8c8`, `30808a7`, `bc73562`, `51f460c`, `b03297b` | Merged, not built. Lobes and maps numerically tested, material wiring only compile-checked |
 
 Changes made while porting stage 1:
 
