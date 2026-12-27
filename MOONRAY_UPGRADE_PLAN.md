@@ -139,6 +139,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Close rectangular lights and portals sampled by solid angle | moonray `feature/rect-solid-angle-sampling` | `9ad7196` | Merged, not built |
 | Flake and thread fuzz (SGGX, SpongeCake), off by default | moonray `feature/microflake-fuzz`, moonshine `feature/microflake-fuzz`, moonray_dcc_plugins `feature/microflake-fuzz-nodes` | `82ab105`, `246c503`, `e7dc56a` | Merged, not built |
 | Porous diffuse (VMF Diffuse with an energy conserving tail), off by default | moonray and moonshine `feature/porous-diffuse`, moonray_dcc_plugins `feature/porous-diffuse-nodes` | `cde670d`, `a0f9d51`, `91d2065` | Merged, not built |
+| Hex tiling in the triplanar color and normal maps, off by default, and the swap ST angle fix | moonshine `feature/triplanar-hex-tiling`, moonray_dcc_plugins `feature/triplanar-hex-tiling-nodes` | `61f239f`, `13e172d` | Merged, not built |
 
 Changes made while porting stage 1:
 
