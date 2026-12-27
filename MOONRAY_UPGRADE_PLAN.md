@@ -2,7 +2,7 @@
 
 Written 2026-12-26. Updated as each topic lands.
 
-**All six stages are merged, not built. MoonRay has not been compiled or rendered, and nothing has been pushed.**
+**Merged, not built. Standalone tests use selected sources and installed support libraries. The integrated Houdini 22 build and renderer checks remain pending. No changes were pushed.**
 
 ## Progress
 
@@ -130,6 +130,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Unify scalar and vector light tree split decisions | moonray `fix/light-tree-splitting` | cc14018 from 3172888. Numerically tested on 36085 inputs and three 24-seed equal-time harness scenes. Angular rule won many and unequal, lost few. Vector noise patterns can change. | Merged, not built |
 | Map opt-in fixture geometry, photometry and temperature in Hydra | hdMoonray `feature/fixture-lights` | 074ee56 from 1dd846c. Numerically tested Planck RGB against Houdini USD. Karma 22 measured separately. Hydra sync CTest source only pending build. | Merged, not built |
 | Expose fixture shaping, IES and physical temperature in Solaris | moonray_dcc_plugins `feature/fixture-panels` | 043be38 from 702a20b. Numerically tested Light LOP create, edit and removal under Houdini 22 using generated dialogs. Viewport and renderer checks pending. | Merged, not built |
+| Reuse prepared layer frames and equal channel walks | moonshine `perf/layer-walk-setup` | 63cfa3f from 2518bf9. Numerically tested. Unequal scattering setup 8.71 to 5.71 ms. Saved outputs identical. | Merged, not built |
 
 Changes made while porting stage 1:
 
