@@ -151,6 +151,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Metal shadow rays agree with Embree: points, quadrics, moving instances, motion blurred curves and shadow receiver sets were wrong, and the code no longer compiled. Round bezier and bspline curves fall back to the CPU. Affects XPU mode only, which a normal build leaves out (`MOONRAY_USE_METAL`) | moonray `fix/metal-occlusion` | Measured in the installed renderer with a scratch rt library, every shadow ray compared with Embree: 1 in 7,000 to 1 in 23,000 differ, flat and linear curves 0.1 to 3 percent | Merged, not built |
 | Restore scene scale when buffered settings are removed | hdMoonray `fix/buffered-scene-scale-removal` | b1c5033 from 0925259. Numerically tested in Houdini 22 standalone delegate for edit, block, reset, deletion, host and stage fallback. Installed RDL defaults to 1, checkout to 0.01. | Merged, not built |
 | Route failed Metal shadow batches to CPU without consuming GPU results | moonray `fix/metal-batch-fallback` | 466eac0 from d2523e0. Numerically tested 98,317 entries through extracted queue with forced failure, partial, reset and drain. Integrated GPU failure needs rebuilt PBR. | Merged, not built |
+| Refresh cached normalized light flux on scale changes | moonray `fix/scene-scale-light-refresh` | bb323e3 from d2523e0. Source only. Scene preFrame invalidates light and filter caches for changed scene scale. Live comparison pending. | Merged, not built |
 
 Changes made while porting stage 1:
 
