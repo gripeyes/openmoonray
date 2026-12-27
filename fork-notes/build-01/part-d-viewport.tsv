@@ -1,0 +1,13 @@
+edit	time_to_threshold	mean_display_delta	delegate
+light	13.175s	display delta 0.00000	Moonray
+material	7.125s	display delta 0.00046	Moonray
+camera	0.330s	display delta 0.03398	Moonray
+geometry	0.370s	display delta 0.03552	Moonray
+hide	0.361s	display delta 0.13680	Moonray
+add	0.368s	display delta 0.08281	Moonray
+delete	0.331s	display delta 0.01416	Moonray
+instance	7.017s	display delta 0.00009	Moonray
+frame	0.381s	display delta 0.05075	Moonray
+light	0.326s	display delta 0.04894	Moonray
+material	0.347s	display delta 0.07142	Moonray
+instance	0.354s	display delta 0.09410	Moonray
