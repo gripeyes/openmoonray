@@ -142,6 +142,8 @@ Written 2026-12-26. Updated as each topic lands.
 | Hex tiling in the triplanar color and normal maps, off by default, and the swap ST angle fix | moonshine `feature/triplanar-hex-tiling`, moonray_dcc_plugins `feature/triplanar-hex-tiling-nodes` | `61f239f`, `13e172d` | Merged, not built |
 | Normal maps use authored tangents and follow rotated and mirrored textures. Changes scenes with rotated or mirrored normal maps, or reversed normals | moonray, moonshine, materialx_shaders and hdMoonray `feature/normal-map-tangents` | `3375be2`, `f44182c`, `192876f`, `6992443` | Merged, not built |
 | Dwa materials: `microfacet_normals` for strong relief and a `directional` normal AA strategy fed by the new NormalVarianceMap. CombineNormalMap can add slopes. All off by default | moonray and moonshine `feature/bump-shading`, moonray_dcc_plugins `feature/bump-shading-nodes` | `f0ce56f`, `919a802`, `deba8c8`, `30808a7`, `bc73562`, `51f460c`, `b03297b` | Merged, not built. Lobes and maps numerically tested, material wiring only compile-checked |
+| Dwa materials: `clearcoat_internal_reflections` keeps the light a bending clearcoat reflects back onto metal and specular layers. Off by default. `clearcoat_roughening` now follows the viewing angle | moonray and moonshine `feature/coat-returns`, moonray_dcc_plugins `feature/coat-returns-nodes` | `aeac5ed`, `53c1e50`, `2c198ce`, `8b1d431` | Merged, not built. Lobe numerically tested, material wiring only compile-checked |
+| DwaTwoSided and DwaColorCorrect compile again after the film change | moonshine `fix/film-overrides` | `82aa7fe` | Merged, not built. Compile-checked |
 
 Changes made while porting stage 1:
 
