@@ -10,6 +10,8 @@
 - `3a9d551` uses Houdini's delegate retirement setting on renderer changes. The test worker exited when the viewport switched away in the scratch build.
 - `7b77162` keeps the first MCRT snapshot STARTED even when the frame already completed, so the receiver can reset before FINISHED. The extracted source regression reproduced the failure on the old branch and passed three sequences after the fix.
 
+The command-line production-bridge smoke test also passed three ordered revisions with a real worker. The beauty mean went from 0.000013 to 0.004516 and back to 0.000009 after the final edit.
+
 The debug renderer comparison did not close normally. The two scratch Houdini sessions and their workers were closed before continuing with command-line and source work.
 
 ## Connection changes
@@ -17,6 +19,8 @@ The debug renderer comparison did not close normally. The two scratch Houdini se
 - **a.** `2f0fe06` checks the worker session and orders frame publication by revision while preserving the previous display. The standalone policy test passed after merge, including intermediate revisions and late packets.
 
 - **b.** `9c98435` keeps one local viewport update in flight until a picture is copied. Changes to the authoritative scene accumulate for the next update. A small client running the real ArrasRenderer and execComp delivered the final edit after a 200-edit burst. In ten seconds it received 238 displayed pictures from 1,768 authored edits and reached the final state. The automatic slot test covers reservations, publication and reconnect. [Command-line harness](tests/LocalArrasViewport.cc)
+
+The b baseline reproduced both lifecycle failures in the same command-line harness. A manual restart blocked the caller beyond 200 ms. Killing the worker left no replacement after 25 seconds without another scene edit. These cases are the regressions for c and d.
 
 ## Scene
 
