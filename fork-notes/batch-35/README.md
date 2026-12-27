@@ -10,7 +10,7 @@ Houdini parsed all updated Dwa panel definitions. A saved scene using the prior 
 
 [Staged attribute audit](staged-controls.tsv) lists shader defaults, texture bindability and staged labels. [Feature crosswalk](feature-crosswalk.tsv) maps the previous build checklist to known controls and explicitly flags entries that still need a mapping or test. An absent label in the staged override dialog does not establish that the native material node lacks the same control.
 
-The Normal Displacement override now includes Autobump. DwaBase film and layer sliders use physical or normalized ranges. Houdini also authored the tested Render Settings, area-light and mesh controls into USD. These checks used scratch definitions.
+Normal, Vector, Combine and Switch Displacement now include the Autobump override, off by default. DwaBase film and layer sliders use physical or normalized ranges. Houdini also authored the tested Render Settings, area-light and mesh controls into USD. These checks used scratch definitions.
 
 ## Input connections
 
@@ -28,8 +28,8 @@ Houdini connected map nodes to all 16 listed texture inputs and cooked their USD
 
 The bindable entries are evaluated at the shading point. Coverage stays at zero by default, film target is Off, and the layer stack and layer walk are disabled by default.
 
-## Open checks
+## Render checks in progress
 
 The previous 64 × 64 walk reached 53% in scalar after 60 seconds. The source builds a 387-float exit response at every eligible shading point, tracing 4,096 paths for each distinct scattering-band distribution. ISPC calls this scalar solver for each active lane. This explains the workload. Improving it needs a measured equal-quality comparison.
 
-The legacy fixture sends random-walk RGB radii of 0.587, 0.353 and 0.213 mm into the renderer. The prior version raised each channel to 1 mm. Commit `05b8c9b` lowered the floor to 0.03 mm in metre scenes. This changes ballistic and scattered attenuation. The 9.37% comparison used one seed, so isolating the floor requires a render with the prior effective radii.
+The legacy fixture sends random-walk RGB radii of 0.587, 0.353 and 0.213 mm into the renderer. The prior version raised each channel to 1 mm. Commit `05b8c9b` lowered the floor to 0.03 mm in metre scenes. This changes ballistic and scattered attenuation. Across eight seeds the staged renderer was 9.02% darker on average. Giving the staged renderer the old effective radii reduced the mean change to +0.000% and kept each seed within 0.076%. This reproduces the cause of the earlier 9.37% comparison. The corrected floor stays.
