@@ -1,6 +1,6 @@
 # Metal hybrid on Apple M2
 
-Keep CPU shading and lighting. Keep XPU optional. Test shared buffers first. The Metal 4 queue had the lowest instance median in the first series, while shared Metal 3.1 led in the second. The split scheduler remains experimental. No overall speedup is established.
+Keep CPU shading and lighting. Keep XPU optional. Shared buffers and Metal 4 are the defaults for explicit XPU on supported devices. The Metal 4 queue had the lowest instance median in the first series, while shared Metal 3.1 led in the second. The split scheduler remains experimental. No overall speedup is established.
 
 ## 1. What ran
 
@@ -15,7 +15,7 @@ Keep CPU shading and lighting. Keep XPU optional. Test shared buffers first. The
 | 5. Scene edits | Opt-in asynchronous structure construction after synchronous geometry extraction. CPU fallback until the new structure and binding table are published. Rebuilds the whole hierarchy. Selective refit needs stable primitive identities and a reliable change set. |
 | 6. Scheduling | For batches of at least 4096, start at 25% CPU and move by 2.5 percentage points between 5% and 50% according to residual wait. Timing changes which rays see each backend. Leave off where repeatability matters. |
 
-**Source only.** Use the tip of feature/metal-scene-updates for all four experimental branches and follow-up corrections. Build with MOONRAY_USE_METAL and run -exec_mode xpu. Each variable accepts 1 to opt in. MOONRAY_METAL4 selects the command API, MOONRAY_METAL_OVERLAP enables splitting and MOONRAY_METAL_UPDATE reuses resources across edits. The first structure build is synchronous. The earlier branches lack the final resource guards and accounting corrections. Keep new RT and PBR binaries paired for live edits or failures.
+**Historical batch 30 settings.** Use the tip of feature/metal-scene-updates for all four experimental branches and follow-up corrections. Build with MOONRAY_USE_METAL and run -exec_mode xpu. Each variable accepts 1 to opt in. MOONRAY_METAL4 selects the command API, MOONRAY_METAL_OVERLAP enables splitting and MOONRAY_METAL_UPDATE reuses resources across edits. The first structure build is synchronous. The earlier branches lack the final resource guards and accounting corrections. Keep new RT and PBR binaries paired for live edits or failures.
 
 Apple references include [command submission](https://developer.apple.com/documentation/metal/mtl4commandqueue), [argument tables](https://developer.apple.com/documentation/metal/mtl4argumenttable), [residency and hazards](https://developer.apple.com/documentation/metal/mtlresidencyset) and [feedback](https://developer.apple.com/documentation/metal/mtl4commitoptions).
 
@@ -68,9 +68,29 @@ Three requirements hold throughout: keep all our materials and lights, keep CPU 
 | Metal 4 with 3.1 fallback | merged, not built | none |
 | Shared buffers | merged, not built | none |
 | Shadow rays | merged, not built | none |
-| Camera and bounce rays | batch 32 | complete and correct |
+| Camera and bounce rays | batch 32, unmerged | resolve UV and point normal outliers and validate the matched stack |
 | Less waiting, CPU/GPU split | first version merged, off by default | paused, no proven gain, wavefront changes the division of work |
 | Scene updates in Solaris | first version merged, off by default | measure after the full build |
 | Wavefront path | planned | the main work after batch 32 |
 
 Order after batch 32: one full build and Houdini test by Claude, then the wavefront path with plain materials, textures and direct lights, then layers, thin film, flakes and fabrics, and last random walk scattering, volumes and hair. Prompts 28 and 29 hold the older detailed plan and are the source for it. A material that is not ported yet stays on the CPU and must still render correctly. The shading measurement of batch 32 sets the order and shows whether the M2 gains enough.
+
+## 5. Batch 32 on M2
+
+**Measured in a running renderer.** XPU selects Metal 4 when available. MOONRAY_METAL4=0 forces 3.1. Split work and async updates remain opt-in. Auto uses CPU. All curves go to CPU. [RT replay and failures](batch-32/REPORT.md) leave camera and bounce rays on CPU in the main branch.
+
+**Numerically tested.** No go for an isolated shading handoff. Five interleaved pairs after warmup. Total microseconds including packing and unpacking, median and range. Metal command time is inside the wait interval, so do not sum them.
+
+| Hits | ISPC, four tasks | Metal | Metal gather / encode / wait / GPU / scatter medians |
+|---|---|---|---|
+| 4,096 | 32.6 (29.9–41.7) | 192.0 (185.0–250.9) | 5.7 / 10.4 / 172.1 / 18.2 / 3.2 |
+| 8,192 | 54.5 (46.7–56.0) | 221.1 (215.2–224.1) | 11.4 / 6.7 / 192.2 / 26.2 / 6.2 |
+| 16,384 | 82.2 (73.5–84.1) | 278.6 (251.7–297.5) | 23.0 / 6.2 / 233.6 / 42.8 / 14.8 |
+| 32,768 | 144.9 (143.2–147.0) | 360.6 (349.3–383.9) | 43.9 / 6.1 / 276.3 / 71.3 / 32.1 |
+| 65,536 | 271.1 (268.1–274.9) | 486.7 (465.5–503.3) | 87.0 / 6.1 / 334.1 / 123.2 / 59.8 |
+| 131,072 | 561.7 (539.2–779.4) | 738.5 (719.4–769.3) | 184.2 / 9.7 / 439.2 / 216.5 / 110.4 |
+| 262,144 | 1,184.1 (1,148.8–1,197.0) | 1,474.0 (1,312.6–1,548.3) | 394.1 / 20.5 / 666.8 / 403.6 / 299.4 |
+
+Repeat 20,106 replayed mesh normals with new random dimensions. Eight planar float inputs hold the normal and five uniforms. Six outputs hold local direction, scalar BSDF, mixture PDF and unoccluded direct contribution. The view is normal to the surface. Lambert plus GGX samples a 50/50 mixture, retaining below-surface null events. The light is a uniform cone. Shared memory avoids a separate transfer. Input preparation and output conversion are included for both backends. Maximum absolute difference 2.39e-7 across outputs. This tests matching arithmetic with a common formula, not production Dwa or full-frame speed.
+
+Next test a resident chain that keeps state across plain Dwa and texture reads, direct lighting with MIS, then path continuation. Keep unique sample IDs, dimensions, path weights and AOV routing. Transfer unsupported paths once to the CPU before consuming a sample. Return contributions to their original film slots once. Keep all production shading on CPU until parity and full-chain speed pass. Then consider layers, thin film, flakes and fabrics, with random walks last.

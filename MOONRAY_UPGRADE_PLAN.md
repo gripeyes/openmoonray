@@ -163,6 +163,8 @@ Written 2026-12-26. Updated as each topic lands.
 | Clarify adaptive controls on Solaris Render Settings | moonray_dcc_plugins `docs/houdini-adaptive-sampling-help` | 8cb312a from 63eb76d. Numerically tested with Houdini 22.0.508. Generated panel, authoring, editing, removing, resetting and deleting. Defaults unchanged. | Merged, not built |
 | Preroll frames below zero no longer read outside the time sample table and crash | moonray `fix/sample-partition-negative-frames` | 37a1b83 from 6d15547. Numerically tested. Frames 0 to 2499 are identical, 12 negative and extreme frames pass AddressSanitizer, the old code aborts on them. | Merged, not built |
 | Metal XPU shadow defaults and failure handling | moonray `fix/metal-xpu-safety` from 4956a51 | 8eabfcf, 8409e84, ece3b51, ec04d04, 93762e5 merged as 3a06cda. Numerically tested queue fallback. Source only for device failures. Curves use CPU. Metal 4 where supported, split and async off. | Merged, not built |
+| Static surface closest hits | moonray `feature/metal-regular-rays` from 3a06cda | f9a3841. Numerically tested. 13 UV and one normal outlier in 229,376 comparisons. No full frame verification. | Committed, not built. Unmerged |
+| Standalone shading | [Batch 32](fork-notes/batch-32/REPORT.md) | Numerically tested. ISPC faster end to end on all seven sizes. | No integration |
 
 Changes made while porting stage 1:
 
@@ -624,6 +626,13 @@ Items 22–24 change a shared function signature, so they must land together.
 ---
 
 ## 9. What has not been checked
+
+First matched build checks when resumed by the owner
+
+1. Build the pinned 3a06cda RT, PBR, rndr, shaders, DSOs and hdMoonray together with MOONRAY_USE_METAL=ON. Confirm the worker reads shaders/default.metallib under the same REZ_MOONRAY_ROOT.
+2. Compare scalar pixels, vector repeats and XPU beauty, IDs and motion AOVs. Check Metal 4 and forced 3.1, curves, missing library, failed dispatch, cancel and close. Auto must stay CPU.
+3. Verify vector walks, all new materials, lights and stage scale. Measure the five Solaris edits through first resolved pixels on both meshes, including removal and reset. Keep asynchronous updates and overlap off by default.
+4. Only in a separate matched build of the regular-ray topic, compare all fields and pictures before timing five interleaved runs of ten seconds or more, including a million triangles. Never mix the shader ABIs.
 
 - The installed Houdini 22 build crashes in vector mode on hex-tiled nodes (its `libmoonray_mtlx_map` lacks the vector functions), and its `ProjectCameraNormalMap` and `ProjectPlanarNormalMap` do not match its libraries. Both should go away with a full rebuild.
 - hdMoonray does not pass the color space authored on a MaterialX `file` input to the shader. Color images always use the OCIO file rules, so hex-tiled data maps such as roughness get color converted. Undecided.
