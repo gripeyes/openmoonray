@@ -9,6 +9,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
 | Build 01 preparation | [Audit](fork-notes/build-01/work.tsv) | Regular Metal rays merged and Makefiles shader patch rescued. | Merged, not built. Owner approval required before compiling. |
+| Build 01 link fixes | mcrt_denoise private OIDN and macOS Houdini SDK order | Stops SDK headers leaking into the GUI and gives the host TBB precedence | Incremental build and staged smoke pending |
 | CPU finish 31B and 31C | [Profile and test matrix](fork-notes/batch-31/31B.md) | Measured with a scratch PBR library. Vector skin works. Rejected two roulette trials despite 33–35% savings on skin and marble. Skin and mapped interior failed paired means. | CPU unchanged. Solaris edit timings need a matched build. |
 | Half-float conversion | moonray `fix/arm-half-conversion` | `d4cf52f` | Merged, not built |
 | Half-float conversion | scene_rdl2 `fix/arm-half-conversion` | `138e1e0`, `a2b508d` | Merged, not built |
