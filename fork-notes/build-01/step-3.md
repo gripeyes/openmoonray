@@ -1,5 +1,7 @@
 # Build 01 stage 3
 
+**Built and measured with a loader workaround.** A subsequent clean launch reproduced two TBB and two allocator images. The smoke results below used an explicit TBB-only loader path and did not verify ordinary startup.
+
 **Built and measured in a running renderer.** Unix Makefiles, three jobs, staged install only. Source snapshot a1cc80b. The staged tree is 437 MiB. The usual installation was untouched. The comparison used a 96 × 96 native scene in metres with a floor, sphere instances and a rectangle light. All four EXRs were finite and nonblack. Terra found the original previews very dark and the edges noisy. Display previews use the same +3 stops on all four images. The EXRs were not changed.
 
 | Native mode | Mean linear RGB | RGB RMS vs installed scalar | GPU intersection / occlusion utilization |

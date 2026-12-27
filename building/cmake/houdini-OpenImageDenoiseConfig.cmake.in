@@ -1,0 +1,8 @@
+# Import the same library and headers that Houdini uses for denoising.
+if(NOT TARGET OpenImageDenoise)
+    add_library(OpenImageDenoise SHARED IMPORTED)
+    set_target_properties(OpenImageDenoise PROPERTIES
+        IMPORTED_LOCATION "@sdk_oidn@"
+        INTERFACE_INCLUDE_DIRECTORIES "@sdk_include@"
+    )
+endif()

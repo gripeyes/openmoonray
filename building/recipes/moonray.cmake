@@ -34,6 +34,9 @@ set(_moonray_deps
 if(MOONRAY_USE_HOUDINI_USD)
     # B002: see building/MAINTAINERS.md#b002 (use Houdini's USD instead).
     list(REMOVE_ITEM _moonray_deps openusd)
+    if(APPLE)
+        list(REMOVE_ITEM _moonray_deps oidn)
+    endif()
 endif()
 if(APPLE)
     list(APPEND _moonray_deps libuuid)

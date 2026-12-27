@@ -52,7 +52,6 @@ if(APPLE AND HDMOONRAY_HOUDINI_INSTALL_DIR)
     # the different framework alias, so avoid adding that spelling twice.
     file(REAL_PATH "${_houdini_sdk_libraries}" _houdini_sdk_libraries)
     add_link_options("LINKER:-rpath,${_houdini_sdk_libraries}")
-    unset(_houdini_sdk_libraries)
 endif()
 
 # ================================================
@@ -99,6 +98,12 @@ set(THREADS_HAVE_PTHREAD_ARG FALSE)
 # it doesn't seem to work for certain versions of TBB.
 # B037: see building/MAINTAINERS.md#b037.
 find_package(TBB REQUIRED)
+
+if(APPLE AND HDMOONRAY_HOUDINI_INSTALL_DIR AND MOONRAY_DEPENDENCY_PREFIX)
+    include(building/cmake/HoudiniRuntime.cmake)
+    moonray_configure_houdini_runtime("${_houdini_sdk_libraries}")
+endif()
+unset(_houdini_sdk_libraries)
 
 # ================================================
 # Subdirectories
