@@ -111,6 +111,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Convert explicit display images before filtering | moonray `feature/display-image-source-space` | 84e2d7f from 7e5daaa. Auto preserves RGB, monochrome is expanded for RGB loads. | Merged, not built |
 | Offer Auto, Linear and Raw on MoonRay source inputs | moonray_dcc_plugins `feature/linear-texture-menus` | 5e6ecb7 from feature/area-focus-tint-panel. Seven regenerated HDAs and the Solaris light and camera menus. | Merged, not built |
 | Add optional EON diffuse, LTC velvet and measured GGX attenuation | moonray `feature/rough-diffuse-sheen` | 17b3d20 and 2860e09 from 68c3dee. Numerically tested on real lobes. Legacy controls match 90 baseline cases. The lossless common-normal stack with GGX in air returned 0.995535–1.00075. No live renderer test. | Merged, not built |
+| Connect the new diffuse and sheen choices to DWA | moonshine `feature/dwa-diffuse-sheen` | 1b2036a and dc19468 from fix/dwa-single-coat-width (596d4ec). Both choices default off. Source only for DWA integration. The GGX correction excludes refracting coats. | Merged, not built |
 
 Changes made while porting stage 1:
 
