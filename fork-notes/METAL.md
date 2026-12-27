@@ -56,3 +56,21 @@ In the first series, median normalized RMS against vector for Metal 4 was 1.34%,
 For a wavefront renderer, retain RenderDriver and TLS ownership. Carry frame generation, path ID, sample dimension and bounce through bounded intersection, shading, shadow and accumulation queues. First implement exact hit metadata, instance transforms and masks. Route unsupported geometry to Embree. Reconstruct the existing CPU intersection and use the same material and light evaluators. Drain or discard a generation before recycling handles.
 
 Then measure queue occupancy, copying, wait and error per wall-clock second. Move one verified material path at a time, beginning with simple diffuse evaluation and direct lighting. Keep each unsupported lobe on the CPU with unchanged PDFs, MIS weights, random dimensions, colour and AOV labels. Require equal-quality gains and paired reference checks before moving layered film, flakes, subsurface transport or volumes.
+
+## 4. The road to full Metal
+
+**Owner's decision, 27 December.** The goal is the whole light path on the GPU, from camera to film. Rays on the GPU with shading on the CPU is a stage, not the result. Go step by step, not all at once.
+
+Three requirements hold throughout: keep all our materials and lights, keep CPU and GPU results in agreement, compare speed at equal image quality.
+
+| Item | State | Next |
+|---|---|---|
+| Metal 4 with 3.1 fallback | merged, not built | none |
+| Shared buffers | merged, not built | none |
+| Shadow rays | merged, not built | none |
+| Camera and bounce rays | batch 32 | complete and correct |
+| Less waiting, CPU/GPU split | first version merged, off by default | paused, no proven gain, wavefront changes the division of work |
+| Scene updates in Solaris | first version merged, off by default | measure after the full build |
+| Wavefront path | planned | the main work after batch 32 |
+
+Order after batch 32: one full build and Houdini test by Claude, then the wavefront path with plain materials, textures and direct lights, then layers, thin film, flakes and fabrics, and last random walk scattering, volumes and hair. Prompts 28 and 29 hold the older detailed plan and are the source for it. A material that is not ported yet stays on the CPU and must still render correctly. The shading measurement of batch 32 sets the order and shows whether the M2 gains enough.
