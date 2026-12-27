@@ -1,0 +1,19 @@
+source	change	status	why
+primary mac-houdini22	finished CPU, materials, lights and Houdini work	in	Current committed release-based history and submodule pins.
+moonray/feature/metal-regular-rays	7573cad through 893e540	in	Reviewed and merged at 5daa28f. Replay accepted 750435 comparisons and requested 3229 CPU retries. Full build and pictures pending.
+moonray feature/metal topics	four existing features	in	Integrated earlier at 3a06cda. Topic refs retained.
+old build snapshot	Metal shader Makefiles patch	in	Recovered into 01c5c68 and merged at 73973e2. Corrected tracked source casing and added the RT target dependency.
+dcc_plugins	3590227	out, dropped on purpose	Actual patch installs obsolete Python startup hook into python3.13libs. Houdini 22 supplies this function. Hook would remove Husk parameter folder. See plan.
+batch 32 resident	separate path prototype	out, unfinished	Bench code and all results saved at fa0b27b. Production integration deferred by owner.
+batch 31C	two roulette trials	out, dropped on purpose	Rejected paired mean results. Report and code saved at 18b15f7.
+old build snapshot	Rats staged empty index with matching HEAD ee0534b	out, old snapshot state	Retain original checkout for recovery. Use the clean primary Rats commit in build source.
+older super-repo pins	0f026fea 050a35ea 057a5ff6 fe097e90	out, replaced	OCIO, RenderVars, light refresh and timeline fixes live at the current submodule tips. The older aggregate pins and setup notes would roll back newer work.
+older hdMoonray	4f314ab6 7a55bae2 bb64fdbc 5b9795b9 9fdd0be2 59bdd3c4	out, replaced	Compared AOV pixel buffer checks, viewport/XPU option handling, category refresh and AOV routing. Current series splits these into buffer reset, Houdini viewport, convergence, light linking, client buffers and failure-handling fixes.
+older hdMoonray	930e5b22 a9ffd0ce	out, fixed upstream	Motion-sampled points refresh in upstream 98dc130. Current integration compiles as C++17 and retains upstream compatibility changes, per the plan.
+older hdMoonray	be64058b	out, replaced	ColourManagement implementation carried by ca11f5b with later OCIO config and texture fixes.
+older DCC	6213734d 1e352dac	out, replaced	Current RenderVars and native builder via 301e498 and 9956afc/51f5cb7/bc23902, plus newer node generation.
+older DCC	4e537a4f	out, dropped on purpose	Installs the same obsolete Houdini startup hook as 3590227.
+older DCC	ada5a2df	out, replaced	2026.29.1 generated HDA set replaced by current release schemas and node generation.
+older readmes and build notes	2521e878 4ab54df5 27558071 651d8516	out, documentation only	Old validation and colour-management instructions. Retained in original repos. No renderer patch. Do not edit upstream docs.
+old checkout and Codex worktrees	patch inventory and dispositions	see external-disposition.tsv	Includes exact changed-path and reverse-patch matches, old branches and retained plan decisions. Merges and unmatched edits are not implied equivalent by patch ID.
+historical plan	camera controls b12bd04 and geometry UI 78ca757	review, excluded	Houdini 21 control patches explicitly marked unsure in the plan. Porting could alter Houdini 22 node controls. Keep for owner decision.

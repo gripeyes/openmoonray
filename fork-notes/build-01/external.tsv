@@ -1,0 +1,1074 @@
+repository	kind	ref_or_path	finding	comparison
+/Applications/MoonRay/source/openmoonray	HEAD	f51fcebff3bc97864b09f48c9e1eea0164f1a7e9	main	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray	branch	refs/heads/Moonray-Houdini21-macOS	6878c2e60e35b37850be6570266d2213f185b877	-
+/Applications/MoonRay/source/openmoonray	commit	4b9bb506d189ae9d38e9d7eb6df92a74aa327213	Update Houdini 21.0.680 paths and Boost 1.82 for macOS build	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	e43cc0bc144f93e0f454356d3aea695c8607dfa6	docs: add Houdini 21.0.680 macOS compatibility notes	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	cc25a18b98c911195217c0a7be98a048baeb4264	Houdini 21.0.671 setup + hdMoonray int64 conversion linkage (clean)	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	1a299f5f15d2d0a7d886f1b6b6bd2ebf63afe742	Document Houdini 21 macOS compatibility status	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	9ee53f2766d8159e1149b9b41b34378e2038b15d	Houdini 21 macOS: apply build compatibility updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	aefd23bad50a64882e0e2b7cfa8dfcadf10136a1	Houdini 20.5: wire macOS Solaris integration branches	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	0f44716cfa5fca0c3d79598bb0567da3a1f1deb7	Update MoonRay Houdini/Solaris submodule pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	058689165cd976848460a664431dc025a67b1d12	Update MoonRay geometry settings submodule pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	9220cf67d1840f09976d276c7ec34c914578ce58	Update MoonRay light translation submodule pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	b5e6f9ea122b1f9b4eda6d90b00f07d058ef4bbd	Update MoonRay light shaping submodule pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	be43cbe6a77ec584ecea005101cdd78b0cd1e663	Checkpoint working MoonRay SpotLight override pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	35bcc3cc4ed7e2b1908728a0d84332f22d3208b4	Update hdMoonray light lifecycle pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	b7e4bba76818c4339004c44e3213e52183e33103	Update hdMoonray unit scale notes pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	5a4e897dc222f48724e9edd5f8228177eaeb8d4c	Checkpoint MoonRay Render Settings LOP pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	37b15c790b9de49cdad8eb7cb4775ce70a6f8db3	Checkpoint MoonRay Render Settings LOP pin v2	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	bdcf90c233d5f8dd2998e1f704d90b2d7e23e30a	Checkpoint MoonRay Render Settings LOP and USD Render ROP pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	0bd156a34076d9bc7f1b2f6211c1e36143ebdaab	Update MoonRay render settings LOP pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	51be9cfd9ee1c7627ca6a195db63e44224d630d5	Update hdMoonray documentation workflow pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	73b84c7094ba745bfc65824ecd5ea091118bff23	Update MoonRay camera controls pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	7d241b1387d807c8672b53da05980827aa3cb4d5	Add native MoonRay light filter support	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	68275f7cb33379b6de24eacfa6ee3f9722c0ac09	Pin hdMoonray light filter integration updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	390d425c94cf856cea51568bf0c43eb1c2d8c484	Pin hdMoonray light filter lifecycle cleanup	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	c87d39e3146cf8d75346484c2f46024cff78fb71	Pin Render Settings evidence-gated updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	63570f0f1fe0e7fe759367b92f394f4a8e4e9b15	macOS: repair Houdini MoonRay runtime setup	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	2e0e09b3a21db6d901a9065ab7cd8b4767cbffa9	Pin hdMoonray OCIO working-space conversion	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	f374a653e0e1d3e6e08f37f78515f1007ab2ec66	Pin DCC USD Render ROP output path fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	9b35b254298b8a06afe3c84d78f943e341a3aa75	Pin DCC sampling UI state fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	672329dbfa6e8e5a2a281872f32da3c2a3860c70	Pin native AOV Apple Silicon repair	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	0d8d2da55efbed49959939794532ab896bb87531	Update MoonRay DCC native AOV UI pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	df238d381ac370e2c6faf7ab56a9a477afd85f8f	Update MoonRay DCC material AOV UI pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	d169571e144d42d7542bcfcc0d9a4f3fc61a119d	Update MoonRay DCC time-dependency fixes	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	63298dcef62a8099092032a6896f37481e2447f0	Harden MoonRay setup Python path discovery	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	297217e166964e84b56fd1aa013cb6e76fbe9bff	Update MoonRay Houdini integration pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	55e5e6b37d9899b54e155df25a9519682feb6a8e	Update MoonRay OCIO integration pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	202fbaf38f89989f9832b360b20bc19c2f56a992	Update H20.5 documentation pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	75eead4f454fe3547093f331752c37f43d164baa	Align macOS Houdini Python and Boost setup	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	9ee307078c3e082b569427ab050665f7cddb4713	Document DwaBase dielectric Fresnel audit	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	6878c2e60e35b37850be6570266d2213f185b877	Update texture color management integration pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	branch	refs/heads/archive/houdini22-validation-20260830	da274bca2f737590840a210685e9b471c75b9069	-
+/Applications/MoonRay/source/openmoonray	commit	cda2718eba8f771c95b4bac328891eff5b8e6eb5	Refresh macOS dependency versions	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	fc694da55156bc2a67439224879100431396bf3c	Validate Houdini 22 macOS toolchain configuration	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	9f64bc330d860c8d7f60c0b79994d35280c935ec	Pin H22 validation submodule revisions	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	d1fb025ae0d51aa3a8a702ffdf7f0e9a01062bc4	Restore usdviewq target for Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	26c0bed73e9f530e587130018e831aa271eba090	Use HdMoonray 10 for Houdini 22 validation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	f49fd8c0bf5ad17093e6c64c775991463005ce48	Complete Houdini 22 MaterialX compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	92d128d1e20799e5f72a75c76758f37345b851f1	Align macOS Python runtime paths for Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	35ef919b6f36fd772d704239676aa375b617eacf	Use H22-compatible DCC plugin install path	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	962d63fb83098e7695fa446aa26313ca2dbbfe90	Apply H22 int64 conversion fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	daa7bc106211bef4723e25bb8a4de81e64df8220	Pin Arras macOS UDP logging fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	1f2720108f15a226772ede32c89807f2e4f78e21	Pin Arras framebuffer refresh fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	d8e2f20d30c1f9e1d12cc23ace8e559af077c8fa	Pin H22 full-scene IPR update fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	e20cfa70fa7686730db593be3e6dcaf5979ec768	Pin MCRT reload flag fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	3cae76c47a8e0009020d66d21e3c7236634eb93f	Pin Arras update lifecycle fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	e80122bc45523b148177b6682ad2ddd980ade70b	Restore clean Hdm10 update behavior	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	c393320b3484dd35d4f14318d82f34875b32bd66	Pin Arras update diagnostics	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	445d726cbbea3f55735d4a2aa37a458241b63c61	Pin MCRT update queue diagnostics	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	6f00ac9eb3e37d4245d637723f9d95a0d379a15a	Pin serialized Arras client messaging	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	42747e2503f5d6b544b5663cf615b6a265096349	Fix deferred MCRT IPR update starvation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	f3135f68eb9b435dd8e2e7b28b260abdadb0946e	Restore Apple Silicon half and AOV fixes	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	85dbf3a9bca5b4c656e59211a78169ac9f25ebd1	Fix Houdini 22 Solaris IPR lifecycle	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	da274bca2f737590840a210685e9b471c75b9069	Document Houdini 22 macOS alignment	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	branch	refs/heads/backup/pre-dco-super-20260921	050a35ea0e6025741378dd9d6d386a0f3fdb917d	-
+/Applications/MoonRay/source/openmoonray	commit	cda2718eba8f771c95b4bac328891eff5b8e6eb5	Refresh macOS dependency versions	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	fc694da55156bc2a67439224879100431396bf3c	Validate Houdini 22 macOS toolchain configuration	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	9f64bc330d860c8d7f60c0b79994d35280c935ec	Pin H22 validation submodule revisions	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	d1fb025ae0d51aa3a8a702ffdf7f0e9a01062bc4	Restore usdviewq target for Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	26c0bed73e9f530e587130018e831aa271eba090	Use HdMoonray 10 for Houdini 22 validation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	f49fd8c0bf5ad17093e6c64c775991463005ce48	Complete Houdini 22 MaterialX compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	92d128d1e20799e5f72a75c76758f37345b851f1	Align macOS Python runtime paths for Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	35ef919b6f36fd772d704239676aa375b617eacf	Use H22-compatible DCC plugin install path	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	962d63fb83098e7695fa446aa26313ca2dbbfe90	Apply H22 int64 conversion fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	daa7bc106211bef4723e25bb8a4de81e64df8220	Pin Arras macOS UDP logging fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	1f2720108f15a226772ede32c89807f2e4f78e21	Pin Arras framebuffer refresh fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	d8e2f20d30c1f9e1d12cc23ace8e559af077c8fa	Pin H22 full-scene IPR update fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	e20cfa70fa7686730db593be3e6dcaf5979ec768	Pin MCRT reload flag fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	3cae76c47a8e0009020d66d21e3c7236634eb93f	Pin Arras update lifecycle fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	e80122bc45523b148177b6682ad2ddd980ade70b	Restore clean Hdm10 update behavior	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	c393320b3484dd35d4f14318d82f34875b32bd66	Pin Arras update diagnostics	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	445d726cbbea3f55735d4a2aa37a458241b63c61	Pin MCRT update queue diagnostics	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	6f00ac9eb3e37d4245d637723f9d95a0d379a15a	Pin serialized Arras client messaging	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	42747e2503f5d6b544b5663cf615b6a265096349	Fix deferred MCRT IPR update starvation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	f3135f68eb9b435dd8e2e7b28b260abdadb0946e	Restore Apple Silicon half and AOV fixes	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	85dbf3a9bca5b4c656e59211a78169ac9f25ebd1	Fix Houdini 22 Solaris IPR lifecycle	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	da274bca2f737590840a210685e9b471c75b9069	Document Houdini 22 macOS alignment	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	8bebbad701092b7f43f06db7765d6ae85a10e025	Align Houdini 22 submodules	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	d85566609fbf904734e5d3279c5de4e53559332e	Expose native MoonRay material builder	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	ff44700490245dbdace3099b50f01ffb874784bd	Fix Houdini 22 material builder outputs	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	8a947def2a68258c779e0bb30fb5ba69a5f41176	Document Houdini 22 integration tools	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	5b038bccec1705c284f2a9563f4c5273d0521ff4	Expose native MoonRay spotlight controls	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	9f5a5a3eb90f0c84fc8c3e2b169cc3bad3f560d9	Update DCC plugin for native VOP outputs	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	0f026feaf7aab0a426c1cd2429fdc90c73a0813b	Integrate Houdini 22 OCIO color management	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	27558071dc342b124cb60fee36b1f0d7476ac4d9	Document Houdini OCIO color management	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	c8dc09fbef0f1b009284674e33fc679770174962	Update DCC plugin for native VOP outputs	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	ec4300c2662700ef91438b8a9b32d6e3cba69396	Advance DCC plugin validation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	854e557037fe965db50bc9501e407e32d39e2b91	Advance DCC plugin output cleanup	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	d96e4623508defee8395cf8272ba4fc64100add8	Advance DCC plugin documentation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	71ac7acf6863cdde74258680520b80fa0adf7182	Port scene scale handling to Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	5335e2046f712ed832664523a7350da31d0c5f43	Advance hdMoonray timeline sampling fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	fe097e9085cc8507f4cbe1db448a4b4823c6845f	Document timeline fix in Houdini 22 implementation notes	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	057a5ff60bbf5f9a8e4b1a99cecc91d753a5ec83	Pin and document validated Houdini lighting update fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	050a35ea0e6025741378dd9d6d386a0f3fdb917d	Add Hydra-compatible MoonRay RenderVars	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	branch	refs/heads/chore/macos-dependency-refresh	f39e146cf83d7c68362388313715c83a7f90a822	-
+/Applications/MoonRay/source/openmoonray	commit	f39e146cf83d7c68362388313715c83a7f90a822	Refresh macOS dependency versions	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	branch	refs/heads/docs/houdini22-macos-build	4bf7b90ea6f94aeb78a30d913700230ceb056cbd	-
+/Applications/MoonRay/source/openmoonray	commit	4bf7b90ea6f94aeb78a30d913700230ceb056cbd	Document Houdini 22 macOS alignment	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	branch	refs/heads/fix/apple-silicon-half-conversion-pins	d5ce80e62f28c72686f97ca5d9bf02757f568866	-
+/Applications/MoonRay/source/openmoonray	commit	d5ce80e62f28c72686f97ca5d9bf02757f568866	Pin Apple Silicon half conversion fixes	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	branch	refs/heads/fix/houdini22-python-runtime-paths	942bf38cc18eabf39773ff9d851598b0492c876c	-
+/Applications/MoonRay/source/openmoonray	commit	942bf38cc18eabf39773ff9d851598b0492c876c	Align macOS Python runtime paths for Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	branch	refs/heads/fix/metal-gpu-accelerator-pin	d2e03bafda776de173c7faebb722b54e9924550f	-
+/Applications/MoonRay/source/openmoonray	commit	d2e03bafda776de173c7faebb722b54e9924550f	Pin Metal GPU accelerator atomic update	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	branch	refs/heads/h21-platform-alignment	a2216e134b9fefe32ccb0dee6914e2c093588361	-
+/Applications/MoonRay/source/openmoonray	commit	4b9bb506d189ae9d38e9d7eb6df92a74aa327213	Update Houdini 21.0.680 paths and Boost 1.82 for macOS build	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	e43cc0bc144f93e0f454356d3aea695c8607dfa6	docs: add Houdini 21.0.680 macOS compatibility notes	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	cc25a18b98c911195217c0a7be98a048baeb4264	Houdini 21.0.671 setup + hdMoonray int64 conversion linkage (clean)	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	1a299f5f15d2d0a7d886f1b6b6bd2ebf63afe742	Document Houdini 21 macOS compatibility status	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	9ee53f2766d8159e1149b9b41b34378e2038b15d	Houdini 21 macOS: apply build compatibility updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	aefd23bad50a64882e0e2b7cfa8dfcadf10136a1	Houdini 20.5: wire macOS Solaris integration branches	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	0f44716cfa5fca0c3d79598bb0567da3a1f1deb7	Update MoonRay Houdini/Solaris submodule pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	058689165cd976848460a664431dc025a67b1d12	Update MoonRay geometry settings submodule pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	9220cf67d1840f09976d276c7ec34c914578ce58	Update MoonRay light translation submodule pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	b5e6f9ea122b1f9b4eda6d90b00f07d058ef4bbd	Update MoonRay light shaping submodule pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	be43cbe6a77ec584ecea005101cdd78b0cd1e663	Checkpoint working MoonRay SpotLight override pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	35bcc3cc4ed7e2b1908728a0d84332f22d3208b4	Update hdMoonray light lifecycle pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	b7e4bba76818c4339004c44e3213e52183e33103	Update hdMoonray unit scale notes pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	5a4e897dc222f48724e9edd5f8228177eaeb8d4c	Checkpoint MoonRay Render Settings LOP pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	37b15c790b9de49cdad8eb7cb4775ce70a6f8db3	Checkpoint MoonRay Render Settings LOP pin v2	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	bdcf90c233d5f8dd2998e1f704d90b2d7e23e30a	Checkpoint MoonRay Render Settings LOP and USD Render ROP pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	0bd156a34076d9bc7f1b2f6211c1e36143ebdaab	Update MoonRay render settings LOP pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	51be9cfd9ee1c7627ca6a195db63e44224d630d5	Update hdMoonray documentation workflow pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	73b84c7094ba745bfc65824ecd5ea091118bff23	Update MoonRay camera controls pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	7d241b1387d807c8672b53da05980827aa3cb4d5	Add native MoonRay light filter support	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	68275f7cb33379b6de24eacfa6ee3f9722c0ac09	Pin hdMoonray light filter integration updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	390d425c94cf856cea51568bf0c43eb1c2d8c484	Pin hdMoonray light filter lifecycle cleanup	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	c87d39e3146cf8d75346484c2f46024cff78fb71	Pin Render Settings evidence-gated updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	63570f0f1fe0e7fe759367b92f394f4a8e4e9b15	macOS: repair Houdini MoonRay runtime setup	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	2e0e09b3a21db6d901a9065ab7cd8b4767cbffa9	Pin hdMoonray OCIO working-space conversion	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	f374a653e0e1d3e6e08f37f78515f1007ab2ec66	Pin DCC USD Render ROP output path fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	9b35b254298b8a06afe3c84d78f943e341a3aa75	Pin DCC sampling UI state fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	672329dbfa6e8e5a2a281872f32da3c2a3860c70	Pin native AOV Apple Silicon repair	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	0d8d2da55efbed49959939794532ab896bb87531	Update MoonRay DCC native AOV UI pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	df238d381ac370e2c6faf7ab56a9a477afd85f8f	Update MoonRay DCC material AOV UI pin	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	d169571e144d42d7542bcfcc0d9a4f3fc61a119d	Update MoonRay DCC time-dependency fixes	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	63298dcef62a8099092032a6896f37481e2447f0	Harden MoonRay setup Python path discovery	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	297217e166964e84b56fd1aa013cb6e76fbe9bff	Update MoonRay Houdini integration pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	55e5e6b37d9899b54e155df25a9519682feb6a8e	Update MoonRay OCIO integration pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	202fbaf38f89989f9832b360b20bc19c2f56a992	Update H20.5 documentation pins	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	a2216e134b9fefe32ccb0dee6914e2c093588361	Align macOS build with Houdini 21	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	branch	refs/heads/houdini22-macos-toolchain	11c63bfad6b82fefb419eaceb0be285784d21837	-
+/Applications/MoonRay/source/openmoonray	commit	f39e146cf83d7c68362388313715c83a7f90a822	Refresh macOS dependency versions	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	11c63bfad6b82fefb419eaceb0be285784d21837	Add Houdini 22 macOS toolchain configuration	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	branch	refs/heads/main	f51fcebff3bc97864b09f48c9e1eea0164f1a7e9	-
+/Applications/MoonRay/source/openmoonray	branch	refs/heads/test/houdini22-clean-build	aa4182dc5585b7f716a5409440f8256883504334	-
+/Applications/MoonRay/source/openmoonray	commit	cda2718eba8f771c95b4bac328891eff5b8e6eb5	Refresh macOS dependency versions	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	fc694da55156bc2a67439224879100431396bf3c	Validate Houdini 22 macOS toolchain configuration	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	9f64bc330d860c8d7f60c0b79994d35280c935ec	Pin H22 validation submodule revisions	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	d1fb025ae0d51aa3a8a702ffdf7f0e9a01062bc4	Restore usdviewq target for Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	26c0bed73e9f530e587130018e831aa271eba090	Use HdMoonray 10 for Houdini 22 validation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	f49fd8c0bf5ad17093e6c64c775991463005ce48	Complete Houdini 22 MaterialX compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	92d128d1e20799e5f72a75c76758f37345b851f1	Align macOS Python runtime paths for Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	35ef919b6f36fd772d704239676aa375b617eacf	Use H22-compatible DCC plugin install path	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	962d63fb83098e7695fa446aa26313ca2dbbfe90	Apply H22 int64 conversion fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	daa7bc106211bef4723e25bb8a4de81e64df8220	Pin Arras macOS UDP logging fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	1f2720108f15a226772ede32c89807f2e4f78e21	Pin Arras framebuffer refresh fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	d8e2f20d30c1f9e1d12cc23ace8e559af077c8fa	Pin H22 full-scene IPR update fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	e20cfa70fa7686730db593be3e6dcaf5979ec768	Pin MCRT reload flag fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	3cae76c47a8e0009020d66d21e3c7236634eb93f	Pin Arras update lifecycle fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	e80122bc45523b148177b6682ad2ddd980ade70b	Restore clean Hdm10 update behavior	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	c393320b3484dd35d4f14318d82f34875b32bd66	Pin Arras update diagnostics	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	445d726cbbea3f55735d4a2aa37a458241b63c61	Pin MCRT update queue diagnostics	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	6f00ac9eb3e37d4245d637723f9d95a0d379a15a	Pin serialized Arras client messaging	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	42747e2503f5d6b544b5663cf615b6a265096349	Fix deferred MCRT IPR update starvation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	f3135f68eb9b435dd8e2e7b28b260abdadb0946e	Restore Apple Silicon half and AOV fixes	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	85dbf3a9bca5b4c656e59211a78169ac9f25ebd1	Fix Houdini 22 Solaris IPR lifecycle	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	da274bca2f737590840a210685e9b471c75b9069	Document Houdini 22 macOS alignment	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	8bebbad701092b7f43f06db7765d6ae85a10e025	Align Houdini 22 submodules	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	d85566609fbf904734e5d3279c5de4e53559332e	Expose native MoonRay material builder	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	ff44700490245dbdace3099b50f01ffb874784bd	Fix Houdini 22 material builder outputs	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	8a947def2a68258c779e0bb30fb5ba69a5f41176	Document Houdini 22 integration tools	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	5b038bccec1705c284f2a9563f4c5273d0521ff4	Expose native MoonRay spotlight controls	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	26f64cee43006f19848da33595d63d029210d5c6	Update DCC plugin for native VOP outputs	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	80dffdb3532f18d608bfc5df00204d4ccd2747a4	Integrate Houdini 22 OCIO color management	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	0591bd317865d2064d596950919ec3944a17507c	Document Houdini OCIO color management	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	5dc67170ea626806848e07fe244ac7c3f1458d9a	Update DCC plugin for native VOP outputs	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	9010cbf1fcc827bfc7f94707230f6e1f5f7b2d44	Advance DCC plugin validation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	0b3942b06257029bd4dfd4c6877179f090d916f4	Advance DCC plugin output cleanup	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	4c909c37cd5d4bef918436d9f06855d1e25f0d47	Advance DCC plugin documentation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	e22b02adcc072b74118e8c1683b6a5bb8db9389e	Port scene scale handling to Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	1d53b86fedb4520ae640e9de46934c033657cf30	Advance hdMoonray timeline sampling fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	98a0208895ebdedf647fe78c5f74ae6b66bcfd73	Document timeline fix in Houdini 22 implementation notes	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	a39b7683400c3a20264e7ce6481b4f253c44d2ef	Pin and document validated Houdini lighting update fix	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray	commit	aa4182dc5585b7f716a5409440f8256883504334	Add Hydra-compatible MoonRay RenderVars	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/cmake_modules	HEAD	330fe28821196509bc239d8d389a36a867283c58	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/cmake_modules	branch	refs/heads/main	63b26f05a1bb9854e977d04bcf3c0c50041689a3	-
+/Applications/MoonRay/source/openmoonray/rats	HEAD	ee0534bae3e2186128153b0eb08c8101540e9dc3	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/rats	branch	refs/heads/main	f1278e08878edc6081ca119c03df5d34f0b4b4d5	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	HEAD	1f90953259424508873c925ef7d7f75b1bfeff0f	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	branch	refs/heads/archive/houdini22-validation-20260830	1081be1d10e87fd2134fffba9df5156404a9d2b5	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	ada5a2dfa8752353fadc84c8b7b512fd93a23753	update hdas for openmoonray 2026.29.1	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	2521e87860b25d8a16dd8d629d8674b745919dfd	update readme	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1c49d8abfb973aa0e0f440d33841af4e98b72068	update README	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	4682bd1b2f4071b230a951e4ddd568e552bc6f15	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1081be1d10e87fd2134fffba9df5156404a9d2b5	Install Houdini startup hook for Python 3.13	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	branch	refs/heads/backup/pre-dco-dcc-20260921	6213734d0f4af29d159cd805fb3c86d217fa567d	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	ada5a2dfa8752353fadc84c8b7b512fd93a23753	update hdas for openmoonray 2026.29.1	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	2521e87860b25d8a16dd8d629d8674b745919dfd	update readme	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1c49d8abfb973aa0e0f440d33841af4e98b72068	update README	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	4682bd1b2f4071b230a951e4ddd568e552bc6f15	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1081be1d10e87fd2134fffba9df5156404a9d2b5	Install Houdini startup hook for Python 3.13	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	3a015038bf03a553c4f72368c3026732f395762c	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	a3f26e80cf7cdd73bca5f28b0f63dbb4d022b926	Expose native MoonRay material builder in Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	a7e72df36ce17dff1768902791418319b8a66bd0	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	711d7dad5a84d3f9eb2e34657926315c58d97421	Document Houdini 22 artist-facing tools	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	3d542dc4ce996835bf694bf975644a7e4ebdb8e6	Expose native MoonRay spotlight controls	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	1f0c0ead8d6a376b26c78a81585f156169d6fbdb	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	0b33a77f8b483d5e40dd6c158b812d4a00e4125b	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	909c247392c17e7ce8af20da1a459923eaa54ad4	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	e375ba36369033aa89e5e79f6f3d9b48b407525d	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	c2e8807847ac63490f2bb668f5b23e651e8deb24	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	4ab54df5f56428081443822257fc52c460004a9f	Document MoonRay VOP validation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	adf570dbbc4e95c8a62f5c750da1bd683fed2bc5	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	6213734d0f4af29d159cd805fb3c86d217fa567d	Add MoonRay RenderVars Solaris asset	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	branch	refs/heads/docs/houdini22-artist-tools	651d851616be33bebb270aa9d08683df8b5503c4	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	ada5a2dfa8752353fadc84c8b7b512fd93a23753	update hdas for openmoonray 2026.29.1	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	2521e87860b25d8a16dd8d629d8674b745919dfd	update readme	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1c49d8abfb973aa0e0f440d33841af4e98b72068	update README	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	651d851616be33bebb270aa9d08683df8b5503c4	Document Houdini 22 artist-facing tools	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	branch	refs/heads/feature/houdini22-light-filter-hdas	5e8ae04aa558856641b3cda47d330be17c55a16d	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	ada5a2dfa8752353fadc84c8b7b512fd93a23753	update hdas for openmoonray 2026.29.1	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	2521e87860b25d8a16dd8d629d8674b745919dfd	update readme	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1c49d8abfb973aa0e0f440d33841af4e98b72068	update README	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	5e8ae04aa558856641b3cda47d330be17c55a16d	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	branch	refs/heads/feature/houdini22-native-material-builder	1e352dac2d8c4d16ab6ef36f0e6785c03d2d5e16	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	ada5a2dfa8752353fadc84c8b7b512fd93a23753	update hdas for openmoonray 2026.29.1	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	2521e87860b25d8a16dd8d629d8674b745919dfd	update readme	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1c49d8abfb973aa0e0f440d33841af4e98b72068	update README	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1e352dac2d8c4d16ab6ef36f0e6785c03d2d5e16	Expose native MoonRay material builder in Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	branch	refs/heads/feature/native-moonray-spotlight	acaff1e013dc8e2b19b687cd29bf6890ae273a90	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	ada5a2dfa8752353fadc84c8b7b512fd93a23753	update hdas for openmoonray 2026.29.1	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	2521e87860b25d8a16dd8d629d8674b745919dfd	update readme	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1c49d8abfb973aa0e0f440d33841af4e98b72068	update README	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	acaff1e013dc8e2b19b687cd29bf6890ae273a90	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	branch	refs/heads/fix/houdini22-python313-startup-hook	4e537a4f2ec92145b0c449e5ace7674a8e30d27e	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	ada5a2dfa8752353fadc84c8b7b512fd93a23753	update hdas for openmoonray 2026.29.1	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	2521e87860b25d8a16dd8d629d8674b745919dfd	update readme	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1c49d8abfb973aa0e0f440d33841af4e98b72068	update README	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	4e537a4f2ec92145b0c449e5ace7674a8e30d27e	Install Houdini startup hook for Python 3.13	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	branch	refs/heads/fix/houdini22-usd26-materialx-hdas	87ff4fc3e87abb92318422903c46ef30f48ba12c	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	ada5a2dfa8752353fadc84c8b7b512fd93a23753	update hdas for openmoonray 2026.29.1	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	2521e87860b25d8a16dd8d629d8674b745919dfd	update readme	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1c49d8abfb973aa0e0f440d33841af4e98b72068	update README	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	87ff4fc3e87abb92318422903c46ef30f48ba12c	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	branch	refs/heads/houdini20.5-materialx-vopmask	ece65c71e0a8dd1ba25fff05d977b66cc4f5fbe8	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	cbbf5049af6380aa3a1279652d06e147e7f7b20d	Add Houdini 21 Python 3.11 payload kickoff	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	4ad28a6f7aa94c8fb992e15707a9148577e63af0	usd_usdmtlxsubnet_pythonscript-HDA_exposure	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	12bc2f47674add073e7b8130deaedbbc485917ed	python3.9libs-back	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	9cfd73fc0ca02d0d89335d64be4c714200b2861b	domelight-support-addition	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	952eea3dad7250028db579e9c4467e187a00e451	Houdini 20.5: expose MoonRay Solaris material builder	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	78ca7572646afa7ca469b17db38eb6612c7805d0	subd/tes-param-exposure	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	6f167d8c280c1760351c31286fd38e3b7622b78b	Houdini: fix MoonRay settings float defaults	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	dbf22fa104ea673ad5c23eca84f8ef28dd43319e	Houdini: avoid invalid default MoonRay light class overrides	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	b01d7e0143e80baa79a716ff5005c9948c67e25d	Houdini: restore MoonRay SpotLight controls	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	9bf4945815b3e6c4a39a62702ef89be0453ecc28	Houdini: add explicit MoonRay SpotLight UI controls	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	8c995f8153dc7fb57be2faa106bee5dcd6972f3e	Houdini: add MoonRay Render Settings LOP	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	5f96be986f525cd112d50a52786bcb6efe04b396	Houdini: add MoonRay Render Settings LOP v2	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	68d7bc59538839b76a3a31b8ccae712a79782eef	Houdini: expand MoonRay Render Settings LOP v3	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	6cd0361b1372349d8fa82daa11c0df15b30481d5	Houdini: checkpoint MoonRay render settings LOP	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	b12bd04448f337fddfdad5fbd5269fa501921196	Houdini: add MoonRay camera controls	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	f97e96f64d2362f23a184b3d52e177427f348d87	lightfilters-unexposed-checkpoint	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	ff3f904d9272399bee1868cab420b487da78e554	lightfilters-exposed	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	0eab698665b33d39ff70f87e94071159d2ff01b0	barndoor-exposed	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	5aff92a15cc691969268d7bf7524b260a4ca9923	all-lighfilters-exposed	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	cff423db8f8fddde8923b8123a6264a0a67f1834	ramps-exposed	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	6890b91fb24b3075e6c471bf9b3a96ced1029be9	Houdini: make Beauty RenderVar experimental	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	e919e168b679b52e1a024d3b7d33d58c844b32bc	Houdini: default MoonRay RenderSettings LOP to Beauty output	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	d0663882c12b0de97c18a0ab474ee86ca61506ee	Fix MoonRay USD Render ROP output path wiring	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	2a88d6ef9f64d9389e6ef3ab60bd278250c5a68e	Fix MoonRay sampling UI state	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	e1980e564d2b440f7ea7dddfa03544b97859b19e	Stabilize native AOV output in MoonRay Render Settings LOP	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	467fcff5fa60716c182845e6881a2580e9443d65	Add MoonRay material AOVs for denoising	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	e2a56b6a2f7d4bedbe57d3e92bd018eab83a81c6	timedependency-cleanup	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	03c8186fef91b6572b07f716af96b7dd1d5a39c3	timedependency-cleanup2	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	c0269b6da5452d4235f115a834307d261d0c2a5d	Align MoonRay Render Settings LOP product authority	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	37d0ef8d360e283b1967f7a418666d9c66bdd82a	Expose config-driven OCIO controls in Houdini	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	7364f546e6b32bf38dd03ad4feb739e8d46e6eec	Document H20.5 Render Settings status	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	ece65c71e0a8dd1ba25fff05d977b66cc4f5fbe8	Remove legacy gamma controls from Houdini maps	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	branch	refs/heads/houdini22-alignment	1081be1d10e87fd2134fffba9df5156404a9d2b5	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	ada5a2dfa8752353fadc84c8b7b512fd93a23753	update hdas for openmoonray 2026.29.1	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	2521e87860b25d8a16dd8d629d8674b745919dfd	update readme	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1c49d8abfb973aa0e0f440d33841af4e98b72068	update README	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	4682bd1b2f4071b230a951e4ddd568e552bc6f15	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1081be1d10e87fd2134fffba9df5156404a9d2b5	Install Houdini startup hook for Python 3.13	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	branch	refs/heads/houdini22-alignment-clean	fe2a90be8b96d05f87304418541de8659cd4315c	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	ada5a2dfa8752353fadc84c8b7b512fd93a23753	update hdas for openmoonray 2026.29.1	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	2521e87860b25d8a16dd8d629d8674b745919dfd	update readme	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1c49d8abfb973aa0e0f440d33841af4e98b72068	update README	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	4682bd1b2f4071b230a951e4ddd568e552bc6f15	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	1081be1d10e87fd2134fffba9df5156404a9d2b5	Install Houdini startup hook for Python 3.13	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	3a015038bf03a553c4f72368c3026732f395762c	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	a3f26e80cf7cdd73bca5f28b0f63dbb4d022b926	Expose native MoonRay material builder in Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	a7e72df36ce17dff1768902791418319b8a66bd0	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	711d7dad5a84d3f9eb2e34657926315c58d97421	Document Houdini 22 artist-facing tools	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	3d542dc4ce996835bf694bf975644a7e4ebdb8e6	Expose native MoonRay spotlight controls	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	70da0d3828c233b2f6059c5fe0bba7ffd50d1da8	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	699d0bf6102f372c7a3a66d53a3993c9d1498611	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	505798c784846f908634ac77ffcd97785eec8282	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	09c42427bf29fa07836afdb7357e8253deaea373	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	73c218731a85e864914a35a0b5cb8842d4add6a0	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	ff68857f094daf3c99e809323f0f143b11457e66	Document MoonRay VOP validation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	equivalent	ed0e2c366cb75f474d09502e872694445781d588	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	commit	fe2a90be8b96d05f87304418541de8659cd4315c	Add MoonRay RenderVars Solaris asset	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_dcc_plugins	branch	refs/heads/main	0afcb038a901c8c9803243115074a602db950892	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_dataio	HEAD	1083380e9b6b1a0e345561715103339319868b3b	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_dataio	branch	refs/heads/main	7d522815b566b215f6e48afd130a0fcb927efcfa	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_messages	HEAD	263e412dba4054a9211220219971ad0e4be2a030	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_messages	branch	refs/heads/main	fe95e9655a868eb0667c7ec1d2d6e9dcd53b1619	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_computation	HEAD	c7634e348c067b70bac4b331842cda68b21ed9be	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_computation	branch	refs/heads/archive/houdini22-validation-20260830	6ca1617393a30342a01c5b2063b4f1af567df255	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_computation	commit	74e393f0fa7db24df087f7b7ff50fdb861ddd5ea	Log queued MCRT scene updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_computation	commit	6c19ac5645fb525fd44c9146da4ba8fa4de48259	Drain deferred updates after stats frames	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_computation	commit	9e554c266a25e5b99c842ee7ba7280ccecb8fd45	"Revert ""Drain deferred updates after stats frames"""	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_computation	commit	6ca1617393a30342a01c5b2063b4f1af567df255	"Revert ""Log queued MCRT scene updates"""	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_computation	branch	refs/heads/houdini22-alignment	6ca1617393a30342a01c5b2063b4f1af567df255	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_computation	commit	74e393f0fa7db24df087f7b7ff50fdb861ddd5ea	Log queued MCRT scene updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_computation	commit	6c19ac5645fb525fd44c9146da4ba8fa4de48259	Drain deferred updates after stats frames	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_computation	commit	9e554c266a25e5b99c842ee7ba7280ccecb8fd45	"Revert ""Drain deferred updates after stats frames"""	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_computation	commit	6ca1617393a30342a01c5b2063b4f1af567df255	"Revert ""Log queued MCRT scene updates"""	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_arras/mcrt_computation	branch	refs/heads/main	ce2bd3d58d7fa0b09edc672333fa820a97020deb	-
+/Applications/MoonRay/source/openmoonray/moonray/render_profile_viewer	HEAD	d82f1767528c92175c2d1b76a56ab60c7e8c2b75	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/moonray/render_profile_viewer	branch	refs/heads/h20.5-python311-package	5b183d40e45ca111092398b65114a045ae26e3b7	-
+/Applications/MoonRay/source/openmoonray/moonray/render_profile_viewer	commit	5b183d40e45ca111092398b65114a045ae26e3b7	Houdini 20.5: update Python package baseline	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/render_profile_viewer	branch	refs/heads/main	b092e183a7194306a791008a8783c56c4487ed00	-
+/Applications/MoonRay/source/openmoonray/moonray/moonshine_usd	HEAD	754c103ac92f00c916812e5b38a1d30683d87dd8	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/moonray/moonshine_usd	branch	refs/heads/h20.5-python311-build-notes	495000e6fe8e90084c9eb622c7a054958ddf9be2	-
+/Applications/MoonRay/source/openmoonray/moonray/moonshine_usd	commit	495000e6fe8e90084c9eb622c7a054958ddf9be2	Houdini 20.5: update USD build comments for Python 3.11	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonshine_usd	branch	refs/heads/h21-platform-alignment	071c2bc24f1ade4fd16072009a078e1de7f00b72	-
+/Applications/MoonRay/source/openmoonray/moonray/moonshine_usd	commit	495000e6fe8e90084c9eb622c7a054958ddf9be2	Houdini 20.5: update USD build comments for Python 3.11	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonshine_usd	commit	071c2bc24f1ade4fd16072009a078e1de7f00b72	Remove obsolete Houdini USD24 compatibility include	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonshine_usd	branch	refs/heads/main	ee188dd2ce31906316e474dc033ba1274b045669	-
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	HEAD	4e4a4636408ee6c954b3704bfb9778f7e125afc5	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	branch	refs/heads/archive/houdini22-validation-20260830	346494edb2c99f027d555bde4bf291b0405e6c19	-
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	commit	afe804d3c1728f1f7b7978e23a4235e9a39ceddc	H22: adjust compiler and signing compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	commit	7e5764f491b8765dae3e9b936ad7b3a5135c1865	Fix Houdini Python framework loading on macOS	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	commit	346494edb2c99f027d555bde4bf291b0405e6c19	Fix ARM half conversion in PackTiles	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	branch	refs/heads/fix/arm-half-pack-tiles	f0185fabd843fc60e07f95b9780f63ca4b2b26c3	-
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	commit	f0185fabd843fc60e07f95b9780f63ca4b2b26c3	Fix ARM half conversion in PackTiles	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	branch	refs/heads/h20.5-python311-build	b7aa377ee59b6743806f9d3ba88f4e93cd91f317	-
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	commit	729d874703dfce04866afbe381d97a846b24fe48	Houdini 20.5: update py_scene_rdl2 Python baseline	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	commit	e8baaa6ccf89de5c22e85b7fa2d73f8fdbc7d137	Fix ARM half conversion in PackTiles	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	commit	b7aa377ee59b6743806f9d3ba88f4e93cd91f317	Set SceneVariables scene_scale default to one	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	branch	refs/heads/houdini22-alignment	d57e50028b1e9767a9a1b557d20e54a600a60979	-
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	commit	afe804d3c1728f1f7b7978e23a4235e9a39ceddc	H22: adjust compiler and signing compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	commit	7e5764f491b8765dae3e9b936ad7b3a5135c1865	Fix Houdini Python framework loading on macOS	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	commit	346494edb2c99f027d555bde4bf291b0405e6c19	Fix ARM half conversion in PackTiles	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	commit	d57e50028b1e9767a9a1b557d20e54a600a60979	Set scene scale default to one	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	branch	refs/heads/houdini22-scene-rdl2-compatibility	7e5764f491b8765dae3e9b936ad7b3a5135c1865	-
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	commit	afe804d3c1728f1f7b7978e23a4235e9a39ceddc	H22: adjust compiler and signing compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	commit	7e5764f491b8765dae3e9b936ad7b3a5135c1865	Fix Houdini Python framework loading on macOS	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	branch	refs/heads/main	1229d3eaa1ee41dc1ddefbe781c623edceafbac8	-
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	branch	refs/heads/pr/25	f0185fabd843fc60e07f95b9780f63ca4b2b26c3	-
+/Applications/MoonRay/source/openmoonray/moonray/scene_rdl2	commit	f0185fabd843fc60e07f95b9780f63ca4b2b26c3	Fix ARM half conversion in PackTiles	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_gui	HEAD	7809e5dc1ddedf10a21568ec260f8520703f5174	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/moonray/moonray_gui	branch	refs/heads/h21-platform-alignment	cdde7ca914249ddfa9034266168dcdf1c99c65c5	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray_gui	commit	cdde7ca914249ddfa9034266168dcdf1c99c65c5	Disable MoonRay GUI build by default	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray_gui	branch	refs/heads/main	c16b83d304046442138486d278ea475365e6b72c	-
+/Applications/MoonRay/source/openmoonray/moonray/mcrt_denoise	HEAD	b3a1c1287949e282ae227755055d2a5d7aa77b5b	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/moonray/mcrt_denoise	branch	refs/heads/main	0050e726309a533e7964bd05380430e6b06cce7a	-
+/Applications/MoonRay/source/openmoonray/moonray/moonshine	HEAD	786c0088dad71a47de7159d662ca69265a122842	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/moonray/moonshine	branch	refs/heads/archive/houdini22-validation-20260830	c28fe1315eb87db58ba6af912b29a0d45913d286	-
+/Applications/MoonRay/source/openmoonray/moonray/moonshine	commit	c28fe1315eb87db58ba6af912b29a0d45913d286	Fix DwaBase attribute lookup with C++20	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonshine	branch	refs/heads/fix/dwabase-cxx20-attribute-lookup	1a6ad00220d3a1c1dc031503f7314ec6a886b284	-
+/Applications/MoonRay/source/openmoonray/moonray/moonshine	commit	1a6ad00220d3a1c1dc031503f7314ec6a886b284	Fix DwaBase attribute lookup with C++20	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonshine	branch	refs/heads/h20.5-ocio-texture-source-policy	ee3c84c1d1ca2ea8e3bb60309718bfba9a4ab5a7	-
+/Applications/MoonRay/source/openmoonray/moonray/moonshine	equivalent	5bec7a4be722894ba70f22760d194c862eb67280	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonshine	commit	ee3c84c1d1ca2ea8e3bb60309718bfba9a4ab5a7	Remove legacy gamma from texture callers	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonshine	branch	refs/heads/houdini22-alignment	c28fe1315eb87db58ba6af912b29a0d45913d286	-
+/Applications/MoonRay/source/openmoonray/moonray/moonshine	commit	c28fe1315eb87db58ba6af912b29a0d45913d286	Fix DwaBase attribute lookup with C++20	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonshine	branch	refs/heads/main	a3c8667298a23df7d6efed128cb475484de66c8e	-
+/Applications/MoonRay/source/openmoonray/moonray/moonshine	branch	refs/heads/test/houdini22-ocio	00a958fb88d49ee60c0ac35513048e8d4c2bb79e	-
+/Applications/MoonRay/source/openmoonray/moonray/moonshine	commit	c28fe1315eb87db58ba6af912b29a0d45913d286	Fix DwaBase attribute lookup with C++20	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonshine	equivalent	00a958fb88d49ee60c0ac35513048e8d4c2bb79e	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	HEAD	68c3dee5853d7f8658dc74afaa66059fbe7492e7	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/moonray/moonray	branch	refs/heads/archive/houdini22-validation-20260830	a53621400a6852fd7f59550e74fc0f9abf70b45f	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	2aea790430cec1c50c67b73e33e8c281156ac271	Use std atomic in Metal GPU accelerator map	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	equivalent	78c4a95d9ddae802f117d502be5af6fc24b27da7	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	a53621400a6852fd7f59550e74fc0f9abf70b45f	Fix ARM half conversion in RenderOutputWriter	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	branch	refs/heads/fix/arm-half-render-output	dc664c4395a3ae7356db607aaeab956748b62423	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	dc664c4395a3ae7356db607aaeab956748b62423	Fix ARM half conversion in RenderOutputWriter	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	branch	refs/heads/fix/metal-gpu-accelerator-atomic	2aea790430cec1c50c67b73e33e8c281156ac271	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	2aea790430cec1c50c67b73e33e8c281156ac271	Use std atomic in Metal GPU accelerator map	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	branch	refs/heads/h20.5-primitive-user-data-python311	e58cc783616722d598f588f02670c4f31678b882	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	263f4c480c65b4ca5c120c44b81dd246be4464e5	Houdini 20.5: harden primitive user data rates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	f030beafeeec87ec36f07e13a0050de183174326	Fix ARM half conversion in RenderOutputWriter	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	e403e8021ca760580d09a9a648a1fd9731a27de2	Add config-driven OCIO texture source handling	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	67ae54fd95e800abdc74fabd5ee7c04689ed8128	Replace legacy texture gamma with OCIO conversion	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	e58cc783616722d598f588f02670c4f31678b882	Test dielectric Fresnel energy behavior	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	branch	refs/heads/h21-platform-alignment	a395b45ed1cf5e19c7e30397f872d9faa6149ac4	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	263f4c480c65b4ca5c120c44b81dd246be4464e5	Houdini 20.5: harden primitive user data rates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	f030beafeeec87ec36f07e13a0050de183174326	Fix ARM half conversion in RenderOutputWriter	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	e403e8021ca760580d09a9a648a1fd9731a27de2	Add config-driven OCIO texture source handling	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	a395b45ed1cf5e19c7e30397f872d9faa6149ac4	Use std atomic in Metal GPU accelerator map	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	branch	refs/heads/houdini22-alignment	a53621400a6852fd7f59550e74fc0f9abf70b45f	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	2aea790430cec1c50c67b73e33e8c281156ac271	Use std atomic in Metal GPU accelerator map	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	equivalent	78c4a95d9ddae802f117d502be5af6fc24b27da7	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	a53621400a6852fd7f59550e74fc0f9abf70b45f	Fix ARM half conversion in RenderOutputWriter	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	branch	refs/heads/houdini22-appleclang-compatibility	9343b32074bce1397be3adb7aaf9e1b7eb5b4a10	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray	equivalent	9343b32074bce1397be3adb7aaf9e1b7eb5b4a10	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	branch	refs/heads/main	eef67ae992b5037943a7716cca96ed443c36dcec	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray	branch	refs/heads/pr/36	dc664c4395a3ae7356db607aaeab956748b62423	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	dc664c4395a3ae7356db607aaeab956748b62423	Fix ARM half conversion in RenderOutputWriter	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	branch	refs/heads/test/houdini22-ocio	09665bed1a3b7b975aa8197c6b4fd26826bcfb26	-
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	2aea790430cec1c50c67b73e33e8c281156ac271	Use std atomic in Metal GPU accelerator map	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	equivalent	78c4a95d9ddae802f117d502be5af6fc24b27da7	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	a53621400a6852fd7f59550e74fc0f9abf70b45f	Fix ARM half conversion in RenderOutputWriter	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/moonray	commit	09665bed1a3b7b975aa8197c6b4fd26826bcfb26	Add OCIO texture color management	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	HEAD	886945ace04576275be594053a0e8b75a87f2bc6	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	branch	refs/heads/archive/houdini22-validation-20260830	6f7666d746ad37c0dfccd7abc55d77fcc8ec7b88	-
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	commit	eec5e28561b514e1a51942642cd9c3640ad88e94	H22: fix macOS MaterialX shader compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	commit	6f7666d746ad37c0dfccd7abc55d77fcc8ec7b88	Fix MaterialX shader builds with Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	branch	refs/heads/backup/pre-dco-mtlx-20260921	fe859590043fa5f1339401848f9dfdb28211727b	-
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	commit	eec5e28561b514e1a51942642cd9c3640ad88e94	H22: fix macOS MaterialX shader compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	commit	6f7666d746ad37c0dfccd7abc55d77fcc8ec7b88	Fix MaterialX shader builds with Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	equivalent	909da0ac4270025c7c92c23cdade5e4e68456afc	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	equivalent	fe859590043fa5f1339401848f9dfdb28211727b	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	branch	refs/heads/houdini22-alignment	6f7666d746ad37c0dfccd7abc55d77fcc8ec7b88	-
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	commit	eec5e28561b514e1a51942642cd9c3640ad88e94	H22: fix macOS MaterialX shader compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	commit	6f7666d746ad37c0dfccd7abc55d77fcc8ec7b88	Fix MaterialX shader builds with Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	branch	refs/heads/houdini22-macos-compatibility	7d38d8fae490b5564f4e3b5f5f9bb074c5b83cfb	-
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	commit	7d38d8fae490b5564f4e3b5f5f9bb074c5b83cfb	Add Houdini 22 macOS MaterialX shader compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	branch	refs/heads/main	9b83c0051418e09869c14e2a86abe788a7ab7dca	-
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	branch	refs/heads/test/houdini22-ocio	106d617a6f86347eb9231efc7450b8b2bbb8358c	-
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	commit	eec5e28561b514e1a51942642cd9c3640ad88e94	H22: fix macOS MaterialX shader compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	commit	6f7666d746ad37c0dfccd7abc55d77fcc8ec7b88	Fix MaterialX shader builds with Houdini 22	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	equivalent	7285eff1e2e2db07934fb314c185702f466e062b	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/materialx_shaders	equivalent	106d617a6f86347eb9231efc7450b8b2bbb8358c	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/moonray_sdr_plugins	HEAD	a8dcdb51456b4f066b9e11ac090547d36f520d4b	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/moonray/hydra/moonray_sdr_plugins	branch	refs/heads/h20.5-sdr-python-stubs	3c7f9b65df9fb8f05f037e2a9cb2aa625e434113	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/moonray_sdr_plugins	commit	643f962d8fcebbc44a7e47113e07c53d50c424ff	Houdini 20.5: expose MoonRay Sdr Python stubs	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/moonray_sdr_plugins	commit	3c7f9b65df9fb8f05f037e2a9cb2aa625e434113	Fix MoonRay SDR type metadata for Houdini 20.5	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/moonray_sdr_plugins	branch	refs/heads/h21-platform-alignment	5d104e7071b707fab749872a756a7ba9d667e85a	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/moonray_sdr_plugins	commit	643f962d8fcebbc44a7e47113e07c53d50c424ff	Houdini 20.5: expose MoonRay Sdr Python stubs	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/moonray_sdr_plugins	commit	3c7f9b65df9fb8f05f037e2a9cb2aa625e434113	Fix MoonRay SDR type metadata for Houdini 20.5	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/moonray_sdr_plugins	commit	5d104e7071b707fab749872a756a7ba9d667e85a	Link SDR plugins against Houdini PXR Python	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/moonray_sdr_plugins	branch	refs/heads/houdini22-alignment-clean	d0630763057a7aab0ce2aa6a63884fc4c29d12bd	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/moonray_sdr_plugins	commit	d0630763057a7aab0ce2aa6a63884fc4c29d12bd	Port MoonRay SDR plugins to USD 26.05	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/moonray_sdr_plugins	branch	refs/heads/houdini22-usd26-sdr-port	a53ef93cacc31fbcbfcd9213a430d93073dd7f5a	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/moonray_sdr_plugins	equivalent	5f76b3b183a326470a09fdaeecc966b867c1c1f0	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/moonray_sdr_plugins	commit	a53ef93cacc31fbcbfcd9213a430d93073dd7f5a	Port MoonRay SDR plugins to USD 26.05	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/moonray_sdr_plugins	branch	refs/heads/main	77a0ed6dd3ff9389d46d0ca9e3471a56335b875a	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	HEAD	8daf0bd13600df3f6011d9abf3889c2c370692c8	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	branch	refs/heads/archive/houdini22-validation-20260830	fab5f4bedf976ede84c9e04ab4e23cf6601ea2ec	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	e9d59377d5408c134005167944c2c4440c402dbc	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	457a8cdf9b90051573cb0fd12c0bf9f55b13a471	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	9c367ab75af8a378f4212045104bbfbff23616d2	Handle Houdini 22 integer values safely	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	c32b4120f90ce23e526041a7e4e142db4723d04d	Refresh Arras framebuffer after delta updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	e1ad892817cc881e0c9038d864b27d3865820f10	Use full scene messages for Houdini 22 IPR updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	3ea73dbffa95810c5d459c166c971836ceda9d35	Force MCRT reload for full-scene IPR updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	993ea59174782541fa0154945268a88ba7906714	Pause Arras before Houdini scene updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	d2c993daf60081061614dbee1b445d9416a5ea77	Revert unsuccessful H22 IPR workarounds	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	6914de1351058b3ce6b97529b481a693c7bbb5d9	Log Arras update frame correlation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	dc498e9c2d95cedf9dba2c32d40c2bc6103abddb	Serialize Arras client messages	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	c3fb536e266f4a3e3c16ce2c7f28b5557255ab08	"Revert ""Serialize Arras client messages"""	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	4f314ab6a73be7b6cfba1a0dc0c9a718b10754ad	Adapt Apple Silicon AOV allocation fix to hdm10	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	bb64fdbc77aa11b9395c6910ae2e614e7ab3dae2	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	fab5f4bedf976ede84c9e04ab4e23cf6601ea2ec	"Revert ""Log Arras update frame correlation"""	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	branch	refs/heads/backup/pre-dco-hd-20260921	59bdd3c46e9f166e43f9607090a002b4145deb50	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	e9d59377d5408c134005167944c2c4440c402dbc	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	457a8cdf9b90051573cb0fd12c0bf9f55b13a471	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	9c367ab75af8a378f4212045104bbfbff23616d2	Handle Houdini 22 integer values safely	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	6b817a09672e4a8acace6ce078b4707db70fc0dd	Adapt Apple Silicon AOV allocation fix to hdm10	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	9240ba7aeb247ce73322b366e5f7938027260f3a	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	78a7dbd744717a9dba18aecd0c93259bb8845be8	Support Houdini plugin light filters in Hydra	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	be64058bc54c590a326a491aa71e9ee9461a420f	Add Houdini 22 OCIO color management	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	equivalent	15042fc1e06d2c9c788a4e493e4521eaa474b6cd	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	930e5b22d9176484483883977a5daaf7fd49a1eb	Fix motion-sampled points during timeline updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	55e6c3106059e7dfa860d56f23ecabf0901ab69c	Move Houdini timeline documentation to integration notes	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	9fdd0be27627249b6d47f77099ba5350964ff3ae	Invalidate convergence and refresh light assignments on scene edits	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	59bdd3c46e9f166e43f9607090a002b4145deb50	Fix Hydra AOV routing and render failure handling	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	branch	refs/heads/feature/houdini-plugin-light-filters	c03640b70db889de47ca647b7736b3a1d30182af	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	equivalent	c03640b70db889de47ca647b7736b3a1d30182af	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	branch	refs/heads/feature/houdini-plugin-light-filters-main	8da5ad72624369ff986f45e28616ae6cf16f0f64	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	equivalent	8da5ad72624369ff986f45e28616ae6cf16f0f64	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	branch	refs/heads/fix/apple-silicon-aov-allocation	7a55bae2d014384f5317c179c57120314355ec23	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	7a55bae2d014384f5317c179c57120314355ec23	Fix Apple Silicon AOV buffer allocation in HdMoonray 10	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	branch	refs/heads/fix/apple-silicon-aov-allocation-main	b719a3498a4560787dd31bd8b1ad5842be11a8c1	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	equivalent	b719a3498a4560787dd31bd8b1ad5842be11a8c1	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	branch	refs/heads/fix/houdini22-interactive-render-settings	5b9795b9b0e767af01035a80b65b8e054a036160	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	5b9795b9b0e767af01035a80b65b8e054a036160	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	branch	refs/heads/h20.5-solaris-building-testing	deab18442404369697a2a21e034dd5fb27add96d	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	cea4442546df3a2538d8bbb641b9602734e6ffd0	Accept int64 VtValue for TYPE_INT with checked narrowing	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	77a673e0e0f2869ad883021485e88ba41af12245	Houdini 20.5: Solaris build and testing integration	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	d85ec5554999c1fd9a209a1e15d3b0ef70407553	subd/tess-translation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	24bac7ea740ceb8e694a5c19bc0f625e9b375ca9	hdMoonray: fix SceneVariables float conversion	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	65e457b20f8d7ad36a3c1c39990f0b305f312489	hdMoonray: translate USD shaped lights to SpotLight	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	439643916acd3082ac9aefe349661360035c0a1a	hdMoonray: map USD RectLight shaping to spread	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	27201a47dae82a7df1eb4588dafa2c4c046a6623	hdMoonray: checkpoint working SpotLight overrides	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	f5331a867994df5792557130892e14a744a3c00b	hdMoonray: share light class swap cleanup	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	8d1ded419a12fd98a0ad4e8652bd74cda4c55910	hdMoonray: document unit scale policy gaps	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	2eb0808460a6fe429bae83c16fb4cd2b93bbe428	hdMoonray: enable USD Render ROP beauty buffer support	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	688868eb16a63187273241ff09b328368e15dfc0	hdMoonray: document development workflow and stable feature patterns	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	8d15dc07f511ebebf8804bb79ab0312fb86719db	hdMoonray: document native camera controls pattern	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	636c69ff8f72e0cfad772e52ee1c3eee9135d039	hdMoonray: light filter adaptation for exposure	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	f3d66dc0fb1ec4d1f5176a9f2f3d89a9e2cdef7c	hdMoonray: expand light filter ramp interpolation tokens	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	2ec784869483836affdddc24fa071d5ec7f23e8b	hdMoonray: stabilize light filter lifecycle and links	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	ad9442dd9d3c320f7023f0595aad3424d5051a8c	hdMoonray: harden light filter lifecycle cleanup	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	e9499af60cf4a1d6e5d5d463d5e63622b67f89e9	Docs: require evidence-gated Render Settings work	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	2909d443016de2fa89bae1ec8af6c66c302da156	hdMoonray: repair default color output and document AOV limits	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	c7bbd30109884fcaf4c2536c1849dd54208cb0c1	hdMoonray: add OCIO working-space conversion for authored colors	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	4234f273fa5f3bb36cfd4a3fa5dff39da1cdd69d	Repair native AOV production output on Apple Silicon	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	f40147f96045386aa086940333d597e100942612	Stabilize MoonRay displacement and subdivision primvars	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	34d2d7ebe96c12b4d899e6417245dc4837b97ee4	Align hdMoonray RenderSettings and OCIO translation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	f371e9ad9d5cd2285438d54ae659e5c41a834c2f	Document H20.5 integration status	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	95175dfdb56e6f5e25c480358b771f6137e0c3c8	Align Hydra texture source color handling	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	deab18442404369697a2a21e034dd5fb27add96d	Handle namespaced mesh texture coordinates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	branch	refs/heads/h21-platform-alignment	89cadc98af88af96903af6354c9dd01a3a5e74f8	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	cea4442546df3a2538d8bbb641b9602734e6ffd0	Accept int64 VtValue for TYPE_INT with checked narrowing	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	77a673e0e0f2869ad883021485e88ba41af12245	Houdini 20.5: Solaris build and testing integration	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	d85ec5554999c1fd9a209a1e15d3b0ef70407553	subd/tess-translation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	24bac7ea740ceb8e694a5c19bc0f625e9b375ca9	hdMoonray: fix SceneVariables float conversion	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	65e457b20f8d7ad36a3c1c39990f0b305f312489	hdMoonray: translate USD shaped lights to SpotLight	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	439643916acd3082ac9aefe349661360035c0a1a	hdMoonray: map USD RectLight shaping to spread	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	27201a47dae82a7df1eb4588dafa2c4c046a6623	hdMoonray: checkpoint working SpotLight overrides	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	f5331a867994df5792557130892e14a744a3c00b	hdMoonray: share light class swap cleanup	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	8d1ded419a12fd98a0ad4e8652bd74cda4c55910	hdMoonray: document unit scale policy gaps	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	2eb0808460a6fe429bae83c16fb4cd2b93bbe428	hdMoonray: enable USD Render ROP beauty buffer support	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	688868eb16a63187273241ff09b328368e15dfc0	hdMoonray: document development workflow and stable feature patterns	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	8d15dc07f511ebebf8804bb79ab0312fb86719db	hdMoonray: document native camera controls pattern	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	636c69ff8f72e0cfad772e52ee1c3eee9135d039	hdMoonray: light filter adaptation for exposure	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	f3d66dc0fb1ec4d1f5176a9f2f3d89a9e2cdef7c	hdMoonray: expand light filter ramp interpolation tokens	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	2ec784869483836affdddc24fa071d5ec7f23e8b	hdMoonray: stabilize light filter lifecycle and links	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	ad9442dd9d3c320f7023f0595aad3424d5051a8c	hdMoonray: harden light filter lifecycle cleanup	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	e9499af60cf4a1d6e5d5d463d5e63622b67f89e9	Docs: require evidence-gated Render Settings work	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	2909d443016de2fa89bae1ec8af6c66c302da156	hdMoonray: repair default color output and document AOV limits	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	c7bbd30109884fcaf4c2536c1849dd54208cb0c1	hdMoonray: add OCIO working-space conversion for authored colors	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	4234f273fa5f3bb36cfd4a3fa5dff39da1cdd69d	Repair native AOV production output on Apple Silicon	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	f40147f96045386aa086940333d597e100942612	Stabilize MoonRay displacement and subdivision primvars	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	34d2d7ebe96c12b4d899e6417245dc4837b97ee4	Align hdMoonray RenderSettings and OCIO translation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	f371e9ad9d5cd2285438d54ae659e5c41a834c2f	Document H20.5 integration status	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	89cadc98af88af96903af6354c9dd01a3a5e74f8	Align hdMoonray with Houdini 21 USD/PXR	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	branch	refs/heads/houdini22-alignment	fab5f4bedf976ede84c9e04ab4e23cf6601ea2ec	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	e9d59377d5408c134005167944c2c4440c402dbc	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	457a8cdf9b90051573cb0fd12c0bf9f55b13a471	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	9c367ab75af8a378f4212045104bbfbff23616d2	Handle Houdini 22 integer values safely	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	c32b4120f90ce23e526041a7e4e142db4723d04d	Refresh Arras framebuffer after delta updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	e1ad892817cc881e0c9038d864b27d3865820f10	Use full scene messages for Houdini 22 IPR updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	3ea73dbffa95810c5d459c166c971836ceda9d35	Force MCRT reload for full-scene IPR updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	993ea59174782541fa0154945268a88ba7906714	Pause Arras before Houdini scene updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	d2c993daf60081061614dbee1b445d9416a5ea77	Revert unsuccessful H22 IPR workarounds	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	6914de1351058b3ce6b97529b481a693c7bbb5d9	Log Arras update frame correlation	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	dc498e9c2d95cedf9dba2c32d40c2bc6103abddb	Serialize Arras client messages	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	c3fb536e266f4a3e3c16ce2c7f28b5557255ab08	"Revert ""Serialize Arras client messages"""	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	4f314ab6a73be7b6cfba1a0dc0c9a718b10754ad	Adapt Apple Silicon AOV allocation fix to hdm10	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	bb64fdbc77aa11b9395c6910ae2e614e7ab3dae2	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	fab5f4bedf976ede84c9e04ab4e23cf6601ea2ec	"Revert ""Log Arras update frame correlation"""	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	branch	refs/heads/houdini22-alignment-clean	62a9c955dfd16fdefcb34dded5b72bde9c6d49fd	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	e9d59377d5408c134005167944c2c4440c402dbc	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	457a8cdf9b90051573cb0fd12c0bf9f55b13a471	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	9c367ab75af8a378f4212045104bbfbff23616d2	Handle Houdini 22 integer values safely	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	6b817a09672e4a8acace6ce078b4707db70fc0dd	Adapt Apple Silicon AOV allocation fix to hdm10	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	9240ba7aeb247ce73322b366e5f7938027260f3a	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	78a7dbd744717a9dba18aecd0c93259bb8845be8	Support Houdini plugin light filters in Hydra	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	513a33d2876e4f26bdb52ada4f48208e2c59ff1c	Add Houdini 22 OCIO color management	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	equivalent	83cc689a1fe5ad1e8326aa66365f3a81b755891e	patch equivalent	primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	025118b0c2f1dd3b6932073b3f60bad23bbcce81	Fix motion-sampled points during timeline updates	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	10c1e23af31e1780c10a41372a39bec26fc65398	Move Houdini timeline documentation to integration notes	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	46ae29aef1fd7d54695bd27e92a94c8ce7d38a61	Invalidate convergence and refresh light assignments on scene edits	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	62a9c955dfd16fdefcb34dded5b72bde9c6d49fd	Fix Hydra AOV routing and render failure handling	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	branch	refs/heads/houdini22-core-compatibility	a9ffd0ceba46e155503274644944f614945da297	-
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	04f933a6930815c80a172468a7a1eefc7cfb5f6b	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	commit	a9ffd0ceba46e155503274644944f614945da297	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/moonray/hydra/hdMoonray	branch	refs/heads/main	77445128d259388d5b194999ed6bda3409ec0247	-
+/Applications/MoonRay/source/openmoonray/arras/distributed/arras4_node	HEAD	e5ccf1abe34d172203cc8febd027c850a1d9a843	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/arras/distributed/arras4_node	branch	refs/heads/main	e5ccf1abe34d172203cc8febd027c850a1d9a843	-
+/Applications/MoonRay/source/openmoonray/arras/distributed/minicoord	HEAD	0b9ad46536db0c0e2dfa632cd079807026fd9b8f	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/arras/distributed/minicoord	branch	refs/heads/main	0b9ad46536db0c0e2dfa632cd079807026fd9b8f	-
+/Applications/MoonRay/source/openmoonray/arras/arras4_core	HEAD	0efefc9970328a5084a50b7778aa98e66faeddc9	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/arras/arras4_core	branch	refs/heads/archive/houdini22-validation-20260830	91da6002d66f4f858b1e42beb874cad989c9aaa4	-
+/Applications/MoonRay/source/openmoonray/arras/arras4_core	commit	6e6d6ce88139f5250cf07c1ada48b84afde87384	H22: update Boost.Asio compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/arras/arras4_core	commit	8f2f66397616d8f8a55b539405ccaf6cd20df7cb	Avoid aborting on macOS Athena UDP send errors	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/arras/arras4_core	commit	91da6002d66f4f858b1e42beb874cad989c9aaa4	Prevent Athena UDP logging from blocking Arras	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/arras/arras4_core	branch	refs/heads/fix/nonblocking-athena-udp-logging	54b3a7eeae78b30ed8f4d6e6ab23f0893c6f51e0	-
+/Applications/MoonRay/source/openmoonray/arras/arras4_core	commit	54b3a7eeae78b30ed8f4d6e6ab23f0893c6f51e0	Prevent Athena UDP logging from blocking Arras	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/arras/arras4_core	branch	refs/heads/houdini22-alignment	91da6002d66f4f858b1e42beb874cad989c9aaa4	-
+/Applications/MoonRay/source/openmoonray/arras/arras4_core	commit	6e6d6ce88139f5250cf07c1ada48b84afde87384	H22: update Boost.Asio compatibility	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/arras/arras4_core	commit	8f2f66397616d8f8a55b539405ccaf6cd20df7cb	Avoid aborting on macOS Athena UDP send errors	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/arras/arras4_core	commit	91da6002d66f4f858b1e42beb874cad989c9aaa4	Prevent Athena UDP logging from blocking Arras	unmatched patch vs primary
+/Applications/MoonRay/source/openmoonray/arras/arras4_core	branch	refs/heads/main	4559a5f01288a7c63cb3146f1903f5b855b00c7a	-
+/Applications/MoonRay/source/openmoonray/arras/arras_render	HEAD	c41d3cd65105644ab6b1c5e42c93fe4e1b360683	detached	primary mac-houdini22
+/Applications/MoonRay/source/openmoonray/arras/arras_render	branch	refs/heads/main	780ce9daac0e9e3271165a3c3707076b8b214099	-
+~/.codex/worktrees/material-authority/painterly-ofx	HEAD	de65ec506515b80fecec481611d24a91f165560d	codex/material-authority	no mapped primary
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/artistic-design-governance	ac3aea69c57d56e116ee3bbff9aa3338942048b6	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/artistic-design-governance	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/authored-material-sheet	8f6e689a514d2804bb42d95a0dc596e43415e69e	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/authored-material-sheet	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/checkpoint-before-image-shaping-20261105	92e329c30cf503c572ee67959995f6a13aecfdb5	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/checkpoint-before-image-shaping-20261105	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/checkpoint-main-before-image-shaping-20261105	aed6412cd6e68d989d6a975fb2ec36d79e3244d5	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/checkpoint-main-before-image-shaping-20261105	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/constitutive-formation-research	8f6e689a514d2804bb42d95a0dc596e43415e69e	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/constitutive-formation-research	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/cumulative-development-governance	5c62303d141dc705022a62eb01df55e3be196312	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/cumulative-development-governance	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/material-authority	de65ec506515b80fecec481611d24a91f165560d	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/material-authority	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/native-print-trial	af0339741483ef720f157501fb6c64df1c4984da	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/native-print-trial	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/phase4-visual-basis	6276c1c17298c9dfdb970867f8522cbca0f0c404	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/phase4-visual-basis	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/pre-live-material-20261207-115012	60ce03b94a44e2abbf819c75ab22c7b528cf0b17	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/pre-live-material-20261207-115012	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/shared-formation-20261207	af0339741483ef720f157501fb6c64df1c4984da	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/shared-formation-20261207	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/spektra-studio-2-release	d063cb91c7a28840ace91ac3ae89a9cccec3a92d	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/spektra-studio-2-release	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/spektraemulsion-engine	6f387cfbcaafadf9af1d2284fca3036056c9c8c4	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/spektraemulsion-engine	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/standalone-baseline-9d64f3ddd	9d64f3ddd380c389db761f2194d8dee13168bb52	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/standalone-baseline-9d64f3ddd	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/standalone-native-artistic	c0c043e89dfb54c58563043aa5513e642961c28a	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/standalone-native-artistic	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/standalone-native-artistic-workspace	7dbea972fbb52fffcc50f2e9a0ffabe3788708c9	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/standalone-native-artistic-workspace	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/standalone-native-integrated	c1bc89d51f4ca5768345c958668f2ff6b15cbe9d	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/standalone-native-integrated	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/standalone-native-mathematical-completion	e4855f9b49a73b5609c74dded47378076be00ae5	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/standalone-native-mathematical-completion	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/standalone-native-photograph	faef235bdc09fd68c49b9cc0be24c79886015a1e	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/standalone-native-photograph	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/standalone-native-physical-instruments	40691aca2f81c63c64555a2a3952c74bf660f01e	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/standalone-native-physical-instruments	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/standalone-native-scientific-synthesis	917ded70bb34e7b33338dc1429f8dfa9369591b3	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/standalone-native-scientific-synthesis	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/standalone-qt-9f7281bf7	9f7281bf70da4c9aacd4343f7c10999b420e250a	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/standalone-qt-9f7281bf7	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/codex/unified-image-formation	0bb8b9b2d1d7cd5aa850af32257375afe310963d	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/codex/unified-image-formation	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/history/code	db9092c96ca701723bc5c33dab74ed8498d0ee95	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/history/code	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/material-authority/painterly-ofx	branch	refs/heads/main	e5c47aee93c660bf24e3250c9b1a1cb3eb81663e	-
+~/.codex/worktrees/material-authority/painterly-ofx	uncertain	refs/heads/main	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	HEAD	af0339741483ef720f157501fb6c64df1c4984da	codex/native-print-trial	no mapped primary
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/README.md	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/R46.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/R48.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/R49.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/cobalt-calibrated-ab-detail.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/cobalt-calibrated-ab.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/cobalt-calibrated-detail.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/cobalt-calibrated.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-continuous-detail.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-continuous.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-dry-after-wetting.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-dry-bound.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-dry-capacity.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-dry-detail.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-dry-placed.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-dry-rejected.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-dry-surface.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-dry.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-marks-coarse.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-marks-fine.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-native-detail.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-native.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-paper-continuous-detail.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-paper-continuous.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-paper-deep-detail.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-paper-deep.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-paper-open-detail.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-paper-open.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-wet-after-wetting.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-wet-bound.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-wet-capacity.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-wet-detail.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-wet-placed.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-wet-rejected.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-wet-surface.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/garnet-wet.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-continuous-detail.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-continuous.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-dry-after-wetting.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-dry-bound.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-dry-capacity.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-dry-detail.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-dry-placed.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-dry-rejected.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-dry-surface.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-dry.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-marks-coarse.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-marks-fine.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-native-detail.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-native.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-wet-after-wetting.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-wet-bound.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-wet-capacity.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-wet-detail.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-wet-placed.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-wet-rejected.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-wet-surface.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/assets/ochre-wet.jpg	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/index.html	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/atlas/measurements.json	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	"?? ""research/native-print-trial/projects/Cobalt - Calibrated witness.nk"""	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	"?? ""research/native-print-trial/projects/Garnet - Native and paper.nk"""	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	"?? ""research/native-print-trial/projects/Garnet - Native print trial.nk"""	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	"?? ""research/native-print-trial/projects/Ochre - Native print trial.nk"""	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/publish.py	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/render_nuke.py	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	dirty	?? research/native-print-trial/run.zsh	uncommitted	content not compared
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/artistic-design-governance	ac3aea69c57d56e116ee3bbff9aa3338942048b6	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/artistic-design-governance	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/authored-material-sheet	8f6e689a514d2804bb42d95a0dc596e43415e69e	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/authored-material-sheet	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/checkpoint-before-image-shaping-20261105	92e329c30cf503c572ee67959995f6a13aecfdb5	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/checkpoint-before-image-shaping-20261105	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/checkpoint-main-before-image-shaping-20261105	aed6412cd6e68d989d6a975fb2ec36d79e3244d5	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/checkpoint-main-before-image-shaping-20261105	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/constitutive-formation-research	8f6e689a514d2804bb42d95a0dc596e43415e69e	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/constitutive-formation-research	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/cumulative-development-governance	5c62303d141dc705022a62eb01df55e3be196312	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/cumulative-development-governance	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/material-authority	de65ec506515b80fecec481611d24a91f165560d	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/material-authority	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/native-print-trial	af0339741483ef720f157501fb6c64df1c4984da	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/native-print-trial	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/phase4-visual-basis	6276c1c17298c9dfdb970867f8522cbca0f0c404	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/phase4-visual-basis	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/pre-live-material-20261207-115012	60ce03b94a44e2abbf819c75ab22c7b528cf0b17	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/pre-live-material-20261207-115012	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/shared-formation-20261207	af0339741483ef720f157501fb6c64df1c4984da	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/shared-formation-20261207	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/spektra-studio-2-release	d063cb91c7a28840ace91ac3ae89a9cccec3a92d	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/spektra-studio-2-release	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/spektraemulsion-engine	6f387cfbcaafadf9af1d2284fca3036056c9c8c4	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/spektraemulsion-engine	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/standalone-baseline-9d64f3ddd	9d64f3ddd380c389db761f2194d8dee13168bb52	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/standalone-baseline-9d64f3ddd	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/standalone-native-artistic	c0c043e89dfb54c58563043aa5513e642961c28a	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/standalone-native-artistic	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/standalone-native-artistic-workspace	7dbea972fbb52fffcc50f2e9a0ffabe3788708c9	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/standalone-native-artistic-workspace	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/standalone-native-integrated	c1bc89d51f4ca5768345c958668f2ff6b15cbe9d	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/standalone-native-integrated	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/standalone-native-mathematical-completion	e4855f9b49a73b5609c74dded47378076be00ae5	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/standalone-native-mathematical-completion	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/standalone-native-photograph	faef235bdc09fd68c49b9cc0be24c79886015a1e	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/standalone-native-photograph	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/standalone-native-physical-instruments	40691aca2f81c63c64555a2a3952c74bf660f01e	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/standalone-native-physical-instruments	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/standalone-native-scientific-synthesis	917ded70bb34e7b33338dc1429f8dfa9369591b3	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/standalone-native-scientific-synthesis	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/standalone-qt-9f7281bf7	9f7281bf70da4c9aacd4343f7c10999b420e250a	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/standalone-qt-9f7281bf7	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/codex/unified-image-formation	0bb8b9b2d1d7cd5aa850af32257375afe310963d	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/codex/unified-image-formation	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/history/code	db9092c96ca701723bc5c33dab74ed8498d0ee95	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/history/code	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/native-print-trial/painterly-ofx	branch	refs/heads/main	e5c47aee93c660bf24e3250c9b1a1cb3eb81663e	-
+~/.codex/worktrees/native-print-trial/painterly-ofx	uncertain	refs/heads/main	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	HEAD	8da5ad72624369ff986f45e28616ae6cf16f0f64	feature/houdini-plugin-light-filters-main	primary mac-houdini22
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	branch	refs/heads/archive/houdini22-validation-20260830	fab5f4bedf976ede84c9e04ab4e23cf6601ea2ec	-
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	e9d59377d5408c134005167944c2c4440c402dbc	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	457a8cdf9b90051573cb0fd12c0bf9f55b13a471	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	9c367ab75af8a378f4212045104bbfbff23616d2	Handle Houdini 22 integer values safely	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	c32b4120f90ce23e526041a7e4e142db4723d04d	Refresh Arras framebuffer after delta updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	e1ad892817cc881e0c9038d864b27d3865820f10	Use full scene messages for Houdini 22 IPR updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	3ea73dbffa95810c5d459c166c971836ceda9d35	Force MCRT reload for full-scene IPR updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	993ea59174782541fa0154945268a88ba7906714	Pause Arras before Houdini scene updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	d2c993daf60081061614dbee1b445d9416a5ea77	Revert unsuccessful H22 IPR workarounds	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	6914de1351058b3ce6b97529b481a693c7bbb5d9	Log Arras update frame correlation	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	dc498e9c2d95cedf9dba2c32d40c2bc6103abddb	Serialize Arras client messages	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	c3fb536e266f4a3e3c16ce2c7f28b5557255ab08	"Revert ""Serialize Arras client messages"""	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	4f314ab6a73be7b6cfba1a0dc0c9a718b10754ad	Adapt Apple Silicon AOV allocation fix to hdm10	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	bb64fdbc77aa11b9395c6910ae2e614e7ab3dae2	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	fab5f4bedf976ede84c9e04ab4e23cf6601ea2ec	"Revert ""Log Arras update frame correlation"""	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	branch	refs/heads/backup/pre-dco-hd-20260921	59bdd3c46e9f166e43f9607090a002b4145deb50	-
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	e9d59377d5408c134005167944c2c4440c402dbc	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	457a8cdf9b90051573cb0fd12c0bf9f55b13a471	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	9c367ab75af8a378f4212045104bbfbff23616d2	Handle Houdini 22 integer values safely	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	6b817a09672e4a8acace6ce078b4707db70fc0dd	Adapt Apple Silicon AOV allocation fix to hdm10	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	9240ba7aeb247ce73322b366e5f7938027260f3a	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	78a7dbd744717a9dba18aecd0c93259bb8845be8	Support Houdini plugin light filters in Hydra	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	be64058bc54c590a326a491aa71e9ee9461a420f	Add Houdini 22 OCIO color management	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	equivalent	15042fc1e06d2c9c788a4e493e4521eaa474b6cd	patch equivalent	primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	930e5b22d9176484483883977a5daaf7fd49a1eb	Fix motion-sampled points during timeline updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	55e6c3106059e7dfa860d56f23ecabf0901ab69c	Move Houdini timeline documentation to integration notes	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	9fdd0be27627249b6d47f77099ba5350964ff3ae	Invalidate convergence and refresh light assignments on scene edits	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	59bdd3c46e9f166e43f9607090a002b4145deb50	Fix Hydra AOV routing and render failure handling	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	branch	refs/heads/feature/houdini-plugin-light-filters	c03640b70db889de47ca647b7736b3a1d30182af	-
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	equivalent	c03640b70db889de47ca647b7736b3a1d30182af	patch equivalent	primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	branch	refs/heads/feature/houdini-plugin-light-filters-main	8da5ad72624369ff986f45e28616ae6cf16f0f64	-
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	equivalent	8da5ad72624369ff986f45e28616ae6cf16f0f64	patch equivalent	primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	branch	refs/heads/fix/apple-silicon-aov-allocation	7a55bae2d014384f5317c179c57120314355ec23	-
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	7a55bae2d014384f5317c179c57120314355ec23	Fix Apple Silicon AOV buffer allocation in HdMoonray 10	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	branch	refs/heads/fix/apple-silicon-aov-allocation-main	b719a3498a4560787dd31bd8b1ad5842be11a8c1	-
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	equivalent	b719a3498a4560787dd31bd8b1ad5842be11a8c1	patch equivalent	primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	branch	refs/heads/fix/houdini22-interactive-render-settings	5b9795b9b0e767af01035a80b65b8e054a036160	-
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	5b9795b9b0e767af01035a80b65b8e054a036160	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	branch	refs/heads/h20.5-solaris-building-testing	deab18442404369697a2a21e034dd5fb27add96d	-
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	cea4442546df3a2538d8bbb641b9602734e6ffd0	Accept int64 VtValue for TYPE_INT with checked narrowing	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	77a673e0e0f2869ad883021485e88ba41af12245	Houdini 20.5: Solaris build and testing integration	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	d85ec5554999c1fd9a209a1e15d3b0ef70407553	subd/tess-translation	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	24bac7ea740ceb8e694a5c19bc0f625e9b375ca9	hdMoonray: fix SceneVariables float conversion	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	65e457b20f8d7ad36a3c1c39990f0b305f312489	hdMoonray: translate USD shaped lights to SpotLight	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	439643916acd3082ac9aefe349661360035c0a1a	hdMoonray: map USD RectLight shaping to spread	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	27201a47dae82a7df1eb4588dafa2c4c046a6623	hdMoonray: checkpoint working SpotLight overrides	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	f5331a867994df5792557130892e14a744a3c00b	hdMoonray: share light class swap cleanup	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	8d1ded419a12fd98a0ad4e8652bd74cda4c55910	hdMoonray: document unit scale policy gaps	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	2eb0808460a6fe429bae83c16fb4cd2b93bbe428	hdMoonray: enable USD Render ROP beauty buffer support	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	688868eb16a63187273241ff09b328368e15dfc0	hdMoonray: document development workflow and stable feature patterns	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	8d15dc07f511ebebf8804bb79ab0312fb86719db	hdMoonray: document native camera controls pattern	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	636c69ff8f72e0cfad772e52ee1c3eee9135d039	hdMoonray: light filter adaptation for exposure	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	f3d66dc0fb1ec4d1f5176a9f2f3d89a9e2cdef7c	hdMoonray: expand light filter ramp interpolation tokens	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	2ec784869483836affdddc24fa071d5ec7f23e8b	hdMoonray: stabilize light filter lifecycle and links	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	ad9442dd9d3c320f7023f0595aad3424d5051a8c	hdMoonray: harden light filter lifecycle cleanup	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	e9499af60cf4a1d6e5d5d463d5e63622b67f89e9	Docs: require evidence-gated Render Settings work	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	2909d443016de2fa89bae1ec8af6c66c302da156	hdMoonray: repair default color output and document AOV limits	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	c7bbd30109884fcaf4c2536c1849dd54208cb0c1	hdMoonray: add OCIO working-space conversion for authored colors	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	4234f273fa5f3bb36cfd4a3fa5dff39da1cdd69d	Repair native AOV production output on Apple Silicon	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	f40147f96045386aa086940333d597e100942612	Stabilize MoonRay displacement and subdivision primvars	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	34d2d7ebe96c12b4d899e6417245dc4837b97ee4	Align hdMoonray RenderSettings and OCIO translation	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	f371e9ad9d5cd2285438d54ae659e5c41a834c2f	Document H20.5 integration status	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	95175dfdb56e6f5e25c480358b771f6137e0c3c8	Align Hydra texture source color handling	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	deab18442404369697a2a21e034dd5fb27add96d	Handle namespaced mesh texture coordinates	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	branch	refs/heads/h21-platform-alignment	89cadc98af88af96903af6354c9dd01a3a5e74f8	-
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	cea4442546df3a2538d8bbb641b9602734e6ffd0	Accept int64 VtValue for TYPE_INT with checked narrowing	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	77a673e0e0f2869ad883021485e88ba41af12245	Houdini 20.5: Solaris build and testing integration	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	d85ec5554999c1fd9a209a1e15d3b0ef70407553	subd/tess-translation	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	24bac7ea740ceb8e694a5c19bc0f625e9b375ca9	hdMoonray: fix SceneVariables float conversion	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	65e457b20f8d7ad36a3c1c39990f0b305f312489	hdMoonray: translate USD shaped lights to SpotLight	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	439643916acd3082ac9aefe349661360035c0a1a	hdMoonray: map USD RectLight shaping to spread	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	27201a47dae82a7df1eb4588dafa2c4c046a6623	hdMoonray: checkpoint working SpotLight overrides	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	f5331a867994df5792557130892e14a744a3c00b	hdMoonray: share light class swap cleanup	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	8d1ded419a12fd98a0ad4e8652bd74cda4c55910	hdMoonray: document unit scale policy gaps	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	2eb0808460a6fe429bae83c16fb4cd2b93bbe428	hdMoonray: enable USD Render ROP beauty buffer support	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	688868eb16a63187273241ff09b328368e15dfc0	hdMoonray: document development workflow and stable feature patterns	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	8d15dc07f511ebebf8804bb79ab0312fb86719db	hdMoonray: document native camera controls pattern	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	636c69ff8f72e0cfad772e52ee1c3eee9135d039	hdMoonray: light filter adaptation for exposure	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	f3d66dc0fb1ec4d1f5176a9f2f3d89a9e2cdef7c	hdMoonray: expand light filter ramp interpolation tokens	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	2ec784869483836affdddc24fa071d5ec7f23e8b	hdMoonray: stabilize light filter lifecycle and links	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	ad9442dd9d3c320f7023f0595aad3424d5051a8c	hdMoonray: harden light filter lifecycle cleanup	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	e9499af60cf4a1d6e5d5d463d5e63622b67f89e9	Docs: require evidence-gated Render Settings work	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	2909d443016de2fa89bae1ec8af6c66c302da156	hdMoonray: repair default color output and document AOV limits	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	c7bbd30109884fcaf4c2536c1849dd54208cb0c1	hdMoonray: add OCIO working-space conversion for authored colors	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	4234f273fa5f3bb36cfd4a3fa5dff39da1cdd69d	Repair native AOV production output on Apple Silicon	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	f40147f96045386aa086940333d597e100942612	Stabilize MoonRay displacement and subdivision primvars	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	34d2d7ebe96c12b4d899e6417245dc4837b97ee4	Align hdMoonray RenderSettings and OCIO translation	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	f371e9ad9d5cd2285438d54ae659e5c41a834c2f	Document H20.5 integration status	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	89cadc98af88af96903af6354c9dd01a3a5e74f8	Align hdMoonray with Houdini 21 USD/PXR	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	branch	refs/heads/houdini22-alignment	fab5f4bedf976ede84c9e04ab4e23cf6601ea2ec	-
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	e9d59377d5408c134005167944c2c4440c402dbc	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	457a8cdf9b90051573cb0fd12c0bf9f55b13a471	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	9c367ab75af8a378f4212045104bbfbff23616d2	Handle Houdini 22 integer values safely	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	c32b4120f90ce23e526041a7e4e142db4723d04d	Refresh Arras framebuffer after delta updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	e1ad892817cc881e0c9038d864b27d3865820f10	Use full scene messages for Houdini 22 IPR updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	3ea73dbffa95810c5d459c166c971836ceda9d35	Force MCRT reload for full-scene IPR updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	993ea59174782541fa0154945268a88ba7906714	Pause Arras before Houdini scene updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	d2c993daf60081061614dbee1b445d9416a5ea77	Revert unsuccessful H22 IPR workarounds	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	6914de1351058b3ce6b97529b481a693c7bbb5d9	Log Arras update frame correlation	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	dc498e9c2d95cedf9dba2c32d40c2bc6103abddb	Serialize Arras client messages	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	c3fb536e266f4a3e3c16ce2c7f28b5557255ab08	"Revert ""Serialize Arras client messages"""	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	4f314ab6a73be7b6cfba1a0dc0c9a718b10754ad	Adapt Apple Silicon AOV allocation fix to hdm10	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	bb64fdbc77aa11b9395c6910ae2e614e7ab3dae2	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	fab5f4bedf976ede84c9e04ab4e23cf6601ea2ec	"Revert ""Log Arras update frame correlation"""	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	branch	refs/heads/houdini22-alignment-clean	62a9c955dfd16fdefcb34dded5b72bde9c6d49fd	-
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	e9d59377d5408c134005167944c2c4440c402dbc	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	457a8cdf9b90051573cb0fd12c0bf9f55b13a471	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	9c367ab75af8a378f4212045104bbfbff23616d2	Handle Houdini 22 integer values safely	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	6b817a09672e4a8acace6ce078b4707db70fc0dd	Adapt Apple Silicon AOV allocation fix to hdm10	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	9240ba7aeb247ce73322b366e5f7938027260f3a	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	78a7dbd744717a9dba18aecd0c93259bb8845be8	Support Houdini plugin light filters in Hydra	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	513a33d2876e4f26bdb52ada4f48208e2c59ff1c	Add Houdini 22 OCIO color management	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	equivalent	83cc689a1fe5ad1e8326aa66365f3a81b755891e	patch equivalent	primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	025118b0c2f1dd3b6932073b3f60bad23bbcce81	Fix motion-sampled points during timeline updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	10c1e23af31e1780c10a41372a39bec26fc65398	Move Houdini timeline documentation to integration notes	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	46ae29aef1fd7d54695bd27e92a94c8ce7d38a61	Invalidate convergence and refresh light assignments on scene edits	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	62a9c955dfd16fdefcb34dded5b72bde9c6d49fd	Fix Hydra AOV routing and render failure handling	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	branch	refs/heads/houdini22-core-compatibility	a9ffd0ceba46e155503274644944f614945da297	-
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	04f933a6930815c80a172468a7a1eefc7cfb5f6b	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	commit	a9ffd0ceba46e155503274644944f614945da297	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+~/.codex/worktrees/moonray-light-filters-main/hdMoonray	branch	refs/heads/main	77445128d259388d5b194999ed6bda3409ec0247	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	HEAD	d063cb91c7a28840ace91ac3ae89a9cccec3a92d	codex/spektra-studio-2-release	no mapped primary
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	dirty	?? docs/spektrasynthetic/functional-audit/FUNCTIONAL_DIFFERENTIATION.md	uncommitted	content not compared
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	dirty	?? docs/spektrasynthetic/functional-audit/FUNCTIONAL_HIERARCHY.md	uncommitted	content not compared
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	dirty	?? docs/spektrasynthetic/functional-audit/FUNCTIONAL_INVENTORY.md	uncommitted	content not compared
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	dirty	?? docs/spektrasynthetic/functional-audit/NAMING_AUDIT.md	uncommitted	content not compared
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	dirty	?? docs/spektrasynthetic/nuke-instrument-design/CONTROL_LEDGER.tsv	uncommitted	content not compared
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	dirty	?? docs/spektrasynthetic/nuke-instrument-design/CONTROL_OWNERSHIP.md	uncommitted	content not compared
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	dirty	?? docs/spektrasynthetic/nuke-instrument-design/DESIGN.md	uncommitted	content not compared
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	dirty	?? docs/spektrasynthetic/nuke-instrument-design/HOST_GUI.json	uncommitted	content not compared
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/artistic-design-governance	ac3aea69c57d56e116ee3bbff9aa3338942048b6	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/artistic-design-governance	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/authored-material-sheet	8f6e689a514d2804bb42d95a0dc596e43415e69e	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/authored-material-sheet	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/checkpoint-before-image-shaping-20261105	92e329c30cf503c572ee67959995f6a13aecfdb5	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/checkpoint-before-image-shaping-20261105	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/checkpoint-main-before-image-shaping-20261105	aed6412cd6e68d989d6a975fb2ec36d79e3244d5	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/checkpoint-main-before-image-shaping-20261105	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/constitutive-formation-research	8f6e689a514d2804bb42d95a0dc596e43415e69e	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/constitutive-formation-research	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/cumulative-development-governance	5c62303d141dc705022a62eb01df55e3be196312	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/cumulative-development-governance	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/material-authority	de65ec506515b80fecec481611d24a91f165560d	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/material-authority	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/native-print-trial	af0339741483ef720f157501fb6c64df1c4984da	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/native-print-trial	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/phase4-visual-basis	6276c1c17298c9dfdb970867f8522cbca0f0c404	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/phase4-visual-basis	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/pre-live-material-20261207-115012	60ce03b94a44e2abbf819c75ab22c7b528cf0b17	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/pre-live-material-20261207-115012	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/shared-formation-20261207	af0339741483ef720f157501fb6c64df1c4984da	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/shared-formation-20261207	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/spektra-studio-2-release	d063cb91c7a28840ace91ac3ae89a9cccec3a92d	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/spektra-studio-2-release	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/spektraemulsion-engine	6f387cfbcaafadf9af1d2284fca3036056c9c8c4	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/spektraemulsion-engine	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/standalone-baseline-9d64f3ddd	9d64f3ddd380c389db761f2194d8dee13168bb52	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/standalone-baseline-9d64f3ddd	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/standalone-native-artistic	c0c043e89dfb54c58563043aa5513e642961c28a	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/standalone-native-artistic	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/standalone-native-artistic-workspace	7dbea972fbb52fffcc50f2e9a0ffabe3788708c9	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/standalone-native-artistic-workspace	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/standalone-native-integrated	c1bc89d51f4ca5768345c958668f2ff6b15cbe9d	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/standalone-native-integrated	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/standalone-native-mathematical-completion	e4855f9b49a73b5609c74dded47378076be00ae5	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/standalone-native-mathematical-completion	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/standalone-native-photograph	faef235bdc09fd68c49b9cc0be24c79886015a1e	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/standalone-native-photograph	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/standalone-native-physical-instruments	40691aca2f81c63c64555a2a3952c74bf660f01e	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/standalone-native-physical-instruments	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/standalone-native-scientific-synthesis	917ded70bb34e7b33338dc1429f8dfa9369591b3	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/standalone-native-scientific-synthesis	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/standalone-qt-9f7281bf7	9f7281bf70da4c9aacd4343f7c10999b420e250a	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/standalone-qt-9f7281bf7	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/codex/unified-image-formation	0bb8b9b2d1d7cd5aa850af32257375afe310963d	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/codex/unified-image-formation	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/history/code	db9092c96ca701723bc5c33dab74ed8498d0ee95	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/history/code	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	branch	refs/heads/main	e5c47aee93c660bf24e3250c9b1a1cb3eb81663e	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx	uncertain	refs/heads/main	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx/build-photographic-workspace/_deps/openfx-src	HEAD	ab779510b2655b4d11a7e01e5c521f9aa8c88976	detached	no mapped primary
+~/.codex/worktrees/spektra-consolidation/painterly-ofx/build-photographic-workspace/_deps/openfx-src	branch	refs/heads/main	4249fe1b590a7e65caf4b1e4693b6b53220703f5	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx/build-photographic-workspace/_deps/openfx-src	uncertain	refs/heads/main	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx/build-photographic-workspace/_deps/eigen-src	HEAD	3147391d946bb4b6c68edd901f2add6ac1f31f8c	detached	no mapped primary
+~/.codex/worktrees/spektra-consolidation/painterly-ofx/build-photographic-workspace/_deps/eigen-src	dirty	?? .DS_Store	uncommitted	content not compared
+~/.codex/worktrees/spektra-consolidation/painterly-ofx/build-photographic-workspace/_deps/eigen-src	branch	refs/heads/master	cc54e1fa13e1917c13813b741325d35eed5fc49f	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx/build-photographic-workspace/_deps/eigen-src	uncertain	refs/heads/master	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/spektra-consolidation/painterly-ofx/build-photographic-workspace/_deps/spectra-src	HEAD	fef8a396048040a411ed0d880ac7b82d63fb98e3	detached	no mapped primary
+~/.codex/worktrees/spektra-consolidation/painterly-ofx/build-photographic-workspace/_deps/spectra-src	dirty	?? .DS_Store	uncommitted	content not compared
+~/.codex/worktrees/spektra-consolidation/painterly-ofx/build-photographic-workspace/_deps/spectra-src	branch	refs/heads/master	db1d5cc3279752ca7ea3e33da44ba2a85e4e4a95	-
+~/.codex/worktrees/spektra-consolidation/painterly-ofx/build-photographic-workspace/_deps/spectra-src	uncertain	refs/heads/master	no mapped primary	patch comparison unavailable
+~/.codex/worktrees/moonray-aov-main/hdMoonray	HEAD	b719a3498a4560787dd31bd8b1ad5842be11a8c1	fix/apple-silicon-aov-allocation-main	primary mac-houdini22
+~/.codex/worktrees/moonray-aov-main/hdMoonray	branch	refs/heads/archive/houdini22-validation-20260830	fab5f4bedf976ede84c9e04ab4e23cf6601ea2ec	-
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	e9d59377d5408c134005167944c2c4440c402dbc	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	457a8cdf9b90051573cb0fd12c0bf9f55b13a471	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	9c367ab75af8a378f4212045104bbfbff23616d2	Handle Houdini 22 integer values safely	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	c32b4120f90ce23e526041a7e4e142db4723d04d	Refresh Arras framebuffer after delta updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	e1ad892817cc881e0c9038d864b27d3865820f10	Use full scene messages for Houdini 22 IPR updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	3ea73dbffa95810c5d459c166c971836ceda9d35	Force MCRT reload for full-scene IPR updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	993ea59174782541fa0154945268a88ba7906714	Pause Arras before Houdini scene updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	d2c993daf60081061614dbee1b445d9416a5ea77	Revert unsuccessful H22 IPR workarounds	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	6914de1351058b3ce6b97529b481a693c7bbb5d9	Log Arras update frame correlation	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	dc498e9c2d95cedf9dba2c32d40c2bc6103abddb	Serialize Arras client messages	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	c3fb536e266f4a3e3c16ce2c7f28b5557255ab08	"Revert ""Serialize Arras client messages"""	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	4f314ab6a73be7b6cfba1a0dc0c9a718b10754ad	Adapt Apple Silicon AOV allocation fix to hdm10	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	bb64fdbc77aa11b9395c6910ae2e614e7ab3dae2	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	fab5f4bedf976ede84c9e04ab4e23cf6601ea2ec	"Revert ""Log Arras update frame correlation"""	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	branch	refs/heads/backup/pre-dco-hd-20260921	59bdd3c46e9f166e43f9607090a002b4145deb50	-
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	e9d59377d5408c134005167944c2c4440c402dbc	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	457a8cdf9b90051573cb0fd12c0bf9f55b13a471	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	9c367ab75af8a378f4212045104bbfbff23616d2	Handle Houdini 22 integer values safely	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	6b817a09672e4a8acace6ce078b4707db70fc0dd	Adapt Apple Silicon AOV allocation fix to hdm10	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	9240ba7aeb247ce73322b366e5f7938027260f3a	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	78a7dbd744717a9dba18aecd0c93259bb8845be8	Support Houdini plugin light filters in Hydra	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	be64058bc54c590a326a491aa71e9ee9461a420f	Add Houdini 22 OCIO color management	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	equivalent	15042fc1e06d2c9c788a4e493e4521eaa474b6cd	patch equivalent	primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	930e5b22d9176484483883977a5daaf7fd49a1eb	Fix motion-sampled points during timeline updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	55e6c3106059e7dfa860d56f23ecabf0901ab69c	Move Houdini timeline documentation to integration notes	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	9fdd0be27627249b6d47f77099ba5350964ff3ae	Invalidate convergence and refresh light assignments on scene edits	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	59bdd3c46e9f166e43f9607090a002b4145deb50	Fix Hydra AOV routing and render failure handling	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	branch	refs/heads/feature/houdini-plugin-light-filters	c03640b70db889de47ca647b7736b3a1d30182af	-
+~/.codex/worktrees/moonray-aov-main/hdMoonray	equivalent	c03640b70db889de47ca647b7736b3a1d30182af	patch equivalent	primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	branch	refs/heads/feature/houdini-plugin-light-filters-main	8da5ad72624369ff986f45e28616ae6cf16f0f64	-
+~/.codex/worktrees/moonray-aov-main/hdMoonray	equivalent	8da5ad72624369ff986f45e28616ae6cf16f0f64	patch equivalent	primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	branch	refs/heads/fix/apple-silicon-aov-allocation	7a55bae2d014384f5317c179c57120314355ec23	-
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	7a55bae2d014384f5317c179c57120314355ec23	Fix Apple Silicon AOV buffer allocation in HdMoonray 10	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	branch	refs/heads/fix/apple-silicon-aov-allocation-main	b719a3498a4560787dd31bd8b1ad5842be11a8c1	-
+~/.codex/worktrees/moonray-aov-main/hdMoonray	equivalent	b719a3498a4560787dd31bd8b1ad5842be11a8c1	patch equivalent	primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	branch	refs/heads/fix/houdini22-interactive-render-settings	5b9795b9b0e767af01035a80b65b8e054a036160	-
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	5b9795b9b0e767af01035a80b65b8e054a036160	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	branch	refs/heads/h20.5-solaris-building-testing	deab18442404369697a2a21e034dd5fb27add96d	-
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	cea4442546df3a2538d8bbb641b9602734e6ffd0	Accept int64 VtValue for TYPE_INT with checked narrowing	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	77a673e0e0f2869ad883021485e88ba41af12245	Houdini 20.5: Solaris build and testing integration	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	d85ec5554999c1fd9a209a1e15d3b0ef70407553	subd/tess-translation	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	24bac7ea740ceb8e694a5c19bc0f625e9b375ca9	hdMoonray: fix SceneVariables float conversion	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	65e457b20f8d7ad36a3c1c39990f0b305f312489	hdMoonray: translate USD shaped lights to SpotLight	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	439643916acd3082ac9aefe349661360035c0a1a	hdMoonray: map USD RectLight shaping to spread	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	27201a47dae82a7df1eb4588dafa2c4c046a6623	hdMoonray: checkpoint working SpotLight overrides	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	f5331a867994df5792557130892e14a744a3c00b	hdMoonray: share light class swap cleanup	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	8d1ded419a12fd98a0ad4e8652bd74cda4c55910	hdMoonray: document unit scale policy gaps	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	2eb0808460a6fe429bae83c16fb4cd2b93bbe428	hdMoonray: enable USD Render ROP beauty buffer support	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	688868eb16a63187273241ff09b328368e15dfc0	hdMoonray: document development workflow and stable feature patterns	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	8d15dc07f511ebebf8804bb79ab0312fb86719db	hdMoonray: document native camera controls pattern	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	636c69ff8f72e0cfad772e52ee1c3eee9135d039	hdMoonray: light filter adaptation for exposure	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	f3d66dc0fb1ec4d1f5176a9f2f3d89a9e2cdef7c	hdMoonray: expand light filter ramp interpolation tokens	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	2ec784869483836affdddc24fa071d5ec7f23e8b	hdMoonray: stabilize light filter lifecycle and links	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	ad9442dd9d3c320f7023f0595aad3424d5051a8c	hdMoonray: harden light filter lifecycle cleanup	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	e9499af60cf4a1d6e5d5d463d5e63622b67f89e9	Docs: require evidence-gated Render Settings work	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	2909d443016de2fa89bae1ec8af6c66c302da156	hdMoonray: repair default color output and document AOV limits	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	c7bbd30109884fcaf4c2536c1849dd54208cb0c1	hdMoonray: add OCIO working-space conversion for authored colors	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	4234f273fa5f3bb36cfd4a3fa5dff39da1cdd69d	Repair native AOV production output on Apple Silicon	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	f40147f96045386aa086940333d597e100942612	Stabilize MoonRay displacement and subdivision primvars	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	34d2d7ebe96c12b4d899e6417245dc4837b97ee4	Align hdMoonray RenderSettings and OCIO translation	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	f371e9ad9d5cd2285438d54ae659e5c41a834c2f	Document H20.5 integration status	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	95175dfdb56e6f5e25c480358b771f6137e0c3c8	Align Hydra texture source color handling	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	deab18442404369697a2a21e034dd5fb27add96d	Handle namespaced mesh texture coordinates	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	branch	refs/heads/h21-platform-alignment	89cadc98af88af96903af6354c9dd01a3a5e74f8	-
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	cea4442546df3a2538d8bbb641b9602734e6ffd0	Accept int64 VtValue for TYPE_INT with checked narrowing	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	77a673e0e0f2869ad883021485e88ba41af12245	Houdini 20.5: Solaris build and testing integration	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	d85ec5554999c1fd9a209a1e15d3b0ef70407553	subd/tess-translation	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	24bac7ea740ceb8e694a5c19bc0f625e9b375ca9	hdMoonray: fix SceneVariables float conversion	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	65e457b20f8d7ad36a3c1c39990f0b305f312489	hdMoonray: translate USD shaped lights to SpotLight	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	439643916acd3082ac9aefe349661360035c0a1a	hdMoonray: map USD RectLight shaping to spread	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	27201a47dae82a7df1eb4588dafa2c4c046a6623	hdMoonray: checkpoint working SpotLight overrides	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	f5331a867994df5792557130892e14a744a3c00b	hdMoonray: share light class swap cleanup	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	8d1ded419a12fd98a0ad4e8652bd74cda4c55910	hdMoonray: document unit scale policy gaps	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	2eb0808460a6fe429bae83c16fb4cd2b93bbe428	hdMoonray: enable USD Render ROP beauty buffer support	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	688868eb16a63187273241ff09b328368e15dfc0	hdMoonray: document development workflow and stable feature patterns	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	8d15dc07f511ebebf8804bb79ab0312fb86719db	hdMoonray: document native camera controls pattern	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	636c69ff8f72e0cfad772e52ee1c3eee9135d039	hdMoonray: light filter adaptation for exposure	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	f3d66dc0fb1ec4d1f5176a9f2f3d89a9e2cdef7c	hdMoonray: expand light filter ramp interpolation tokens	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	2ec784869483836affdddc24fa071d5ec7f23e8b	hdMoonray: stabilize light filter lifecycle and links	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	ad9442dd9d3c320f7023f0595aad3424d5051a8c	hdMoonray: harden light filter lifecycle cleanup	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	e9499af60cf4a1d6e5d5d463d5e63622b67f89e9	Docs: require evidence-gated Render Settings work	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	2909d443016de2fa89bae1ec8af6c66c302da156	hdMoonray: repair default color output and document AOV limits	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	c7bbd30109884fcaf4c2536c1849dd54208cb0c1	hdMoonray: add OCIO working-space conversion for authored colors	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	4234f273fa5f3bb36cfd4a3fa5dff39da1cdd69d	Repair native AOV production output on Apple Silicon	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	f40147f96045386aa086940333d597e100942612	Stabilize MoonRay displacement and subdivision primvars	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	34d2d7ebe96c12b4d899e6417245dc4837b97ee4	Align hdMoonray RenderSettings and OCIO translation	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	f371e9ad9d5cd2285438d54ae659e5c41a834c2f	Document H20.5 integration status	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	89cadc98af88af96903af6354c9dd01a3a5e74f8	Align hdMoonray with Houdini 21 USD/PXR	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	branch	refs/heads/houdini22-alignment	fab5f4bedf976ede84c9e04ab4e23cf6601ea2ec	-
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	e9d59377d5408c134005167944c2c4440c402dbc	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	457a8cdf9b90051573cb0fd12c0bf9f55b13a471	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	9c367ab75af8a378f4212045104bbfbff23616d2	Handle Houdini 22 integer values safely	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	c32b4120f90ce23e526041a7e4e142db4723d04d	Refresh Arras framebuffer after delta updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	e1ad892817cc881e0c9038d864b27d3865820f10	Use full scene messages for Houdini 22 IPR updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	3ea73dbffa95810c5d459c166c971836ceda9d35	Force MCRT reload for full-scene IPR updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	993ea59174782541fa0154945268a88ba7906714	Pause Arras before Houdini scene updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	d2c993daf60081061614dbee1b445d9416a5ea77	Revert unsuccessful H22 IPR workarounds	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	6914de1351058b3ce6b97529b481a693c7bbb5d9	Log Arras update frame correlation	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	dc498e9c2d95cedf9dba2c32d40c2bc6103abddb	Serialize Arras client messages	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	c3fb536e266f4a3e3c16ce2c7f28b5557255ab08	"Revert ""Serialize Arras client messages"""	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	4f314ab6a73be7b6cfba1a0dc0c9a718b10754ad	Adapt Apple Silicon AOV allocation fix to hdm10	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	bb64fdbc77aa11b9395c6910ae2e614e7ab3dae2	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	fab5f4bedf976ede84c9e04ab4e23cf6601ea2ec	"Revert ""Log Arras update frame correlation"""	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	branch	refs/heads/houdini22-alignment-clean	62a9c955dfd16fdefcb34dded5b72bde9c6d49fd	-
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	e9d59377d5408c134005167944c2c4440c402dbc	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	457a8cdf9b90051573cb0fd12c0bf9f55b13a471	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	9c367ab75af8a378f4212045104bbfbff23616d2	Handle Houdini 22 integer values safely	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	6b817a09672e4a8acace6ce078b4707db70fc0dd	Adapt Apple Silicon AOV allocation fix to hdm10	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	9240ba7aeb247ce73322b366e5f7938027260f3a	Keep Houdini 22 render settings interactive	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	78a7dbd744717a9dba18aecd0c93259bb8845be8	Support Houdini plugin light filters in Hydra	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	513a33d2876e4f26bdb52ada4f48208e2c59ff1c	Add Houdini 22 OCIO color management	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	equivalent	83cc689a1fe5ad1e8326aa66365f3a81b755891e	patch equivalent	primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	025118b0c2f1dd3b6932073b3f60bad23bbcce81	Fix motion-sampled points during timeline updates	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	10c1e23af31e1780c10a41372a39bec26fc65398	Move Houdini timeline documentation to integration notes	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	46ae29aef1fd7d54695bd27e92a94c8ce7d38a61	Invalidate convergence and refresh light assignments on scene edits	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	62a9c955dfd16fdefcb34dded5b72bde9c6d49fd	Fix Hydra AOV routing and render failure handling	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	branch	refs/heads/houdini22-core-compatibility	a9ffd0ceba46e155503274644944f614945da297	-
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	04f933a6930815c80a172468a7a1eefc7cfb5f6b	Adapt HdMoonray 10 renderer plugins to USD 26	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	commit	a9ffd0ceba46e155503274644944f614945da297	Fix HdMoonray 10 C++20 compatibility	unmatched patch vs primary
+~/.codex/worktrees/moonray-aov-main/hdMoonray	branch	refs/heads/main	77445128d259388d5b194999ed6bda3409ec0247	-

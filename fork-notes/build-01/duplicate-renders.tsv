@@ -1,0 +1,48 @@
+bytes_each	sha256	paths_relative_to_dev
+145743	989542a9207f12e500204f028d478276c48a9815c6d47c2cead54950f527c095	batch-04/sss-skin-cm.ppm | batch-04/sss-skin-m.ppm
+448	e7beba5fb467ff112a60fc247b93a46a2cdf694b0b5b7e1f635495bd1b546da9	batch-02/project1_png_0.exr | batch-02/project1_png_2.exr | batch-02/project1_exr_0.exr
+448	3bb3d720633232b680da2c8803dfdfc92e6958a481070a3c93cfa3d723e81e32	batch-02/proof8.exr | batch-02/proof9.exr
+448	ab8c492303d87df610f9518ccc23fbdc676ca42650d01c3a30a94ee6f8cf83c6	batch-02/project0_png_0.exr | batch-02/project0_png_2.exr | batch-02/project0_exr_0.exr
+448	ca74c6e9ee58c48637bcbd77b5f2dba2a4e0a70b854f598815af47782315dca6	batch-02/projectS0_exr_0.exr | batch-02/projectS0_exr_2.exr | batch-02/projectS0_tx_0.exr
+448	fca1d4f4193c6ef96d17c9a105d4856cbc5da6a442763a84905462e2182ec04a	batch-02/project0_exr_2.exr | batch-02/project0_tx_2.exr | batch-02/project0_tx_0.exr
+448	3482f029847fc6b91d217402ab33e475db2697ddd16276f295f817639f8aa254	batch-02/projectS0_png_2.exr | batch-02/projectS0_png_0.exr
+448	0c4aae9d80eee7cae32d925e42449ed06b820c8563fe2ffe3df98acc3c4e6cab	batch-02/project1_exr_2.exr | batch-02/project1_tx_2.exr | batch-02/project1_tx_0.exr
+448	8b848c11d50c59ddd6d09367c123ce7395c8667e0d9579db02ba8f867765a434	batch-02/projectS1_png_2.exr | batch-02/projectS0_tx_2.exr | batch-02/projectS1_png_0.exr
+448	f35321c7ba709fe2ff49725b13eb69d3ff5092aca18c110f8a787f008fef3b9f	batch-02/proof2.exr | batch-02/proof3.exr | batch-02/proof4.exr
+398	d889a1cc7f3a4d6318a365433045ae05c2d388ff2126be729f78068733e3bf31	batch-02/gray.exr | batch-02/graymap.exr | batch-02b/graymap.exr | batch-10/builder/fixtures/graymap.exr
+165	71768648cc566d2e3dc943fc9c8d846500e135369ec9e188e9451b03f15218ab	batch-02/gray.png | batch-02/graymap.png | batch-02b/graymap.png | batch-10/builder/fixtures/graymap.png
+445	55a4587af101a779039e76832286f3e596a7883b8bb429bfc10941e05ddfabca	batch-02/proof18.exr | batch-02/proof17.exr
+445	5c1ac0af0c897698b96c390cf8e6351f6f632271bd6b51672d73e258dafff663	batch-02/proof12.exr | batch-02/proof13.exr
+445	ca3eccf7d2adb386d8f216b7dc33007ea755fab8b22a8e3a9751cbfb9843d440	batch-02/direct.exr | batch-02/mip.exr
+19213	0b39db028fd7e7e02b73b27d67e3ef2145579919f1ca9b5a8d3a5d8cf0049a15	metal/scene1_2.ppm | metal/scene1_1.ppm
+19213	668c25450efba3302c3bb1f93f9b26e8096bcedbf2f0e1b4e35cbc0518fb042b	metal/scene3_0.ppm | metal/scene3_1.ppm | metal/scene3_2.ppm
+19213	27bc5e2a78a90ee6c62dbc3066ee617f2a2355c25dbbc334faed4ca37bebf011	metal/scene0_1.ppm | metal/scene0_0.ppm | metal/scene0_2.ppm
+19213	c9eb5fc6daac5ebea60b3f4a312c5fd132ff2c526c363090dc80ac6187436ec3	metal/scene2_2.ppm | metal/scene2_1.ppm
+19213	eac77455ae9395c37d34138e74cdf9fb7da1dab5780e8c7d4c95e085a602eac3	metal/first/scene1_2.ppm | metal/first/scene1_1.ppm
+19213	48f5ab63b71211e61b114b03223c32fab2259584eee9992d5986452112e77ba1	metal/first/scene3_1.ppm | metal/first/scene3_2.ppm
+19213	832e36556debbaace0b7d120a347c91831725a8f35d2287b90c7cbdfbd85d017	metal/first/scene0_1.ppm | metal/first/scene0_2.ppm
+19213	a942417d0eb1faae35530b3c0f8b471a45d1579a9469506174d82c646e6f4d38	metal/first/scene2_2.ppm | metal/first/scene2_1.ppm
+8963	bb6238b976320da1b007a79bc4fa4059f058ddb3fb75b838cc20dddd54c32421	batch-11/K4.exr | batch-10/K4.exr
+8851	7848fd1568343336b197ce2152bebfb9524c0596b9ec264d25025b28b99e516e	batch-11/K5.exr | batch-10/K5.exr
+8995	e2150d60885601bc37bd19043952c69631f7f44eceac6f9f0e0eebb1ba052d73	batch-11/K7.exr | batch-10/K7.exr
+8971	46f92c34030f1fd45b58a7ffe10b3abc1352723c2ed2f228dda7d7a697dfc065	batch-11/K6.exr | batch-10/K6.exr
+8931	b86fa9eaa00dc816ec58fc0ca16fdcc477031964c1367e72101bf8badb50902b	batch-11/K2.exr | batch-10/K2.exr
+8947	a293e9b5d7786a326ccab736080a1cdd640c67a3c770766fccce661805e9d5c4	batch-11/K3.exr | batch-10/K3.exr
+8739	2c075c5b11ef34c615d6e8e690bace932db20183438349367d938d93a7e0ecc1	batch-11/K1.exr | batch-10/K1.exr
+411147	c9b97d6373a14ae88aa0057c4fcf27ef5cb4262851ef3835844672910b84b003	batch-06/layers.png | batch-06/metal-run/layers.png
+449	2208297920444762c33ddd4ff3813be6768bb2f808c075ff0a6ac9e01c73593a	batch-02b/chart1.exr | batch-02b/chart0.exr | batch-02b/chart2.exr
+167	e280524309e0db8970374b40e711dbea485ac4be038b0c41dfca352864118362	batch-01b/patch2_2.1001.png | batch-01b/patch2_3.1001.png | batch-01b/patch1_1.1001.png | batch-01b/patch1_0.1001.png | batch-01b/patch0_3.1001.png | batch-01b/patch0_2.1001.png | batch-01b/patch2_1.1001.png | batch-01b/patch2_0.1001.png | batch-01b/patch0_0.1001.png | batch-01b/patch0_1.1001.png | batch-01b/patch1_2.1001.png | batch-01b/patch1_3.1001.png | batch-01b/live.png
+477	9fa4625fc2d9ad23ffe84c9a64f8b3e51991a1a388564b58c351948fc89105d0	batch-01b/patch2_2.1001.exr | batch-01b/patch2_3.1001.exr | batch-01b/patch0_3.1001.exr | batch-01b/patch0_2.1001.exr | batch-01b/patch1_1.1001.exr | batch-01b/patch1_0.1001.exr | batch-01b/patch2_1.1001.exr | batch-01b/patch2_0.1001.exr | batch-01b/patch1_2.1001.exr | batch-01b/patch1_3.1001.exr | batch-01b/patch0_0.1001.exr | batch-01b/patch0_1.1001.exr
+10489	853199dfbcc14b3cf2f4d7e41689dd40ed1739fefcdb793d36a659146bdf4d7c	batch-31c/rr/white-furnace-s-0.exr | batch-31c/base/white-furnace-s-0.exr
+10517	f3c6e3ec5ad77aaec81be06393592339a2ac85902f79aafae9ce9c841389b7dd	batch-31c/rr/white-furnace-s-6.exr | batch-31c/base/white-furnace-s-6.exr
+10504	14de47dc8f2f35f258b5618d2e5622a0e5146c52ac48dfabb72500a4276150c2	batch-31c/rr/white-furnace-s-4.exr | batch-31c/base/white-furnace-s-4.exr
+10490	f9c31278a19855bade2096302b91bc03aa33acda6b283fdb550b996cfc4daf1b	batch-31c/rr/white-furnace-s-5.exr | batch-31c/base/white-furnace-s-5.exr
+10488	b2d276ab82929fcf134de516c98434f3b6cf3a297d8d88811a7ad59abaa69115	batch-31c/rr/white-furnace-s-2.exr | batch-31c/base/white-furnace-s-2.exr
+10497	231cf9f2934cd21ad02688ea3f43b4328c80b41eb720dd6a49363d9019930053	batch-31c/rr/white-furnace-s-3.exr | batch-31c/base/white-furnace-s-3.exr
+10534	62d5bcdb3a532e8f3b98b09f7dc99fb72b504ca720aee5181b4d9efae906cce0	batch-31c/rr/white-furnace-s-1.exr | batch-31c/base/white-furnace-s-1.exr
+11493	0628b1aa7ef5cf88abe03fe127df5e2d871de9b2afc0f7a9601aec4fceb3f1e0	batch-31/out/sssL-v-3.aov.exr | batch-31/out/clothFL-s-3.aov.exr
+11493	1e520764cfdfe1ceeba6c6fa74487c237e0d0af164011e29f14e33630bddef20	batch-31/out/clothFL-s-1.aov.exr | batch-31/out/sssL-v-1.aov.exr
+11493	cf7eeee44615bd4c975500062936267a9cc32c9f7b0ccb4c317b31685501b0e7	batch-31/out/sssL-v-0.aov.exr | batch-31/out/clothFL-s-0.aov.exr
+11493	194a79d44b48ee3ae231d0c16112284d5cfd852e7b503ce853c4d91e2865fa33	batch-31/out/clothL-s-0.aov.exr | batch-31/out/sssL-s-0.aov.exr
+11493	a7e28e4f51f66cda62797fc320ff3b00d11797fab02ce0c849f56ccfe9142afb	batch-31/out/sssL-s-1.aov.exr | batch-31/out/clothFL-v-1.aov.exr
+11493	c25d03d987ac0019d2a44d4a6d7d09ca0e3548f97fd6ae13b69e532363b7c036	batch-31/out/sssL-s-2.aov.exr | batch-31/out/clothFL-v-2.aov.exr

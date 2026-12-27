@@ -1,0 +1,15 @@
+area	size	disposition
+build/src	517 MiB measured, shared objects included	Keep original snapshot intact through build and rescue. Carries Rats index state and original Metal patch.
+build/obj	325 MiB	Old Makefiles and partial objects at 9%. Reconfigure before building. Potential cleanup only once source and configuration records are preserved and rebuild is approved.
+build/super	3.8 MiB	Old configure driver. Keep for comparison until staged install passes.
+build/configure2.log	7.9 MiB	Old generator run. Keep warnings and failure summary before any cleanup.
+build/configure.log and build.log	2.0 MiB	Keep old configuration and interruption evidence.
+build/context and scripts	Under 100 KiB	Keep. Build inputs and original scripts.
+build/staged install	None yet	Allow roughly 0.5–1 GiB based on existing 451 MiB install.
+dev/metal	115 MiB	Keep paths, seeds, accepted and failed data. Regenerable host, metallib, and transient steady.bin are cleanup candidates. Retain reference films and settings.
+dev/batch-30	98 MiB	Keep reference captures, scenes, 09665be include snapshot, probe and tables. Temporary RT dylibs and object variants can be regenerated after inventory.
+dev/batch-31c	35 MiB	Keep source adapters, cases, measured frames and summary. Prototype PBR dylibs and objects are regenerable from kept inputs. Keep original black and corrected references.
+dev/batch-32	32 MiB	Keep field captures, failure records and reference frames. Transient accelerators, objects and copied shader binaries can be regenerated.
+dev/batch-10 and batch-31	56 MiB and 50 MiB	Keep data, reference renders and recipes. Reproducible test objects, binaries and duplicate render previews are cleanup candidates after comparing paired settings.
+dev/papers and papers-by-claude	70 MiB combined	Keep source material.
+dev/texture-builder	5.6 MiB	Outside cleanup scope.
