@@ -174,7 +174,7 @@ void configure(hdMoonray::ArrasRenderer& renderer, const char* scene)
 int main(int argc, char** argv)
 {
     if (argc != 3) {
-        std::cerr << "usage: LocalArrasViewport source.rdla smoke|burst|continuous|lifecycle|recovery|hang\n";
+        std::cerr << "usage: LocalArrasViewport source.rdla smoke|burst|continuous|lifecycle|recovery|hang|gaveup\n";
         return 2;
     }
     try {
@@ -237,6 +237,28 @@ int main(int argc, char** argv)
                 editLight(renderer, *light, 0.05f);
             } else if (scenario == "recovery") {
                 testRecovery(renderer, film, *light, middle, bright);
+            } else if (scenario == "gaveup") {
+                // Kill every replacement before it can show a picture.
+                pid_t last = 0;
+                int killed = 0;
+                const auto deadline = Clock::now() + 60s;
+                while (!renderer.hasFailed()) {
+                    if (Clock::now() > deadline) throw std::runtime_error("Recovery never gave up");
+                    const auto pid = workerPid();
+                    if (pid && pid != last && kill(pid, SIGKILL) == 0) {
+                        last = pid;
+                        ++killed;
+                    }
+                    if (renderer.isUpdateActive()) renderer.endUpdate();
+                    std::this_thread::sleep_for(1ms);
+                }
+                renderer.endUpdate(); // reports the failure
+                if (!renderer.isFrameComplete()) throw std::runtime_error("A failed viewport must be idle");
+                std::this_thread::sleep_for(1s);
+                if (workerPid()) throw std::runtime_error("A worker was started after giving up");
+                std::cout << "Gave up after " << killed << " workers: " << renderer.getStatusString() << '\n';
+                editLight(renderer, *light, 0.05f);
+                std::cout << "New worker after an edit: " << waitForReplacement(renderer, last, 25s) << '\n';
             } else if (scenario == "hang") {
                 const auto stalled = workerPid();
                 if (!stalled || kill(stalled, SIGSTOP) != 0) {

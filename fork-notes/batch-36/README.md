@@ -26,6 +26,11 @@ The b baseline reproduced both lifecycle failures in the same command-line harne
 
 - **d.** `ed79832` adds bounded restart and a progress watchdog. `4da5b4d` fixes a duplicate-symbol link error in the watchdog option. The first stall test replaced the process but found that the old update still held the only send slot. `73ad03c` releases that slot at session replacement. The deterministic lifecycle test passed, then the real worker passed ten forced exits without an edit to trigger recovery and one deliberate stall with an edit pending. All retired children were reaped. The recovered scene's beauty mean was 0.004512–0.004539, and the stalled edit finished at 0.0000131. The preceding recovery build also completed a 200-edit burst and 1,747 edits over ten seconds with 232 returned pictures and the final authored state.
 
+## Follow-up by Claude
+
+- `9d8a2af` (hdMoonray). The watchdog compares the worker's CPU time over five seconds before replacing it. A busy worker is kept for up to ten minutes without progress. An idle one is replaced after 60 seconds plus the check. After the retry limit, the next edit starts a new worker with a fresh budget. The lifecycle test passed under the thread sanitizer. The real-worker scenarios `hang`, `gaveup`, `recovery` and `lifecycle` passed. CPU time is only read on macOS. Elsewhere the plain 120 and 90 second limits remain.
+- `ff386a2` (arras4_core). The new `gaveup` scenario showed two gaps of 20 seconds. The local session waited for a connection from a process that had already exited. It now checks for the exit every 100 ms. `testLocalSessions` covers this and passed.
+
 ## Scene
 
 The scratch Veiled Face Controls scene starts with DwaBase assigned. The MoonRay Controls null switches back to the original sculpture material and operates the optional test light, texture gains and relief checks. The cloth retains its original material. The disconnected RenderMan controls are labelled. The installed Houdini definitions warned about newer `_ui_*` folder-state parameters on load. The scene and source changes are preserved for the final compatibility check.
