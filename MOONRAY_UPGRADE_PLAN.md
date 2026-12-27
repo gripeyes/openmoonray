@@ -110,6 +110,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Convert explicit light texture sources before importance sampling | moonray `feature/light-texture-space` | c4a7072 from f9dd4a3. Requires 7e5daaa and a8ae9e6. Light, cookie and lens syntax checked. | Merged, not built |
 | Convert explicit display images before filtering | moonray `feature/display-image-source-space` | 84e2d7f from 7e5daaa. Auto preserves RGB, monochrome is expanded for RGB loads. | Merged, not built |
 | Offer Auto, Linear and Raw on MoonRay source inputs | moonray_dcc_plugins `feature/linear-texture-menus` | 5e6ecb7 from feature/area-focus-tint-panel. Seven regenerated HDAs and the Solaris light and camera menus. | Merged, not built |
+| Add optional EON diffuse, LTC velvet and measured GGX attenuation | moonray `feature/rough-diffuse-sheen` | 17b3d20 and 2860e09 from 68c3dee. Numerically tested on real lobes. Legacy controls match 90 baseline cases. The lossless common-normal stack with GGX in air returned 0.995535–1.00075. No live renderer test. | Merged, not built |
 
 Changes made while porting stage 1:
 
