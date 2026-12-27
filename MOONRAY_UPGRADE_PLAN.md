@@ -108,6 +108,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Pass source colour space through projection readers | moonshine `feature/projection-source-space` | ec7c11c from 62aa397. Five generated interfaces checked with scalar and ISPC sources. | Merged, not built |
 | Declare the light texture source space | scene_rdl2 `feature/light-texture-space` | a8ae9e6 from 4e4a463. Default Auto retains legacy reads. | Merged, not built |
 | Convert explicit light texture sources before importance sampling | moonray `feature/light-texture-space` | c4a7072 from f9dd4a3. Requires 7e5daaa and a8ae9e6. Light, cookie and lens syntax checked. | Merged, not built |
+| Convert explicit display images before filtering | moonray `feature/display-image-source-space` | 84e2d7f from 7e5daaa. Auto preserves RGB, monochrome is expanded for RGB loads. | Merged, not built |
 
 Changes made while porting stage 1:
 
