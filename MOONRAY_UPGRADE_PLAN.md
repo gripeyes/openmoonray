@@ -104,6 +104,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Use the current assignment API in the rig replacement test | hdMoonray `fix/assignment-test-api` | a874631 | Merged, not built |
 | Read Linear bakes per tile and preserve Raw data | moonray `feature/linear-texture-policy` | 7e5daaa from f9dd4a3. Four OCIO tests and scalar and ISPC lane probes passed. | Merged, not built |
 | Honour MaterialX file colour metadata by default | hdMoonray `feature/mtlx-authored-color-space` | a18562e from 9628ffd. Tested USD add, edit and clear. Live delegate needs a build. | Merged, not built |
+| Apply authored spaces to image, tiled and hex readers | materialx_shaders `feature/mtlx-authored-color-space` | f5cfe3c from 1d1b565. Requires the Linear policy. Retain typed gamma and UV fixes. | Merged, not built |
 
 Changes made while porting stage 1:
 
