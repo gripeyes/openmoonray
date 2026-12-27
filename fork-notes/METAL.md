@@ -68,7 +68,7 @@ Three requirements hold throughout: keep all our materials and lights, keep CPU 
 | Metal 4 with 3.1 fallback | merged, not built | none |
 | Shared buffers | merged, not built | none |
 | Shadow rays | merged, not built | none |
-| Camera and bounce rays | batch 32, unmerged | resolve UV and point normal outliers and validate the matched stack |
+| Camera and bounce rays | batch 32, unmerged | field replay passed with guarded retries. Validate pictures and retries with the matched stack |
 | Less waiting, CPU/GPU split | first version merged, off by default | paused, no proven gain, wavefront changes the division of work |
 | Scene updates in Solaris | first version merged, off by default | measure after the full build |
 | Wavefront path | planned | the main work after batch 32 |
