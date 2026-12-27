@@ -121,7 +121,9 @@ pid_t waitForReplacement(hdMoonray::ArrasRenderer& renderer, pid_t previous,
 {
     const auto deadline = Clock::now() + timeout;
     while (Clock::now() < deadline) {
-        renderer.endUpdate();
+        // Model the viewport after convergence. A dead worker must make Hydra
+        // nonconverged without an edit before it can expect another execution.
+        if (renderer.isUpdateActive() || !renderer.isFrameComplete()) renderer.endUpdate();
         const auto fresh = workerPid();
         if (fresh && fresh != previous) {
             expectGone(previous);
