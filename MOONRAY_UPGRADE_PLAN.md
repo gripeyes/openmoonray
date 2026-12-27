@@ -79,6 +79,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Sample area cones within spread and correct reverse and disk densities (needs feature/area-emission-shaping) | moonray `feature/area-emission-shaping-sampling` | 1237974, 203384d, ba4210d, d022cdd | Merged, not built |
 | Apply focus tint to shaped area emission (needs feature/area-emission-shaping-sampling) | moonray `feature/area-focus-tint` | 6e9eb4d | Merged, not built |
 | Map UsdLux focus tint on supported lights (needs feature/area-emission-shaping) | hdMoonray `feature/area-focus-tint` | 9a6ad46 | Merged, not built |
+| Drag Spread on Solaris area lights (needs feature/area-emission-panel) | moonray_dcc_plugins `feature/solaris-spread-handle` | b131dcc | Merged, not built |
 
 Changes made while porting stage 1:
 
