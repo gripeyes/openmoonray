@@ -1,0 +1,31 @@
+fixture	baseline	enabled	installed_default	signal
+skin-controlled-artist	scenes/skin-controlled-artist-default.rdla	scenes/skin-controlled-artist-enabled.rdla	yes	RGB artist distance and exit interface with backlighting
+skin-controlled-physical	scenes/skin-controlled-physical-default.rdla	scenes/skin-controlled-physical-enabled.rdla	yes	Physical RGB mean free path with backlighting
+skin-moisture	scenes/skin-moisture-default.rdla	scenes/skin-moisture-enabled.rdla	no	Wet skin highlight
+walk-interior-color	scenes/walk-interior-color-default.rdla	scenes/walk-interior-color-enabled.rdla	no	Position-dependent interior tint
+walk-interior-density	scenes/walk-interior-density-default.rdla	scenes/walk-interior-density-enabled.rdla	no	Position-dependent scattering density
+physical-layers	scenes/physical-layers-default.rdla	scenes/physical-layers-enabled.rdla	yes	Three active physical layers with RGB absorption
+physical-layer-walk	scenes/physical-layer-walk-default.rdla	scenes/physical-layer-walk-enabled.rdla	no	Scattering through a stack over a diffuse substrate
+measured-metal	scenes/measured-metal-default.rdla	scenes/measured-metal-enabled.rdla	yes	Measured copper Fresnel
+thin-film-base	scenes/thin-film-base-default.rdla	scenes/thin-film-base-enabled.rdla	no	Thin film on measured copper
+thin-film-layer	scenes/thin-film-layer-default.rdla	scenes/thin-film-layer-enabled.rdla	no	Thin film on the outside physical layer
+clearcoat-darkening	scenes/clearcoat-darkening-default.rdla	scenes/clearcoat-darkening-enabled.rdla	yes	Clearcoat energy attenuation
+clearcoat-roughening	scenes/clearcoat-roughening-default.rdla	scenes/clearcoat-roughening-enabled.rdla	yes	Bending coat broadens the buried metal reflection
+clearcoat-internal-return	scenes/clearcoat-internal-return-default.rdla	scenes/clearcoat-internal-return-enabled.rdla	yes	Return from the bending coat to the metal
+polished-pigment	scenes/polished-pigment-default.rdla	scenes/polished-pigment-enabled.rdla	yes	Smooth bending coat over Lambert pigment
+diffuse-eon	scenes/diffuse-eon-default.rdla	scenes/diffuse-eon-enabled.rdla	yes	Energy-preserving rough diffuse
+diffuse-porous	scenes/diffuse-porous-default.rdla	scenes/diffuse-porous-enabled.rdla	yes	Porous diffuse with a rough scattering tail
+sheen-ltc	scenes/sheen-ltc-default.rdla	scenes/sheen-ltc-enabled.rdla	no	LTC sheen rim
+fuzz-flakes	scenes/fuzz-flakes-default.rdla	scenes/fuzz-flakes-enabled.rdla	no	SGGX flake fuzz structure
+fuzz-threads	scenes/fuzz-threads-default.rdla	scenes/fuzz-threads-enabled.rdla	no	Directional thread fuzz on the same base
+fuzz-absorbing	scenes/fuzz-absorbing-default.rdla	scenes/fuzz-absorbing-enabled.rdla	no	Absorbing thread fibers
+secondary-specular	scenes/secondary-specular-default.rdla	scenes/secondary-specular-enabled.rdla	yes	Second reflection width on the shoulders
+mesh-displacement	scenes/mesh-displacement-default.rdla	scenes/mesh-displacement-enabled.rdla	yes	Surface tessellation displaces along normals
+displacement-autobump	scenes/displacement-autobump-default.rdla	scenes/displacement-autobump-enabled.rdla	yes	Residual fine detail on the same displacement
+normal-image	scenes/normal-image-default.rdla	scenes/normal-image-enabled.rdla	yes	Tangent-space normal texture
+normal-microfacet	scenes/normal-microfacet-default.rdla	scenes/normal-microfacet-enabled.rdla	yes	Strong relief evaluated with microfacet normals
+normal-directional-aa	scenes/normal-directional-aa-default.rdla	scenes/normal-directional-aa-enabled.rdla	yes	Directional normal variance from texture
+triplanar-color	scenes/triplanar-color-default.rdla	scenes/triplanar-color-enabled.rdla	yes	Native world projection over sphere axes
+triplanar-hex-color	scenes/triplanar-hex-color-default.rdla	scenes/triplanar-hex-color-enabled.rdla	yes	Native hex blending on a repeating triplanar texture
+triplanar-hex-normal	scenes/triplanar-hex-normal-default.rdla	scenes/triplanar-hex-normal-enabled.rdla	yes	Native hex-blended triplanar tangent-space normal
+materialx-hex-image	scenes/materialx-hex-image-default.rdla	scenes/materialx-hex-image-enabled.rdla	yes	MaterialX hex image versus ordinary MaterialX tiling
