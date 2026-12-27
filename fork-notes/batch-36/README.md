@@ -12,6 +12,10 @@
 
 The debug renderer comparison did not close normally. The two scratch Houdini sessions and their workers were closed before continuing with command-line and source work.
 
+## Connection changes
+
+- **a.** `2f0fe06` checks the worker session and orders frame publication by revision while preserving the previous display. The standalone policy test passed after merge, including intermediate revisions and late packets.
+
 ## Scene
 
 The scratch Veiled Face Controls scene starts with DwaBase assigned. The MoonRay Controls null switches back to the original sculpture material and operates the optional test light, texture gains and relief checks. The cloth retains its original material. The disconnected RenderMan controls are labelled. The installed Houdini definitions warned about newer `_ui_*` folder-state parameters on load. The scene and source changes are preserved for the final compatibility check.
