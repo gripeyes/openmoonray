@@ -1,0 +1,171 @@
+0/sRGB Encoded Rec.709 (sRGB)/png/scalar	pass	0	Linear Rec.709 (sRGB)
+0/sRGB Encoded Rec.709 (sRGB)/png/NEON	pass	0	Linear Rec.709 (sRGB)
+0/sRGB Encoded Rec.709 (sRGB)/png/Hydra	pass	0	Linear Rec.709 (sRGB)
+0/sRGB Encoded Rec.709 (sRGB)/png/auto	pass	0	sRGB Encoded Rec.709 (sRGB)
+0/sRGB Encoded Rec.709 (sRGB)/exr/scalar	pass	0	Linear Rec.709 (sRGB)
+0/sRGB Encoded Rec.709 (sRGB)/exr/NEON	pass	0	Linear Rec.709 (sRGB)
+0/sRGB Encoded Rec.709 (sRGB)/exr/Hydra	pass	0	Linear Rec.709 (sRGB)
+0/sRGB Encoded Rec.709 (sRGB)/exr/auto	pass	0	Linear Rec.709 (sRGB)
+0/sRGB Encoded Rec.709 (sRGB)/tx/scalar	pass	0	Linear Rec.709 (sRGB)
+0/sRGB Encoded Rec.709 (sRGB)/tx/NEON	pass	0	Linear Rec.709 (sRGB)
+0/sRGB Encoded Rec.709 (sRGB)/tx/Hydra	pass	0	Linear Rec.709 (sRGB)
+0/sRGB Encoded Rec.709 (sRGB)/tx/auto	pass	0	ACES2065-1
+0/sRGB Encoded Rec.709 (sRGB)/baked/raw	pass	0	"filename=""baked0_0.tx"" authored=""raw"" method=bypass ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=explicit-data"
+0/sRGB Encoded Rec.709 (sRGB)/baked/auto	fail	1.5217228	"filename=""baked0_0.tx"" authored=""auto"" method=file-rule ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 source=""ACES2065-1"" target=""Linear Rec.709 (sRGB)"" targetMethod=render-setting:MOONRAY_OCIO_RENDERING_COLOR_SPACE conversionEnabled=1 fallback=none"
+0/Linear Rec.709 (sRGB)/png/scalar	pass	0	Linear Rec.709 (sRGB)
+0/Linear Rec.709 (sRGB)/png/NEON	pass	0	Linear Rec.709 (sRGB)
+0/Linear Rec.709 (sRGB)/png/Hydra	pass	0	Linear Rec.709 (sRGB)
+0/Linear Rec.709 (sRGB)/png/auto	pass	0	sRGB Encoded Rec.709 (sRGB)
+0/Linear Rec.709 (sRGB)/exr/scalar	pass	0	Linear Rec.709 (sRGB)
+0/Linear Rec.709 (sRGB)/exr/NEON	pass	0	Linear Rec.709 (sRGB)
+0/Linear Rec.709 (sRGB)/exr/Hydra	pass	0	Linear Rec.709 (sRGB)
+0/Linear Rec.709 (sRGB)/exr/auto	pass	0	Linear Rec.709 (sRGB)
+0/Linear Rec.709 (sRGB)/tx/scalar	pass	0	Linear Rec.709 (sRGB)
+0/Linear Rec.709 (sRGB)/tx/NEON	pass	0	Linear Rec.709 (sRGB)
+0/Linear Rec.709 (sRGB)/tx/Hydra	pass	0	Linear Rec.709 (sRGB)
+0/Linear Rec.709 (sRGB)/tx/auto	pass	0	ACES2065-1
+0/Linear Rec.709 (sRGB)/baked/raw	pass	0	"filename=""baked0_1.tx"" authored=""raw"" method=bypass ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=explicit-data"
+0/Linear Rec.709 (sRGB)/baked/auto	fail	1.5216861	"filename=""baked0_1.tx"" authored=""auto"" method=file-rule ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 source=""ACES2065-1"" target=""Linear Rec.709 (sRGB)"" targetMethod=render-setting:MOONRAY_OCIO_RENDERING_COLOR_SPACE conversionEnabled=1 fallback=none"
+0/ACEScg/png/scalar	pass	0	Linear Rec.709 (sRGB)
+0/ACEScg/png/NEON	pass	0	Linear Rec.709 (sRGB)
+0/ACEScg/png/Hydra	pass	0	Linear Rec.709 (sRGB)
+0/ACEScg/png/auto	pass	0	sRGB Encoded Rec.709 (sRGB)
+0/ACEScg/exr/scalar	pass	0	Linear Rec.709 (sRGB)
+0/ACEScg/exr/NEON	pass	0	Linear Rec.709 (sRGB)
+0/ACEScg/exr/Hydra	pass	0	Linear Rec.709 (sRGB)
+0/ACEScg/exr/auto	pass	0	Linear Rec.709 (sRGB)
+0/ACEScg/tx/scalar	pass	0	Linear Rec.709 (sRGB)
+0/ACEScg/tx/NEON	pass	0	Linear Rec.709 (sRGB)
+0/ACEScg/tx/Hydra	pass	0	Linear Rec.709 (sRGB)
+0/ACEScg/tx/auto	pass	0	ACES2065-1
+0/ACEScg/baked/raw	pass	0	"filename=""baked0_2.tx"" authored=""raw"" method=bypass ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=explicit-data"
+0/ACEScg/baked/auto	fail	2.7515831	"filename=""baked0_2.tx"" authored=""auto"" method=file-rule ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 source=""ACES2065-1"" target=""Linear Rec.709 (sRGB)"" targetMethod=render-setting:MOONRAY_OCIO_RENDERING_COLOR_SPACE conversionEnabled=1 fallback=none"
+0/Raw/png/scalar	pass	0	Linear Rec.709 (sRGB)
+0/Raw/png/NEON	pass	0	Linear Rec.709 (sRGB)
+0/Raw/png/Hydra	pass	0	Linear Rec.709 (sRGB)
+0/Raw/png/auto	pass	0	sRGB Encoded Rec.709 (sRGB)
+0/hex/raw authored	fail	0.28610459	legacy auto ignores metadata
+0/Raw/exr/scalar	pass	0	Linear Rec.709 (sRGB)
+0/Raw/exr/NEON	pass	0	Linear Rec.709 (sRGB)
+0/Raw/exr/Hydra	pass	0	Linear Rec.709 (sRGB)
+0/Raw/exr/auto	pass	0	Linear Rec.709 (sRGB)
+0/Raw/tx/scalar	pass	0	Linear Rec.709 (sRGB)
+0/Raw/tx/NEON	pass	0	Linear Rec.709 (sRGB)
+0/Raw/tx/Hydra	pass	0	Linear Rec.709 (sRGB)
+0/Raw/tx/auto	pass	0	ACES2065-1
+0/Raw/baked/raw	pass	0	"filename=""baked0_3.tx"" authored=""raw"" method=bypass ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=explicit-data"
+0/Raw/baked/auto	fail	1.5216861	"filename=""baked0_3.tx"" authored=""auto"" method=file-rule ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 source=""ACES2065-1"" target=""Linear Rec.709 (sRGB)"" targetMethod=render-setting:MOONRAY_OCIO_RENDERING_COLOR_SPACE conversionEnabled=1 fallback=none"
+1/sRGB Encoded Rec.709 (sRGB)/png/scalar	pass	0	ACEScg
+1/sRGB Encoded Rec.709 (sRGB)/png/NEON	pass	0	ACEScg
+1/sRGB Encoded Rec.709 (sRGB)/png/Hydra	pass	0	ACEScg
+1/sRGB Encoded Rec.709 (sRGB)/png/auto	pass	0	ACES2065-1
+1/sRGB Encoded Rec.709 (sRGB)/exr/scalar	pass	0	ACEScg
+1/sRGB Encoded Rec.709 (sRGB)/exr/NEON	pass	0	ACEScg
+1/sRGB Encoded Rec.709 (sRGB)/exr/Hydra	pass	0	ACEScg
+1/sRGB Encoded Rec.709 (sRGB)/exr/auto	pass	0	ACES2065-1
+1/sRGB Encoded Rec.709 (sRGB)/tx/scalar	pass	0	ACEScg
+1/sRGB Encoded Rec.709 (sRGB)/tx/NEON	pass	0	ACEScg
+1/sRGB Encoded Rec.709 (sRGB)/tx/Hydra	pass	0	ACEScg
+1/sRGB Encoded Rec.709 (sRGB)/tx/auto	pass	0	ACES2065-1
+1/sRGB Encoded Rec.709 (sRGB)/baked/raw	pass	0	"filename=""baked1_0.tx"" authored=""raw"" method=bypass ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=explicit-data"
+1/sRGB Encoded Rec.709 (sRGB)/baked/auto	fail	0.25574994	"filename=""baked1_0.tx"" authored=""auto"" method=file-rule ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 source=""ACES2065-1"" target=""ACEScg"" targetMethod=render-setting:MOONRAY_OCIO_RENDERING_COLOR_SPACE conversionEnabled=1 fallback=none"
+1/Linear Rec.709 (sRGB)/png/scalar	pass	0	ACEScg
+1/Linear Rec.709 (sRGB)/png/NEON	pass	0	ACEScg
+1/Linear Rec.709 (sRGB)/png/Hydra	pass	0	ACEScg
+1/Linear Rec.709 (sRGB)/png/auto	pass	0	ACES2065-1
+1/Linear Rec.709 (sRGB)/exr/scalar	pass	0	ACEScg
+1/Linear Rec.709 (sRGB)/exr/NEON	pass	0	ACEScg
+1/Linear Rec.709 (sRGB)/exr/Hydra	pass	0	ACEScg
+1/Linear Rec.709 (sRGB)/exr/auto	pass	0	ACES2065-1
+1/Linear Rec.709 (sRGB)/tx/scalar	pass	0	ACEScg
+1/Linear Rec.709 (sRGB)/tx/NEON	pass	0	ACEScg
+1/Linear Rec.709 (sRGB)/tx/Hydra	pass	0	ACEScg
+1/Linear Rec.709 (sRGB)/tx/auto	pass	0	ACES2065-1
+1/Linear Rec.709 (sRGB)/baked/raw	pass	0	"filename=""baked1_1.tx"" authored=""raw"" method=bypass ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=explicit-data"
+1/Linear Rec.709 (sRGB)/baked/auto	fail	0.2557438	"filename=""baked1_1.tx"" authored=""auto"" method=file-rule ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 source=""ACES2065-1"" target=""ACEScg"" targetMethod=render-setting:MOONRAY_OCIO_RENDERING_COLOR_SPACE conversionEnabled=1 fallback=none"
+1/ACEScg/png/scalar	pass	0	ACEScg
+1/ACEScg/png/NEON	pass	0	ACEScg
+1/ACEScg/png/Hydra	pass	0	ACEScg
+1/ACEScg/png/auto	pass	0	ACES2065-1
+1/ACEScg/exr/scalar	pass	0	ACEScg
+1/ACEScg/exr/NEON	pass	0	ACEScg
+1/ACEScg/exr/Hydra	pass	0	ACEScg
+1/ACEScg/exr/auto	pass	0	ACES2065-1
+1/ACEScg/tx/scalar	pass	0	ACEScg
+1/ACEScg/tx/NEON	pass	0	ACEScg
+1/ACEScg/tx/Hydra	pass	0	ACEScg
+1/ACEScg/tx/auto	pass	0	ACES2065-1
+1/ACEScg/baked/raw	pass	0	"filename=""baked1_2.tx"" authored=""raw"" method=bypass ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=explicit-data"
+1/ACEScg/baked/auto	fail	0.45143926	"filename=""baked1_2.tx"" authored=""auto"" method=file-rule ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 source=""ACES2065-1"" target=""ACEScg"" targetMethod=render-setting:MOONRAY_OCIO_RENDERING_COLOR_SPACE conversionEnabled=1 fallback=none"
+1/Raw/png/scalar	pass	0	ACEScg
+1/Raw/png/NEON	pass	0	ACEScg
+1/Raw/png/Hydra	pass	0	ACEScg
+1/Raw/png/auto	pass	0	ACES2065-1
+1/hex/raw authored	fail	0.45143926	legacy auto ignores metadata
+1/Raw/exr/scalar	pass	0	ACEScg
+1/Raw/exr/NEON	pass	0	ACEScg
+1/Raw/exr/Hydra	pass	0	ACEScg
+1/Raw/exr/auto	pass	0	ACES2065-1
+1/Raw/tx/scalar	pass	0	ACEScg
+1/Raw/tx/NEON	pass	0	ACEScg
+1/Raw/tx/Hydra	pass	0	ACEScg
+1/Raw/tx/auto	pass	0	ACES2065-1
+1/Raw/baked/raw	pass	0	"filename=""baked1_3.tx"" authored=""raw"" method=bypass ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=explicit-data"
+1/Raw/baked/auto	fail	0.45143926	"filename=""baked1_3.tx"" authored=""auto"" method=file-rule ocio=""/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources/packages/ocio/cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio"" version=2.5.0 source=""ACES2065-1"" target=""ACEScg"" targetMethod=render-setting:MOONRAY_OCIO_RENDERING_COLOR_SPACE conversionEnabled=1 fallback=none"
+2/sRGB - Texture/png/scalar	pass	0	Linear Rec.2020
+2/sRGB - Texture/png/NEON	pass	0	Linear Rec.2020
+2/sRGB - Texture/png/Hydra	pass	0	Linear Rec.2020
+2/sRGB - Texture/png/auto	pass	0	sRGB - Texture
+2/sRGB - Texture/exr/scalar	pass	0	Linear Rec.2020
+2/sRGB - Texture/exr/NEON	pass	0	Linear Rec.2020
+2/sRGB - Texture/exr/Hydra	pass	0	Linear Rec.2020
+2/sRGB - Texture/exr/auto	pass	0	Linear Rec.2020
+2/sRGB - Texture/tx/scalar	pass	0	Linear Rec.2020
+2/sRGB - Texture/tx/NEON	pass	0	Linear Rec.2020
+2/sRGB - Texture/tx/Hydra	pass	0	Linear Rec.2020
+2/sRGB - Texture/tx/auto	pass	0	Raw
+2/sRGB - Texture/baked/raw	pass	0	"filename=""baked2_0.tx"" authored=""raw"" method=bypass ocio=""~/coding/authored-DRTs/config-2020.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=explicit-data"
+2/sRGB - Texture/baked/auto	pass	0	"filename=""baked2_0.tx"" authored=""auto"" method=file-rule:bypass ocio=""~/coding/authored-DRTs/config-2020.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=""Raw"""
+2/Linear Rec.709/png/scalar	pass	0	Linear Rec.2020
+2/Linear Rec.709/png/NEON	pass	0	Linear Rec.2020
+2/Linear Rec.709/png/Hydra	pass	0	Linear Rec.2020
+2/Linear Rec.709/png/auto	pass	0	sRGB - Texture
+2/Linear Rec.709/exr/scalar	pass	0	Linear Rec.2020
+2/Linear Rec.709/exr/NEON	pass	0	Linear Rec.2020
+2/Linear Rec.709/exr/Hydra	pass	0	Linear Rec.2020
+2/Linear Rec.709/exr/auto	pass	0	Linear Rec.2020
+2/Linear Rec.709/tx/scalar	pass	0	Linear Rec.2020
+2/Linear Rec.709/tx/NEON	pass	0	Linear Rec.2020
+2/Linear Rec.709/tx/Hydra	pass	0	Linear Rec.2020
+2/Linear Rec.709/tx/auto	pass	0	Raw
+2/Linear Rec.709/baked/raw	pass	0	"filename=""baked2_1.tx"" authored=""raw"" method=bypass ocio=""~/coding/authored-DRTs/config-2020.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=explicit-data"
+2/Linear Rec.709/baked/auto	pass	0	"filename=""baked2_1.tx"" authored=""auto"" method=file-rule:bypass ocio=""~/coding/authored-DRTs/config-2020.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=""Raw"""
+2/ACEScg/png/scalar	pass	0	Linear Rec.2020
+2/ACEScg/png/NEON	pass	0	Linear Rec.2020
+2/ACEScg/png/Hydra	pass	0	Linear Rec.2020
+2/ACEScg/png/auto	pass	0	sRGB - Texture
+2/ACEScg/exr/scalar	pass	0	Linear Rec.2020
+2/ACEScg/exr/NEON	pass	0	Linear Rec.2020
+2/ACEScg/exr/Hydra	pass	0	Linear Rec.2020
+2/ACEScg/exr/auto	pass	0	Linear Rec.2020
+2/ACEScg/tx/scalar	pass	0	Linear Rec.2020
+2/ACEScg/tx/NEON	pass	0	Linear Rec.2020
+2/ACEScg/tx/Hydra	pass	0	Linear Rec.2020
+2/ACEScg/tx/auto	pass	0	Raw
+2/ACEScg/baked/raw	pass	0	"filename=""baked2_2.tx"" authored=""raw"" method=bypass ocio=""~/coding/authored-DRTs/config-2020.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=explicit-data"
+2/ACEScg/baked/auto	pass	0	"filename=""baked2_2.tx"" authored=""auto"" method=file-rule:bypass ocio=""~/coding/authored-DRTs/config-2020.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=""Raw"""
+2/Raw/png/scalar	pass	0	Linear Rec.2020
+2/Raw/png/NEON	pass	0	Linear Rec.2020
+2/Raw/png/Hydra	pass	0	Linear Rec.2020
+2/Raw/png/auto	pass	0	sRGB - Texture
+2/hex/raw authored	fail	0.38579711	legacy auto ignores metadata
+2/Raw/exr/scalar	pass	0	Linear Rec.2020
+2/Raw/exr/NEON	pass	0	Linear Rec.2020
+2/Raw/exr/Hydra	pass	0	Linear Rec.2020
+2/Raw/exr/auto	pass	0	Linear Rec.2020
+2/Raw/tx/scalar	pass	0	Linear Rec.2020
+2/Raw/tx/NEON	pass	0	Linear Rec.2020
+2/Raw/tx/Hydra	pass	0	Linear Rec.2020
+2/Raw/tx/auto	pass	0	Raw
+2/Raw/baked/raw	pass	0	"filename=""baked2_3.tx"" authored=""raw"" method=bypass ocio=""~/coding/authored-DRTs/config-2020.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=explicit-data"
+2/Raw/baked/auto	pass	0	"filename=""baked2_3.tx"" authored=""auto"" method=file-rule:bypass ocio=""~/coding/authored-DRTs/config-2020.ocio"" version=2.5.0 conversionEnabled=0 fallback=none reason=""Raw"""

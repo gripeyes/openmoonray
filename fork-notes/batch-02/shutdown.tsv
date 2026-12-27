@@ -1,0 +1,40 @@
+N	0	-
+Ng	0	-
+P	-6	pure virtual
+St	-6	pure virtual
+Wp	0	-
+Z	0	-
+alpha	0	-
+alpha_aux	139	untileAlphaAux
+beauty	0	-
+beauty_aux	139	untileBeautyAux
+combined	0	-
+combined_half	0	pure virtual
+cryptomatte	0	-
+custom_extra	0	-
+custom_lpe	0	pure virtual
+custom_material	0	pure virtual
+custom_primvar	0	-
+custom_visibility	0	-
+dPds	-6	pure virtual
+dPdt	0	-
+dSdx	-6	pure virtual
+dSdy	0	-
+dTdx	0	-
+dTdy	-6	pure virtual
+denoise_albedo	0	pure virtual
+denoise_normal	0	pure virtual
+depth	0	-
+heatmap	0	-
+material_albedo	0	pure virtual
+material_color	0	-
+material_emission	-6	pure virtual
+material_factor	-6	pure virtual
+material_matte	0	pure virtual
+material_normal	0	-
+material_pbr_validity	0	-
+material_radius	0	-
+material_roughness	-6	pure virtual
+motionvec	0	-
+weight	0	-
+wireframe	0	pure virtual

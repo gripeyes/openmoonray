@@ -1,0 +1,27 @@
+Linear Rec.709 (sRGB)	Linear Rec.709 (sRGB)	scene_linear	0.0	0
+Linear Rec.709 (sRGB)	Linear Rec.709 (sRGB)	raw	0.0	0
+Linear Rec.709 (sRGB)	Linear Rec.709 (sRGB)	 Scene_Linear 	0.0	0
+ACEScg	Linear Rec.709 (sRGB)	scene_linear	0.0	1
+ACEScg	Linear Rec.709 (sRGB)	raw	0.0	0
+ACEScg	Linear Rec.709 (sRGB)	 Scene_Linear 	0.0	1
+Linear Rec.2020	Linear Rec.709 (sRGB)	scene_linear	0.0	1
+Linear Rec.2020	Linear Rec.709 (sRGB)	raw	0.0	0
+Linear Rec.2020	Linear Rec.709 (sRGB)	 Scene_Linear 	0.0	1
+Linear Rec.709 (sRGB)	ACEScg	scene_linear	0.0	1
+Linear Rec.709 (sRGB)	ACEScg	raw	0.0	0
+Linear Rec.709 (sRGB)	ACEScg	 Scene_Linear 	0.0	1
+ACEScg	ACEScg	scene_linear	0.0	0
+ACEScg	ACEScg	raw	0.0	0
+ACEScg	ACEScg	 Scene_Linear 	0.0	0
+Linear Rec.2020	ACEScg	scene_linear	0.0	1
+Linear Rec.2020	ACEScg	raw	0.0	0
+Linear Rec.2020	ACEScg	 Scene_Linear 	0.0	1
+Linear Rec.709 (sRGB)	Linear Rec.2020	scene_linear	0.0	1
+Linear Rec.709 (sRGB)	Linear Rec.2020	raw	0.0	0
+Linear Rec.709 (sRGB)	Linear Rec.2020	 Scene_Linear 	0.0	1
+ACEScg	Linear Rec.2020	scene_linear	0.0	1
+ACEScg	Linear Rec.2020	raw	0.0	0
+ACEScg	Linear Rec.2020	 Scene_Linear 	0.0	1
+Linear Rec.2020	Linear Rec.2020	scene_linear	0.0	0
+Linear Rec.2020	Linear Rec.2020	raw	0.0	0
+Linear Rec.2020	Linear Rec.2020	 Scene_Linear 	0.0	0

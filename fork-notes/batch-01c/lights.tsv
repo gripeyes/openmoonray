@@ -1,0 +1,11 @@
+Light / mode (source only)	Spread	USD cone angle	USD softness	USD focus	USD focus tint	Limit or choice
+RectLight, standard	Native square	0–90° / 90	ignored	ignored	ignored	Default. Native spread overrides angle.
+DiskLight, area, standard	Native square	0–90° / 90 if retained as area	ignored	ignored	ignored	An implicit disk with USD angle or softness can select SpotLight. Set Use Shaping to stay an area light.
+RectLight or DiskLight, Use Shaping	Circular	0–90° / 90	0–1 inner fade	cosine exponent	off-axis multiplier	Native controls override USD. White tint cancels focus. Tint added in 1C.
+PortalLight	Native square	0–90° / 90	ignored	ignored	ignored	Explicit native portal class only. Referenced environment or distant source may restrict emission further.
+SphereLight	none	selects SpotLight if implicit	selects SpotLight if implicit	ignored	ignored	Focus alone cannot define a directional axis on this omnidirectional light.
+SpotLight, including converted sphere or disk	none	full apex twice USD angle	inner apex uses 1 − softness	ignored	ignored	Projector falloff is not an area cone. Keep the existing angles.
+CylinderLight	none	ignored	ignored	ignored	ignored	Would need an emission model around each surface normal.
+DistantLight	none	ignored	ignored	ignored	ignored	Use angular extent for shadow size.
+EnvLight / DomeLight	none	ignored	ignored	ignored	ignored	Environment directions come from the image.
+MeshLight / GeometryLight	none	ignored	ignored	ignored	ignored	Arbitrary normals and per-face sampling would require separate design.

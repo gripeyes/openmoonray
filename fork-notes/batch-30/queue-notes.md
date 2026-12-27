@@ -1,0 +1,9 @@
+# XPU occlusion queue
+
+Source only. The scratch patch was based on MoonRay d2523e0 and checked with git apply. It requires the Apple GPUAccelerator::occluded bool return. OptiX's accelerator method remains void. Its handler reports success through the common callback.
+
+- Apple submissions fill the owning TLS queue before dispatch. Full batches go directly from that queue's UMA buffer to Metal. An explicit flush handles the final partial batch and reports the number of rays drained. The Metal assertion requires this exact buffer address.
+- The GPU handler decrements its active-dispatch count before reporting failure. The queue balances handler depth and passes the same ray records to the existing CPU handler with its original handler data. The GPU failure path precedes output access, ray-stat increments, ray mutation, AOV/radiance generation and handle releases. CPU and GPU completion paths each consume the ray handles once.
+- Metal keeps ownership of the queue's UMA memory. Synchronous dispatch and synchronous CPU fallback finish before the queue can be overwritten or its count cleared. Canceled-frame reset clears remaining counts before global PBR pools and TLS reset. Existing render-pass drain logic still sees every explicitly flushed batch.
+- Independent TLS indices already have separate Metal command encoding state, parameters, inputs and outputs. Async reuse of a single TLS slot would require independent storage for each pending batch and a completion path on the owning render worker. Queue drains, cancellation, scene changes and teardown would have to account for pending GPU work, TLS arena lifetime and ray handle ownership.
+- Suggested renderer checks when available are direct and accumulated full batches, partial explicit flush, a GPU failure followed by another dispatch using that TLS slot, and cancellation or scene reload around a failed batch. Check output and counters against the existing CPU path.

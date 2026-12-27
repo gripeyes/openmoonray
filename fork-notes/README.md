@@ -1,0 +1,21 @@
+# Fork notes
+
+Findings, measurements and tools behind this fork. Upstream documentation stays in `docs/`. What is merged, open or needs a build is in `../MOONRAY_UPGRADE_PLAN.md`, the only state page. Rules for agents are in `../AGENTS.md`.
+
+| File | What it holds |
+|---|---|
+| `METAL.md` | Metal on Apple Silicon: what works, timings, limits, wavefront plan |
+| `LAYERS.md` | Physical layers in DwaBase and why they are built that way |
+| `PROGRAMME.md` | Material programme and parked ideas, ranked |
+| `BUILD_AND_TEST.md` | How to do the first full build and what to check |
+| `PRS.md` | Review notes for each topic branch, for possible upstream use |
+| `papers.tsv` | Papers read and the decision on each |
+| `results.tsv` | Every recorded test, including rejected and superseded ones |
+| `batch-NN/` | Report, code maps and final tables of each batch |
+| `prompts/` | The instructions given for each batch. `index.json` shows which were parked or replaced |
+| `tools/metal-kit` | Runs a scratch Metal library in an installed MoonRay and compares rays with Embree |
+| `tools/harness` | Small benchmarks and previews for lobes and subsurface scattering |
+
+Renders, logs, binaries, paper PDFs and the texture builder stay out, so some links in the batch reports point to files that exist only in the working folder `~/coding/moonray-dev`. Scripts are kept as they ran and may need their paths changed.
+
+At the end of a batch add its report, maps and final tables here, failures included. No renders, logs, binaries, PDFs or private paths.

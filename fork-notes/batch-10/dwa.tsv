@@ -1,0 +1,16 @@
+material	old attributes	changed defaults	added inputs	added switches
+dso/material/DwaAdjustMaterial/DwaAdjustMaterial.json	14	{}	0	{}
+dso/material/DwaBase/DwaBaseMaterial.json	105	{}	43	{'film_target': '0', 'layer_walk': 'false', 'metal_optics': '0', 'physical_layers': 'false', 'polished_pigment': 'false', 'use_eon': 'false', 'use_ltc_sheen': 'false', 'walk_input': '0'}
+dso/material/DwaColorCorrect/DwaColorCorrectMaterial.json	8	{}	0	{}
+dso/material/DwaEmissive/DwaEmissiveMaterial.json	3	{}	0	{}
+dso/material/DwaFabric/DwaFabricMaterial.json	57	{}	2	{'use_eon': 'false', 'use_ltc_sheen': 'false'}
+dso/material/DwaLayer/DwaLayerMaterial.json	21	{}	0	{}
+dso/material/DwaMetal/DwaMetalMaterial.json	79	{}	1	{'use_ltc_sheen': 'false'}
+dso/material/DwaMix/DwaMixMaterial.json	22	{}	0	{}
+dso/material/DwaRefractive/DwaRefractiveMaterial.json	60	{}	1	{'use_ltc_sheen': 'false'}
+dso/material/DwaSkin/DwaSkinMaterial.json	88	{}	7	{'use_eon': 'false', 'use_ltc_sheen': 'false', 'walk_input': '0'}
+dso/material/DwaSolidDielectric/DwaSolidDielectricMaterial.json	91	{}	7	{'use_eon': 'false', 'use_ltc_sheen': 'false', 'walk_input': '0'}
+dso/material/DwaSwitch/DwaSwitchMaterial.json	4	{}	0	{}
+dso/material/DwaTwoSided/DwaTwoSidedMaterial.json	8	{}	0	{}
+dso/material/DwaVelvet/v2/DwaVelvetMaterial_v2.json	46	{}	2	{'use_eon': 'false', 'use_ltc_sheen': 'false'}
+dso/material/npr/DwaToonMaterial/DwaToonMaterial.json	135	{}	6	{'use_ltc_sheen': 'false', 'walk_input': '0'}

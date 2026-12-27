@@ -1,0 +1,181 @@
+config	mode	file	map	input	token	expected	scalar	ispc	max_error	bake_transforms	renderer_transforms	node_setting	new_graph	installed_graph	total_transforms
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	png	base_color	sRGB Encoded Rec.709 (sRGB)	scene_linear	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.0	1	0	scene_linear	ok	ok	1
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	exr	base_color	Linear Rec.709 (sRGB)	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	tx	base_color	Linear Rec.709 (sRGB)	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	png	base_color	sRGB Encoded Rec.709 (sRGB)	scene_linear	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.0	1	0	scene_linear	ok	ok	1
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	exr	base_color	Linear Rec.709 (sRGB)	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	tx	base_color	Linear Rec.709 (sRGB)	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	png	base_color	sRGB Encoded Rec.709 (sRGB)	scene_linear	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.0	1	0	scene_linear	ok	ok	1
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	exr	base_color	Linear Rec.709 (sRGB)	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	tx	base_color	Linear Rec.709 (sRGB)	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	png	base_color	sRGB Encoded Rec.709 (sRGB)	scene_linear	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.0	1	0	scene_linear	ok	ok	1
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	exr	base_color	Linear Rec.709 (sRGB)	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	tx	base_color	Linear Rec.709 (sRGB)	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	png	base_color	sRGB Encoded Rec.709 (sRGB)	scene_linear	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.0	1	0	scene_linear	ok	ok	1
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	exr	base_color	Linear Rec.709 (sRGB)	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	tx	base_color	Linear Rec.709 (sRGB)	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+houdini-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	png	base_color	ACES2065-1	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	1	0	scene_linear	ok	ok	1
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	exr	base_color	ACES2065-1	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	1	0	scene_linear	ok	ok	1
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	tx	base_color	ACEScg	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	auto	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	png	base_color	ACES2065-1	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	1	0	scene_linear	ok	ok	1
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	exr	base_color	ACES2065-1	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	1	0	scene_linear	ok	ok	1
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	tx	base_color	ACEScg	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	repeat	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	png	base_color	ACES2065-1	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	1	0	scene_linear	ok	ok	1
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	exr	base_color	ACES2065-1	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	1	0	scene_linear	ok	ok	1
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	tx	base_color	ACEScg	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	png	base_color	ACES2065-1	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	1	0	scene_linear	ok	ok	1
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	exr	base_color	ACES2065-1	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	1	0	scene_linear	ok	ok	1
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	tx	base_color	ACEScg	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	triplanar_breakup	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	png	base_color	ACES2065-1	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	1	0	scene_linear	ok	ok	1
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	exr	base_color	ACES2065-1	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	1	0	scene_linear	ok	ok	1
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	tx	base_color	ACEScg	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+cg-config-v3.0.0_aces-v2.0_ocio-v2.5.ocio	hex	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	auto	png	base_color	sRGB - Texture	scene_linear	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.0	1	0	scene_linear	ok	ok	1
+config-2020.ocio	auto	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	auto	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+config-2020.ocio	auto	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	auto	exr	base_color	Linear Rec.2020	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+config-2020.ocio	auto	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	auto	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+config-2020.ocio	auto	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	auto	tx	base_color	Linear Rec.2020	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+config-2020.ocio	auto	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	auto	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+config-2020.ocio	auto	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	repeat	png	base_color	sRGB - Texture	scene_linear	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.0	1	0	scene_linear	ok	ok	1
+config-2020.ocio	repeat	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	repeat	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+config-2020.ocio	repeat	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	repeat	exr	base_color	Linear Rec.2020	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+config-2020.ocio	repeat	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	repeat	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+config-2020.ocio	repeat	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	repeat	tx	base_color	Linear Rec.2020	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+config-2020.ocio	repeat	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	repeat	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	fixed	ok	ok	0
+config-2020.ocio	repeat	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar	png	base_color	sRGB - Texture	scene_linear	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.0	1	0	scene_linear	ok	ok	1
+config-2020.ocio	triplanar	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar	exr	base_color	Linear Rec.2020	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+config-2020.ocio	triplanar	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar	tx	base_color	Linear Rec.2020	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+config-2020.ocio	triplanar	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar_breakup	png	base_color	sRGB - Texture	scene_linear	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.0	1	0	scene_linear	ok	ok	1
+config-2020.ocio	triplanar_breakup	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar_breakup	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar_breakup	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar_breakup	exr	base_color	Linear Rec.2020	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+config-2020.ocio	triplanar_breakup	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar_breakup	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar_breakup	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar_breakup	tx	base_color	Linear Rec.2020	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+config-2020.ocio	triplanar_breakup	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar_breakup	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	triplanar_breakup	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	hex	png	base_color	sRGB - Texture	scene_linear	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.2158562,0.2158562,0.2158562	0.0	1	0	scene_linear	ok	ok	1
+config-2020.ocio	hex	png	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	hex	png	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	hex	png	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	hex	exr	base_color	Linear Rec.2020	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+config-2020.ocio	hex	exr	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	hex	exr	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	hex	exr	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	hex	tx	base_color	Linear Rec.2020	scene_linear	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	scene_linear	ok	ok	0
+config-2020.ocio	hex	tx	specular_roughness	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	hex	tx	normal	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0
+config-2020.ocio	hex	tx	height	raw	raw	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.5019608,0.5019608,0.5019608	0.0	0	0	raw	ok	ok	0

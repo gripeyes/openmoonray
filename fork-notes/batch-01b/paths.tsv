@@ -1,0 +1,36 @@
+Path	File and function	Expected input → destination	Actual at this boundary	OCIO conversions	Caveat
+Houdini colour menu	moonray/moonray_dcc_plugins/houdini/python3.13libs/moonray_ocio.py::source_color_space_menu	config names → source token	auto/raw/config names	0	Picker display management belongs to Houdini
+Material and MaterialX constants	moonray/hydra/hdMoonray/lib/hydramoonray/shader_utils.cc::makeMoonrayShader / getNodeParameterColorSpace	authored or scene_linear → working	token passed to typed RGB attributes	0–1	No transform on generic vector attributes
+Native RDL colours	moonray/moonray/lib/rendering/shading/bsdf/Bsdf.cc::Bsdf::eval	working → working	numeric values	0	No USD metadata at the BSDF
+Working target	moonray/hydra/hdMoonray/lib/hydramoonray/ColorManagement.cc::Impl::rebuild	scene_linear → rendering	render setting or role published to process	0–1	No separate white-point matrix
+Live target	moonray/hydra/hdMoonray/lib/hydramoonray/renderDelegate.cc::setRenderingColorSpace / markColorDependentSprimsDirty	new target → resync	dirties scene objects	0 here	Config replacement distinct from token edit
+ImageMap	moonray/moonray/dso/map/Image/ImageMap.cc::ImageMap::update	source override → working	explicit or auto forwarded	0 here	Update watches source token
+Texture rules and TX	moonray/moonray/lib/rendering/shading/TextureColorManagement.cc::createTextureProcessor / sourceColorSpaceForTexture	tagged or file rule → working	Raw/data/none or OCIO file rule or explicit	0–1	No TX bake detection. Working-space TX needs identity or raw. Legacy gamma fallback on error
+2D scalar and vector	moonray/moonray/lib/rendering/shading/BasicTexture.cc::BasicTexture::sample / applyProcessor	filtered RGB → working	CPU processor after lookup	0–1	Filtering happens before transform
+UDIM scalar and vector	moonray/moonray/lib/rendering/shading/UdimTexture.cc::UdimTexture::sample / applyProcessor	filtered RGB → working	one processor per pattern	0–1	Mixed encodings across tiles unsafe
+MaterialX image	moonray/materialx_shaders/dso/map/texture/image/image.cc::SHADER_NAME::update	tagged colour or data	auto for color3/4, raw for vectors and float	0–1	Authored file colour space lost
+MaterialX tiled	moonray/materialx_shaders/dso/map/texture/tiledimage/tiledimage.cc::SHADER_NAME::update	tagged colour or data	same type policy as image	0–1	File rules for colour
+MaterialX hex	moonray/materialx_shaders/dso/map/texture/hextiledimage/hextiledimage.cc::SHADER_NAME::update	data raw / colour tagged	auto	0–1 per lookup	May convert data
+Hex normals	moonray/materialx_shaders/dso/map/texture/hextilednormalmap/ND_hextilednormalmap_vector3.cc::update	raw	raw	0	Config failure check required
+Normal textures	moonray/moonshine/dso/normalmap/ImageNormalMap/ImageNormalMap.cc::update	raw	raw	0	Normal decoding separate
+Triplanar	moonray/moonshine/lib/map/projection/TriplanarTexture.cc::TriplanarTexture	data raw / colour tagged	auto	0–1 per projection	Filename rules govern
+Dome	moonray/moonray/lib/rendering/pbr/core/Distribution.cc::ImageDistribution::init / EnvLight.cc::eval	working HDR → working	file numbers plus artistic corrections	0	Supply preconverted working RGB
+Ramp arrays	moonray/hydra/hdMoonray/lib/hydramoonray/ValueConverter.cc::_setRgbVectorAttribute / _setRgbaVectorAttribute	authored → working	typed RGB(A) arrays	0–1 per value	Interpolation separate
+Light RGB	moonray/hydra/hdMoonray/lib/hydramoonray/light.cc::HdMoonray_Light::syncParamsParams	working RGB	toWorkingSpace(color)	1 conditional	temperature multiplier applied before transform; host source encoding unknown
+Temperature	moonray/hydra/hdMoonray/lib/hydramoonray/light.cc::colorTemperatureToRGB	RGB multiplier	approximate RGB	0 OCIO	temperature approximation; upstream host temperature handling unknown
+Filter texture	moonray/hydra/hdMoonray/lib/hydramoonray/MoonrayLightFilter.cc::MoonrayLightFilter::syncTextureMap	texture map output	connected node	0 here	texture_map connection; downstream map determines conversion
+Filter RGB	moonray/hydra/hdMoonray/lib/hydramoonray/MoonrayLightFilter.cc::MoonrayLightFilter::syncParams	working RGB	setColorManaged	0–1	attribute-dependent; see setColorManaged
+Primvar token	moonray/hydra/hdMoonray/lib/hydramoonray/primvars.cc::primvarColorSpace	source token	Hydra colorSpace	0	host metadata may be absent
+Vertex colour	moonray/hydra/hdMoonray/lib/hydramoonray/primvars.cc::HdMoonray_GeometryBase::primvarUserData	working RGB	setDataColorManaged	0–1 per color	role and source token determine conversion; host delivery unknown
+RGB attributes	moonray/hydra/hdMoonray/lib/hydramoonray/ValueConverter.cc::_setRgbAttribute	working RGB	toWorkingSpace	0–1	OCIO processor availability and source determine actual transform
+Hydra processor	moonray/hydra/hdMoonray/lib/hydramoonray/ColorManagement.cc::ColorManagement::toWorkingSpace	working RGB	OCIO source to target	0–1	identity or unavailable processor can bypass conversion
+Volume grids	moonray/hydra/hdMoonray/lib/hydramoonray/volume.cc::HdMoonray_Volume::syncFields	data grids	density_grid / velocity_grid names	0	grid identifiers are data; volume shading colors arrive through shader
+Ramp input	moonray/moonray/lib/rendering/shading/RampControl.cc::ColorRampControl::init	working RGB	RGB to HSV/HSL if selected	0 OCIO	interpolation space conversion only
+Ramp output	moonray/moonray/lib/rendering/shading/RampControl.cc::ColorRampControl::eval1D	working RGB	HSV/HSL to RGB if selected	0 OCIO	ramp output assumed working RGB
+Float denoiser	moonray/moonray_arras/mcrt_dataio/lib/client/receiver/ClientReceiverDenoiser.cc::ClientReceiverDenoiser::denoiseBeauty	linear working RGB	input callback / denoiser output float	0	No explicit colour transform here; backend internal processing not established.
+Display denoiser	moonray/moonray_arras/mcrt_dataio/lib/client/receiver/ClientReceiverDenoiser.cc::ClientReceiverDenoiser::denoiseBeauty888	display RGB888	sRGB encoding if isSrgb	0 or 1	conv888Beauty after denoising; caller selects encoding.
+EXR and AOV	moonray/moonray/lib/rendering/rndr/RenderOutputWriter.cc::RenderOutputWriter::addOiioImageSpec	working RGB for colour AOVs; data for data AOVs	oiio:ColorSpace Linear label	0	Spec label applied without per AOV colour distinction; does not establish primaries.
+EXR metadata	moonray/moonray/lib/rendering/rndr/ExrUtils.cc::writeExrHeader	authored metadata	authored chromaticities if supplied	0	Metadata insertion is not a pixel transform.
+Buffer writer	moonray/moonray/lib/rendering/rndr/PixelBufferUtils.cc::writePixelBuffer	buffer dependent	RenderBuffer and FloatBuffer Linear; Rgb888Buffer sRGB label	0	Spec and flip/copy only; labels do not establish RGB primaries.
+Arras resolve	moonray/hydra/hdMoonray/plugin/hd_moonray/ArrasRenderer.cc::ArrasRenderer::resolve	linear float colour or AOV data	receiver float buffer	0	getBeautyMTSafe or getRenderOutputMTSafe; no display transform here.
+Viewport	moonray/hydra/hdMoonray/lib/hydramoonray/renderBuffer.cc::HdMoonray_RenderBuffer::Resolve	linear colour or AOV data	resolved buffer; depth and ID special cases	0	Host display transform and viewport configuration are outside this source path.

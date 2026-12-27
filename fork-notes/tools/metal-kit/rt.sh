@@ -1,0 +1,9 @@
+# rt.sh <rt source dir> <out>   builds librendering_rt.dylib (Metal on) and default.metallib; everything else comes from the install, read only
+I=/Applications/MoonRay/installs; export I PATH=$I/bin:$PATH; M=${KIT_WORK:?set KIT_WORK to a scratch folder}; export RT=$1 O=$2 J=$I/openmoonray G=/Applications/MoonRay/source/openmoonray-v2026.51.0/moonray/scene_rdl2/include M
+mkdir -p $O/inc/moonray/rendering; rm -f $O/inc/moonray/rendering/rt; ln -s $RT $O/inc/moonray/rendering/rt; : > $O/fail
+export stubs=$(find $J/include/moonray $J/include/scene_rdl2 -name '*_ispc_stubs.h' | sed 's@/[^/]*$@@;s@^@-I@' | sort -u | tr '\n' ' ')
+(cd $RT; ls *.cc gpu/GPUAccelerator.cc gpu/metal/*.mm) | xargs -P 6 -n1 bash -c 'x=; case $0 in gpu/*) x="-x objective-c++";; esac; nice -n 10 clang++ $x -c -O2 -std=c++17 -w -fPIC -DTBB_ONEAPI -DPLATFORM_APPLE -DMOONRAY_USE_METAL -fms-extensions -include OpenImageIO/detail/farmhash.h -I$O/inc -I$M/src/include -I$J/include $stubs -I$G -I$I/include -I$I/include/Imath $RT/$0 -o $O/$(basename $0).o > $O/$(basename $0).log 2>&1 || echo $0 >> $O/fail'
+mkdir -p $O/root/shaders; xcrun metal -std=metal3.1 -ffast-math $RT/gpu/metal/MetalGPUPrograms.metal -o $O/root/shaders/default.metallib > $O/metal.log 2>&1 || echo metal >> $O/fail
+echo failed:; cat $O/fail; grep -h error: $O/*.log | head -20
+clang++ -dynamiclib -w $O/*.o -install_name @rpath/librendering_rt.dylib -Wl,-undefined,dynamic_lookup -framework Metal -framework Foundation -framework QuartzCore $(otool -L $J/lib/librendering_rt.dylib | tail -n +3 | awk '{print $1}' | grep @rpath | sed "s@.*/@@" | while read l; do for d in $J/lib $I/lib; do [ -e $d/$l ] && echo $d/$l && break; done; done) -o $O/librendering_rt.dylib 2>&1 | grep -v platform | head
+nm -gU $J/lib/librendering_rt.dylib | awk '{print $3}' | sort > $O/a; nm -gU $O/librendering_rt.dylib | awk '{print $3}' | sort > $O/b; echo "missing:"; comm -23 $O/a $O/b | head

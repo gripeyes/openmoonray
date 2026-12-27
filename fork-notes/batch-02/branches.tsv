@@ -1,0 +1,102 @@
+repo	topic	tip	base	dependency	status	commits	files
+.	feature/houdini-ocio	c7ef886	4d9c3df	main	merged, not built	1	2
+.	feature/houdini22-profile	1e53746	4d9c3df	main	merged, not built	4	30
+.	fix/materialx-build-order	75b5338	4d9c3df	main	merged, not built	1	1
+arras/arras4_core	fix/client-delivery-errors	de66863	07f095c	integration snapshot	merged, not built	1	2
+arras/arras4_core	fix/client-session-mode	75afedc	7e2a7ce	fix/client-teardown-order	merged, not built	1	1
+arras/arras4_core	fix/client-teardown-order	7e2a7ce	0efefc9	main	merged, not built	2	3
+arras/arras4_core	fix/disconnect-timeout	9e364e8	07f095c	fix/client-delivery-errors at 07f095c	merged, not built	1	1
+arras/arras4_core	fix/failed-local-start	d642e1a	7e2a7ce	fix/client-teardown-order	merged, not built	1	3
+arras/arras4_core	fix/nonblocking-udp-logging	1906011	0efefc9	main	merged, not built	1	2
+moonray/hydra/hdMoonray	feature/area-emission-shaping	ba22d4d	3235168	fix/usdlux-light-normalization	merged, not built	1	1
+moonray/hydra/hdMoonray	feature/area-focus-tint	9a6ad46	ba22d4d	feature/area-emission-shaping	merged, not built	1	1
+moonray/hydra/hdMoonray	feature/client-aov-buffers	a7c3e06	5a8238b	fix/houdini22-viewport-settings	merged, not built	1	3
+moonray/hydra/hdMoonray	feature/houdini-plugin-light-filters	44b331d	8daf0bd	main	merged, not built	1	3
+moonray/hydra/hdMoonray	feature/mtlx-authored-color-space	9628ffd	ca11f5b	feature/ocio-color-management	unmerged, owner decision	1	1
+moonray/hydra/hdMoonray	feature/ocio-color-management	ca11f5b	65c2bd1	integration snapshot	merged, not built	1	18
+moonray/hydra/hdMoonray	feature/ramp-interpolation-names	2a2852b	8daf0bd	main	merged, not built	1	1
+moonray/hydra/hdMoonray	feature/stage-units-scene-scale	6aad0b0	8daf0bd	main	merged, not built	1	12
+moonray/hydra/hdMoonray	feature/unit-tests	79acfd0	d8e3e85	integration snapshot	merged, not built	1	5
+moonray/hydra/hdMoonray	fix/aov-buffer-allocation	0b46af2	8daf0bd	main	merged, not built	1	1
+moonray/hydra/hdMoonray	fix/arras-session-lifecycle	cb8295b	8daf0bd	main	merged, not built	6	5
+moonray/hydra/hdMoonray	fix/assignment-test-api	a874631	79acfd0	feature/unit-tests and fix/material-volume-live-updates	merged, not built	1	1
+moonray/hydra/hdMoonray	fix/attribute-map-position-normal	cfbd075	8daf0bd	main	merged, not built	1	2
+moonray/hydra/hdMoonray	fix/camera-live-updates	add7e20	5a2b5f3	integration snapshot	merged, not built	1	2
+moonray/hydra/hdMoonray	fix/empty-attribute-arrays	7fd8808	8daf0bd	main	merged, not built	1	1
+moonray/hydra/hdMoonray	fix/empty-override-values	0670e91	8d51157	fix/removed-setting-overrides	merged, not built	1	1
+moonray/hydra/hdMoonray	fix/geometry-setting-overrides	b8eeff3	f3c1fb0	integration snapshot	merged, not built	2	2
+moonray/hydra/hdMoonray	fix/houdini22-viewport-settings	5a8238b	8daf0bd	main	merged, not built	1	5
+moonray/hydra/hdMoonray	fix/husk-failure-status	d37bbbb	cb8295b	fix/arras-session-lifecycle	merged, not built	2	1
+moonray/hydra/hdMoonray	fix/int64-values	b148081	8daf0bd	main	merged, not built	2	1
+moonray/hydra/hdMoonray	fix/invalid-buffer-size	d9bbebf	0b46af2	fix/aov-buffer-allocation	merged, not built	1	1
+moonray/hydra/hdMoonray	fix/light-filter-live-updates	27e941f	44b331d	feature/houdini-plugin-light-filters	merged, not built	1	5
+moonray/hydra/hdMoonray	fix/light-link-refresh	bab7145	67f89aa	fix/viewport-restart-after-convergence	merged, not built	1	7
+moonray/hydra/hdMoonray	fix/long-long-values	bc363d6	b148081	fix/int64-values	merged, not built	1	1
+moonray/hydra/hdMoonray	fix/material-volume-live-updates	1c1bd54	bab7145	fix/light-link-refresh	merged, not built	1	11
+moonray/hydra/hdMoonray	fix/nested-light-instances	73f8b42	359df6b	fix/stale-instances	merged, not built	2	3
+moonray/hydra/hdMoonray	fix/ocio-live-config	1b37632	ca11f5b	feature/ocio-color-management	merged, not built	1	4
+moonray/hydra/hdMoonray	fix/orthographic-camera-width	de9b7d1	8daf0bd	main	merged, not built	1	1
+moonray/hydra/hdMoonray	fix/path-aov-binding	31100f6	8daf0bd	main	merged, not built	2	1
+moonray/hydra/hdMoonray	fix/polygon-mesh-resolution	772ca38	8daf0bd	main	merged, not built	1	2
+moonray/hydra/hdMoonray	fix/ramp-point-count	d7a1878	f3c1fb0	integration snapshot	merged, not built	1	2
+moonray/hydra/hdMoonray	fix/rebind-aov	7cb7f12	8daf0bd	main	merged, not built	3	5
+moonray/hydra/hdMoonray	fix/rejected-frame	ecd30f5	cb8295b	fix/arras-session-lifecycle	merged, not built	1	1
+moonray/hydra/hdMoonray	fix/removed-procedural-class	1fb33aa	8daf0bd	main	merged, not built	2	1
+moonray/hydra/hdMoonray	fix/removed-setting-overrides	8d51157	b8eeff3	fix/geometry-setting-overrides	merged, not built	2	5
+moonray/hydra/hdMoonray	fix/stale-instances	359df6b	8daf0bd	main	merged, not built	1	4
+moonray/hydra/hdMoonray	fix/unresolved-asset-paths	c1956ce	8daf0bd	main	merged, not built	1	1
+moonray/hydra/hdMoonray	fix/usdlux-light-normalization	3235168	8daf0bd	main	merged, not built	2	3
+moonray/hydra/hdMoonray	fix/viewport-elapsed-time	71bdee6	cb8295b	fix/arras-session-lifecycle	merged, not built	1	2
+moonray/hydra/hdMoonray	fix/viewport-restart-after-convergence	67f89aa	5a8238b	fix/houdini22-viewport-settings	merged, not built	1	1
+moonray/hydra/moonray_sdr_plugins	fix/shader-outputs-and-bool-defaults	3cda014	a8dcdb5	main	merged, not built	1	1
+moonray/hydra/moonray_sdr_plugins	fix/skip-python-shader-modules	9fc104f	a8dcdb5	main	merged, not built	1	2
+moonray/hydra/moonray_sdr_plugins	fix/usd26-module-deps	492cb66	a8dcdb5	main	merged, not built	2	7
+moonray/materialx_shaders	feature/mtlx-authored-color-space	7c05aed	1d1b565	feature/ocio-textures	unmerged, owner decision	1	3
+moonray/materialx_shaders	feature/ocio-textures	1d1b565	886945a	main	merged, not built	1	4
+moonray/materialx_shaders	fix/macos-install-rpath	7665d65	886945a	main	merged, not built	1	1
+moonray/materialx_shaders	fix/materialx-normal-maps	1cb1fb7	886945a	main	merged, not built	2	8
+moonray/materialx_shaders	fix/materialx-shader-defaults	2fa6d5c	886945a	main	merged, not built	2	69
+moonray/materialx_shaders	fix/tiled-texture-lookups	2e0e243	886945a	main	merged, not built	3	7
+moonray/moonray	cleanup/alignof-flag	a8c5494	68c3dee	main	merged, not built	1	1
+moonray/moonray	feature/area-emission-shaping	b53f31e	68c3dee	main	merged, not built	1	9
+moonray/moonray	feature/area-emission-shaping-sampling	d022cdd	b53f31e	feature/area-emission-shaping	merged, not built	4	10
+moonray/moonray	feature/area-focus-tint	6e9eb4d	d022cdd	feature/area-emission-shaping-sampling	merged, not built	1	9
+moonray/moonray	feature/ocio-textures	f0eba54	68c3dee	main	merged, not built	2	21
+moonray/moonray	feature/pixel-filters	2c8a33f	68c3dee	main	merged, not built	1	5
+moonray/moonray	fix/arm-half-conversion	d4cf52f	68c3dee	main	merged, not built	1	1
+moonray/moonray	fix/ocio-data-bypass	f9dd4a3	f0eba54	feature/ocio-textures	merged, not built	1	2
+moonray/moonray	fix/overlapping-random-walk-sss	05b8c9b	68c3dee	main	merged, not built	3	10
+moonray/moonray_dcc_plugins	cleanup/custom-render-settings-node	009286f	7365a19	feature/houdini-render-settings-node	merged, not built	1	4
+moonray/moonray_dcc_plugins	dropped/python313-startup-hook	3590227	1f90953	main	dropped	1	1
+moonray/moonray_dcc_plugins	feature/area-emission-panel	41137b1	cd2e463	fix/usdlux-normalize-panel-default	merged, not built	1	4
+moonray/moonray_dcc_plugins	feature/area-focus-tint-panel	28c2acc	b131dcc	feature/solaris-spread-handle	merged, not built	1	3
+moonray/moonray_dcc_plugins	feature/dwa-clearcoat-darkening-nodes	731d966	e202d97	feature/dwa-secondary-specular-nodes	merged, not built	1	6
+moonray/moonray_dcc_plugins	feature/dwa-coat-refraction-width-nodes	720387f	731d966	feature/dwa-clearcoat-darkening-nodes	merged, not built	1	6
+moonray/moonray_dcc_plugins	feature/dwa-secondary-specular-nodes	e202d97	b412295	feature/houdini-native-vops	merged, not built	1	7
+moonray/moonray_dcc_plugins	feature/houdini-camera-controls	90bd607	a88b103	integration snapshot	merged, not built	1	1
+moonray/moonray_dcc_plugins	feature/houdini-light-filter-lop	cc01c44	e5e44ad	feature/houdini-light-filter-nodes	merged, not built	1	3
+moonray/moonray_dcc_plugins	feature/houdini-light-filter-nodes	e5e44ad	1f90953	main	merged, not built	1	9
+moonray/moonray_dcc_plugins	feature/houdini-material-builder	bc23902	1f90953	main	merged, not built	3	3
+moonray/moonray_dcc_plugins	feature/houdini-metre-scene-scale	3cfd06b	1f90953	main	merged, not built	1	3
+moonray/moonray_dcc_plugins	feature/houdini-native-vops	b412295	1f90953	main	merged, not built	6	125
+moonray/moonray_dcc_plugins	feature/houdini-render-settings-node	7365a19	a88b103	integration snapshot	merged, not built	1	4
+moonray/moonray_dcc_plugins	feature/houdini-rendervars-node	301e498	1f90953	main	merged, not built	1	8
+moonray/moonray_dcc_plugins	feature/material-builder-texture-nodes	3e7114e	bc23902	feature/houdini-material-builder	merged, not built	1	1
+moonray/moonray_dcc_plugins	feature/pixel-filters	6fc154f	1f90953	main	merged, not built	1	3
+moonray/moonray_dcc_plugins	feature/solaris-spread-handle	b131dcc	41137b1	feature/area-emission-panel	merged, not built	1	4
+moonray/moonray_dcc_plugins	fix/dwa-single-coat-width-nodes	83b33d2	720387f	feature/dwa-coat-refraction-width-nodes	merged, not built	1	6
+moonray/moonray_dcc_plugins	fix/houdini22-light-panel	82a4c53	13b993a	integration snapshot	merged, not built	2	3
+moonray/moonray_dcc_plugins	fix/usdlux-normalize-panel-default	cd2e463	82a4c53	fix/houdini22-light-panel	merged, not built	1	10
+moonray/moonray_dcc_plugins	perf/solaris-spread-guide	b98dc79	b131dcc	feature/solaris-spread-handle	merged, not built	1	1
+moonray/moonshine	feature/dwa-clearcoat-darkening	1282a2f	ced3a80	feature/dwa-secondary-specular	merged, not built	1	15
+moonray/moonshine	feature/dwa-coat-refraction-width	3e8ef48	1282a2f	feature/dwa-clearcoat-darkening	merged, not built	2	16
+moonray/moonshine	feature/dwa-secondary-specular	ced3a80	786c008	main	merged, not built	2	29
+moonray/moonshine	feature/ocio-textures	62aa397	786c008	main	merged, not built	1	6
+moonray/moonshine	fix/dwa-attribute-precedence	12ff349	596d4ec	fix/dwa-single-coat-width	merged, not built	1	1
+moonray/moonshine	fix/dwa-bent-metal-loss	8c57a49	3e8ef48	feature/dwa-coat-refraction-width	merged, not built	1	2
+moonray/moonshine	fix/dwa-single-coat-width	596d4ec	8c57a49	fix/dwa-bent-metal-loss	merged, not built	1	16
+moonray/scene_rdl2	cleanup/alignof-flag	ff200d3	4e4a463	main	merged, not built	1	1
+moonray/scene_rdl2	feature/pixel-filters	c399e09	4e4a463	main	merged, not built	1	2
+moonray/scene_rdl2	fix/absent-aux-buffer	f6822a2	4e4a463	main	merged, not built	2	1
+moonray/scene_rdl2	fix/arm-half-conversion	a2b508d	4e4a463	main	merged, not built	2	2
+moonray/scene_rdl2	fix/ispc-util-codesign-path	e0a262f	4e4a463	main	merged, not built	1	1

@@ -1,0 +1,7 @@
+moonray/moonray_arras/mcrt_dataio/lib/client/receiver/ClientReceiverDenoiser.cc	ClientReceiverDenoiser::denoiseBeauty	linear working RGB	input callback / denoiser output float	0	No explicit colour transform here; backend internal processing not established.
+moonray/moonray_arras/mcrt_dataio/lib/client/receiver/ClientReceiverDenoiser.cc	ClientReceiverDenoiser::denoiseBeauty888	display RGB888	sRGB encoding if isSrgb	0 or 1	conv888Beauty after denoising; caller selects encoding.
+moonray/moonray/lib/rendering/rndr/RenderOutputWriter.cc	RenderOutputWriter::addOiioImageSpec	working RGB for colour AOVs; data for data AOVs	oiio:ColorSpace Linear label	0	Spec label applied without per AOV colour distinction; does not establish primaries.
+moonray/moonray/lib/rendering/rndr/ExrUtils.cc	writeExrHeader	authored metadata	authored chromaticities if supplied	0	Metadata insertion is not a pixel transform.
+moonray/moonray/lib/rendering/rndr/PixelBufferUtils.cc	writePixelBuffer	buffer dependent	RenderBuffer and FloatBuffer Linear; Rgb888Buffer sRGB label	0	Spec and flip/copy only; labels do not establish RGB primaries.
+moonray/hydra/hdMoonray/plugin/hd_moonray/ArrasRenderer.cc	ArrasRenderer::resolve	linear float colour or AOV data	receiver float buffer	0	getBeautyMTSafe or getRenderOutputMTSafe; no display transform here.
+moonray/hydra/hdMoonray/lib/hydramoonray/renderBuffer.cc	HdMoonray_RenderBuffer::Resolve	linear colour or AOV data	resolved buffer; depth and ID special cases	0	Host display transform and viewport configuration are outside this source path.

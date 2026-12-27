@@ -1,0 +1,21 @@
+#!/bin/bash
+# Run from any directory. Only compile lobe objects, using installed support libraries.
+set -eu
+FLAGS=${FLAGS-"-DNEW_MODELS -DCOMPARE_VMF"}
+cd "$(dirname "$0")"
+N=/Applications/MoonRay/source/openmoonray-v2026.51.0/moonray
+M=$N/moonray/lib/rendering/shading
+I=/Applications/MoonRay/installs
+J=$I/openmoonray
+D=$PWD/out
+mkdir -p "$D"
+export PATH=$I/bin:$PATH TMPDIR=$D
+if ps -Ao %cpu,comm|awk '/painterly-ofx/&&$1>45{b=1}END{exit !b}';then echo busy;exit 1;fi
+B=$HOME/coding/moonray-dev/batch-04
+inc=(-I$B -I$D -I$B/../batch-02 -I$B/../batch-03 -I$N/moonray/include -I$N/scene_rdl2/include -I$J/include -I$I/include -I$I/include/Imath)
+ip(){ nice -n 15 ispc --arch=aarch64 --target=neon-i32x4 --target-os=macos -D__aarch64__=1 -D__ARM_NEON__=1 --wno-perf -O2 "${inc[@]}" "$@"; }
+ip "$M/ispc/bssrdf/VolumeSubsurface.ispc" -o "$B/volume.o"
+ip sss_lanes.ispc -o "$B/lanes.o"
+nice -n 15 clang++ ${FLAGS:-} -O2 -fno-fast-math -std=c++17 -DPLATFORM_APPLE -DTBB_ONEAPI -fms-extensions -Wno-invalid-offsetof -Wno-macro-redefined "${inc[@]}" sss_bench.cc "$M/bssrdf/VolumeSubsurface.cc" $B/{volume,lanes}.o -L$J/lib -L$I/lib -lrendering_shading -lshading_ispc -lshading_eval_ispc -lscene_rdl2 -lcommon_math -lmath_ispc -lrender_util -lrender_logging -Wl,-rpath,$J/lib,-rpath,$I/lib -o $B/ssbench
+
+nice -n 15 $B/ssbench >$B/lane-results

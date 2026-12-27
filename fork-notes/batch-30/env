@@ -1,0 +1,6 @@
+export KIT_WORK=$B TH=4 TMPDIR=$B OIIO_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1
+export RT=$PWD/$rt
+export PATH=/Applications/MoonRay/installs/bin:$PATH
+idle(){ if ps -Ao %cpu,command |awk '/[p]ainterly-ofx/&&$1>30&&$0~/(swift|clang|xcodebuild|ninja|[Mm]etal|[Rr]ender|Spektra|cmake)/&&$0!~/awk/{busy=1} END{exit !busy}';then echo busy;return 1;fi; }
+export I=/Applications/MoonRay/installs H=/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current/Resources
+export L=$H/../Libraries

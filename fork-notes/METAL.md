@@ -1,0 +1,58 @@
+# Metal hybrid on Apple M2
+
+Keep CPU shading and lighting. Keep XPU optional. Test shared buffers first. The Metal 4 queue had the lowest instance median in the first series, while shared Metal 3.1 led in the second. The split scheduler remains experimental. No overall speedup is established.
+
+## 1. What ran
+
+**Measured in a running renderer.** Installed MoonRay loaded a scratch rendering_rt dylib and metallib. The SDK support headers came from 09665be to match the installation. New PBR, RenderDriver, materials, lights and Hydra binaries were absent. Four render workers, one job, a 2 GiB process RSS watchdog and a 45 s deadline per render. This measures the ray backend. It cannot certify all changes in mac-houdini22 together.
+
+| Item | Result and limit |
+|---|---|
+| 1. Metal 4 | Runtime check for macOS 26 and MTLGPUFamilyMetal4, guarded for older SDKs. Reusable command buffers, allocator, argument table and residency set. Same Metal 3.1 shader and intersection functions. Both command APIs ran on the M2. |
+| 2. Overlap | After commit, the same render worker traces an independent CPU suffix. It waits for the remaining GPU work before publishing results. No extra generation of CL1, deep or radiance handles. Two whole batches in flight were deferred to avoid extending those lifetimes. |
+| 3. Buffers | 32,768 rays per worker. Four workers need 2.125 MiB for supplementary rays and results versus 17 MiB previously. The split adds 64 KiB. The existing 32 MiB UMA queue is counted separately. Scene refresh retains device, library, compatible pipeline and shared buffers. |
+| 4. Closest hit | Distance-only benchmark. Production blocked by incomplete hit attributes, non-shadow visibility and instance mapping. Keep regular rays on Embree. |
+| 5. Scene edits | Opt-in asynchronous structure construction after synchronous geometry extraction. CPU fallback until the new structure and binding table are published. Rebuilds the whole hierarchy. Selective refit needs stable primitive identities and a reliable change set. |
+| 6. Scheduling | For batches of at least 4096, start at 25% CPU and move by 2.5 percentage points between 5% and 50% according to residual wait. Timing changes which rays see each backend. Leave off where repeatability matters. |
+
+**Source only.** Use the tip of feature/metal-scene-updates for all four experimental branches and follow-up corrections. Build with MOONRAY_USE_METAL and run -exec_mode xpu. Each variable accepts 1 to opt in. MOONRAY_METAL4 selects the command API, MOONRAY_METAL_OVERLAP enables splitting and MOONRAY_METAL_UPDATE reuses resources across edits. The first structure build is synchronous. The earlier branches lack the final resource guards and accounting corrections. Keep new RT and PBR binaries paired for live edits or failures.
+
+Apple references include [command submission](https://developer.apple.com/documentation/metal/mtl4commandqueue), [argument tables](https://developer.apple.com/documentation/metal/mtl4argumenttable), [residency and hazards](https://developer.apple.com/documentation/metal/mtlresidencyset) and [feedback](https://developer.apple.com/documentation/metal/mtl4commitoptions).
+
+## 2. Evidence and limits
+
+**Measured in a running renderer.** First series, 120 × 120, 16 samples per pixel, five rotating interleaved runs. Total renderer seconds, median and range, with identical scene settings. Mesh resolution was reduced to 180 × 90 while disk space was low. Points isolates the kit's two point sets. Instancing uses 400 copies. Load at starts ranged from 3.58 to 5.92 in the original sample. Shared-machine outliers remain. See [per-run quality](batch-30/quality.tsv).
+
+|Scene|Vector CPU|Original XPU|Shared 3.1|Metal 4|Metal 4 split|
+|---|---|---|---|---|---|
+|Mesh|0.563 (0.561–0.674)|0.640 (0.523–0.982)|0.656 (0.526–0.887)|0.542 (0.512–0.749)|0.526 (0.524–0.641)|
+|Points|0.651 (0.639–2.037)|0.689 (0.679–1.319)|0.688 (0.580–0.893)|0.684 (0.577–0.691)|0.997 (0.576–1.331)|
+|Instances|1.808 (1.781–1.990)|1.647 (1.623–1.950)|1.640 (1.517–1.902)|1.534 (1.512–1.736)|1.631 (1.525–2.457)|
+
+[Second series](batch-30/quiet/quality.tsv), final RT tip, original 700 × 350 mesh, 144 × 144 images and 25 samples per pixel. Five repeats per cell. The test driver paused between jobs when competing activity was detected. Launch load ranged from 2.92 to 9.41. The Mac was shared throughout, so neither series constitutes a controlled quiet-machine result.
+
+|Scene|Vector CPU|Original XPU|Shared 3.1|Metal 4|Metal 4 split|
+|---|---|---|---|---|---|
+|Mesh|1.824 (1.422–2.446)|2.087 (1.529–2.476)|1.907 (1.569–3.194)|1.851 (1.551–3.655)|1.953 (1.521–2.908)|
+|Points|1.256 (1.046–2.883)|1.298 (1.089–2.607)|1.226 (1.099–2.591)|1.304 (1.094–2.280)|1.300 (1.076–2.804)|
+|Inst|3.542 (2.929–4.310)|3.630 (2.939–5.322)|2.994 (2.658–4.874)|3.296 (2.554–6.147)|3.459 (2.781–6.266)|
+
+Second-series CPU / Metal 4 RMS percentages were 1.15 / 1.16 mesh, 1.31 / 1.30 points and 1.37 / 1.38 instances. The ranges overlap for every timing comparison.
+
+[Worker waiting](batch-30/waits.tsv) in ms per million input rays, summed across threads, medians of three trials. Shared 3.1, Metal 4 and Metal 4 with overlap measured 73.5/71.4/28.3 mesh, 77.7/78.2/19.1 points and 218.0/235.7/60.8 instances. CPU suffix work replaces waiting. Reduced waiting alone did not establish faster frames.
+
+In the first series, median normalized RMS against vector for Metal 4 was 1.34%, 1.67% and 1.73%. Vector versus vector was 1.34%, 1.68% and 1.74%. Across variants, average signed mean shifts stayed within 0.015%. Separate [scalar checks](batch-30/parity.tsv) matched all decoded RGB values between the two RT libraries on three scenes.
+
+[Shadow comparisons](batch-30/agreement.tsv) include 25 cases per backend, four CPU fallbacks for round cubic curves. Metal 4 had 75,947 disagreements in 16,242,044 tested rays. Excluding dedicated curves, 786 of 9,686,361 rays differed (0.0081%). The largest error was moving flat Bézier at 2.99%. Standard mesh was below 0.01%. The split counts CPU answers too. A lower disagreement rate there does not establish a more accurate Metal intersection.
+
+[Edit stress](batch-30/updates.tsv) reused each of three scenes four times. First refresh calls returned in 0.11–0.24 ms. Back-to-back calls joined a prior build and took 22–36 ms. A mesh run sent 131,024 pending rays to a scratch Embree fallback. These are repeated preparations, not Solaris edit latency.
+
+**Numerically tested.** The extracted queue delivered 98,317 entries exactly once, including reset, partial drain and injected GPU failure. The [closest probe](batch-30/closest.tsv) replayed 16,384 real primary and 16,384 secondary rays per scene. After warm-up, four-worker Embree versus GPU median milliseconds were 1.69/1.44 mesh, 2.46/1.95 points and 4.27/6.07 instances. CPU includes worker launch. None exceeded the distance tolerance of 0.0001 times max(1, distance). CPU worker startup favors the GPU in these timings. The GPU used shadow-visible scenes and skipped the full shading payload. The four-thread limit rules out an all-core test.
+
+## 3. Production gates and wavefront plan
+
+**Source only.** First build the matched stack in isolation. Force dispatch failure and cancellation mid-pass, change topology during updates and close Solaris during build. Compare live and cold frames, scalar and vector, deep data, light links, AOVs and every new material. Verify stage units and camera scale in [the scale audit](batch-30/scale/map.md). Check resident memory across hundreds of edits. No full build or install was run here.
+
+For a wavefront renderer, retain RenderDriver and TLS ownership. Carry frame generation, path ID, sample dimension and bounce through bounded intersection, shading, shadow and accumulation queues. First implement exact hit metadata, instance transforms and masks. Route unsupported geometry to Embree. Reconstruct the existing CPU intersection and use the same material and light evaluators. Drain or discard a generation before recycling handles.
+
+Then measure queue occupancy, copying, wait and error per wall-clock second. Move one verified material path at a time, beginning with simple diffuse evaluation and direct lighting. Keep each unsupported lobe on the CPU with unchanged PDFs, MIS weights, random dimensions, colour and AOV labels. Require equal-quality gains and paired reference checks before moving layered film, flakes, subsurface transport or volumes.

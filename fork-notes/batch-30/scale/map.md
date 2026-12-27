@@ -1,0 +1,40 @@
+# Batch 30 scene scale
+
+Source baseline is hdMoonray `0925259` on `mac-houdini22`. Numerical checks are in `check.py` and `results.txt`. No renderer, compiler, or live UI ran for this audit.
+
+## Source only
+
+| Surface | Effective input and conversion |
+| --- | --- |
+| USD and Hydra | OpenUSD `UsdGeomGetStageMetersPerUnit` returns authored stage `metersPerUnit`, with 0.01 for unauthored. Solaris new LOPs normally take 1 from the Houdini unit-length preference. `renderDelegate.cc` consumes `stageMetersPerUnit` from the client settings map. `RenderSettings.cc` uses that value unless the colon-form `sceneVariable:scene_scale` or underscore alias is present. `ValueConverter.cc` accepts double and float. The native RDL default is 0.01 (`SceneVariables.cc:295`). |
+| Houdini controls | `HdMoonrayRendererPlugin_Global.ds:429` exposes `moonray:sceneVariable:scene_scale`, default control `none`, field value 1 m/unit. The native `moonray_Global.ds:364` also uses `none` with a 1.0 authoring value. Houdini setup, stage values, and actual renderer defaults are distinct. |
+| Camera | `camera.cc:194` uses effective `scene_scale * 1000` to convert Hydra world-unit perspective focal length, filmback, and aperture offsets to mm. USD authors these in tenths of a scene unit. Orthographic aperture/offset, clipping and focus distance use scene units. The primary camera is recomputed when scene scale or image aspect changes (`camera.cc:294`). `ProjectiveCamera.cc:119` divides physical entrance pupil radius by the same conversion. |
+| Geometry and ray offsets | Hydra forwards transformed geometry in scene units. Native `ray_epsilon` and `shadow_ray_epsilon` overrides are scene-unit distances; both default to zero (`Geometry.cc:152`). Scalar and ISPC surface paths use `1e-5 * max(pathDistance, 1)` when ray epsilon is unset (`PathIntegrator.cc:498`, `PathIntegratorBundled.ispc:435`). The floor has different physical size between metres and centimetres. Authored overrides should be scaled with geometry for a physically matched pair. |
+| Lights | Native `moonray:apply_scene_scale` wins when authored (`light.cc:356`). Ordinary UsdLux translation sets the RDL attribute false and maps `normalize` to `normalized`. In `LightUtil.h:259`, unnormalized radiance is color × intensity × 2^exposure. Normalized uses inverse world-coordinate area; enabling native Apply Scene Scale adds `1/(pi * scene_scale^2)`. Changing unit metadata alone leaves the ordinary UsdLux factor unchanged. Physically equivalent fixtures with numerically different area require matching the chosen intensity convention. RDL light dimensions and transform are scene values. |
+| SSS | Legacy `scattering_radius` stays in scene units for diffusion and legacy random walk. `walk_distance_mm` is millimetres for artist and physical random walks (`subsurface.json:37`). `WalkMedium.h:42` sets extinction per world unit to `1000 * metersPerUnit / (distance_mm * shape)`. Bundled SSS forwards to the same integrator. Controlled walk entry offset has its own extinction limit and float precision floor (`PathIntegratorSubsurface.cc:1264,1446`). |
+| Volumes | `volume.cc` forwards the volume transform and OpenVDB field path/grid names; VDB sampling and volume shader multipliers produce extinction in the renderer's world-unit convention. `PathIntegratorVolume.cc:1774` computes `exp(-sigmaT * segment_world_length)`. Existing volumetric coefficients, feature sizes and depth ramp bounds are scene-authored. For independently rescaled assets, a coefficient specified per metre must be multiplied by metres per world unit before authoring the equivalent coefficient. |
+
+## Findings and follow-up checks
+
+- Source-proven buffered lifecycle failure on the baseline. `_Execute` copied present active-prim keys into the client map. Removing or deleting a prim could leave its scene-scale override on a live non-Solaris buffered render. `fix/buffered-scene-scale-removal` at `5bbd034` (fix `bc8c857`) keeps the buffered scale opinion separately and reveals the client override or current stage units when it disappears. The compatibility test exercises the RDL value with NullRenderer. Committed, not built. No local merge.
+- The metre HATS canonical omits `scene_scale`, and would use the native 0.01 fallback as an RDLA input. `add7e20` updated only its camera focal/aperture expectation to values calculated using 1.0. HATS currently uses usdrecord for the metre fixture and husk for the centimetre fixture. Upstream UsdImagingGL does not forward the Houdini render setting. In H22 binaries inspected, the literal setting key was in `libHoudiniUSD` and absent from `libpxr_usdImagingGL`, `libpxr_usdImaging`, and husk itself. Check generated RDL with both clients before changing a canonical or claiming generic stage-metadata support.
+- Native opt-in normalized lights cache radiance. `Scene.cc:246` checks light sets, frame and motion blur but does not name `sSceneScaleKey`. Compare a live scale-only edit with a fresh render on the same stage, even if RDL dumping shows the updated value. This is a renderer-side invalidation candidate from reading, with no change made here.
+- Runtime checks requested: use a metrically equivalent camera/scene pair (USD focal 0.5 in metre stage, 50 in centimetre stage), a controlled 1.5 mm SSS swatch, and a homogeneous volume whose matched optical depth is 0.4. Check create, edit, block, remove, reset and prim deletion in live tests. Pair light fixtures with scene-scale application off/on and hold the authored numeric geometry fixed during a metadata-only edit.
+
+References: [OpenUSD linear units](https://openusd.org/release/api/group___usd_geom_linear_units__group.html), [OpenUSD camera units](https://openusd.org/release/api/class_usd_geom_camera.html), [UsdLux LightAPI](https://openusd.org/release/api/class_usd_lux_light_a_p_i.html), [Houdini preferences](https://www.sidefx.com/docs/houdini/ref/windows/mainprefs.html), [OpenUSD UsdImagingGL engine source](https://github.com/PixarAnimationStudios/OpenUSD/blob/dev/pxr/usdImaging/usdImagingGL/engine.cpp).
+
+## Verification after the audit
+
+**Numerically tested.** The current hdMoonray compatibility executable passed with NullRenderer, the Houdini 22 SDK and installed support libraries. The installed SceneVariables attribute default measured 1.0, while the checked-out declaration is 0.01. The test therefore verifies restoration against the schema in use. The two alias spellings follow the previous canonical-key-first precedence. Removal of a prim override reveals a current host value before stage units. An unchanged buffered opinion leaves the settings version alone.
+
+**Measured in a running renderer.** Installed delegate exports only, with rendering disabled. The output files are beside this note. With USD focal length 50 the scale-aware source expects 5000, 50 and 2500 mm respectively. The installed camera path exported 50 in all cases. These exports do not certify the revised delegate.
+
+| Fixture | husk scale | usdrecord scale | Both exported focal lengths |
+|---|---|---|---|
+| Metres | omitted | omitted | 50 mm |
+| Centimetres | 0.01 | omitted | 50 mm |
+| Explicit 0.5 | 0.5 | 0.5 | 50 mm |
+
+The installed schema explains why a metre value may be omitted. Reading that same canonical file against the new native schema would imply 0.01. The centimetre omission in usdrecord cannot be repaired by guessing a stage scale in a generic Hydra delegate. Confirm the host supplies stageMetersPerUnit with a matching delegate. Preserve the explicit override for hosts without this signal.
+
+**Source only.** Scene::preFrame now includes sSceneScaleKey when deciding to refresh lights and filters. Check scale-only edits against cold renders in Solaris with a native normalized light and Apply Scene Scale on. Keep UsdLux behavior unchanged. The automatic near-ray minimum uses scene units. Changing it would change old scenes. Explicit offsets and untyped volume extinction are also in scene units. The numerical table above compares equivalent physical inputs.
