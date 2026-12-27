@@ -132,6 +132,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Expose fixture shaping, IES and physical temperature in Solaris | moonray_dcc_plugins `feature/fixture-panels` | 043be38 from 702a20b. Numerically tested Light LOP create, edit and removal under Houdini 22 using generated dialogs. Viewport and renderer checks pending. | Merged, not built |
 | Reuse prepared layer frames and equal channel walks | moonshine `perf/layer-walk-setup` | 63cfa3f from 2518bf9. Numerically tested. Unequal scattering setup 8.71 to 5.71 ms. Saved outputs identical. | Merged, not built |
 | Reduce absorbing film root cost | moonshine `perf/film-roots` | bcde0d9 from 63cfa3f. Numerically tested. Measured metal setup 1.106 to 0.589 ms, spectral sweep unchanged. | Merged, not built |
+| Reload same-path photometry on resource invalidation | moonray `fix/ies-resource-refresh` | c371c17 from 00dbc9f. Numerically tested with replacement, failure, retry and disable. Live frame pending. | Merged, not built |
 
 Changes made while porting stage 1:
 
