@@ -96,6 +96,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Hide and restore procedural classes | hdMoonray `fix/removed-procedural-class` | 1fb33aa | Merged, not built |
 | Resolve path-only AOV bindings | hdMoonray `fix/path-aov-binding` | 31100f6 | Merged, not built |
 | Refresh changed AOV bindings per buffer | hdMoonray `fix/rebind-aov` | 7cb7f12 | Merged, not built |
+| Reject incomplete frame decodes | hdMoonray `fix/rejected-frame` | ecd30f5 | Merged, not built |
 
 Changes made while porting stage 1:
 
