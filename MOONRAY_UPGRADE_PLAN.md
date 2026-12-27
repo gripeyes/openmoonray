@@ -120,6 +120,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Route polished pigment on DwaBase | moonshine `feature/dwa-polished-pigment` | 6864bb1 from 493c333. Source only for DSO wiring. Off by default. Smooth bending coat and plain diffuse only, no darkening, stable indices and unchanged normals. Additive mirror avoids a second debit. | Merged, not built |
 | Regenerate Solaris DwaBase for polished pigment | moonray_dcc_plugins `feature/dwa-polished-pigment-node` | 9e96f23 from 368b8d5. Houdini 22 inspected false default and show_clearcoat condition. Source only for live rendering. | Merged, not built |
 | Pass physical layer response and RGB attenuation to native lobes | moonray `feature/physical-layers` | 6b131e1 from 73b3480. Numerically tested lookup, PDF and mixed lanes. | Merged, not built |
+| Add three optional physical layers above DwaBase | moonshine `feature/physical-layers` | 90dd306 from 6864bb1. Numerically tested ten materials. Buried gloss is approximate and directional transport is nonreciprocal. | Merged, not built |
 
 Changes made while porting stage 1:
 
