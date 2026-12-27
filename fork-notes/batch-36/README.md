@@ -22,6 +22,8 @@ The debug renderer comparison did not close normally. The two scratch Houdini se
 
 The b baseline reproduced both lifecycle failures in the same command-line harness. A manual restart blocked the caller beyond 200 ms. Killing the worker left no replacement after 25 seconds without another scene edit. These cases are the regressions for c and d.
 
+- **c.** `424ad8d` puts local SDK startup, sends, pause, restart and close on one background owner. The automatic lifecycle ordering test passed. The real worker test passed the 200 ms caller limit for restart, showed the edit made during pause after resume, and reaped both retired workers. Closing the test process produced the existing socket shutdown message and exited successfully.
+
 ## Scene
 
 The scratch Veiled Face Controls scene starts with DwaBase assigned. The MoonRay Controls null switches back to the original sculpture material and operates the optional test light, texture gains and relief checks. The cloth retains its original material. The disconnected RenderMan controls are labelled. The installed Houdini definitions warned about newer `_ui_*` folder-state parameters on load. The scene and source changes are preserved for the final compatibility check.

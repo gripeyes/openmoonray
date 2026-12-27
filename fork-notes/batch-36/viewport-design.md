@@ -14,7 +14,7 @@ A frame carries a session identifier and scene revision through the worker, deco
 
 ## Lifecycle
 
-Houdini's delegate update thread owns the session states: stopped, starting, active, paused, recovering, and closing. Workers report completion, progress and failures as events. The transport thread owns socket writes and teardown runs outside the scene and framebuffer locks. Resume schedules any pending edit. Restart and close retire the session, cancel pending work, and reap the child. Late callbacks from an old session cannot overwrite a new image.
+The delegate update thread owns scene edits and image delivery. The local lifecycle worker owns SDK startup, sends, pause, restart and teardown. It publishes session state and failures for the delegate to observe. Teardown runs outside the scene and framebuffer locks. Resume schedules any pending edit. Restart and close retire the session, cancel pending transport work, and reap the child. Late callbacks from an old session cannot overwrite a new image.
 
 A worker exit or watchdog timeout sets a readable viewport status. Reap the failed child, reconnect with bounded retry/backoff, and send the full current scene. Keep pause, clean close and manual restart distinct from failures. Set the watchdog from measured progress, with separate allowances for startup, render preparation and active rendering.
 
