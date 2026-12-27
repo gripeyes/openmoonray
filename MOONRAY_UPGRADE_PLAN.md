@@ -73,6 +73,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Preserve raw texture data without a usable OCIO config (needs feature/ocio-textures) | moonray `fix/ocio-data-bypass` | f9dd4a3 | Merged, not built |
 | Refresh active OCIO config in Hydra (needs feature/ocio-color-management) | hdMoonray `fix/ocio-live-config` | 1b37632 | Merged, not built |
 | Shape area emission with a soft cone and focus | moonray `feature/area-emission-shaping` | b53f31e | Merged, not built |
+| Map UsdLux area shaping (needs fix/usdlux-light-normalization) | hdMoonray `feature/area-emission-shaping` | ba22d4d | Merged, not built |
 
 Changes made while porting stage 1:
 
