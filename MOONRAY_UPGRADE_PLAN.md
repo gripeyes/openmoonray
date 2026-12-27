@@ -152,6 +152,11 @@ Written 2026-12-26. Updated as each topic lands.
 | Restore scene scale when buffered settings are removed | hdMoonray `fix/buffered-scene-scale-removal` | b1c5033 from 0925259. Numerically tested in Houdini 22 standalone delegate for edit, block, reset, deletion, host and stage fallback. Installed RDL defaults to 1, checkout to 0.01. | Merged, not built |
 | Route failed Metal shadow batches to CPU without consuming GPU results | moonray `fix/metal-batch-fallback` | 466eac0 from d2523e0. Numerically tested 98,317 entries through extracted queue with forced failure, partial, reset and drain. Integrated GPU failure needs rebuilt PBR. | Merged, not built |
 | Refresh cached normalized light flux on scale changes | moonray `fix/scene-scale-light-refresh` | bb323e3 from d2523e0. Source only. Scene preFrame invalidates light and filter caches for changed scene scale. Live comparison pending. | Merged, not built |
+| Size shared Metal shadow queues to 32,768 and report storage | moonray `feature/metal-shared-queues` | 5a1bf46 from 466eac0. Measured in a running renderer with scratch RT. Four workers need 2.125 MiB for rays and flags, down from 17 MiB. | Committed, not built. Unmerged |
+| Metal 4 queue, residency and reusable command storage | moonray `feature/metal-4` | f0024d3 from 5a1bf46. Measured in a running renderer on M2, preserving the 3.1 shader. 25 scene variants, four CPU fallbacks. Moving flat Bézier disagreement reached 2.99%. | Committed, not built. Unmerged |
+| Overlap dispatch with an adaptive Embree suffix | moonray `feature/metal-overlap` | 9506a35 from f0024d3. Measured in a running renderer. Mixed timing results. No additional handle lifetime. | Committed, not built. Unmerged |
+| Reuse device, pipeline and queues on asynchronous geometry refresh | moonray `feature/metal-scene-updates` | 795fd28 and 4956a51 from 9506a35. Use this tip for all experiments and corrections. Repeated scratch rebuilds returned in 0.11–0.24 ms initially, 22–36 ms when superseded. No selective refit yet. | Committed, not built. Unmerged |
+| Closest-hit probe and wavefront design | Local batch 30 evidence | Numerically tested distances from 98,304 captured rays. Production blocked on visibility, instance and shading metadata. Wavefront plan only in METAL.md. | No production change |
 
 Changes made while porting stage 1:
 
