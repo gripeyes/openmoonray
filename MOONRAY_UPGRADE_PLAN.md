@@ -94,6 +94,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Handle empty Hydra arrays | hdMoonray `fix/empty-attribute-arrays` | 7fd8808 | Merged, not built |
 | Reject invalid render buffer dimensions | hdMoonray `fix/invalid-buffer-size` | d9bbebf | Merged, not built |
 | Hide and restore procedural classes | hdMoonray `fix/removed-procedural-class` | 1fb33aa | Merged, not built |
+| Resolve path-only AOV bindings | hdMoonray `fix/path-aov-binding` | 31100f6 | Merged, not built |
 
 Changes made while porting stage 1:
 
