@@ -118,6 +118,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Expose the controlled random walk on four Houdini materials | moonray_dcc_plugins `feature/dwa-sss-nodes` | 368b8d5 from feature/dwa-diffuse-sheen-nodes (fd3adfc). Base, Skin, Solid Dielectric and Toon regenerated in scratch. Control inventories and legacy defaults verified. Live edits need the build. | Merged, not built |
 | Sum internal returns for smooth coated diffuse | moonray `feature/polished-pigment` | 73b3480 from 2860e09. Numerically tested scalar and ISPC. White error 1.38e-5, walk delta below 0.00046. Standalone kernel regression and 180 unchanged lobe rows. Air only. | Merged, not built |
 | Route polished pigment on DwaBase | moonshine `feature/dwa-polished-pigment` | 6864bb1 from 493c333. Source only for DSO wiring. Off by default. Smooth bending coat and plain diffuse only, no darkening, stable indices and unchanged normals. Additive mirror avoids a second debit. | Merged, not built |
+| Regenerate Solaris DwaBase for polished pigment | moonray_dcc_plugins `feature/dwa-polished-pigment-node` | 9e96f23 from 368b8d5. Houdini 22 inspected false default and show_clearcoat condition. Source only for live rendering. | Merged, not built |
 
 Changes made while porting stage 1:
 
