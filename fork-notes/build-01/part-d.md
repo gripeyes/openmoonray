@@ -9,3 +9,11 @@
 **Husk and persistent engine.** Husk wrote finite beauty RGBA and depth subimages from a temporary USD fixture. Depth ranged from 0.889082 to 1.000001. Husk warned that it could not transform the one-channel depth AOV. A separate running husk process group accepted SIGTERM, exited 143 and left no survivors. A persistent offscreen Hydra engine converged after creation, a light edit, light removal, reset and render-setting changes. It reported no native stop support. USD shutter and motion samples were authored in the husk fixture. Image-level motion blur verification and the OIDN repair test remain to be done on the next stage.
 
 **Open coverage.** Interactive texture, light filter, displacement and volume edits, viewport AOV rebinding, render-settings changes in the actual viewport, and repeated close/reopen or long-load tests.
+
+## Staged fix verification
+
+The denoiser topic `48577a0` is pinned at `b339181`. The updated Houdini package rendered with Denoising on and the legacy OIDN switch off. The prior OptiX error was absent. The render differed from Denoising off by a mean absolute 0.000876 linear RGB, and had no nonfinite values. This checks the selected backend in a running local Arras session. Reconnect under live denoising remains untested.
+
+The staged RenderVars HDA authored actual husk metadata for beauty, depth and custom half precision. Husk rendered its beauty and depth products with no missing-driver-name error. The depth color-transform warning persists. Switching motion blur off on the animated sphere changed the image (mean absolute 0.001869 linear RGB); both modes rendered finite output.
+
+Visual review confirmed the lit light and material edits. The instance capture changed pixels, but the added instance is not distinguishable in the captured crop. The undo capture has dark speckling during progressive rendering, absent in the cleaner renderer-restored capture. These observations leave visual instance correctness and convergence after undo open.
