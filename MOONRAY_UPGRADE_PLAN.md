@@ -113,6 +113,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Add optional EON diffuse, LTC velvet and measured GGX attenuation | moonray `feature/rough-diffuse-sheen` | 17b3d20 and 2860e09 from 68c3dee. Numerically tested on real lobes. Legacy controls match 90 baseline cases. The lossless common-normal stack with GGX in air returned 0.995535–1.00075. No live renderer test. | Merged, not built |
 | Connect the new diffuse and sheen choices to DWA | moonshine `feature/dwa-diffuse-sheen` | 1b2036a and dc19468 from fix/dwa-single-coat-width (596d4ec). Both choices default off. Source only for DWA integration. The GGX correction excludes refracting coats. | Merged, not built |
 | Refresh Solaris nodes for EON and LTC sheen | moonray_dcc_plugins `feature/dwa-diffuse-sheen-nodes` | fd3adfc from fix/dwa-single-coat-width-nodes (83b33d2). Eight definition inventories checked against generated metadata in scratch. Live node edits need the build. | Merged, not built |
+| Calibrate finite random walks in millimetres | moonray `feature/controlled-subsurface` | bec7065, 0cc5e7a and 6ce8d26 from fix/overlapping-random-walk-sss (05b8c9b). Numerically tested. Maximum half-space inversion error 0.0005 across 2916 cases. Controlled walks use one extinction, HG and a normalized diffuse exit. Residual energy at the 4096-event limit is returned locally. No live mesh test. | Merged, not built |
 
 Changes made while porting stage 1:
 
