@@ -10,6 +10,7 @@ Written 2026-12-26. Updated as each topic lands.
 |---|---|---|---|
 | Build 01 preparation | [Audit](fork-notes/build-01/work.tsv) | Regular Metal rays merged and Makefiles shader patch rescued. | Built and staged. Native scalar, vector and XPU plus isolated Houdini Solaris smoke passed. Awaiting promotion review. |
 | Build 01 link fixes | mcrt_denoise private OIDN and macOS Houdini SDK order | Stops SDK headers leaking into the GUI and gives the host TBB precedence | Built and staged. GUI links. Smoke used a TBB loader override. Ordinary startup still loaded duplicate TBB and allocator. |
+| Build 01 normal runtime | Houdini SDK dependency relocation and MaterialX native loader | Patch staged copies of Embree, OIIO, OIIO Util and OpenVDB to use the host TBB. | Normal startup and renders pending. |
 | Build 01 shader metadata | materialx_shaders `fix/houdini-shader-generator-tbb` | `6402425`. Give the generator process only the matching SDK TBB aliases after dual-library shutdown crash. | Built and generated shaders.py. |
 | CPU finish 31B and 31C | [Profile and test matrix](fork-notes/batch-31/31B.md) | Measured with a scratch PBR library. Vector skin works. Rejected two roulette trials despite 33–35% savings on skin and marble. Skin and mapped interior failed paired means. | CPU unchanged. Solaris edit timings need a matched build. |
 | Half-float conversion | moonray `fix/arm-half-conversion` | `d4cf52f` | Merged, not built |
