@@ -69,6 +69,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Triangle, gaussian and Blackman-Harris pixel filters | scene_rdl2, moonray, moonray_dcc_plugins `feature/pixel-filters` | `c399e09`, `2c8a33f`, `6fc154f` | Merged, not built. Filter shapes match OpenImageIO in a scratch test |
 | Clearcoat darkening (needs `feature/dwa-secondary-specular`) | moonshine `feature/dwa-clearcoat-darkening` | `1282a2f` | Merged, not built. Shaders compiled and rendered in scratch; off by default |
 | Node setting for the above (needs `feature/dwa-secondary-specular-nodes`) | moonray_dcc_plugins `feature/dwa-clearcoat-darkening-nodes` | `731d966` | Merged, not built |
+| Limit optional IOR coat roughening to near-normal use (needs feature/dwa-clearcoat-darkening) | moonshine `feature/dwa-coat-refraction-width` | 7c46a5e, 3e8ef48 | Merged, not built |
 
 Changes made while porting stage 1:
 
