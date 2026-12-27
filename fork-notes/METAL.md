@@ -71,7 +71,7 @@ Three requirements hold throughout: keep all our materials and lights, keep CPU 
 | Camera and bounce rays | batch 32, unmerged | field replay passed with guarded retries. Validate pictures and retries with the matched stack |
 | Less waiting, CPU/GPU split | first version merged, off by default | paused, no proven gain, wavefront changes the division of work |
 | Scene updates in Solaris | first version merged, off by default | measure after the full build |
-| Wavefront path | planned | the main work after batch 32 |
+| Wavefront path | standalone M2 bench | take EON, GGX and direct light to real geometry next |
 
 Order after batch 32: one full build and Houdini test by Claude, then the wavefront path with plain materials, textures and direct lights, then layers, thin film, flakes and fabrics, and last random walk scattering, volumes and hair. Prompts 28 and 29 hold the older detailed plan and are the source for it. A material that is not ported yet stays on the CPU and must still render correctly. The shading measurement of batch 32 sets the order and shows whether the M2 gains enough.
 
@@ -94,3 +94,7 @@ Order after batch 32: one full build and Houdini test by Claude, then the wavefr
 Repeat 20,106 replayed mesh normals with new random dimensions. Eight planar float inputs hold the normal and five uniforms. Six outputs hold local direction, scalar BSDF, mixture PDF and unoccluded direct contribution. The view is normal to the surface. Lambert plus GGX samples a 50/50 mixture, retaining below-surface null events. The light is a uniform cone. Shared memory avoids a separate transfer. Input preparation and output conversion are included for both backends. Maximum absolute difference 2.39e-7 across outputs. This tests matching arithmetic with a common formula, not production Dwa or full-frame speed.
 
 Next test a resident chain that keeps state across plain Dwa and texture reads, direct lighting with MIS, then path continuation. Keep unique sample IDs, dimensions, path weights and AOV routing. Transfer unsupported paths once to the CPU before consuming a sample. Return contributions to their original film slots once. Keep all production shading on CPU until parity and full-chain speed pass. Then consider layers, thin film, flakes and fabrics, with random walks last.
+
+## 6. Resident path verdict
+
+[Three sculpture scenes](batch-32/resident/README.md) passed paired mean checks and ran 1.99–2.34× faster at matched noise on the M2 queue than the four-worker C++ bench. Stay on GPU through film. First take EON and GGX to real geometry with direct lights. Keep the CPU default. Full-frame white furnace still differs by 6.81 paired SE at sub-float-spacing magnitude. No renderer speed claim.

@@ -1,0 +1,23 @@
+white foreground 0 1084 0.9999880750099064 0.0003225758535516927
+white foreground 1 1084 0.9999880999243608 0.0003225758417550662
+white foreground 2 1084 0.9999880999243608 0.0003225758417550662
+edge 0 1 AOV rms 1.720751179805561e-07 count mismatch 0
+edge 0 2 AOV rms 1.720751179805561e-07 count mismatch 0
+edge 3 1 AOV rms 1.4931680013637665e-07 count mismatch 0
+edge 3 2 AOV rms 1.4931680013637665e-07 count mismatch 0
+edge 6 1 AOV rms 1.6194195250701618e-07 count mismatch 0
+edge 6 2 AOV rms 1.6194195250701618e-07 count mismatch 0
+edge 9 1 AOV rms 1.6413393992823392e-07 count mismatch 0
+edge 9 2 AOV rms 1.6413393992823392e-07 count mismatch 0
+edge 12 1 AOV rms 1.3588946386934172e-07 count mismatch 0
+edge 12 2 AOV rms 1.3588946386934172e-07 count mismatch 0
+edge 15 1 AOV rms 1.625283676961755e-07 count mismatch 0
+edge 15 2 AOV rms 1.625283676961755e-07 count mismatch 0
+edge 18 1 AOV rms 1.6510102092876057e-07 count mismatch 0
+edge 18 2 AOV rms 1.6510102092876057e-07 count mismatch 0
+edge 21 1 AOV rms 1.364817478873333e-07 count mismatch 0
+edge 21 2 AOV rms 1.364817478873333e-07 count mismatch 0
+edge 24 1 AOV rms 1.693115591163176e-07 count mismatch 0
+edge 24 2 AOV rms 1.693115591163176e-07 count mismatch 0
+edge 27 1 AOV rms 8.32320680227705e-08 count mismatch 0
+edge 27 2 AOV rms 8.32320680227705e-08 count mismatch 0

@@ -1,0 +1,4 @@
+lobe	cases	shared_ns_per_eval	ispc_ns_per_eval	max_f_error	max_pdf_error	max_tolerance_ratio	failures
+eon	32771	81.350	26.844	9.5367432e-07	2.0861626e-07	0.000608028	0
+ggx+eon	32771	65.719	22.435	0.0012845993	0.0023040771	0.226439	0
+coat+eon	32771	43.481	13.195	0.00032806396	0.0016131401	0.223834	0

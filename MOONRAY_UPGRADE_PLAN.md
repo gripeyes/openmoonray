@@ -166,6 +166,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Static surface closest hits | moonray `feature/metal-regular-rays` from 3a06cda | f9a3841. Numerically tested. 13 UV and one normal outlier in 229,376 comparisons. No full frame verification. | Committed, not built. Unmerged |
 | Motion, quadrics and instances | [Regular rays](fork-notes/batch-32/fields/README.md) | 90dde09 and c74ddc4. Fourteen precision exceptions explained. 893e540. 750,435 Metal comparisons passed plus 3,229 retries requested. Complex motion still falls back. | Unmerged for Claude. Matched build needed for pictures |
 | Standalone shading | [Batch 32](fork-notes/batch-32/REPORT.md) | Numerically tested. ISPC faster end to end on all seven sizes. | No integration |
+| Resident path on M2 | [Prototype and tables](fork-notes/batch-32/resident/README.md) | Three scene means within two paired SE. Queue 1.99–2.34× faster at matched noise. Small white furnace discrepancy. | Standalone only. Next real geometry and production lights. |
 
 Changes made while porting stage 1:
 

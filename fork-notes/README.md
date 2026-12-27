@@ -23,3 +23,5 @@ At the end of a batch add its report, maps and final tables here, failures inclu
 Batch 31B adds the [CPU test matrix and walk profiling instructions](batch-31/31B.md).
 
 Batch 32 adds [Metal ray comparisons and the standalone shading test](batch-32/REPORT.md).
+
+[Resident Metal prototype and equal-noise results](batch-32/resident/README.md)
