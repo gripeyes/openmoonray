@@ -159,6 +159,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Closest-hit probe and wavefront design | Local batch 30 evidence | Numerically tested distances from 98,304 captured rays. Production blocked on visibility, instance and shading metadata. Wavefront plan only in METAL.md. | No production change |
 | Correct the vector adaptive sampling comment | moonray `fix/adaptive-vector-comment` | 8f96d6a from 752978c. Source only, syntax checked. Installed scalar and vector both measured near 20 samples per pixel on the adaptive kit scene. | Merged, not built |
 | Reuse RGB reflectance samples for coated layers | moonshine `perf/film-layer-rgb-samples` | 4bf7f1f from 2e12bb2. Numerically tested. Fast three-layer setup with one film took 33–38% less time. Identical output tables. No-film control cost 1.9% more in the same microbenchmark. No frame gain claimed. | Merged, not built |
+| Clarify adaptive controls on Solaris Render Settings | moonray_dcc_plugins `docs/houdini-adaptive-sampling-help` | 8cb312a from 63eb76d. Numerically tested with Houdini 22.0.508. Generated panel, authoring, editing, removing, resetting and deleting. Defaults unchanged. | Merged, not built |
 
 Changes made while porting stage 1:
 
