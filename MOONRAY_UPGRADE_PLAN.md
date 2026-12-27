@@ -122,6 +122,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Pass physical layer response and RGB attenuation to native lobes | moonray `feature/physical-layers` | 6b131e1 from 73b3480. Numerically tested lookup, PDF and mixed lanes. | Merged, not built |
 | Add three optional physical layers above DwaBase | moonshine `feature/physical-layers` | 90dd306 from 6864bb1. Numerically tested ten materials. Buried gloss is approximate and directional transport is nonreciprocal. | Merged, not built |
 | Expose ordered DwaBase layers in Solaris | moonray_dcc_plugins `feature/physical-layers` | ef08f7d from 9e96f23. Houdini 22 authoring and disconnect tests on 27 inputs. Strict backend test remains on hdMoonray feature/layer-edit-tests pending rebuild. | Merged, not built |
+| Evaluate tabulated thin-film Fresnel and rough conductor averages | moonray `feature/film-fresnel` | 9e88bbe from 6b131e1. Numerically tested 65539 mixed lanes and 18 rough lobe cases. | Merged, not built |
 
 Changes made while porting stage 1:
 
