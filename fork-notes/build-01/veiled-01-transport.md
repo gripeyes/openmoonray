@@ -10,4 +10,12 @@ Source topics are `7c4ed18` (Arras framing and regression) and `3405880` (Solari
 
 ## Real scene acceptance
 
-Targeted build and the 20 vector plus 20 GPU Veiled Face runs are pending.
+[64-pixel crop](veiled-01-crop.png) · [40-run results](veiled-01-renders.tsv)
+
+The targeted Arras and Houdini delegate build passed the transport test, then staged only its affected libraries and executables. Shader metadata stayed as it was. Each acceptance run started fresh in Houdini 22 husk at frame 32, using the same 26 MB copied USD, the added camera and 64 × 64 output. The scene retains 168,092 points across its sculpture and cloth. Each run exercised the full first scene upload.
+
+- Vectorized — 20/20 completed with finite nonblank RGB and no framing error. Median active process time 4.740 s.
+- XPU — 20/20 completed with finite nonblank RGB and no framing error. Median 4.705 s. The Apple M2 handled 97.21–99.80% of bundled intersections and 99.54–99.77% of bundled shadows.
+- The crop is dark, and alpha is zero independently of transport. That remains an image and AOV issue. The acceptance criterion used RGB and confirmed frame completion. Two initial harness launches failed before rendering because of a scratch Python filename collision and an invalid resolution argument. Both were corrected before the 40 counted runs.
+
+The original Houdini scene and textures were read only. The copy used the existing .tx files, kept both material bindings and bypassed texture rebuilding. Disk stayed above 19 GiB during acceptance.
