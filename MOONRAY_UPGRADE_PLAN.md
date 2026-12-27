@@ -157,6 +157,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Overlap dispatch with an adaptive Embree suffix | moonray `feature/metal-overlap` | 9506a35 from f0024d3. Measured in a running renderer. Mixed timing results. No additional handle lifetime. | Committed, not built. Unmerged |
 | Reuse device, pipeline and queues on asynchronous geometry refresh | moonray `feature/metal-scene-updates` | 795fd28 and 4956a51 from 9506a35. Use this tip for all experiments and corrections. Repeated scratch rebuilds returned in 0.11–0.24 ms initially, 22–36 ms when superseded. No selective refit yet. | Committed, not built. Unmerged |
 | Closest-hit probe and wavefront design | Local batch 30 evidence | Numerically tested distances from 98,304 captured rays. Production blocked on visibility, instance and shading metadata. Wavefront plan only in METAL.md. | No production change |
+| Correct the vector adaptive sampling comment | moonray `fix/adaptive-vector-comment` | 8f96d6a from 752978c. Source only, syntax checked. Installed scalar and vector both measured near 20 samples per pixel on the adaptive kit scene. | Merged, not built |
 
 Changes made while porting stage 1:
 
