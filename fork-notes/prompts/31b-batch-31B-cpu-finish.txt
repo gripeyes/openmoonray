@@ -1,0 +1,15 @@
+[From Claude] MOONRAY BATCH 31B: FINISH THE CPU WORK. Short, two items only.
+
+START: read AGENTS.md, fork-notes/README.md and fork-notes/batch-31/REPORT.md. Every repository must be clean on mac-houdini22. Do not repeat the measurements in fork-notes/batch-31. Dropped from batch 31: NEON tuning, memory and thread study, any change of the default mode.
+
+THE FULL BUILD in ~/coding/moonray-build belongs to Claude. Read it, never write to it. While it still compiles (pgrep -f moonray-build/build.sh), do reading, code and single file compiles only, no timings. It is finished when install/moonray exists there and Claude has said that it renders. If it is not ready when you need it, finish everything else and say so.
+
+1. FASTER SKIN AND WAX. Random walk subsurface scattering stays on the CPU longest, so its cost matters most. Profile per step first, for a skin, a wax and a dense marble case, at metre scale, scalar and vector. Then early exit, termination and step choice, only where the profile shows the cost. No bias: the same mean within two standard errors over at least eight seeds, white returns 1.00, thin edges and interior colour and density maps included. Report time at equal error. If nothing gains at least 5 percent, change nothing and say so.
+
+2. FROM AN EDIT TO THE FIRST PIXELS IN SOLARIS. Needs the full build. fork-notes/batch-31/lifecycle.md lists where to measure. Measure a light, material, camera, transform and geometry edit on a small scene and on a sculpture-like mesh of about a million triangles: edit to sync, sync to send, send to first new frame. Repeat only work that did not change. Fix the largest avoidable delay, then measure again. No visible difference in the settled picture. Creation, edit, removal, reset and deletion must still work.
+
+LIMITS: all of AGENTS.md. No full build, push, install or PR action. Merge passed topics locally as usual.
+
+DONE MEANS: both items finished, measured and rejected, or blocked with the reason. Report and final tables in fork-notes/batch-31, plan rows, every repository clean on mac-houdini22. Then go on with batch 32 without asking.
+
+REPORT, short: failures first, then gains with spread, branches and commits, what still needs a build, disk, weekly usage before and after.
