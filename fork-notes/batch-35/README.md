@@ -28,6 +28,14 @@ Houdini connected map nodes to all 16 listed texture inputs and cooked their USD
 
 The bindable entries are evaluated at the shading point. Coverage stays at zero by default, film target is Off, and the layer stack and layer walk are disabled by default.
 
+## Neutral controls in Solaris
+
+Measured in the staged renderer. A technical copy of the sculpture used one fixed camera, a white rectangle light, and no display styling in the renderer. The original bindings and lights remain in the clean working scene. Each series varies one authored input. Tests use frame 32, metre scene scale, locked noise, 96 × 72 pixels, nine camera samples, and four threads. IES uses Off and On.
+
+[Summary](neutral-summary.tsv) · [Settings by series](neutral-series.tsv) · [Timing and GPU checks](neutral-matrix.tsv) · [Linear RGB comparisons](neutral-differences.tsv)
+
+All 100 renders across 17 series produced finite, lit images in the requested mode. Each XPU log reported the Apple M2 and positive GPU intersection rays. Both modes show a response on each adjacent settings step, and each response exceeds the cross-mode RMS difference. Minimum response RMS across the full set was 0.00371 in linear RGB. Maximum vector–XPU RMS was 0.00163. These tests exercise GPU rays with MoonRay's existing XPU path. They do not measure shading on the GPU. The wall times include Houdini launch, asset loading and rendering.
+
 ## Render checks in progress
 
 The previous 64 × 64 walk reached 53% in scalar after 60 seconds. The source builds a 387-float exit response at every eligible shading point, tracing 4,096 paths for each distinct scattering-band distribution. ISPC calls this scalar solver for each active lane. This explains the workload. Improving it needs a measured equal-quality comparison.

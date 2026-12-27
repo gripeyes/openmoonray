@@ -1,0 +1,101 @@
+case	mode	seconds	exit	finite_nonblank	mode_confirmed	gpu_evidence	status
+base_rough-0	vectorized	6.24	0	True	True		pass
+base_rough-0	xpu	5.28	0	True	True	GPU ray count and device	pass
+base_rough-1	vectorized	5.19	0	True	True		pass
+base_rough-1	xpu	5.28	0	True	True	GPU ray count and device	pass
+base_rough-2	vectorized	5.19	0	True	True		pass
+base_rough-2	xpu	5.28	0	True	True	GPU ray count and device	pass
+coat-0	vectorized	5.19	0	True	True		pass
+coat-0	xpu	5.28	0	True	True	GPU ray count and device	pass
+coat-1	vectorized	5.22	0	True	True		pass
+coat-1	xpu	5.29	0	True	True	GPU ray count and device	pass
+coat-2	vectorized	5.21	0	True	True		pass
+coat-2	xpu	5.27	0	True	True	GPU ray count and device	pass
+fabric-0	vectorized	5.19	0	True	True		pass
+fabric-0	xpu	5.3	0	True	True	GPU ray count and device	pass
+fabric-1	vectorized	5.18	0	True	True		pass
+fabric-1	xpu	5.28	0	True	True	GPU ray count and device	pass
+fabric-2	vectorized	5.18	0	True	True		pass
+fabric-2	xpu	5.28	0	True	True	GPU ray count and device	pass
+film-0	vectorized	5.18	0	True	True		pass
+film-0	xpu	5.27	0	True	True	GPU ray count and device	pass
+film-1	vectorized	5.18	0	True	True		pass
+film-1	xpu	5.28	0	True	True	GPU ray count and device	pass
+film-2	vectorized	5.19	0	True	True		pass
+film-2	xpu	5.27	0	True	True	GPU ray count and device	pass
+focus-0	vectorized	5.19	0	True	True		pass
+focus-0	xpu	5.29	0	True	True	GPU ray count and device	pass
+focus-1	vectorized	5.18	0	True	True		pass
+focus-1	xpu	5.38	0	True	True	GPU ray count and device	pass
+focus-2	vectorized	5.18	0	True	True		pass
+focus-2	xpu	5.29	0	True	True	GPU ray count and device	pass
+fuzz-0	vectorized	5.19	0	True	True		pass
+fuzz-0	xpu	5.28	0	True	True	GPU ray count and device	pass
+fuzz-1	vectorized	5.18	0	True	True		pass
+fuzz-1	xpu	5.27	0	True	True	GPU ray count and device	pass
+fuzz-2	vectorized	5.19	0	True	True		pass
+fuzz-2	xpu	5.28	0	True	True	GPU ray count and device	pass
+ies-0	vectorized	5.19	0	True	True		pass
+ies-0	xpu	5.27	0	True	True	GPU ray count and device	pass
+ies-1	vectorized	5.18	0	True	True		pass
+ies-1	xpu	5.26	0	True	True	GPU ray count and device	pass
+layer2_mask-0	vectorized	5.19	0	True	True		pass
+layer2_mask-0	xpu	5.27	0	True	True	GPU ray count and device	pass
+layer2_mask-1	vectorized	6.24	0	True	True		pass
+layer2_mask-1	xpu	6.38	0	True	True	GPU ray count and device	pass
+layer2_mask-2	vectorized	6.27	0	True	True		pass
+layer2_mask-2	xpu	6.34	0	True	True	GPU ray count and device	pass
+layer3_mask-0	vectorized	5.19	0	True	True		pass
+layer3_mask-0	xpu	5.28	0	True	True	GPU ray count and device	pass
+layer3_mask-1	vectorized	5.19	0	True	True		pass
+layer3_mask-1	xpu	6.36	0	True	True	GPU ray count and device	pass
+layer3_mask-2	vectorized	6.23	0	True	True		pass
+layer3_mask-2	xpu	6.33	0	True	True	GPU ray count and device	pass
+layer_absorb-0	vectorized	6.23	0	True	True		pass
+layer_absorb-0	xpu	6.34	0	True	True	GPU ray count and device	pass
+layer_absorb-1	vectorized	6.23	0	True	True		pass
+layer_absorb-1	xpu	6.36	0	True	True	GPU ray count and device	pass
+layer_absorb-2	vectorized	6.23	0	True	True		pass
+layer_absorb-2	xpu	5.28	0	True	True	GPU ray count and device	pass
+layer_mask-0	vectorized	5.19	0	True	True		pass
+layer_mask-0	xpu	5.33	0	True	True	GPU ray count and device	pass
+layer_mask-1	vectorized	6.25	0	True	True		pass
+layer_mask-1	xpu	6.35	0	True	True	GPU ray count and device	pass
+layer_mask-2	vectorized	6.33	0	True	True		pass
+layer_mask-2	xpu	6.34	0	True	True	GPU ray count and device	pass
+layer_rough-0	vectorized	6.23	0	True	True		pass
+layer_rough-0	xpu	6.38	0	True	True	GPU ray count and device	pass
+layer_rough-1	vectorized	6.23	0	True	True		pass
+layer_rough-1	xpu	6.4	0	True	True	GPU ray count and device	pass
+layer_rough-2	vectorized	6.25	0	True	True		pass
+layer_rough-2	xpu	6.38	0	True	True	GPU ray count and device	pass
+layer_scatter-0	vectorized	6.23	0	True	True		pass
+layer_scatter-0	xpu	6.34	0	True	True	GPU ray count and device	pass
+layer_scatter-1	vectorized	6.23	0	True	True		pass
+layer_scatter-1	xpu	6.35	0	True	True	GPU ray count and device	pass
+layer_scatter-2	vectorized	6.25	0	True	True		pass
+layer_scatter-2	xpu	6.35	0	True	True	GPU ray count and device	pass
+layer_thickness-0	vectorized	6.23	0	True	True		pass
+layer_thickness-0	xpu	6.37	0	True	True	GPU ray count and device	pass
+layer_thickness-1	vectorized	6.25	0	True	True		pass
+layer_thickness-1	xpu	6.39	0	True	True	GPU ray count and device	pass
+layer_thickness-2	vectorized	7.33	0	True	True		pass
+layer_thickness-2	xpu	6.38	0	True	True	GPU ray count and device	pass
+metal-0	vectorized	6.27	0	True	True		pass
+metal-0	xpu	5.42	0	True	True	GPU ray count and device	pass
+metal-1	vectorized	5.2	0	True	True		pass
+metal-1	xpu	5.31	0	True	True	GPU ray count and device	pass
+metal-2	vectorized	5.25	0	True	True		pass
+metal-2	xpu	5.29	0	True	True	GPU ray count and device	pass
+spread-0	vectorized	5.2	0	True	True		pass
+spread-0	xpu	6.42	0	True	True	GPU ray count and device	pass
+spread-1	vectorized	6.27	0	True	True		pass
+spread-1	xpu	5.29	0	True	True	GPU ray count and device	pass
+spread-2	vectorized	5.19	0	True	True		pass
+spread-2	xpu	6.43	0	True	True	GPU ray count and device	pass
+tint-0	vectorized	5.19	0	True	True		pass
+tint-0	xpu	5.31	0	True	True	GPU ray count and device	pass
+tint-1	vectorized	5.22	0	True	True		pass
+tint-1	xpu	6.45	0	True	True	GPU ray count and device	pass
+tint-2	vectorized	5.24	0	True	True		pass
+tint-2	xpu	5.3	0	True	True	GPU ray count and device	pass
