@@ -140,6 +140,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Flake and thread fuzz (SGGX, SpongeCake), off by default | moonray `feature/microflake-fuzz`, moonshine `feature/microflake-fuzz`, moonray_dcc_plugins `feature/microflake-fuzz-nodes` | `82ab105`, `246c503`, `e7dc56a` | Merged, not built |
 | Porous diffuse (VMF Diffuse with an energy conserving tail), off by default | moonray and moonshine `feature/porous-diffuse`, moonray_dcc_plugins `feature/porous-diffuse-nodes` | `cde670d`, `a0f9d51`, `91d2065` | Merged, not built |
 | Hex tiling in the triplanar color and normal maps, off by default, and the swap ST angle fix | moonshine `feature/triplanar-hex-tiling`, moonray_dcc_plugins `feature/triplanar-hex-tiling-nodes` | `61f239f`, `13e172d` | Merged, not built |
+| Normal maps use authored tangents and follow rotated and mirrored textures. Changes scenes with rotated or mirrored normal maps, or reversed normals | moonray, moonshine, materialx_shaders and hdMoonray `feature/normal-map-tangents` | `3375be2`, `f44182c`, `192876f`, `6992443` | Merged, not built |
 
 Changes made while porting stage 1:
 
