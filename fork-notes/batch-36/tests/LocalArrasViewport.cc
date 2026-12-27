@@ -6,6 +6,7 @@
 #include <scene_rdl2/scene/rdl2/SceneObject.h>
 #include <scene_rdl2/scene/rdl2/SceneVariables.h>
 
+#include <algorithm>
 #include <array>
 #include <cerrno>
 #include <chrono>
@@ -115,6 +116,22 @@ void expectGone(pid_t pid)
     throw std::runtime_error("Render worker was not reaped: " + std::to_string(pid));
 }
 
+pid_t waitForReplacement(hdMoonray::ArrasRenderer& renderer, pid_t previous,
+                         std::chrono::seconds timeout)
+{
+    const auto deadline = Clock::now() + timeout;
+    while (Clock::now() < deadline) {
+        renderer.endUpdate();
+        const auto fresh = workerPid();
+        if (fresh && fresh != previous) {
+            expectGone(previous);
+            return fresh;
+        }
+        std::this_thread::sleep_for(8ms);
+    }
+    throw std::runtime_error("Worker was not replaced: " + renderer.getStatusString());
+}
+
 void testRecovery(hdMoonray::ArrasRenderer& renderer, Film& film, rdl2::SceneObject& light,
                   double threshold)
 {
@@ -125,12 +142,9 @@ void testRecovery(hdMoonray::ArrasRenderer& renderer, Film& film, rdl2::SceneObj
         }
         // Do not edit the scene to trigger recovery. The latest committed
         // brightness must come back automatically from a fresh worker.
+        const auto fresh = waitForReplacement(renderer, dead, 25s);
         const auto restored = waitForFilm(renderer, film, threshold, true);
-        expectGone(dead);
-        const auto fresh = workerPid();
-        if (!fresh || fresh == dead) {
-            throw std::runtime_error("Recovery did not leave exactly one new worker");
-        }
+        if (workerPid() != fresh) throw std::runtime_error("Recovery replaced a worker twice");
         std::cout << "Recovered owned worker " << i + 1 << ", mean " << restored << std::endl;
     }
     editLight(renderer, light, 0.05f);
@@ -155,7 +169,7 @@ void configure(hdMoonray::ArrasRenderer& renderer, const char* scene)
 int main(int argc, char** argv)
 {
     if (argc != 3) {
-        std::cerr << "usage: LocalArrasViewport source.rdla smoke|burst|continuous|lifecycle|recovery\n";
+        std::cerr << "usage: LocalArrasViewport source.rdla smoke|burst|continuous|lifecycle|recovery|hang\n";
         return 2;
     }
     try {
@@ -209,12 +223,25 @@ int main(int argc, char** argv)
                 renderer.resume();
                 waitForFilm(renderer, film, middle, false);
                 const auto previous = workerPid();
+                const auto started = Clock::now();
                 renderer.restartRenderer();
-                expectGone(previous);
-                if (!workerPid() || workerPid() == previous) throw std::runtime_error("Restart did not replace worker");
+                if (Clock::now() - started > 200ms) throw std::runtime_error("Restart blocked the owner thread");
+                waitForReplacement(renderer, previous, 25s);
                 editLight(renderer, *light, 0.05f);
             } else if (scenario == "recovery") {
                 testRecovery(renderer, film, *light, middle);
+            } else if (scenario == "hang") {
+                const auto stalled = workerPid();
+                if (!stalled || kill(stalled, SIGSTOP) != 0) {
+                    throw std::runtime_error("Could not stall the owned renderer");
+                }
+                try {
+                    editLight(renderer, *light, 0.05f);
+                    waitForReplacement(renderer, stalled, 90s);
+                } catch (...) {
+                    kill(stalled, SIGCONT);
+                    throw;
+                }
             } else {
                 throw std::runtime_error("Unknown scenario");
             }
