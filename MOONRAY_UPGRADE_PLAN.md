@@ -81,6 +81,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Map UsdLux focus tint on supported lights (needs feature/area-emission-shaping) | hdMoonray `feature/area-focus-tint` | 9a6ad46 | Merged, not built |
 | Drag Spread on Solaris area lights (needs feature/area-emission-panel) | moonray_dcc_plugins `feature/solaris-spread-handle` | b131dcc | Merged, not built |
 | Generate area focus tint panels (needs feature/solaris-spread-handle) | moonray_dcc_plugins `feature/area-focus-tint-panel` | 28c2acc | Merged, not built |
+| Reduce spread guide redraw time (needs feature/solaris-spread-handle) | moonray_dcc_plugins `perf/solaris-spread-guide` | b98dc79 | Merged, not built |
 
 Changes made while porting stage 1:
 
