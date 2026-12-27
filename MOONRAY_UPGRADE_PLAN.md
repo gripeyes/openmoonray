@@ -128,6 +128,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Keep shaped spheres and sample fitted rectangular beams as disks | moonray `feature/fixture-beams` | dec13da from 6e9eb4d. Numerically tested on 32 seeds, disk proposal 0.87 SE from the integrated reference. Clipped cones keep the conservative bounds. Renderer confirmation pending. | Merged, not built |
 | Add directional LM-63 profiles to rect, disk, sphere and spot lights | moonray `feature/ies-profiles` | 79ee5aa from dec13da. Numerically tested on synthetic A/B/C files and 32 seeds with a disk receiver integral, within 0.87 SE. External TILT files unsupported. No renderer test. | Merged, not built |
 | Unify scalar and vector light tree split decisions | moonray `fix/light-tree-splitting` | cc14018 from 3172888. Numerically tested on 36085 inputs and three 24-seed equal-time harness scenes. Angular rule won many and unequal, lost few. Vector noise patterns can change. | Merged, not built |
+| Map opt-in fixture geometry, photometry and temperature in Hydra | hdMoonray `feature/fixture-lights` | 074ee56 from 1dd846c. Numerically tested Planck RGB against Houdini USD. Karma 22 measured separately. Hydra sync CTest source only pending build. | Merged, not built |
 
 Changes made while porting stage 1:
 
