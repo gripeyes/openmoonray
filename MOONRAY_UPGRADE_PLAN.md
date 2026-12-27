@@ -86,6 +86,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Use one IOR-based roughening toggle on entry (needs fix/dwa-bent-metal-loss) | moonshine `fix/dwa-single-coat-width` | 596d4ec | Merged, not built |
 | Group ISPC attribute ternaries (needs fix/dwa-single-coat-width) | moonshine `fix/dwa-attribute-precedence` | 12ff349 | Merged, not built |
 | Regenerate single-toggle coat panels (needs feature/dwa-coat-refraction-width-nodes) | moonray_dcc_plugins `fix/dwa-single-coat-width-nodes` | 83b33d2 | Merged, not built |
+| Accept signed Long input widths | hdMoonray `fix/long-long-values` | bc363d6 | Merged, not built |
 
 Changes made while porting stage 1:
 
@@ -113,7 +114,7 @@ Not ported, on purpose:
 - **Fresnel test** (`e58cc78`). Only a test, no fix.
 - **Motion-sampled points** (`025118b`). Upstream has the same fix; only the test was ported.
 
-Known gap, not changed: `Long` attributes still do not accept `long long` values.
+The signed Long conversion gap was addressed in batch 2. See Progress above.
 
 ## How the branches work
 
