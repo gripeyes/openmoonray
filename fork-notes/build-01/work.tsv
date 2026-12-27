@@ -16,4 +16,4 @@ older DCC	4e537a4f	out, dropped on purpose	Installs the same obsolete Houdini st
 older DCC	ada5a2df	out, replaced	2026.29.1 generated HDA set replaced by current release schemas and node generation.
 older readmes and build notes	2521e878 4ab54df5 27558071 651d8516	out, documentation only	Old validation and colour-management instructions. Retained in original repos. No renderer patch. Do not edit upstream docs.
 old checkout and Codex worktrees	patch inventory and dispositions	see external-disposition.tsv	Includes exact changed-path and reverse-patch matches, old branches and retained plan decisions. Merges and unmatched edits are not implied equivalent by patch ID.
-historical plan	camera controls b12bd04 and geometry UI 78ca757	review, excluded	Houdini 21 control patches explicitly marked unsure in the plan. Porting could alter Houdini 22 node controls. Keep for owner decision.
+historical plan	camera controls b12bd04 and subdivision controls 78ca757	in, current equivalents	Current Camera and Geometry parameter definitions in HdMoonrayRendererPlugin_Camera.ds and HdMoonrayRendererPlugin_Geometry.ds include these controls.
