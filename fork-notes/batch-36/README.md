@@ -16,6 +16,8 @@ The debug renderer comparison did not close normally. The two scratch Houdini se
 
 - **a.** `2f0fe06` checks the worker session and orders frame publication by revision while preserving the previous display. The standalone policy test passed after merge, including intermediate revisions and late packets.
 
+- **b.** `9c98435` keeps one local viewport update in flight until a picture is copied. Changes to the authoritative scene accumulate for the next update. A small client running the real ArrasRenderer and execComp delivered the final edit after a 200-edit burst. In ten seconds it received 238 displayed pictures from 1,768 authored edits and reached the final state. The automatic slot test covers reservations, publication and reconnect. [Command-line harness](tests/LocalArrasViewport.cc)
+
 ## Scene
 
 The scratch Veiled Face Controls scene starts with DwaBase assigned. The MoonRay Controls null switches back to the original sculpture material and operates the optional test light, texture gains and relief checks. The cloth retains its original material. The disconnected RenderMan controls are labelled. The installed Houdini definitions warned about newer `_ui_*` folder-state parameters on load. The scene and source changes are preserved for the final compatibility check.

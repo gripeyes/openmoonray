@@ -1,0 +1,232 @@
+// Exercise the production Solaris renderer against a real local execComp, without Houdini.
+#include "ArrasRenderer.h"
+
+#include <scene_rdl2/scene/rdl2/AsciiReader.h>
+#include <scene_rdl2/scene/rdl2/SceneContext.h>
+#include <scene_rdl2/scene/rdl2/SceneObject.h>
+#include <scene_rdl2/scene/rdl2/SceneVariables.h>
+
+#include <array>
+#include <cerrno>
+#include <chrono>
+#include <csignal>
+#include <cmath>
+#include <optional>
+#include <cstdlib>
+#include <iostream>
+#include <stdexcept>
+#include <string_view>
+#include <thread>
+
+#include <libproc.h>
+#include <unistd.h>
+
+using namespace std::chrono_literals;
+namespace rdl2 = scene_rdl2::rdl2;
+
+namespace {
+
+using Clock = std::chrono::steady_clock;
+
+struct Film
+{
+    hdMoonray::MoonrayOutput output = hdMoonray::MoonrayOutput::beautyOutput();
+    hdMoonray::PixelData pixels;
+
+    double mean() const
+    {
+        if (pixels.mChannels < 3 || pixels.vec.empty()) {
+            throw std::runtime_error("No beauty pixels");
+        }
+        double total = 0;
+        size_t count = 0;
+        for (size_t i = 0; i + 2 < pixels.vec.size(); i += pixels.mChannels) {
+            for (size_t c = 0; c < 3; ++c) {
+                if (!std::isfinite(pixels.vec[i + c])) {
+                    throw std::runtime_error("Non-finite beauty pixel");
+                }
+                total += pixels.vec[i + c];
+                ++count;
+            }
+        }
+        return total / count;
+    }
+};
+
+bool tick(hdMoonray::ArrasRenderer& renderer, Film& film)
+{
+    renderer.endUpdate();
+    return renderer.resolve(film.output, film.pixels);
+}
+
+double waitForFilm(hdMoonray::ArrasRenderer& renderer, Film& film,
+                   double threshold, bool expectBrighter)
+{
+    const auto deadline = Clock::now() + 25s;
+    std::optional<double> mean;
+    while (Clock::now() < deadline) {
+        renderer.endUpdate();
+        if (renderer.resolve(film.output, film.pixels)) {
+            mean = film.mean();
+        }
+        if (mean && renderer.isFrameComplete() &&
+            (expectBrighter ? *mean > threshold : *mean < threshold)) {
+            return *mean;
+        }
+        std::this_thread::sleep_for(8ms);
+    }
+    throw std::runtime_error("Final beauty did not reach threshold " + std::to_string(threshold) +
+                             "; last mean " + (mean ? std::to_string(*mean) : std::string("none")) +
+                             "; " + renderer.getStatusString());
+}
+
+void editLight(hdMoonray::ArrasRenderer& renderer, rdl2::SceneObject& light, float intensity)
+{
+    renderer.beginUpdate();
+    const rdl2::SceneObject::UpdateGuard edit(&light);
+    light.set<rdl2::Float>("intensity", intensity);
+}
+
+pid_t workerPid()
+{
+    std::array<pid_t, 64> children{};
+    proc_listchildpids(getpid(), children.data(), sizeof(children));
+    pid_t worker = 0;
+    for (const auto child : children) {
+        if (child <= 0) continue;
+        std::array<char, PROC_PIDPATHINFO_MAXSIZE> name{};
+        if (proc_name(child, name.data(), name.size()) > 0 &&
+            std::string_view(name.data()) == "execComp") {
+            if (worker) throw std::runtime_error("More than one local render worker");
+            worker = child;
+        }
+    }
+    return worker;
+}
+
+void expectGone(pid_t pid)
+{
+    if (!pid) throw std::runtime_error("No render worker to reap");
+    const auto deadline = Clock::now() + 2s;
+    while (Clock::now() < deadline) {
+        if (kill(pid, 0) == -1 && errno == ESRCH) return;
+        std::this_thread::sleep_for(8ms);
+    }
+    throw std::runtime_error("Render worker was not reaped: " + std::to_string(pid));
+}
+
+void testRecovery(hdMoonray::ArrasRenderer& renderer, Film& film, rdl2::SceneObject& light,
+                  double threshold)
+{
+    for (int i = 0; i < 10; ++i) {
+        const auto dead = workerPid();
+        if (!dead || kill(dead, SIGKILL) != 0) {
+            throw std::runtime_error("Could not terminate the owned renderer");
+        }
+        // Do not edit the scene to trigger recovery. The latest committed
+        // brightness must come back automatically from a fresh worker.
+        const auto restored = waitForFilm(renderer, film, threshold, true);
+        expectGone(dead);
+        const auto fresh = workerPid();
+        if (!fresh || fresh == dead) {
+            throw std::runtime_error("Recovery did not leave exactly one new worker");
+        }
+        std::cout << "Recovered owned worker " << i + 1 << ", mean " << restored << std::endl;
+    }
+    editLight(renderer, light, 0.05f);
+}
+
+void configure(hdMoonray::ArrasRenderer& renderer, const char* scene)
+{
+    auto& context = renderer.getSceneContext();
+    if (const char* path = std::getenv("RDL2_DSO_PATH")) {
+        context.setDsoPath(path);
+    }
+    rdl2::AsciiReader(context).fromFile(scene);
+    auto& options = context.getSceneVariables();
+    const rdl2::SceneObject::UpdateGuard edit(&options);
+    options.set<rdl2::Int>("image_width", 48);
+    options.set<rdl2::Int>("image_height", 48);
+    options.set<rdl2::Int>("pixel_samples", 2);
+}
+
+} // namespace
+
+int main(int argc, char** argv)
+{
+    if (argc != 3) {
+        std::cerr << "usage: LocalArrasViewport source.rdla smoke|burst|continuous|lifecycle|recovery\n";
+        return 2;
+    }
+    try {
+        pid_t closing = 0;
+        {
+            hdMoonray::ArrasRenderer renderer;
+            renderer.setIsHoudini(true);
+            configure(renderer, argv[1]);
+            auto* light = renderer.getSceneContext().getSceneObject("key");
+            if (!light) {
+                throw std::runtime_error("Fixture has no key light");
+            }
+
+            Film film;
+            renderer.allocate(film.output, film.pixels, {4, 48, 48});
+            editLight(renderer, *light, 0.05f);
+            const double dark = waitForFilm(renderer, film, -0.01, true);
+            editLight(renderer, *light, 36.f);
+            const double bright = waitForFilm(renderer, film, std::max(0.001, 4 * dark), true);
+            std::cout << "Baseline mean: dark " << dark << ", bright " << bright << '\n';
+            const double middle = (dark + bright) / 2;
+
+            const std::string_view scenario = argv[2];
+            if (scenario == "smoke") {
+                editLight(renderer, *light, 0.05f);
+            } else if (scenario == "burst") {
+                for (int i = 0; i < 200; ++i) {
+                    editLight(renderer, *light, i % 2 == 0 ? 36.f : 0.05f);
+                    tick(renderer, film);
+                }
+                std::cout << "Authored 200 edits\n";
+            } else if (scenario == "continuous") {
+                int edits = 0;
+                int pictures = 0;
+                const auto deadline = Clock::now() + 10s;
+                while (Clock::now() < deadline) {
+                    editLight(renderer, *light, edits++ % 2 == 0 ? 0.05f : 36.f);
+                    pictures += tick(renderer, film);
+                    std::this_thread::sleep_for(5ms);
+                }
+                editLight(renderer, *light, 0.05f);
+                if (pictures < 2) throw std::runtime_error("No intermediate images during continuous edits");
+                std::cout << "Authored " << edits << " edits and displayed " << pictures
+                          << " images in ten seconds\n";
+            } else if (scenario == "lifecycle") {
+                renderer.pause();
+                if (!renderer.isPaused()) throw std::runtime_error("Pause was not applied");
+                editLight(renderer, *light, 0.05f);
+                renderer.endUpdate();
+                if (!renderer.isUpdateActive()) throw std::runtime_error("Pause lost a pending edit");
+                renderer.resume();
+                waitForFilm(renderer, film, middle, false);
+                const auto previous = workerPid();
+                renderer.restartRenderer();
+                expectGone(previous);
+                if (!workerPid() || workerPid() == previous) throw std::runtime_error("Restart did not replace worker");
+                editLight(renderer, *light, 0.05f);
+            } else if (scenario == "recovery") {
+                testRecovery(renderer, film, *light, middle);
+            } else {
+                throw std::runtime_error("Unknown scenario");
+            }
+
+            const auto finalMean = waitForFilm(renderer, film, middle, false);
+            std::cout << "Final beauty mean: " << finalMean << "\n";
+            renderer.deallocate(film.output, film.pixels);
+            closing = workerPid();
+        }
+        expectGone(closing);
+    } catch (const std::exception& e) {
+        std::cerr << e.what() << '\n';
+        return 1;
+    }
+}
