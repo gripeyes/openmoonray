@@ -13,3 +13,11 @@ Houdini FX 22.0.508, isolated preferences and the staged Build 01 definitions. V
 | Render Settings | The panel loaded successfully. The B fixtures independently tested rendering effects for a subset of settings. |
 
 The fuzz schema topic is `f9db531`, the seven Houdini definitions are `efca128`, and the superproject pin is `5ce88cf`. Both changes are built and staged. This is a panel-only change. The Part B render evidence remains recorded separately.
+
+## Panels in Houdini FX
+
+Captured from the isolated Houdini parameter editor after staging the fuzz control changes.
+
+- Materials — [skin](panels/skin.jpg), [layers](panels/layers.jpg), [metal and thread fuzz](panels/metal.jpg)
+- Lighting — [area light](panels/light.jpg), [light filter](panels/light-filter.jpg)
+- Solaris — [camera](panels/camera.jpg), [geometry](panels/geometry.jpg), [render settings](panels/render-settings.jpg), [RenderVars](panels/render-vars.jpg)
