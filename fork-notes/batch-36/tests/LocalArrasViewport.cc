@@ -133,7 +133,7 @@ pid_t waitForReplacement(hdMoonray::ArrasRenderer& renderer, pid_t previous,
 }
 
 void testRecovery(hdMoonray::ArrasRenderer& renderer, Film& film, rdl2::SceneObject& light,
-                  double threshold)
+                  double threshold, double expected)
 {
     for (int i = 0; i < 10; ++i) {
         const auto dead = workerPid();
@@ -145,6 +145,9 @@ void testRecovery(hdMoonray::ArrasRenderer& renderer, Film& film, rdl2::SceneObj
         const auto fresh = waitForReplacement(renderer, dead, 25s);
         const auto restored = waitForFilm(renderer, film, threshold, true);
         if (workerPid() != fresh) throw std::runtime_error("Recovery replaced a worker twice");
+        if (std::abs(restored - expected) > 0.15 * expected) {
+            throw std::runtime_error("Replacement worker rendered a different scene");
+        }
         std::cout << "Recovered owned worker " << i + 1 << ", mean " << restored << std::endl;
     }
     editLight(renderer, light, 0.05f);
@@ -191,13 +194,15 @@ int main(int argc, char** argv)
             const double bright = waitForFilm(renderer, film, std::max(0.001, 4 * dark), true);
             std::cout << "Baseline mean: dark " << dark << ", bright " << bright << '\n';
             const double middle = (dark + bright) / 2;
+            const double darkLimit = std::max(0.00015, 4 * dark);
 
             const std::string_view scenario = argv[2];
             if (scenario == "smoke") {
                 editLight(renderer, *light, 0.05f);
             } else if (scenario == "burst") {
                 for (int i = 0; i < 200; ++i) {
-                    editLight(renderer, *light, i % 2 == 0 ? 36.f : 0.05f);
+                    const float intensity = i == 199 ? 0.05f : (i % 2 == 0 ? 36.f : 9.f);
+                    editLight(renderer, *light, intensity);
                     tick(renderer, film);
                 }
                 std::cout << "Authored 200 edits\n";
@@ -206,7 +211,7 @@ int main(int argc, char** argv)
                 int pictures = 0;
                 const auto deadline = Clock::now() + 10s;
                 while (Clock::now() < deadline) {
-                    editLight(renderer, *light, edits++ % 2 == 0 ? 0.05f : 36.f);
+                    editLight(renderer, *light, edits++ % 2 == 0 ? 9.f : 36.f);
                     pictures += tick(renderer, film);
                     std::this_thread::sleep_for(5ms);
                 }
@@ -229,7 +234,7 @@ int main(int argc, char** argv)
                 waitForReplacement(renderer, previous, 25s);
                 editLight(renderer, *light, 0.05f);
             } else if (scenario == "recovery") {
-                testRecovery(renderer, film, *light, middle);
+                testRecovery(renderer, film, *light, middle, bright);
             } else if (scenario == "hang") {
                 const auto stalled = workerPid();
                 if (!stalled || kill(stalled, SIGSTOP) != 0) {
@@ -246,7 +251,7 @@ int main(int argc, char** argv)
                 throw std::runtime_error("Unknown scenario");
             }
 
-            const auto finalMean = waitForFilm(renderer, film, middle, false);
+            const auto finalMean = waitForFilm(renderer, film, darkLimit, false);
             std::cout << "Final beauty mean: " << finalMean << "\n";
             renderer.deallocate(film.output, film.pixels);
             closing = workerPid();
