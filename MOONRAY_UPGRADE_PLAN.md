@@ -136,6 +136,8 @@ Written 2026-12-26. Updated as each topic lands.
 | Retire stale AOVs and update fallback lights consistently | hdMoonray `fix/fixture-lifecycle-audit` | d92d82b from 8ab3646. Numerically tested against proxy classes. Native config changes warn and await delegate recreation. | Merged, not built |
 | Exercise strict layer binding and deletion checks | hdMoonray `feature/layer-edit-tests` | 8605efb from 79acfd0. Numerically tested on fresh DwaBase proxy with the current delegate. | Merged, not built |
 | Retire local session children safely on failure and shutdown | arras4_core `fix/local-session-retirement` | a5aa825 from e8f9af4. Numerically tested 201 reconnects plus active, abandoned and invalid registration shutdown. | Merged, not built |
+| Close rectangular lights and portals sampled by solid angle | moonray `feature/rect-solid-angle-sampling` | `9ad7196` | Merged, not built |
+| Flake and thread fuzz (SGGX, SpongeCake), off by default | moonray `feature/microflake-fuzz`, moonshine `feature/microflake-fuzz`, moonray_dcc_plugins `feature/microflake-fuzz-nodes` | `82ab105`, `246c503`, `e7dc56a` | Merged, not built |
 
 Changes made while porting stage 1:
 
