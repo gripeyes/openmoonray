@@ -92,6 +92,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Guard missing RenderVar backing pixels | scene_rdl2 `fix/absent-aux-buffer` | f6822a2 | Merged, not built |
 | Return terminal failures through husk render stats | hdMoonray `fix/husk-failure-status` | d37bbbb | Merged, not built |
 | Handle empty Hydra arrays | hdMoonray `fix/empty-attribute-arrays` | 7fd8808 | Merged, not built |
+| Reject invalid render buffer dimensions | hdMoonray `fix/invalid-buffer-size` | d9bbebf | Merged, not built |
 
 Changes made while porting stage 1:
 
