@@ -89,6 +89,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Accept signed Long input widths | hdMoonray `fix/long-long-values` | bc363d6 | Merged, not built |
 | Compose nested light transforms and retire detached copies | hdMoonray `fix/nested-light-instances` | 73f8b42 | Merged, not built |
 | Restore attributes when Hydra overrides lose values | hdMoonray `fix/empty-override-values` | 0670e91 | Merged, not built |
+| Guard missing RenderVar backing pixels | scene_rdl2 `fix/absent-aux-buffer` | f6822a2 | Merged, not built |
 
 Changes made while porting stage 1:
 
