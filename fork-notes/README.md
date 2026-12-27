@@ -25,3 +25,5 @@ Batches 31B and 31C include the [CPU measurements and rejected walk trials](batc
 Batch 32 adds [Metal ray comparisons and the standalone shading test](batch-32/REPORT.md).
 
 [Resident Metal prototype and equal-noise results](batch-32/resident/README.md)
+
+Build 01 includes the [installed MoonRay verification and rollback command](build-01/veiled-promotion.md) and the [finished Veiled Face pictures and panel checks](build-01/veiled-finish.md).
