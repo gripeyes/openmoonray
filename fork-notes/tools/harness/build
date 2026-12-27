@@ -1,0 +1,28 @@
+#!/bin/bash
+# Run from any directory. Only compile lobe objects, using installed support libraries.
+set -eu
+FLAGS=${FLAGS-"-DNEW_MODELS -DCOMPARE_VMF"}
+cd "$(dirname "$0")"
+N=/Applications/MoonRay/source/openmoonray-v2026.51.0/moonray
+M=$N/moonray/lib/rendering/shading
+I=/Applications/MoonRay/installs
+J=$I/openmoonray
+D=$PWD/out
+mkdir -p "$D"
+export PATH=$I/bin:$PATH TMPDIR=$D
+if ps -Ao %cpu,comm|awk '/painterly-ofx/&&$1>45{b=1}END{exit !b}';then echo busy;exit 1;fi
+inc=(-I$D -I$N/moonray/include -I$N/scene_rdl2/include -I$J/include -I$I/include -I$I/include/Imath)
+ip(){ nice -n 15 ispc --arch=aarch64 --target=neon-i32x4 --target-os=macos -D__aarch64__=1 -D__ARM_NEON__=1 --wno-perf -O2 "${inc[@]}" "$@"; }
+stub(){
+ local f=$1 h=$D/moonray/rendering/shading/ispc/$1
+ mkdir -p "$(dirname "$h")"
+ ip "$M/ispc/$f.ispc" -h "${h}_ispc_stubs.h" -o "$D/${f##*/}.o"
+}
+for f in BsdfComponent bsdf/{Bsdf,BsdfSlice,Fresnel,fabric/BsdfFabric,BsdfMirror,under/BsdfUnder,cook_torrance/BsdfCookTorrance,cook_torrance/BsdfTransmissionCookTorrance};do
+ h=$D/moonray/rendering/shading/ispc/$f;mkdir -p "$(dirname "$h")";[ "${1:-}" = quick ] || ip "$M/ispc/$f.ispc" -h "${h}_ispc_stubs.h"
+done
+if [ "${1:-}" != quick ];then
+ for f in bsdf/{BsdfOrenNayar,npr/BsdfFlatDiffuse,fabric/VelvetAlbedo,fabric/BsdfFabricVelvet};do stub "$f";done
+ ip ${FLAGS:-} lanes.ispc -o "$D/lanes.o"
+fi
+nice -n 15 clang++ ${FLAGS:-} -O2 -fno-fast-math -std=c++17 -DPLATFORM_APPLE -DTBB_ONEAPI -fms-extensions -Wno-invalid-offsetof -Wno-macro-redefined "${inc[@]}" bench.cc "$M/bsdf/cook_torrance/BsdfCookTorrance.cc" "$M/bsdf/fabric/BsdfFabricVelvet.cc" "$M/bsdf/fabric/VelvetAlbedo.cc" $D/*.o -L$J/lib -L$I/lib -lrendering_shading -lshading_ispc -lshading_eval_ispc -lscene_rdl2 -lcommon_math -lmath_ispc -lrender_util -lrender_logging -Wl,-rpath,$J/lib,-rpath,$I/lib -o $D/bench
