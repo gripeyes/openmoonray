@@ -125,6 +125,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Evaluate tabulated thin-film Fresnel and rough conductor averages | moonray `feature/film-fresnel` | 9e88bbe from 6b131e1. Numerically tested 65539 mixed lanes and 18 rough lobe cases. | Merged, not built |
 | Add measured metals and physical film to DwaBase and layer boundaries | moonshine `feature/dwa-film` | 5f4b5a5 from 90dd306. Requires film-fresnel and local OCIO texture integration. Numerically tested against 1 nm reference. Layer films use fast transport. | Merged, not built |
 | Expose physical optics and film thickness in Solaris | moonray_dcc_plugins `feature/dwa-film-node` | 06b9a67 from ef08f7d. Tested USD authoring of 28 texture inputs and preserved nanometres at both stage scales. | Merged, not built |
+| Keep shaped spheres and sample fitted rectangular beams as disks | moonray `feature/fixture-beams` | dec13da from 6e9eb4d. Numerically tested on 32 seeds, disk proposal 0.87 SE from the integrated reference. Clipped cones keep the conservative bounds. Renderer confirmation pending. | Merged, not built |
 
 Changes made while porting stage 1:
 
