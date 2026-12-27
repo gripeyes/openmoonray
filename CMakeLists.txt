@@ -40,6 +40,21 @@ include(CTest)
 include(GNUInstallDirs)
 include(OMR_Platform)
 
+if(APPLE AND HDMOONRAY_HOUDINI_INSTALL_DIR)
+    # Houdini's TBB and OIDN must resolve before same-named copies in the
+    # dependency prefix, including for Python tools that load renderer DSOs.
+    set(_houdini_sdk_libraries
+        "${HDMOONRAY_HOUDINI_INSTALL_DIR}/Frameworks/Houdini.framework/Versions/Current/Libraries")
+    if(NOT IS_DIRECTORY "${_houdini_sdk_libraries}")
+        message(FATAL_ERROR "Houdini SDK libraries not found at ${_houdini_sdk_libraries}")
+    endif()
+    # Resolve the SDK symlink. CMake can also emit its own search path using
+    # the different framework alias, so avoid adding that spelling twice.
+    file(REAL_PATH "${_houdini_sdk_libraries}" _houdini_sdk_libraries)
+    add_link_options("LINKER:-rpath,${_houdini_sdk_libraries}")
+    unset(_houdini_sdk_libraries)
+endif()
+
 # ================================================
 # Options
 # ================================================
