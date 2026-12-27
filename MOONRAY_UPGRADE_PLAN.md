@@ -131,6 +131,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Map opt-in fixture geometry, photometry and temperature in Hydra | hdMoonray `feature/fixture-lights` | 074ee56 from 1dd846c. Numerically tested Planck RGB against Houdini USD. Karma 22 measured separately. Hydra sync CTest source only pending build. | Merged, not built |
 | Expose fixture shaping, IES and physical temperature in Solaris | moonray_dcc_plugins `feature/fixture-panels` | 043be38 from 702a20b. Numerically tested Light LOP create, edit and removal under Houdini 22 using generated dialogs. Viewport and renderer checks pending. | Merged, not built |
 | Reuse prepared layer frames and equal channel walks | moonshine `perf/layer-walk-setup` | 63cfa3f from 2518bf9. Numerically tested. Unequal scattering setup 8.71 to 5.71 ms. Saved outputs identical. | Merged, not built |
+| Reduce absorbing film root cost | moonshine `perf/film-roots` | bcde0d9 from 63cfa3f. Numerically tested. Measured metal setup 1.106 to 0.589 ms, spectral sweep unchanged. | Merged, not built |
 
 Changes made while porting stage 1:
 
