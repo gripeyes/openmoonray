@@ -1,0 +1,1023 @@
+scene	mode	item	medianPercent
+u	s	Totals	100.0
+p	v	Totals	100.0
+a	s	Totals	100.0
+p	s	Totals	100.0
+a	v	Totals	100.0
+u	v	Totals	100.0
+simpleL	s	Totals	100.0
+sssL	s	Totals	100.0
+texL	s	Totals	100.0
+manyL	s	Totals	100.0
+walkL	s	Totals	100.0
+walkL	v	Totals	100.0
+layerCL	v	Totals	100.0
+clothFL	v	Totals	100.0
+manyL	v	Totals	100.0
+dense	s	Totals	100.0
+simpleL	v	Totals	100.0
+layerCL	s	Totals	100.0
+sssL	v	Totals	100.0
+clothFL	s	Totals	100.0
+texL	v	Totals	100.0
+dense	v	Totals	100.0
+simpleH	s	Totals	100.0
+layerCH	v	Totals	100.0
+sssH	s	Totals	100.0
+clothFH	v	Totals	100.0
+texH	s	Totals	100.0
+simpleA	v	Totals	100.0
+clothFA	s	Totals	100.0
+sssA	v	Totals	100.0
+simpleH	v	Totals	100.0
+layerCH	s	Totals	100.0
+sssH	v	Totals	100.0
+clothFH	s	Totals	100.0
+texH	v	Totals	100.0
+simpleA	s	Totals	100.0
+clothFA	v	Totals	100.0
+sssA	s	Totals	100.0
+texL	s	[Total scalar time (excl. embree)]	92.206
+texH	s	[Total scalar time (excl. embree)]	91.863
+manyL	s	[Total scalar time (excl. embree)]	77.202
+layerCH	s	[Total scalar time (excl. embree)]	75.588
+layerCL	s	[Total scalar time (excl. embree)]	75.397
+clothFH	s	[Total scalar time (excl. embree)]	74.295
+clothFL	s	[Total scalar time (excl. embree)]	74.291
+clothFA	s	[Total scalar time (excl. embree)]	73.961
+simpleL	s	[Total scalar time (excl. embree)]	73.767
+u	s	[Total scalar time (excl. embree)]	73.48
+simpleH	s	[Total scalar time (excl. embree)]	73.471
+simpleA	s	[Total scalar time (excl. embree)]	73.443
+manyL	s	[Total integration]	73.255
+a	s	[Total scalar time (excl. embree)]	73.226
+manyL	s	Integration	71.605
+sssH	s	[Total scalar time (excl. embree)]	69.029
+sssL	s	[Total scalar time (excl. embree)]	69.025
+sssA	s	[Total scalar time (excl. embree)]	68.767
+p	s	[Total scalar time (excl. embree)]	64.8
+walkL	s	[Total scalar time (excl. embree)]	63.754
+dense	s	[Total scalar time (excl. embree)]	63.414
+walkL	v	[Total scalar time (excl. embree)]	62.342
+layerCH	s	[Total integration]	62.307
+layerCL	s	[Total integration]	61.845
+u	s	[Total integration]	61.824
+texH	v	[Total ISPC time (excl. embree)]	61.689
+layerCH	s	Integration	60.899
+texL	v	[Total ISPC time (excl. embree)]	60.763
+layerCL	s	Integration	60.402
+u	s	Integration	60.098
+a	s	[Total integration]	59.442
+walkL	v	[Total integration]	58.998
+clothFH	s	[Total integration]	58.684
+clothFL	s	[Total integration]	58.318
+a	s	Integration	57.688
+simpleH	s	[Total integration]	57.471
+simpleL	s	[Total integration]	57.198
+clothFH	s	Integration	57.092
+clothFA	s	[Total integration]	56.852
+clothFL	s	Integration	56.814
+simpleH	s	Integration	55.779
+simpleL	s	Integration	55.642
+simpleA	s	[Total integration]	55.612
+clothFA	s	Integration	55.389
+walkL	v	Subsurface integration	55.124
+p	s	[Total integration]	54.397
+simpleA	s	Integration	54.05
+manyL	v	[Total integration]	53.539
+sssL	s	[Total integration]	53.235
+sssH	s	[Total integration]	53.053
+dense	s	[Total integration]	52.833
+walkL	s	[Total integration]	52.81
+p	s	Integration	52.316
+sssA	s	[Total integration]	51.904
+manyL	v	[Total ISPC time (excl. embree)]	51.679
+dense	s	Integration	51.498
+sssA	v	[Total scalar time (excl. embree)]	51.213
+sssL	v	[Total scalar time (excl. embree)]	50.999
+texH	s	[Total integration]	50.854
+sssH	v	[Total scalar time (excl. embree)]	50.472
+texL	s	[Total integration]	49.5
+texH	s	Integration	48.961
+layerCH	v	[Total ISPC time (excl. embree)]	48.951
+manyL	v	Integration	48.934
+sssL	v	[Total integration]	48.807
+sssH	v	[Total integration]	48.608
+layerCL	v	[Total ISPC time (excl. embree)]	47.842
+sssA	v	[Total integration]	47.779
+texL	s	Integration	47.665
+layerCH	v	[Total integration]	47.255
+layerCL	v	[Total integration]	46.958
+clothFL	v	[Total integration]	46.244
+clothFH	v	[Total integration]	45.95
+clothFH	v	[Total ISPC time (excl. embree)]	45.714
+simpleL	v	[Total integration]	45.067
+clothFA	v	[Total integration]	44.952
+simpleH	v	[Total integration]	44.926
+clothFL	v	[Total ISPC time (excl. embree)]	44.681
+simpleH	v	[Total ISPC time (excl. embree)]	44.229
+clothFA	v	[Total ISPC time (excl. embree)]	44.225
+u	v	[Total integration]	44.197
+u	v	[Total ISPC time (excl. embree)]	43.891
+p	v	[Total ISPC time (excl. embree)]	43.507
+simpleA	v	[Total integration]	43.451
+simpleL	v	[Total ISPC time (excl. embree)]	42.963
+texH	v	[Total integration]	42.802
+a	v	[Total integration]	42.62
+simpleA	v	[Total ISPC time (excl. embree)]	42.433
+p	v	[Total integration]	42.264
+a	v	[Total ISPC time (excl. embree)]	42.096
+layerCH	v	Integration	42.04
+texL	v	[Total integration]	41.784
+layerCL	v	Integration	41.194
+clothFH	v	Integration	40.615
+dense	v	[Total integration]	40.334
+dense	v	[Total ISPC time (excl. embree)]	40.012
+clothFL	v	Integration	39.777
+simpleH	v	Integration	39.365
+clothFA	v	Integration	39.276
+u	v	Integration	38.817
+simpleL	v	Integration	38.185
+dense	v	[Total ray intersection]	38.094
+texH	v	Integration	37.913
+simpleA	v	Integration	37.66
+p	v	Integration	37.523
+a	v	Integration	37.284
+p	v	[Total ray intersection]	36.747
+dense	s	[Total embree time]	36.586
+dense	s	[Total ray intersection]	36.586
+texL	v	Integration	36.282
+walkL	s	[Total embree time]	36.246
+walkL	s	[Total ray intersection]	36.246
+dense	v	Integration	35.386
+p	s	[Total embree time]	35.2
+p	s	[Total ray intersection]	35.2
+walkL	v	[Total ray intersection]	34.604
+walkL	v	[Total embree time]	34.089
+a	v	[Total scalar time (excl. embree)]	33.973
+simpleA	v	[Total scalar time (excl. embree)]	33.948
+dense	v	[Total embree time]	33.754
+simpleL	v	[Total scalar time (excl. embree)]	33.42
+p	v	[Total embree time]	33.219
+walkL	v	Embree intersection rays	32.875
+texL	v	[Total scalar time (excl. embree)]	32.667
+clothFA	v	[Total scalar time (excl. embree)]	32.391
+sssH	v	[Total ray intersection]	32.286
+clothFL	v	[Total scalar time (excl. embree)]	32.206
+sssA	v	[Total ray intersection]	32.1
+u	v	[Total scalar time (excl. embree)]	31.889
+manyL	v	[Total ray intersection]	31.752
+simpleH	v	[Total scalar time (excl. embree)]	31.585
+texH	v	[Total scalar time (excl. embree)]	31.583
+sssL	v	[Total ray intersection]	31.396
+sssA	s	[Total embree time]	31.233
+sssA	s	[Total ray intersection]	31.233
+sssL	s	[Total embree time]	30.975
+sssL	s	[Total ray intersection]	30.975
+sssH	s	[Total embree time]	30.971
+sssH	s	[Total ray intersection]	30.971
+u	v	[Total ray intersection]	30.891
+clothFH	v	[Total scalar time (excl. embree)]	30.79
+layerCL	v	[Total scalar time (excl. embree)]	30.685
+walkL	s	Subsurface integration	30.117
+a	v	[Total ray intersection]	30.112
+simpleH	v	[Total ray intersection]	30.002
+sssH	v	[Total embree time]	29.224
+simpleA	v	[Total ray intersection]	29.195
+sssA	v	[Total embree time]	29.169
+clothFH	v	[Total ray intersection]	29.015
+layerCH	v	[Total scalar time (excl. embree)]	28.891
+simpleL	v	[Total ray intersection]	28.804
+clothFA	v	[Total ray intersection]	28.64
+sssL	v	[Total embree time]	28.519
+clothFL	v	[Total ray intersection]	28.17
+layerCH	v	[Total ray intersection]	27.22
+sssH	v	Subsurface integration	27.21
+sssL	s	Subsurface integration	27.118
+sssL	v	Subsurface integration	26.937
+sssA	v	Subsurface integration	26.912
+sssH	s	Subsurface integration	26.907
+dense	v	[Total scalar time (excl. embree)]	26.775
+a	s	[Total embree time]	26.774
+a	s	[Total ray intersection]	26.774
+sssA	s	Subsurface integration	26.67
+layerCL	v	[Total ray intersection]	26.637
+simpleA	s	[Total embree time]	26.557
+simpleA	s	[Total ray intersection]	26.557
+simpleH	s	[Total embree time]	26.529
+simpleH	s	[Total ray intersection]	26.529
+u	s	[Total embree time]	26.52
+u	s	[Total ray intersection]	26.52
+simpleL	s	[Total embree time]	26.233
+simpleL	s	[Total ray intersection]	26.233
+clothFA	s	[Total embree time]	26.039
+clothFA	s	[Total ray intersection]	26.039
+clothFL	s	[Total embree time]	25.709
+clothFL	s	[Total ray intersection]	25.709
+clothFH	s	[Total embree time]	25.705
+clothFH	s	[Total ray intersection]	25.705
+sssH	s	Integration	24.683
+sssL	s	Integration	24.656
+u	v	[Total embree time]	24.64
+layerCL	s	[Total embree time]	24.603
+layerCL	s	[Total ray intersection]	24.603
+layerCH	s	[Total embree time]	24.412
+layerCH	s	[Total ray intersection]	24.412
+manyL	v	[Total scalar time (excl. embree)]	24.368
+simpleH	v	[Total embree time]	24.187
+a	v	[Total embree time]	24.107
+manyL	v	[Total embree time]	24.023
+sssA	s	Integration	23.835
+walkL	s	Embree intersection rays	23.658
+simpleA	v	[Total embree time]	23.619
+clothFH	v	[Total embree time]	23.556
+clothFA	v	[Total embree time]	23.381
+texL	s	Texturing (OIIO)	23.325
+simpleL	v	[Total embree time]	23.273
+clothFL	v	[Total embree time]	22.944
+p	v	[Total scalar time (excl. embree)]	22.891
+manyL	s	[Total embree time]	22.798
+manyL	s	[Total ray intersection]	22.798
+layerCH	v	[Total embree time]	22.159
+layerCL	v	[Total embree time]	21.821
+walkL	s	Integration	21.574
+manyL	v	Embree occlusion rays	21.033
+texH	s	Texturing (OIIO)	21.0
+sssL	v	[Total ISPC time (excl. embree)]	20.515
+sssH	v	[Total ISPC time (excl. embree)]	20.304
+dense	s	Embree occlusion rays	20.067
+manyL	s	Embree occlusion rays	19.809
+sssA	v	[Total ISPC time (excl. embree)]	19.586
+dense	v	Embree occlusion rays	18.886
+sssL	v	Integration	18.27
+sssH	v	Integration	18.163
+p	s	Embree occlusion rays	18.062
+p	v	Embree occlusion rays	17.681
+sssA	v	Integration	17.479
+texL	v	Texturing (OIIO)	16.894
+p	s	Embree intersection rays	16.889
+sssA	s	Embree intersection rays	16.561
+dense	s	Embree intersection rays	16.519
+sssH	s	Embree intersection rays	16.42
+sssL	s	Embree intersection rays	16.344
+texH	v	Texturing (OIIO)	15.684
+p	v	Embree intersection rays	15.538
+sssH	v	Embree intersection rays	15.482
+sssA	v	Embree intersection rays	15.383
+sssL	v	Embree intersection rays	15.152
+dense	v	Embree intersection rays	14.755
+sssA	s	Embree occlusion rays	14.672
+sssL	s	Embree occlusion rays	14.562
+sssH	s	Embree occlusion rays	14.531
+a	s	Embree occlusion rays	14.346
+simpleA	s	Embree occlusion rays	14.241
+u	s	Embree occlusion rays	14.225
+simpleL	s	Embree occlusion rays	14.214
+simpleH	s	Embree occlusion rays	14.199
+u	v	Embree occlusion rays	13.858
+sssH	v	Embree occlusion rays	13.811
+sssA	v	Embree occlusion rays	13.747
+a	v	Embree occlusion rays	13.656
+simpleH	v	Embree occlusion rays	13.503
+sssL	v	Embree occlusion rays	13.269
+simpleA	v	Embree occlusion rays	13.24
+clothFA	s	Embree occlusion rays	13.151
+clothFL	s	Embree occlusion rays	13.016
+clothFA	s	Embree intersection rays	12.888
+clothFH	s	Embree occlusion rays	12.87
+simpleL	v	Embree occlusion rays	12.837
+clothFH	s	Embree intersection rays	12.769
+clothFL	s	Embree intersection rays	12.693
+layerCH	s	Embree intersection rays	12.645
+layerCL	s	Embree intersection rays	12.644
+walkL	s	Embree occlusion rays	12.566
+clothFH	v	Embree occlusion rays	12.489
+texH	v	[Total ray intersection]	12.487
+a	s	Embree intersection rays	12.416
+clothFA	v	Embree occlusion rays	12.398
+simpleH	s	Embree intersection rays	12.311
+simpleA	s	Embree intersection rays	12.307
+u	s	Embree intersection rays	12.294
+layerCL	s	Embree occlusion rays	12.026
+simpleL	s	Embree intersection rays	12.019
+clothFL	v	Embree occlusion rays	11.952
+layerCH	s	Embree occlusion rays	11.803
+texL	v	[Total ray intersection]	11.736
+texH	s	Shading (excl. OIIO)	11.594
+texH	s	[Total shading time]	11.594
+texL	s	Shading (excl. OIIO)	11.29
+texL	s	[Total shading time]	11.29
+layerCH	v	Embree occlusion rays	11.163
+clothFL	v	Embree intersection rays	11.14
+clothFH	v	Embree intersection rays	11.068
+layerCH	v	Embree intersection rays	11.031
+clothFA	v	Embree intersection rays	10.997
+layerCL	v	Embree intersection rays	10.899
+layerCH	v	[Total shading time]	10.873
+layerCL	v	[Total shading time]	10.827
+layerCL	v	Embree occlusion rays	10.685
+simpleH	v	Embree intersection rays	10.656
+simpleL	v	Embree intersection rays	10.609
+u	v	Embree intersection rays	10.591
+p	v	[Total shading time]	10.528
+simpleA	v	Embree intersection rays	10.407
+a	v	Embree intersection rays	10.227
+texH	v	[Total shading time]	9.42
+texL	v	[Total shading time]	9.305
+u	v	[Total shading time]	8.818
+clothFL	v	[Total shading time]	8.721
+clothFH	v	[Total shading time]	8.538
+a	v	[Total shading time]	8.262
+clothFA	v	[Total shading time]	8.254
+dense	v	[Total shading time]	8.235
+simpleH	v	[Total shading time]	8.155
+texH	s	[Total embree time]	8.137
+texH	s	[Total ray intersection]	8.137
+simpleL	v	[Total shading time]	8.125
+simpleA	v	[Total shading time]	7.874
+texL	s	[Total embree time]	7.794
+texL	s	[Total ray intersection]	7.794
+manyL	v	Occl query handler (excl. embree)	7.227
+texH	v	[Total embree time]	6.722
+texH	v	Shading (excl. OIIO)	6.708
+layerCH	v	Shading (excl. OIIO)	6.554
+texL	v	Shading (excl. OIIO)	6.442
+texL	v	[Total embree time]	6.432
+layerCL	v	Shading (excl. OIIO)	6.425
+layerCL	s	Shading (excl. OIIO)	6.02
+layerCL	s	[Total shading time]	6.02
+layerCH	s	Shading (excl. OIIO)	5.989
+layerCH	s	[Total shading time]	5.989
+p	v	Shading (excl. OIIO)	5.674
+p	s	Shading (excl. OIIO)	5.467
+p	s	[Total shading time]	5.467
+sssL	v	[Total shading time]	5.381
+sssH	v	[Total shading time]	5.188
+sssH	v	Init Intersection	4.934
+u	v	Init Intersection	4.896
+sssH	s	Init Intersection	4.883
+sssA	v	[Total shading time]	4.878
+sssL	s	Init Intersection	4.864
+sssL	v	Init Intersection	4.86
+p	v	Shade handler (excl. isect+shading)	4.854
+sssA	v	Init Intersection	4.788
+u	s	Shading (excl. OIIO)	4.68
+u	s	[Total shading time]	4.68
+sssA	s	Init Intersection	4.655
+texH	v	Occl query handler (excl. embree)	4.641
+clothFL	s	Shading (excl. OIIO)	4.63
+clothFL	s	[Total shading time]	4.63
+texH	s	Embree occlusion rays	4.629
+texH	v	Queuing logic (incl. sorting)	4.615
+clothFH	s	Shading (excl. OIIO)	4.583
+clothFH	s	[Total shading time]	4.583
+a	v	Init Intersection	4.546
+simpleL	v	Post integration (SOA->AOS/queuing)	4.519
+u	v	Shading (excl. OIIO)	4.512
+a	s	Shading (excl. OIIO)	4.499
+a	s	[Total shading time]	4.499
+layerCH	v	Init Intersection	4.453
+u	v	Occl query handler (excl. embree)	4.452
+texH	v	Embree occlusion rays	4.43
+clothFH	v	Shading (excl. OIIO)	4.428
+texL	s	Embree occlusion rays	4.408
+layerCH	v	Shade handler (excl. isect+shading)	4.406
+dense	v	Init Intersection	4.404
+layerCL	v	Shade handler (excl. isect+shading)	4.401
+layerCL	v	Init Intersection	4.395
+texL	v	Queuing logic (incl. sorting)	4.388
+clothFL	v	Shading (excl. OIIO)	4.359
+simpleH	s	Shading (excl. OIIO)	4.358
+simpleH	s	[Total shading time]	4.358
+clothFA	s	Shading (excl. OIIO)	4.358
+clothFA	s	[Total shading time]	4.358
+clothFL	v	Shade handler (excl. isect+shading)	4.348
+texL	v	Occl query handler (excl. embree)	4.345
+dense	s	Shading (excl. OIIO)	4.34
+dense	s	[Total shading time]	4.34
+simpleL	s	Shading (excl. OIIO)	4.323
+simpleL	s	[Total shading time]	4.323
+clothFA	v	Shading (excl. OIIO)	4.312
+a	v	Occl query handler (excl. embree)	4.309
+u	v	Shade handler (excl. isect+shading)	4.306
+clothFH	v	Init Intersection	4.301
+clothFL	v	Post integration (SOA->AOS/queuing)	4.294
+simpleH	s	AOVs	4.286
+a	v	Shading (excl. OIIO)	4.226
+simpleL	s	AOVs	4.208
+simpleL	v	Shade handler (excl. isect+shading)	4.201
+dense	v	Shading (excl. OIIO)	4.196
+clothFL	v	Init Intersection	4.165
+simpleH	v	Init Intersection	4.156
+simpleA	s	Shading (excl. OIIO)	4.143
+simpleA	s	[Total shading time]	4.143
+texL	v	Embree occlusion rays	4.131
+clothFH	v	Shade handler (excl. isect+shading)	4.122
+simpleH	v	Shading (excl. OIIO)	4.099
+layerCL	v	Post integration (SOA->AOS/queuing)	4.086
+clothFH	s	AOVs	4.07
+dense	v	Shade handler (excl. isect+shading)	4.065
+simpleA	s	AOVs	4.063
+simpleH	v	Shade handler (excl. isect+shading)	4.051
+clothFA	v	Init Intersection	4.045
+simpleH	v	Occl query handler (excl. embree)	4.031
+a	v	Shade handler (excl. isect+shading)	4.02
+simpleA	v	Shading (excl. OIIO)	3.991
+simpleL	v	Init Intersection	3.946
+clothFA	v	Shade handler (excl. isect+shading)	3.941
+walkL	s	Init Intersection	3.935
+simpleL	v	Shading (excl. OIIO)	3.924
+clothFL	s	AOVs	3.919
+simpleA	v	Init Intersection	3.908
+simpleA	v	Post integration (SOA->AOS/queuing)	3.906
+clothFA	s	AOVs	3.88
+simpleA	v	Shade handler (excl. isect+shading)	3.875
+u	s	Init Intersection	3.856
+clothFA	v	Post integration (SOA->AOS/queuing)	3.846
+texH	v	Init Intersection	3.815
+simpleA	v	Occl query handler (excl. embree)	3.81
+simpleL	v	Occl query handler (excl. embree)	3.803
+dense	s	Init Intersection	3.751
+layerCH	s	Init Intersection	3.71
+layerCL	s	Init Intersection	3.701
+clothFH	v	Occl query handler (excl. embree)	3.639
+simpleH	v	Post integration (SOA->AOS/queuing)	3.623
+simpleH	s	Init Intersection	3.587
+walkL	v	[Total ISPC time (excl. embree)]	3.569
+clothFL	s	Init Intersection	3.563
+sssH	s	Shading (excl. OIIO)	3.556
+sssH	s	[Total shading time]	3.556
+clothFH	v	Post integration (SOA->AOS/queuing)	3.551
+clothFH	s	Init Intersection	3.55
+texL	v	Init Intersection	3.548
+u	v	Post integration (SOA->AOS/queuing)	3.536
+sssL	s	Shading (excl. OIIO)	3.534
+sssL	s	[Total shading time]	3.534
+texH	s	Embree intersection rays	3.531
+p	v	Init Intersection	3.53
+simpleA	v	Queuing logic (incl. sorting)	3.529
+simpleL	s	Init Intersection	3.528
+a	s	Init Intersection	3.517
+simpleH	v	Queuing logic (incl. sorting)	3.512
+sssL	v	Shading (excl. OIIO)	3.507
+a	v	Post integration (SOA->AOS/queuing)	3.505
+clothFA	v	Occl query handler (excl. embree)	3.505
+u	v	Queuing logic (incl. sorting)	3.494
+layerCH	v	Post integration (SOA->AOS/queuing)	3.488
+simpleL	v	Queuing logic (incl. sorting)	3.467
+sssH	v	Shading (excl. OIIO)	3.456
+texL	s	Embree intersection rays	3.408
+clothFL	v	Occl query handler (excl. embree)	3.408
+sssA	s	Shading (excl. OIIO)	3.399
+sssA	s	[Total shading time]	3.399
+sssH	s	AOVs	3.393
+a	v	Queuing logic (incl. sorting)	3.39
+manyL	v	Queuing logic (incl. sorting)	3.376
+sssA	v	Shading (excl. OIIO)	3.339
+sssL	s	AOVs	3.331
+clothFA	v	Queuing logic (incl. sorting)	3.31
+clothFH	v	Queuing logic (incl. sorting)	3.245
+sssA	s	AOVs	3.225
+simpleA	s	Init Intersection	3.222
+layerCH	v	Occl query handler (excl. embree)	3.215
+walkL	s	Shading (excl. OIIO)	3.213
+walkL	s	[Total shading time]	3.213
+clothFA	s	Init Intersection	3.181
+walkL	v	Integration	3.17
+texL	v	Post integration (SOA->AOS/queuing)	3.145
+clothFL	v	Queuing logic (incl. sorting)	3.143
+dense	v	Post integration (SOA->AOS/queuing)	3.1
+layerCL	v	Occl query handler (excl. embree)	3.07
+simpleL	v	[SOA->AOS RayStates]	3.06
+manyL	s	Embree intersection rays	2.996
+manyL	v	Embree intersection rays	2.99
+p	s	Init Intersection	2.903
+manyL	v	Post integration (SOA->AOS/queuing)	2.89
+dense	v	Occl query handler (excl. embree)	2.89
+texL	v	Shade handler (excl. isect+shading)	2.865
+clothFL	v	[SOA->AOS RayStates]	2.846
+texH	s	Init Intersection	2.815
+layerCH	v	Queuing logic (incl. sorting)	2.798
+texH	v	Post integration (SOA->AOS/queuing)	2.789
+p	v	Post integration (SOA->AOS/queuing)	2.723
+texH	v	Shade handler (excl. isect+shading)	2.723
+layerCL	v	Queuing logic (incl. sorting)	2.711
+layerCL	v	[SOA->AOS RayStates]	2.707
+texL	s	Init Intersection	2.685
+texL	v	Render driver serial time	2.649
+dense	v	Queuing logic (incl. sorting)	2.643
+manyL	v	TLS allocs (excl. RayStates)	2.596
+texL	v	[Drain queues]	2.465
+simpleA	v	[SOA->AOS RayStates]	2.443
+clothFA	v	[SOA->AOS RayStates]	2.443
+texL	v	Render driver overhead	2.377
+texL	v	Embree intersection rays	2.302
+texH	v	Embree intersection rays	2.285
+texL	v	Volume integration	2.282
+sssL	v	Post integration (SOA->AOS/queuing)	2.279
+texH	v	TLS allocs (excl. RayStates)	2.239
+sssH	v	Occl query handler (excl. embree)	2.222
+manyL	v	[Total shading time]	2.204
+p	v	Occl query handler (excl. embree)	2.198
+simpleH	v	[SOA->AOS RayStates]	2.173
+texH	v	Volume integration	2.169
+clothFH	v	[SOA->AOS RayStates]	2.156
+u	v	Volume integration	2.154
+sssA	v	Occl query handler (excl. embree)	2.149
+sssL	v	Occl query handler (excl. embree)	2.133
+layerCH	v	[SOA->AOS RayStates]	2.128
+texH	v	Render driver serial time	2.093
+simpleL	v	Volume integration	2.088
+texL	v	TLS allocs (excl. RayStates)	2.059
+p	s	Volume integration	2.051
+simpleA	v	Render driver overhead	2.022
+u	v	[SOA->AOS RayStates]	2.018
+a	v	[SOA->AOS RayStates]	1.994
+p	v	Queuing logic (incl. sorting)	1.986
+sssA	v	Post integration (SOA->AOS/queuing)	1.962
+clothFL	v	Volume integration	1.943
+texH	s	Render driver serial time	1.939
+walkL	v	Render driver serial time	1.935
+sssA	v	Queuing logic (incl. sorting)	1.931
+dense	v	Volume integration	1.906
+simpleH	v	Volume integration	1.9
+texH	s	Volume integration	1.899
+sssH	v	Queuing logic (incl. sorting)	1.89
+sssL	v	Queuing logic (incl. sorting)	1.873
+simpleA	s	Render driver overhead	1.871
+manyL	v	[SOA->AOS bundled occl rays]	1.867
+sssL	v	Shade handler (excl. isect+shading)	1.864
+a	v	Volume integration	1.858
+u	s	Volume integration	1.847
+texL	s	Volume integration	1.826
+simpleH	v	TLS allocs (excl. RayStates)	1.815
+simpleH	v	AOVs	1.812
+clothFH	v	Volume integration	1.796
+clothFH	v	Ray handler (excl. embree)	1.782
+simpleH	v	Ray handler (excl. embree)	1.781
+p	v	Volume integration	1.773
+manyL	v	Volume integration	1.773
+u	v	TLS allocs (excl. RayStates)	1.772
+clothFA	v	Ray handler (excl. embree)	1.768
+clothFL	v	Ray handler (excl. embree)	1.767
+layerCL	v	Volume integration	1.763
+dense	v	[SOA->AOS RayStates]	1.763
+simpleL	v	AOVs	1.758
+a	s	Volume integration	1.754
+a	v	Adaptive tree rebuild	1.748
+simpleA	v	AOVs	1.747
+simpleA	v	Ray handler (excl. embree)	1.741
+u	v	Ray handler (excl. embree)	1.732
+simpleL	v	Render driver overhead	1.732
+sssH	v	Shade handler (excl. isect+shading)	1.731
+sssH	v	Post integration (SOA->AOS/queuing)	1.731
+simpleL	v	Ray handler (excl. embree)	1.727
+simpleA	v	Volume integration	1.727
+a	s	Adaptive tree rebuild	1.726
+a	v	TLS allocs (excl. RayStates)	1.726
+layerCH	v	Volume integration	1.726
+texL	s	Render driver serial time	1.723
+simpleA	v	TLS allocs (excl. RayStates)	1.716
+clothFA	v	Volume integration	1.71
+simpleL	v	TLS allocs (excl. RayStates)	1.7
+layerCH	v	Ray handler (excl. embree)	1.7
+a	v	Ray handler (excl. embree)	1.689
+simpleH	s	Volume integration	1.683
+layerCL	v	Ray handler (excl. embree)	1.671
+clothFH	v	TLS allocs (excl. RayStates)	1.663
+simpleL	s	Render driver overhead	1.657
+a	v	Render driver overhead	1.649
+clothFH	v	AOVs	1.633
+clothFA	v	Render driver overhead	1.615
+sssL	v	Render driver serial time	1.596
+manyL	s	Volume integration	1.595
+clothFA	v	AOVs	1.593
+clothFH	s	Volume integration	1.591
+texH	v	Primary ray generation	1.591
+texL	s	Render driver overhead	1.584
+simpleL	s	Volume integration	1.58
+clothFA	v	TLS allocs (excl. RayStates)	1.572
+simpleA	s	Volume integration	1.563
+walkL	v	MISSING TIME	1.561
+sssL	v	Volume integration	1.558
+clothFL	s	Volume integration	1.556
+clothFL	v	AOVs	1.553
+sssA	v	Shade handler (excl. isect+shading)	1.547
+sssH	v	Volume integration	1.547
+clothFL	v	TLS allocs (excl. RayStates)	1.536
+texH	v	Render driver overhead	1.522
+sssH	s	Volume integration	1.51
+dense	v	Ray handler (excl. embree)	1.507
+p	v	[SOA->AOS RayStates]	1.501
+layerCL	v	Render driver serial time	1.496
+sssL	s	Volume integration	1.48
+sssL	v	[SOA->AOS RayStates]	1.479
+sssA	v	Volume integration	1.478
+texL	v	Primary ray generation	1.47
+clothFA	s	Render driver overhead	1.458
+simpleL	v	Render driver serial time	1.449
+simpleL	v	MISSING TIME	1.439
+clothFA	s	Volume integration	1.43
+sssA	v	Render driver overhead	1.427
+sssA	s	Volume integration	1.427
+layerCL	s	Volume integration	1.425
+simpleH	v	MISSING TIME	1.423
+texL	v	[SOA->AOS RayStates]	1.419
+texH	v	MISSING TIME	1.411
+layerCH	s	Volume integration	1.408
+a	s	Render driver overhead	1.388
+clothFL	v	MISSING TIME	1.378
+manyL	v	MISSING TIME	1.376
+sssA	v	Render driver serial time	1.367
+clothFA	v	Render driver serial time	1.363
+texH	v	[SOA->AOS bundled occl rays]	1.355
+texL	v	MISSING TIME	1.346
+layerCH	v	TLS allocs (excl. RayStates)	1.341
+dense	s	Volume integration	1.335
+clothFH	v	MISSING TIME	1.332
+sssA	s	Render driver overhead	1.331
+p	v	Ray handler (excl. embree)	1.33
+layerCL	s	Render driver serial time	1.33
+walkL	s	Volume integration	1.325
+simpleA	v	MISSING TIME	1.322
+dense	v	TLS allocs (excl. RayStates)	1.315
+u	v	Primary ray generation	1.311
+clothFL	v	Render driver serial time	1.308
+simpleH	s	MISSING TIME	1.278
+clothFA	v	MISSING TIME	1.271
+texL	v	[SOA->AOS bundled occl rays]	1.269
+simpleH	v	Primary ray generation	1.261
+u	v	MISSING TIME	1.26
+a	v	Primary ray generation	1.258
+layerCL	v	TLS allocs (excl. RayStates)	1.257
+clothFL	v	Render driver overhead	1.256
+manyL	v	AOVs	1.245
+simpleL	s	MISSING TIME	1.235
+walkL	v	Init Intersection	1.219
+texH	s	Render driver overhead	1.212
+clothFH	s	MISSING TIME	1.209
+clothFA	s	Render driver serial time	1.207
+simpleA	s	MISSING TIME	1.207
+texH	s	Primary ray generation	1.203
+walkL	v	Embree occlusion rays	1.199
+a	v	MISSING TIME	1.191
+sssA	v	[SOA->AOS RayStates]	1.188
+clothFL	s	Render driver overhead	1.187
+p	v	TLS allocs (excl. RayStates)	1.183
+walkL	s	Render driver serial time	1.182
+texL	s	Primary ray generation	1.174
+dense	v	MISSING TIME	1.174
+simpleH	s	Render driver overhead	1.154
+sssL	v	Render driver overhead	1.153
+a	v	[SOA->AOS bundled occl rays]	1.15
+clothFL	s	MISSING TIME	1.148
+simpleH	v	Render driver overhead	1.145
+layerCH	v	MISSING TIME	1.142
+layerCL	v	MISSING TIME	1.137
+manyL	v	Render driver serial time	1.132
+manyL	v	Shade handler (excl. isect+shading)	1.129
+u	v	[SOA->AOS bundled occl rays]	1.128
+layerCH	s	Render driver serial time	1.128
+manyL	v	Init Intersection	1.126
+simpleA	v	Render driver serial time	1.118
+clothFA	s	MISSING TIME	1.115
+simpleA	v	Primary ray generation	1.114
+simpleL	v	Primary ray generation	1.11
+sssH	s	MISSING TIME	1.11
+sssL	s	Render driver overhead	1.106
+texH	v	AOVs	1.099
+simpleA	v	[SOA->AOS bundled occl rays]	1.092
+simpleH	v	[SOA->AOS bundled occl rays]	1.091
+simpleL	v	[SOA->AOS bundled occl rays]	1.076
+sssL	s	MISSING TIME	1.074
+manyL	v	Shading (excl. OIIO)	1.073
+manyL	s	Shading (excl. OIIO)	1.06
+manyL	s	[Total shading time]	1.06
+sssH	v	AOVs	1.059
+clothFL	v	[SOA->AOS bundled occl rays]	1.057
+clothFH	v	[SOA->AOS bundled occl rays]	1.054
+clothFA	v	[SOA->AOS bundled occl rays]	1.054
+a	s	Primary ray generation	1.049
+layerCH	v	Render driver serial time	1.046
+sssH	v	MISSING TIME	1.04
+sssA	s	MISSING TIME	1.04
+u	v	Render driver overhead	1.039
+sssA	v	AOVs	1.037
+texL	v	AOVs	1.034
+texH	v	Ray handler (excl. embree)	1.034
+layerCL	v	Render driver overhead	1.031
+u	s	Primary ray generation	1.022
+clothFH	v	Primary ray generation	1.016
+sssL	v	AOVs	1.013
+layerCH	v	[SOA->AOS bundled occl rays]	1.012
+sssL	v	MISSING TIME	1.011
+sssH	v	Render driver serial time	1.004
+simpleA	s	Render driver serial time	1.003
+layerCL	v	[SOA->AOS bundled occl rays]	0.998
+texL	v	Ray handler (excl. embree)	0.998
+a	v	Add sample handler	0.996
+sssA	v	MISSING TIME	0.991
+sssH	v	TLS allocs (excl. RayStates)	0.985
+sssH	v	[SOA->AOS RayStates]	0.983
+simpleA	s	Primary ray generation	0.98
+texL	v	[AOS->SOA RayStates]	0.974
+simpleH	s	Primary ray generation	0.973
+dense	v	[SOA->AOS bundled occl rays]	0.968
+p	v	MISSING TIME	0.955
+simpleL	s	Primary ray generation	0.954
+sssA	v	TLS allocs (excl. RayStates)	0.949
+texH	v	[SOA->AOS RayStates]	0.942
+sssL	v	TLS allocs (excl. RayStates)	0.926
+simpleA	v	Add sample handler	0.919
+sssA	s	Render driver serial time	0.918
+clothFH	v	Render driver serial time	0.911
+clothFA	v	Primary ray generation	0.911
+clothFH	v	Render driver overhead	0.91
+dense	v	Primary ray generation	0.907
+texH	v	[AOS->SOA RayStates]	0.905
+p	v	[AOS->SOA RayStates]	0.902
+manyL	s	Render driver serial time	0.9
+clothFL	v	Primary ray generation	0.897
+clothFH	s	Render driver overhead	0.897
+texH	s	MISSING TIME	0.889
+a	v	RayState allocs	0.879
+clothFA	v	Add sample handler	0.868
+dense	v	Render driver overhead	0.861
+u	s	Render driver overhead	0.859
+sssH	v	Primary ray generation	0.855
+simpleL	v	[AOS->SOA RayStates]	0.853
+manyL	v	[SOA->AOS RayStates]	0.848
+p	v	[SOA->AOS bundled occl rays]	0.847
+simpleA	v	RayState allocs	0.847
+clothFA	v	RayState allocs	0.847
+sssH	s	Render driver overhead	0.846
+manyL	s	Init Intersection	0.844
+u	v	AOVs	0.843
+clothFH	v	RayState allocs	0.841
+layerCH	v	RayState allocs	0.84
+clothFL	v	[AOS->SOA RayStates]	0.837
+texL	s	MISSING TIME	0.835
+simpleH	v	RayState allocs	0.83
+u	v	[AOS->SOA RayStates]	0.826
+u	v	RayState allocs	0.819
+simpleA	s	Adaptive tree rebuild	0.819
+layerCL	v	[AOS->SOA RayStates]	0.816
+simpleH	v	[AOS->SOA RayStates]	0.813
+a	v	AOVs	0.809
+clothFL	v	RayState allocs	0.809
+dense	v	[AOS->SOA RayStates]	0.807
+layerCH	v	[AOS->SOA RayStates]	0.806
+walkL	v	[Total shading time]	0.798
+layerCL	v	RayState allocs	0.796
+simpleL	v	RayState allocs	0.795
+clothFH	v	[AOS->SOA RayStates]	0.794
+layerCL	s	Render driver overhead	0.789
+layerCH	v	Primary ray generation	0.787
+sssH	v	Ray handler (excl. embree)	0.787
+dense	s	Primary ray generation	0.782
+clothFA	s	Primary ray generation	0.781
+sssH	v	Render driver overhead	0.779
+clothFH	s	Primary ray generation	0.779
+walkL	s	Render driver overhead	0.777
+sssA	v	Primary ray generation	0.776
+sssA	v	Ray handler (excl. embree)	0.775
+simpleA	v	Adaptive tree rebuild	0.772
+sssL	v	Ray handler (excl. embree)	0.77
+clothFL	s	Primary ray generation	0.767
+sssL	v	Primary ray generation	0.766
+a	v	[AOS->SOA RayStates]	0.754
+dense	s	Render driver overhead	0.749
+u	s	MISSING TIME	0.744
+sssH	s	Compute ray derivatives	0.725
+sssL	s	Compute ray derivatives	0.724
+sssH	s	Primary ray generation	0.723
+sssA	s	Compute ray derivatives	0.721
+a	s	MISSING TIME	0.716
+simpleA	v	[AOS->SOA RayStates]	0.714
+sssL	s	Primary ray generation	0.713
+layerCL	v	Primary ray generation	0.713
+clothFA	v	[AOS->SOA RayStates]	0.712
+sssA	s	Primary ray generation	0.712
+layerCH	v	Render driver overhead	0.698
+dense	v	RayState allocs	0.685
+sssH	s	Render driver serial time	0.666
+dense	v	AOVs	0.659
+clothFA	s	Adaptive tree rebuild	0.659
+sssH	v	Compute ray derivatives	0.656
+layerCH	v	AOVs	0.647
+layerCH	s	Primary ray generation	0.646
+sssA	v	Compute ray derivatives	0.645
+p	s	MISSING TIME	0.641
+layerCH	s	MISSING TIME	0.64
+clothFA	v	Adaptive tree rebuild	0.637
+sssL	v	Compute ray derivatives	0.634
+walkL	s	MISSING TIME	0.629
+layerCL	s	Primary ray generation	0.629
+walkL	s	Primary ray generation	0.614
+layerCL	v	AOVs	0.612
+layerCL	s	MISSING TIME	0.61
+p	v	RayState allocs	0.598
+sssA	s	Adaptive tree rebuild	0.598
+dense	s	MISSING TIME	0.596
+texL	v	Add sample handler	0.587
+p	v	Primary ray generation	0.583
+sssA	v	[SOA->AOS bundled occl rays]	0.581
+sssL	v	[SOA->AOS bundled occl rays]	0.578
+layerCH	s	Render driver overhead	0.577
+sssH	v	[SOA->AOS bundled occl rays]	0.574
+sssA	v	Adaptive tree rebuild	0.552
+p	v	Render driver overhead	0.545
+texH	v	Add sample handler	0.542
+texH	v	[Drain queues]	0.536
+p	v	AOVs	0.529
+texH	v	RayState allocs	0.507
+manyL	s	MISSING TIME	0.497
+manyL	v	Add sample handler	0.492
+sssA	v	Add sample handler	0.488
+p	s	Render driver overhead	0.482
+p	s	Primary ray generation	0.478
+layerCL	v	[Drain queues]	0.473
+simpleL	v	Add sample handler	0.463
+texL	v	RayState allocs	0.461
+clothFL	s	Render driver serial time	0.451
+sssL	s	Render driver serial time	0.45
+manyL	v	Render driver overhead	0.436
+walkL	v	Shading (excl. OIIO)	0.434
+manyL	v	Ray handler (excl. embree)	0.431
+sssL	v	[Drain queues]	0.426
+clothFL	v	Add sample handler	0.423
+sssL	v	[AOS->SOA RayStates]	0.422
+dense	s	Compute ray derivatives	0.419
+u	s	Compute ray derivatives	0.417
+walkL	v	Post integration (SOA->AOS/queuing)	0.413
+a	s	Compute ray derivatives	0.408
+layerCL	s	Compute ray derivatives	0.401
+simpleL	s	Compute ray derivatives	0.399
+texL	v	[AOS->SOA intersections]	0.397
+clothFL	v	[Drain queues]	0.391
+sssA	v	RayState allocs	0.391
+sssH	v	[AOS->SOA RayStates]	0.39
+walkL	v	Occl query handler (excl. embree)	0.389
+layerCH	s	Compute ray derivatives	0.388
+simpleH	s	Compute ray derivatives	0.385
+clothFL	s	Compute ray derivatives	0.38
+simpleH	v	Add sample handler	0.38
+clothFH	s	Compute ray derivatives	0.38
+clothFA	s	Compute ray derivatives	0.376
+sssH	v	RayState allocs	0.376
+layerCL	v	Add sample handler	0.374
+sssL	v	RayState allocs	0.373
+simpleA	s	Compute ray derivatives	0.371
+u	v	Add sample handler	0.37
+walkL	v	Shade handler (excl. isect+shading)	0.364
+simpleL	v	[AOS->SOA intersections]	0.364
+dense	v	Compute ray derivatives	0.364
+u	v	Compute ray derivatives	0.363
+clothFL	v	[AOS->SOA intersections]	0.362
+clothFH	v	Add sample handler	0.353
+p	v	Compute ray derivatives	0.352
+layerCL	v	[AOS->SOA intersections]	0.337
+manyL	s	Render driver overhead	0.335
+walkL	v	[Drain queues]	0.329
+a	v	Compute ray derivatives	0.321
+layerCH	v	Add sample handler	0.317
+layerCH	v	Compute ray derivatives	0.317
+u	v	[AOS->SOA intersections]	0.315
+sssA	v	[AOS->SOA RayStates]	0.311
+dense	v	[AOS->SOA intersections]	0.31
+layerCH	v	[AOS->SOA intersections]	0.31
+walkL	v	Queuing logic (incl. sorting)	0.309
+dense	v	Add sample handler	0.307
+clothFH	v	Compute ray derivatives	0.307
+simpleA	v	Compute ray derivatives	0.306
+layerCL	v	Compute ray derivatives	0.304
+manyL	v	Primary ray generation	0.303
+clothFL	v	Compute ray derivatives	0.302
+simpleH	v	Compute ray derivatives	0.302
+simpleL	v	Compute ray derivatives	0.3
+clothFA	v	Compute ray derivatives	0.3
+simpleH	v	[AOS->SOA intersections]	0.297
+clothFH	s	Render driver serial time	0.297
+clothFH	v	[AOS->SOA intersections]	0.293
+texH	v	[AOS->SOA intersections]	0.291
+a	v	[AOS->SOA intersections]	0.287
+p	v	[AOS->SOA intersections]	0.276
+a	s	Adaptive tree query	0.274
+walkL	v	[SOA->AOS RayStates]	0.274
+walkL	s	Compute ray derivatives	0.266
+simpleH	v	Render driver serial time	0.263
+simpleA	v	[AOS->SOA intersections]	0.26
+clothFA	v	[AOS->SOA intersections]	0.257
+p	s	Compute ray derivatives	0.248
+sssL	v	Add sample handler	0.246
+a	v	Render driver serial time	0.237
+texH	s	Compute ray derivatives	0.237
+manyL	s	Primary ray generation	0.232
+manyL	v	RayState allocs	0.228
+manyL	v	[AOS->SOA RayStates]	0.226
+texL	s	Compute ray derivatives	0.225
+simpleL	v	[Drain queues]	0.222
+texH	v	Compute ray derivatives	0.221
+texL	v	Compute ray derivatives	0.215
+walkL	v	Render driver overhead	0.212
+sssH	v	Add sample handler	0.201
+sssL	v	[AOS->SOA intersections]	0.198
+simpleA	v	[Drain queues]	0.193
+sssA	v	[Drain queues]	0.192
+a	v	Adaptive tree query	0.185
+clothFA	v	[Drain queues]	0.181
+p	v	Add sample handler	0.172
+a	s	Render driver serial time	0.167
+sssH	v	[AOS->SOA intersections]	0.16
+manyL	v	[Drain queues]	0.158
+walkL	v	Volume integration	0.157
+walkL	v	TLS allocs (excl. RayStates)	0.149
+walkL	v	Primary ray generation	0.141
+walkL	v	Ray handler (excl. embree)	0.126
+simpleL	s	Render driver serial time	0.121
+sssA	v	[AOS->SOA intersections]	0.12
+manyL	v	[AOS->SOA intersections]	0.106
+walkL	v	[SOA->AOS bundled occl rays]	0.101
+simpleA	s	Add sample handler	0.098
+layerCH	v	[Drain queues]	0.094
+manyL	s	Compute ray derivatives	0.091
+texH	v	[SOA->AOS radiances]	0.091
+sssH	v	[Drain queues]	0.09
+u	s	AOVs	0.084
+texL	v	[SOA->AOS radiances]	0.084
+manyL	v	Compute ray derivatives	0.077
+a	v	[Drain queues]	0.076
+walkL	v	[AOS->SOA RayStates]	0.075
+a	s	AOVs	0.072
+walkL	v	AOVs	0.072
+layerCL	s	AOVs	0.072
+a	s	Add sample handler	0.071
+walkL	v	RayState allocs	0.071
+simpleH	s	Render driver serial time	0.07
+texH	s	AOVs	0.07
+dense	s	AOVs	0.068
+layerCH	s	AOVs	0.068
+p	s	AOVs	0.066
+simpleH	v	[Drain queues]	0.064
+simpleA	v	Adaptive tree exclusive lock	0.063
+texL	s	AOVs	0.062
+dense	v	Render driver serial time	0.059
+clothFA	v	Adaptive tree exclusive lock	0.059
+clothFA	s	Add sample handler	0.057
+walkL	s	AOVs	0.055
+simpleA	s	Adaptive tree exclusive lock	0.055
+sssA	s	Add sample handler	0.053
+clothFH	v	[Drain queues]	0.049
+p	v	Render driver serial time	0.044
+walkL	v	Add sample handler	0.042
+clothFA	s	Adaptive tree exclusive lock	0.042
+sssA	v	Adaptive tree exclusive lock	0.042
+u	v	[SOA->AOS radiances]	0.041
+walkL	v	[AOS->SOA intersections]	0.04
+simpleL	v	[SOA->AOS radiances]	0.04
+simpleH	v	[SOA->AOS radiances]	0.04
+a	v	[SOA->AOS radiances]	0.039
+sssL	v	[SOA->AOS radiances]	0.038
+simpleA	v	[SOA->AOS radiances]	0.038
+sssH	v	[SOA->AOS radiances]	0.037
+sssA	s	Adaptive tree exclusive lock	0.037
+dense	v	[SOA->AOS radiances]	0.036
+clothFL	v	[SOA->AOS radiances]	0.035
+clothFH	v	[SOA->AOS radiances]	0.035
+sssA	v	[SOA->AOS radiances]	0.035
+simpleA	v	Adaptive tree query	0.0325
+clothFA	v	[SOA->AOS radiances]	0.032
+clothFL	s	Add sample handler	0.0315
+simpleL	s	Add sample handler	0.031
+layerCH	v	[SOA->AOS radiances]	0.029
+layerCL	v	[SOA->AOS radiances]	0.028
+dense	v	[Drain queues]	0.028
+simpleA	s	Adaptive tree query	0.027
+p	v	[SOA->AOS radiances]	0.025
+sssL	s	Add sample handler	0.024
+walkL	v	Compute ray derivatives	0.024
+clothFA	s	Adaptive tree query	0.024
+a	v	Adaptive tree exclusive lock	0.023
+u	v	Render driver serial time	0.023
+walkL	s	Add sample handler	0.0205
+dense	s	Render driver serial time	0.019
+layerCL	s	Add sample handler	0.0185
+a	s	Adaptive tree exclusive lock	0.017
+manyL	s	AOVs	0.017
+sssA	v	Adaptive tree query	0.015
+sssA	s	Adaptive tree query	0.015
+p	v	[Drain queues]	0.014
+p	s	Render driver serial time	0.013
+manyL	v	[SOA->AOS radiances]	0.013
+texH	s	Add sample handler	0.011
+u	s	Render driver serial time	0.01
+u	v	[Drain queues]	0.01
+dense	s	Add sample handler	0.01
+manyL	s	Add sample handler	0.009
+simpleH	s	Add sample handler	0.009
+p	s	Add sample handler	0.008
+sssH	s	Add sample handler	0.007
+clothFH	s	Add sample handler	0.007
+u	s	Add sample handler	0.005
+walkL	v	[SOA->AOS radiances]	0.005
+layerCH	s	Add sample handler	0.005

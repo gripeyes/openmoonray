@@ -1,0 +1,12 @@
+scene	comparison	RMS	CPU1	CPU2	MCRT1	MCRT2
+simple	s/v	4.43183	1.57587	2.0434	0.31358	0.436
+simple	uniform/adaptive-s	7.16312	0.78523	0.8399	0.13436	0.133
+simple	uniform/adaptive-v	7.63785	0.90068	0.8707	0.14179	0.141
+layerC	s/v	4.4257	2.24375	3.2482	0.47201	0.746
+sss	s/v	5.07757	2.64602	2.9355	0.58389	0.671
+sss	uniform/adaptive-s	9.18636	1.01018	0.9733	0.1763	0.182
+sss	uniform/adaptive-v	9.26268	1.11112	1.007	0.20024	0.195
+clothF	s/v	4.48338	1.98615	2.5433	0.40697	0.563
+clothF	uniform/adaptive-s	7.15964	1.07905	0.9144	0.18381	0.163
+clothF	uniform/adaptive-v	7.45093	1.01482	0.9308	0.17543	0.167
+tex	s/v	4.16297	1.50255	1.5937	0.30305	0.322

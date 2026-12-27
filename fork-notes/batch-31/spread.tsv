@@ -1,0 +1,4 @@
+scene	scalar repeat max	vector repeat rms %	paired rms %	mean shift %	seeded mean shift %	seeded RMS %
+u	0.0	0.42616	4.03506	-0.17067	-0.15604	4.04263
+p	0.0	1.33536	10.28431	-0.04609	-0.03662	10.36572
+a	0.0	0.85101	7.69183	-0.28507	-0.28245	7.66008
