@@ -106,6 +106,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Honour MaterialX file colour metadata by default | hdMoonray `feature/mtlx-authored-color-space` | a18562e from 9628ffd. Tested USD add, edit and clear. Live delegate needs a build. | Merged, not built |
 | Apply authored spaces to image, tiled and hex readers | materialx_shaders `feature/mtlx-authored-color-space` | f5cfe3c from 1d1b565. Requires the Linear policy. Retain typed gamma and UV fixes. | Merged, not built |
 | Pass source colour space through projection readers | moonshine `feature/projection-source-space` | ec7c11c from 62aa397. Five generated interfaces checked with scalar and ISPC sources. | Merged, not built |
+| Declare the light texture source space | scene_rdl2 `feature/light-texture-space` | a8ae9e6 from 4e4a463. Default Auto retains legacy reads. | Merged, not built |
 
 Changes made while porting stage 1:
 
