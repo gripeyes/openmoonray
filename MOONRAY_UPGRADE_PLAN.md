@@ -98,6 +98,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Refresh changed AOV bindings per buffer | hdMoonray `fix/rebind-aov` | 7cb7f12 | Merged, not built |
 | Reject incomplete frame decodes | hdMoonray `fix/rejected-frame` | ecd30f5 | Merged, not built |
 | Clean up failed local session startup | arras4_core `fix/failed-local-start` | d642e1a | Merged, not built |
+| Publish local session mode before worker startup | arras4_core `fix/client-session-mode` | 75afedc | Merged, not built |
 
 Changes made while porting stage 1:
 
