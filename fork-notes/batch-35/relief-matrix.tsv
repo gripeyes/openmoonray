@@ -1,0 +1,33 @@
+case	mode	seconds	exit	finite_nonblank	mode_confirmed	gpu_evidence	status
+udim_autobump-0	vectorized	8.54	0	True	True		pass
+udim_autobump-0	xpu	8.88	0	True	True	GPU ray count and device	pass
+udim_autobump-1	vectorized	8.47	0	True	True		pass
+udim_autobump-1	xpu	7.56	0	True	True	GPU ray count and device	pass
+udim_displacement-0	vectorized	7.42	0	True	True		pass
+udim_displacement-0	xpu	8.68	0	True	True	GPU ray count and device	pass
+udim_displacement-1	vectorized	7.46	0	True	True		pass
+udim_displacement-1	xpu	8.73	0	True	True	GPU ray count and device	pass
+udim_displacement-2	vectorized	9.73	0	True	True		pass
+udim_displacement-2	xpu	11.17	0	True	True	GPU ray count and device	pass
+udim_normal-0	vectorized	5.35	0	True	True		pass
+udim_normal-0	xpu	5.42	0	True	True	GPU ray count and device	pass
+udim_normal-1	vectorized	5.35	0	True	True		pass
+udim_normal-1	xpu	7.8	0	True	True	GPU ray count and device	pass
+udim_normal-2	vectorized	8.82	0	True	True		pass
+udim_normal-2	xpu	6.52	0	True	True	GPU ray count and device	pass
+skin_walk_small-0	vectorized	5.29	0	True	True		pass
+skin_walk_small-0	xpu	4.3	0	True	True	unconfirmed	pass
+skin_walk_small-1	vectorized	4.23	0	True	True		pass
+skin_walk_small-1	xpu	4.3	0	True	True	unconfirmed	pass
+skin_walk_small-2	vectorized	4.25	0	True	True		pass
+skin_walk_small-2	xpu	4.31	0	True	True	unconfirmed	pass
+skin_walk_small_confirm-0	vectorized	8.5	0	True	True		pass
+skin_walk_small_confirm-0	xpu	6.46	0	True	True	GPU ray count and device	pass
+skin_walk_small_confirm-1	vectorized	5.33	0	True	True		pass
+skin_walk_small_confirm-1	xpu	5.4	0	True	True	GPU ray count and device	pass
+skin_walk_small_confirm-2	vectorized	5.32	0	True	True		pass
+skin_walk_small_confirm-2	xpu	5.4	0	True	True	GPU ray count and device	pass
+udim_autobump_confirm-0	vectorized	8.48	0	True	True		pass
+udim_autobump_confirm-0	xpu	8.78	0	True	True	GPU ray count and device	pass
+udim_autobump_confirm-1	vectorized	7.45	0	True	True		pass
+udim_autobump_confirm-1	xpu	8.66	0	True	True	GPU ray count and device	pass

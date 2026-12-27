@@ -1,0 +1,2 @@
+size	mode	camera_samples	result	seconds_at_last_progress	progress	worker_stack_samples	worker_samples_in_layer_solver	notes
+64x64	vectorized	16	Stopped at active time limit; no final EXR	151	100%	1128	1102	Sampled four render workers in the staged renderer. Most active time was in scattering and interface math in the solver.

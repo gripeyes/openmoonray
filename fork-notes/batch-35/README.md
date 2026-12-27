@@ -36,8 +36,16 @@ Measured in the staged renderer. A technical copy of the sculpture used one fixe
 
 All 100 renders across 17 series produced finite, lit images in the requested mode. Each XPU log reported the Apple M2 and positive GPU intersection rays. Both modes show a response on each adjacent settings step, and each response exceeds the cross-mode RMS difference. Minimum response RMS across the full set was 0.00371 in linear RGB. Maximum vector–XPU RMS was 0.00163. These tests exercise GPU rays with MoonRay's existing XPU path. They do not measure shading on the GPU. The wall times include Houdini launch, asset loading and rendering.
 
+## UDIM relief
+
+[Results](relief-summary.tsv) · [Per-render checks](relief-matrix.tsv)
+
+- **Works.** UDIM displacement at 0, 3 and 6 mm and normal strength at 0, 0.5 and 1 changed the sculpture in both modes. The settings-step linear RGB RMS was 0.00733–0.00744 for displacement and 0.00298–0.00328 for normals.
+- **Mode agreement unresolved.** Autobump changed both modes. At 144 × 108 the RMS of the change was 0.00119 in vector and 0.00049 in XPU. The DwaSkin walk sweep also produced a weaker XPU response, below the corresponding mode difference. These single-seed comparisons do not isolate the source of the difference. Main XPU rays were active in both confirmation series.
+- **Discarded.** One inherited stage used Houdini default settings instead of the test settings and ran over its time budget. Later scenes explicitly set the root metadata and identified the Render Settings prim. The timeout does not establish a skin hang.
+
 ## Known concerns
 
-The previous 64 × 64 walk reached 53% in scalar after 60 seconds. The source builds a 387-float exit response at every eligible shading point, tracing 4,096 paths for each distinct scattering-band distribution. ISPC calls this scalar solver for each active lane. This explains the workload. Improving it needs a measured equal-quality comparison.
+The 64 × 64 layer walk remains slow. The vector profile reached 100% at about 151 seconds and was stopped by the time limit before producing the final EXR. The four workers had 1,102 of 1,128 sampled stacks inside the layer solver. Each eligible shading point builds a 387-float exit response, tracing up to 12,288 paths for three distinct RGB scattering coefficients. ISPC calls the scalar solver per active lane. No sample count or quality setting was changed. [Profile numbers](layer-walk-profile.tsv)
 
 The legacy fixture sends random-walk RGB radii of 0.587, 0.353 and 0.213 mm into the renderer. The prior version raised each channel to 1 mm. Commit `05b8c9b` lowered the floor to 0.03 mm in metre scenes. This changes ballistic and scattered attenuation. Across eight seeds the staged renderer was 9.02% darker on average. Giving the staged renderer the old effective radii reduced the mean change to +0.000% and kept each seed within 0.076%. This reproduces the cause of the earlier 9.37% comparison. The corrected floor stays.
