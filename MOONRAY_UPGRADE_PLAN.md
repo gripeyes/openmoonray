@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| CPU finish 31B | [Profile and test matrix](fork-notes/batch-31/31B.md) | d7023aa and 6ac2cab | Source only. Walk and Solaris timings blocked pending a working build. CPU unchanged. |
 | Half-float conversion | moonray `fix/arm-half-conversion` | `d4cf52f` | Merged, not built |
 | Half-float conversion | scene_rdl2 `fix/arm-half-conversion` | `138e1e0`, `a2b508d` | Merged, not built |
 | Non-blocking logging | arras4_core `fix/nonblocking-udp-logging` | `1906011` | Merged, not built |

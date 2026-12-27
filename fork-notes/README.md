@@ -19,3 +19,5 @@ Findings, measurements and tools behind this fork. Upstream documentation stays 
 Renders, logs, binaries, paper PDFs and the texture builder stay out, so some links in the batch reports point to files that exist only in the working folder `~/coding/moonray-dev`. Scripts are kept as they ran and may need their paths changed.
 
 At the end of a batch add its report, maps and final tables here, failures included. No renders, logs, binaries, PDFs or private paths.
+
+Batch 31B adds the [CPU test matrix and walk profiling instructions](batch-31/31B.md).
