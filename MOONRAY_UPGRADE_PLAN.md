@@ -70,6 +70,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Clearcoat darkening (needs `feature/dwa-secondary-specular`) | moonshine `feature/dwa-clearcoat-darkening` | `1282a2f` | Merged, not built. Shaders compiled and rendered in scratch; off by default |
 | Node setting for the above (needs `feature/dwa-secondary-specular-nodes`) | moonray_dcc_plugins `feature/dwa-clearcoat-darkening-nodes` | `731d966` | Merged, not built |
 | Limit optional IOR coat roughening to near-normal use (needs feature/dwa-clearcoat-darkening) | moonshine `feature/dwa-coat-refraction-width` | 7c46a5e, 3e8ef48 | Merged, not built |
+| Preserve raw texture data without a usable OCIO config (needs feature/ocio-textures) | moonray `fix/ocio-data-bypass` | f9dd4a3 | Merged, not built |
 
 Changes made while porting stage 1:
 
