@@ -88,6 +88,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Regenerate single-toggle coat panels (needs feature/dwa-coat-refraction-width-nodes) | moonray_dcc_plugins `fix/dwa-single-coat-width-nodes` | 83b33d2 | Merged, not built |
 | Accept signed Long input widths | hdMoonray `fix/long-long-values` | bc363d6 | Merged, not built |
 | Compose nested light transforms and retire detached copies | hdMoonray `fix/nested-light-instances` | 73f8b42 | Merged, not built |
+| Restore attributes when Hydra overrides lose values | hdMoonray `fix/empty-override-values` | 0670e91 | Merged, not built |
 
 Changes made while porting stage 1:
 
