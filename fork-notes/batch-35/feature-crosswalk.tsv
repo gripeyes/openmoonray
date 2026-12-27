@@ -1,16 +1,16 @@
 feature	kind	control_or_system	mapping_status	prior_status	prior_evidence
 Viewport settings live	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Viewport restart after convergence	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
+Viewport restart after convergence	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
 Light linking	feature	USD light linking collections	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built
-AOV routing	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Path only AOV binding	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-AOV rebinding	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
+AOV routing	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
+Path only AOV binding	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
+AOV rebinding	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
 Light filters	feature	Solaris light filter relationships and MoonRay light filter classes	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built / Merged, not built. Light part tested in scratch
 Light filter live edits	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built / Merged, not built. Light part tested in scratch
 Scene scale	feature	USD metersPerUnit; renderer scene scale override	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built
 Polygon mesh resolution	feature	Geometry primvars:moonray:mesh_resolution	provisional source crosswalk	Part B pending	Merged, not built
 Position and normal attribute maps	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Unresolved asset paths	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
+Unresolved asset paths	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
 Ramp interpolation names	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
 Variable ramp point count	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
 Native VOP outputs and validation	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built. Nodes tested in Houdini 22.0.508's Python
@@ -25,10 +25,10 @@ MaterialX normal maps	feature	See original checklist and source; no control mapp
 MaterialX data gamma bypass	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built. Shaders compiled and rendered in scratch
 Tiled texture lookup	feature	See original checklist and source; no control mapping established	unmapped	Works in smoke fixture; broader scope pending	Merged, not built. Shaders compiled and rendered in scratch
 Hex texture lookup	feature	See original checklist and source; no control mapping established	unmapped	Works in smoke fixture; broader scope pending	Merged, not built. Shaders compiled and rendered in scratch
-Vector UDIM lookup	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built. Shaders compiled and rendered in scratch
-Viewport clock	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
+Vector UDIM lookup	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built. Shaders compiled and rendered in scratch
+Viewport clock	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
 Shader outputs and bool defaults	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built. Plugin tested in Houdini 22.0.508's Python
-Subdivision overrides and arrays	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
+Subdivision overrides and arrays	feature	MoonRay Geometry: subdivision scheme, mesh resolution, adaptive error and smoothing	source mapped	Part B pending	Merged, not built
 Texture colour management	feature	See original checklist and source; no control mapping established	unmapped	Works in smoke fixture; broader scope pending	Merged, not built
 Orthographic camera width	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
 Camera lens scene scale	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built. The same lens values match Karma on the installed build
@@ -37,64 +37,64 @@ Instanced lights	feature	See original checklist and source; no control mapping e
 Live displacement updates	feature	Hydra lifecycle; displacement shader assignment	provisional source crosswalk	Part B pending	Merged, not built
 Live volume shader updates	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
 Live VDB path updates	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Global settings reset	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Triangle pixel filter	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built. Filter shapes match OpenImageIO in a scratch test
-Gaussian pixel filter	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built. Filter shapes match OpenImageIO in a scratch test
-Blackman-Harris pixel filter	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built. Filter shapes match OpenImageIO in a scratch test
-Secondary specular	feature	DwaBaseMaterial specular controls and clearcoat_roughness	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built. Shaders compiled and rendered in scratch; default looks are unchanged / Merged, not built
+Global settings reset	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
+Triangle pixel filter	feature	Render Settings: Pixel Filter and Pixel Filter Width	source mapped	Part B pending	Merged, not built. Filter shapes match OpenImageIO in a scratch test
+Gaussian pixel filter	feature	Render Settings: Pixel Filter and Pixel Filter Width	source mapped	Part B pending	Merged, not built. Filter shapes match OpenImageIO in a scratch test
+Blackman-Harris pixel filter	feature	Render Settings: Pixel Filter and Pixel Filter Width	source mapped	Part B pending	Merged, not built. Filter shapes match OpenImageIO in a scratch test
+Secondary specular	feature	Dwa Specular: secondary_specular and secondary_roughness	source mapped	Works in smoke fixture; broader scope pending	Merged, not built. Shaders compiled and rendered in scratch; default looks are unchanged / Merged, not built
 Clearcoat darkening	feature	DwaBaseMaterial clearcoat_darkening	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built. Shaders compiled and rendered in scratch; off by default / Merged, not built
-Coat refraction width	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
+Coat refraction width	feature	Dwa Coat: clearcoat_roughening (obsolete alternate replaced)	source mapped	Part B pending	Merged, not built
 UsdLux light normalization	feature	USD normalize attribute	provisional source crosswalk	Native normalization renders; Hydra mapping unverified	Merged, not built. The same values match Karma within about 1% on the installed build / Merged, not built. Panel tested in Houdini 22.0.508's Python
-Area soft cone	feature	See original checklist and source; no control mapping established	unmapped	Works in smoke fixture; broader scope pending	Merged, not built
+Area soft cone	feature	MoonRay Light: Cone Softness, Spread and Use Shaping	source mapped	Works in smoke fixture; broader scope pending	Merged, not built
 Area focus	feature	Solaris Light moonray:emission_focus	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built
 Area spread	feature	Solaris Light moonray:spread	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built
-Area focus tint	feature	Solaris Light emission focus tint	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built
+Area focus tint	feature	MoonRay Light: Focus Tint	source mapped	Works in smoke fixture; broader scope pending	Merged, not built
 Solaris light filter handles	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built. All handles dragged in Houdini 22.0.508; outlines checked against renders from the installed build / Merged, not built
-Solaris spread handle	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built. All handles dragged in Houdini 22.0.508; outlines checked against renders from the installed build / Merged, not built
+Solaris spread handle	feature	MoonRay Light: Drag Spread in Viewport	source mapped	Part B pending	Merged, not built. All handles dragged in Houdini 22.0.508; outlines checked against renders from the installed build / Merged, not built
 Spread guide redraw	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built. All handles dragged in Houdini 22.0.508; outlines checked against renders from the installed build / Merged, not built
 Linear texture policy	feature	See original checklist and source; no control mapping established	unmapped	Works in smoke fixture; broader scope pending	Merged, not built
 Authored MaterialX colour space	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
 Projection source colour space	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
 Light texture source colour space	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
 Display image source colour space	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-EON diffuse	feature	See original checklist and source; no control mapping established	unmapped	Works in smoke fixture; broader scope pending	Merged, not built
-LTC velvet sheen	feature	See original checklist and source; no control mapping established	unmapped	Works in smoke fixture; broader scope pending	Merged, not built
+EON diffuse	feature	Dwa Base: Use EON Diffuse	source mapped	Works in smoke fixture; broader scope pending	Merged, not built
+LTC velvet sheen	feature	Dwa Fuzz: Use LTC Sheen	source mapped	Works in smoke fixture; broader scope pending	Merged, not built
 GGX attenuation	feature	DwaBaseMaterial physical layer transport; no independent switch established	provisional source crosswalk	Part B pending	Merged, not built
 Controlled random walk	feature	DwaBaseMaterial bssrdf; subsurface controls; inspect inventory	provisional source crosswalk	Renders; installed default discrepancy remains	Merged, not built
-Overlapping random walk	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built. Random walk rendered in scratch; the diffusion radius change only compiled / Merged, not built
+Overlapping random walk	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built. Random walk rendered in scratch; the diffusion radius change only compiled / Merged, not built
 Polished pigment	feature	DwaBaseMaterial polished_pigment	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built
 Physical layers	feature	DwaBaseMaterial physical_layers; layer_walk; layer_{1,2,3}_{mask,ior,roughness,anisotropy,normal,thickness_mm,absorption,phase,scattering}	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built
 Thin film Fresnel	feature	DwaBaseMaterial film_target; film_thickness_nm; film_ior	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built
 Measured metal optics	feature	DwaBaseMaterial metal_eta; metal_k; metal_optics	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built
-Shaped sphere	feature	See original checklist and source; no control mapping established	unmapped	Works in smoke fixture; broader scope pending	Merged, not built
-Rectangular beam disk proposal	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
+Shaped sphere	feature	MoonRay Light: sphere shape, Use Shaping, Spread, Focus and Cone Softness	source mapped	Works in smoke fixture; broader scope pending	Merged, not built
+Rectangular beam disk proposal	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
 IES profiles	feature	Solaris Light IES controls	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built
 Physical light temperature	feature	Solaris Light physical_temperature; UsdLux enableColorTemperature and colorTemperature	provisional source crosswalk	Works in Solaris smoke fixture	Merged, not built
-Light tree splitting	feature	Renderer sampling implementation; no artist control established	provisional source crosswalk	Part B pending	Merged, not built
-Close rectangular light sampling	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Close portal sampling	feature	See original checklist and source; no control mapping established	unmapped	Portal renders; proposal equivalence pending	Merged, not built
+Light tree splitting	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
+Close rectangular light sampling	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
+Close portal sampling	feature	Automatic engine or host behavior	no dedicated artist control	Portal renders; proposal equivalence pending	Merged, not built
 Microflake fuzz	feature	DwaBaseMaterial fuzz_structure and fuzz controls	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built
-Porous diffuse	feature	DwaBaseMaterial diffuse controls	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built
+Porous diffuse	feature	Dwa Base: Use Porous Diffuse and associated porous diffuse controls	source mapped	Works in smoke fixture; broader scope pending	Merged, not built
 Triplanar colour hex tiling	feature	See original checklist and source; no control mapping established	unmapped	Works in smoke fixture; broader scope pending	Merged, not built
 Triplanar normal hex tiling	feature	See original checklist and source; no control mapping established	unmapped	Works in smoke fixture; broader scope pending	Merged, not built
 Triplanar swap ST angle	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Authored normal tangents	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Rotated normal textures	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Mirrored normal textures	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Reversed normals	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
+Authored normal tangents	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
+Rotated normal textures	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
+Mirrored normal textures	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
+Reversed normals	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
 Microfacet normals	feature	DwaBaseMaterial microfacet_normals	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built. Lobes and maps numerically tested, material wiring only compile-checked
-Directional normal AA	feature	NormalVarianceMap and material microfacet normal strategy	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built. Lobes and maps numerically tested, material wiring only compile-checked
+Directional normal AA	feature	Dwa Normal: normal_AA_strategy (Directional), NormalVarianceMap VOP	source mapped	Works in smoke fixture; broader scope pending	Merged, not built. Lobes and maps numerically tested, material wiring only compile-checked
 Combine normal slopes	feature	CombineNormalMap	provisional source crosswalk	Part B pending	Merged, not built. Lobes and maps numerically tested, material wiring only compile-checked
 Clearcoat internal returns	feature	DwaBaseMaterial clearcoat_internal_reflections	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built. Lobe numerically tested, material wiring only compile-checked
 Viewing angle coat roughening	feature	DwaBaseMaterial clearcoat_roughening	provisional source crosswalk	Works in smoke fixture; broader scope pending	Merged, not built. Lobe numerically tested, material wiring only compile-checked
 Polygon smooth displacement direction	feature	Geometry mesh displacement direction, geometry settings	provisional source crosswalk	Native displacement renders; direction-specific comparison pending	See plan Progress topic
 Instance vector displacement direction	feature	Geometry mesh displacement direction, geometry settings	provisional source crosswalk	Part B pending	See plan Progress topic
 Autobump	feature	Displacement autobump controls; see displacement shader classes	provisional source crosswalk	Works in smoke fixture; broader scope pending	See plan Progress topic
-Dense random walk start	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	See plan Progress topic
-Walk interior colour maps	feature	See original checklist and source; no control mapping established	unmapped	Works in smoke fixture; broader scope pending	See plan Progress topic
-Walk interior density maps	feature	See original checklist and source; no control mapping established	unmapped	Works in smoke fixture; broader scope pending	See plan Progress topic
+Dense random walk start	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	See plan Progress topic
+Walk interior colour maps	feature	Dwa Subsurface: Walk Interior Color texture port	source mapped	Works in smoke fixture; broader scope pending	See plan Progress topic
+Walk interior density maps	feature	Dwa Subsurface: Walk Interior Density texture port	source mapped	Works in smoke fixture; broader scope pending	See plan Progress topic
 Adaptive sampling help	feature	SceneVariables sampling_mode; min_adaptive_samples; max_adaptive_samples	provisional source crosswalk	Part B pending	Merged, not built
-Negative preroll frames	feature	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
+Negative preroll frames	feature	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
 Metal point shadows	renderer	See original checklist and source; no control mapping established	unmapped	Part B pending	See plan Progress topic
 Metal quadric shadows	renderer	See original checklist and source; no control mapping established	unmapped	Part B pending	See plan Progress topic
 Metal moving instance shadows	renderer	See original checklist and source; no control mapping established	unmapped	Part B pending	See plan Progress topic
@@ -103,10 +103,10 @@ Metal shadow receiver sets	renderer	See original checklist and source; no contro
 Metal XPU failure and fallback	renderer	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built / Committed, not built. Unmerged
 Metal shared queues and residency	renderer	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
 Metal overlap and geometry refresh	renderer	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Renderer lifecycle and failure handling	engineering	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Buffer and override safety	engineering	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Build and platform support	engineering	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Session delivery and teardown	engineering	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Shader generation and build order	engineering	See original checklist and source; no control mapping established	unmapped	Part B pending	Built and generated shaders.py. / Merged, not built / Merged, not built. Compile-checked
-Performance only changes	engineering	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
-Test and comment maintenance	engineering	See original checklist and source; no control mapping established	unmapped	Part B pending	Merged, not built
+Renderer lifecycle and failure handling	engineering	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
+Buffer and override safety	engineering	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
+Build and platform support	engineering	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
+Session delivery and teardown	engineering	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
+Shader generation and build order	engineering	Automatic engine or host behavior	no dedicated artist control	Part B pending	Built and generated shaders.py. / Merged, not built / Merged, not built. Compile-checked
+Performance only changes	engineering	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
+Test and comment maintenance	engineering	Automatic engine or host behavior	no dedicated artist control	Part B pending	Merged, not built
