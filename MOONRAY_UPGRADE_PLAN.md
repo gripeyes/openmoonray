@@ -84,6 +84,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Reduce spread guide redraw time (needs feature/solaris-spread-handle) | moonray_dcc_plugins `perf/solaris-spread-guide` | b98dc79 | Merged, not built |
 | Avoid duplicate metal absorption under bending coats (needs feature/dwa-coat-refraction-width) | moonshine `fix/dwa-bent-metal-loss` | 8c57a49 | Merged, not built |
 | Use one IOR-based roughening toggle on entry (needs fix/dwa-bent-metal-loss) | moonshine `fix/dwa-single-coat-width` | 596d4ec | Merged, not built |
+| Group ISPC attribute ternaries (needs fix/dwa-single-coat-width) | moonshine `fix/dwa-attribute-precedence` | 12ff349 | Merged, not built |
 
 Changes made while porting stage 1:
 
