@@ -8,6 +8,8 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 38 both sides of geometry | hdMoonray `fix/show-both-sides` | Glass and random walk skin were wrong on all geometry from Houdini. [Report](fork-notes/batch-38/README.md) | Merged, staged, measured on CPU and XPU. Not installed |
+| Batch 38 MoonRay render node and panels | moonray_dcc_plugins `feature/moonray-render-node` | One render node, dead and doubled settings hidden, glitter fix. [Panels](fork-notes/UI.md) | Merged, staged, node rendered on CPU and XPU. Panels not seen in a window. Not installed |
 | Build 01 preparation | [Audit](fork-notes/build-01/work.tsv) | Regular Metal rays merged and Makefiles shader patch rescued. | Built and staged. Native scalar, vector and XPU plus isolated Houdini Solaris smoke passed. Awaiting promotion review. |
 | Build 01 link fixes | mcrt_denoise private OIDN and macOS Houdini SDK order | Stops SDK headers leaking into the GUI and gives the host TBB precedence | Built and staged. GUI links. Smoke used a TBB loader override. Ordinary startup still loaded duplicate TBB and allocator. |
 | Build 01 normal runtime | Houdini SDK dependency relocation and MaterialX native loader | Patch staged copies of Embree, OIIO, OIIO Util and OpenVDB to use the host TBB. | Normal CLI and GUI and all six renders passed without loader override. Solaris dispatched Metal intersection and shadow rays. See [A](fork-notes/build-01/part-a.md). |

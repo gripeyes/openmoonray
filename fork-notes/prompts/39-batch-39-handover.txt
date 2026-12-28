@@ -1,0 +1,34 @@
+Batch 39: code only, small bugs and colour check. Work in /Applications/MoonRay/source/openmoonray-v2026.51.0.
+
+Read first, completely: AGENTS.md, fork-notes/STATE.md, fork-notes/UI.md, fork-notes/batch-38/README.md.
+STATE.md is right where an older note disagrees. Do not repeat tests that are recorded there.
+
+Limits
+- No full build, no install, no push, no pull request, no branch deletion, no history rewrite. Do not open Houdini windows.
+- No renders without the owner's yes in this chat. When allowed: one at a time, only with
+  fork-notes/tools/guarded-render.sh. Never queue renders in the background.
+- SpektraSynthetic shares this Mac. While it builds or renders, only read and write code.
+- Single-file compiles only, one at a time. Keep 10 GB of disk free.
+- Set model and effort for every helper: Luna low for searches and tables, Terra medium for papers and images,
+  Sol medium for code, Astra high only for hard maths and one final check. At most two helpers.
+
+Tasks, in this order. Each is its own topic branch, commit and local merge.
+1. hdMoonray: end with a clear error when no camera is active, instead of repeating it forever.
+2. hdMoonray: pass Houdini's rest attribute on as ref_P, so glitter in reference space works. No change without rest.
+3. hdMoonray: carry doubleSided from USD sphere, cube, cylinder, cone and capsule to the mesh that replaces them.
+4. Colour: write down the path of one texture from file to EXR for tx and exr, Auto, Raw and a named space, through
+   ImageMap and MaterialX. Then honour the color space authored on a MaterialX file input. Old scenes without one
+   must not change.
+5. Read why three physical layers looked almost like one in batch 38. Report the cause. Change nothing without a test
+   that shows a fault.
+6. Read only: where the time goes in layered materials with layer_walk on, and three ways to make it cheaper at equal
+   noise. Write it to fork-notes/LAYERS.md. No code.
+7. Volume amount for lights: prepare the change, but keep it unmerged. It touches scene_rdl2 and causes a long rebuild,
+   so it goes into the next build the owner allows.
+
+Rules for Houdini controls are in UI.md: one visible control per effect, hide and never delete, defaults keep old
+scenes unchanged. Run the scripts that generate the panels, do not edit generated files.
+
+Done means: every repository clean on mac-houdini22, one signed super-repo commit with the pins, plan rows,
+fork-notes/batch-39/README.md with failures first, STATE.md and UI.md updated. Label results source only,
+numerically tested or measured in a running renderer. Then stop and list what needs a build or a render.

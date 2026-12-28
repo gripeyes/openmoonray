@@ -4,6 +4,8 @@ Findings, measurements and tools behind this fork. Upstream documentation stays 
 
 | File | What it holds |
 |---|---|
+| `STATE.md` | **Start here.** What works, open bugs, colour management, next work |
+| `UI.md` | Every Houdini panel, how it is built and why settings are hidden |
 | `METAL.md` | Metal on Apple Silicon: what works, timings, limits, wavefront plan |
 | `LAYERS.md` | Physical layers in DwaBase and why they are built that way |
 | `PROGRAMME.md` | Material programme and parked ideas, ranked |
@@ -14,6 +16,7 @@ Findings, measurements and tools behind this fork. Upstream documentation stays 
 | `batch-NN/` | Report, code maps and final tables of each batch |
 | `prompts/` | The instructions given for each batch. `index.json` shows which were parked or replaced |
 | `tools/metal-kit` | Runs a scratch Metal library in an installed MoonRay and compares rays with Embree |
+| `tools/guarded-render.sh` | One small husk render that stops when the Mac gets busy |
 | `tools/harness` | Small benchmarks and previews for lobes and subsurface scattering |
 
 Renders, logs, binaries, paper PDFs and the texture builder stay out, so some links in the batch reports point to files that exist only in the working folder `~/coding/moonray-dev`. Scripts are kept as they ran and may need their paths changed.
@@ -33,3 +36,5 @@ Batch 35 records the [Veiled Face controls, clean scene and technical tests](bat
 Batch 36 covers the [Solaris connection and worker lifecycle](batch-36/README.md).
 
 Batch 37 covers the [light, filter, render and material controls](batch-37/README.md).
+
+Batch 38 covers the [MoonRay render node, panel check and material test](batch-38/README.md).
