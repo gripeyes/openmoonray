@@ -14,14 +14,14 @@ Labels: **S** source only, **N** numerically tested, **R** measured in a running
 | Light | USD shadow enable and distance work. MoonRay's own shadow distance wins. | N |
 | Light | A shadow distance below the ray offset no longer removes the light in the vector path | S |
 | Light panel | Settings that repeat a USD control are hidden unless a scene already sets them | N, not opened in a window |
-| Filters | Intensity filter, plain labels and one tab menu entry per filter | N, not opened in a window |
-| Render settings | Render On (CPU or GPU) and sampling first. The setting also reaches husk. | S, compiled |
-| Render settings | Denoise for the viewport and final renders | S, compiled |
+| Filters | Intensity filter, plain labels and one tab menu entry per filter | N in Houdini nodes |
+| Render settings | Render On (CPU or GPU) and sampling first. The setting also reaches husk. | R in husk, scalar, vectorized and XPU |
+| Render settings | Denoise for the viewport and final renders | R in husk |
 | Geometry | Mesh and subdivision settings are the first tab of Render Geometry Settings | N, not opened in a window |
-| Render setup | A tab menu tool places settings, AOVs and render node together | S. An earlier test ran against the old panel, which lacks Render On, and failed there |
-| Material | Value and texture amount for each textured input, so presets show on textured materials | N on a scene copy |
+| Render setup | A tab menu tool places AOVs, image, settings and render node together | R, through the render node |
+| Material | Value and texture amount for each textured input, so presets show on textured materials | R on a scene copy |
 | Material | Tab menu tool that connects these controls in an open material | S |
-| Layers | Stack from named Painter masks, on `feature/painted-layers` | Name matching N, node building S. Not merged. |
+| Layers | Stack from named Painter masks, tab menu tool MoonRay Painted Layers | R on a two UDIM test card |
 
 ## USD and MoonRay light controls
 
@@ -71,12 +71,30 @@ Painter has no documented export of a layer mask with UDIMs. Paint each mask in 
 it as `<set>_Layer01_<name>_Mask.<udim>`. Color, Roughness and Metalness per layer are optional.
 `moonray_layers.build(material, folder)` stacks them with DwaLayerMaterial and updates files on a second run.
 
+## Test in Houdini, 28 December 2026
+
+Installed as the main build after these checks, with a backup of the previous one.
+
+| Check | Result |
+| --- | --- |
+| Failed first: husk aborted at exit after writing its image | 8 of 11 runs. Houdini then reported a failed render. The session state was destroyed before the worker cleanup. Fixed, 7 of 7 runs clean, and the render node succeeds |
+| Failed first: render setup tool wrote no AOVs | It had no render product, so alpha was 0. Fixed, beauty, alpha, N and depth arrive |
+| Failed first: painted layers accepted PNG | MoonRay has no PNG reader. The tool now says so |
+| Seven filters, ten menu tools | no errors, linked to the light |
+| Render On scalar, vectorized, XPU from Render Settings | same image within 0.02, 99.99 percent of rays on the GPU in XPU |
+| Live edits in a window, XPU | light, color, metal, material and displacement visible after 0.45 to 0.71 s |
+| Killed worker in a window, vectorized | new worker after 0.4 s, old picture stays, edits work again |
+| 47 presets on the sculpture scene copy | all reach the material. Three were rendered and look different |
+| Painted layers, vectorized and XPU | same image within 0.02, a second run adds no nodes |
+
+The load warnings of the sculpture scene come from one unused RenderMan material with 24 nodes.
+
 ## Still missing
 
 - Shadow Falloff and Shadow Gamma of USD lights do nothing.
 - There is no light amount for volumes.
 - RenderMan is not installed, so its nodes in the texture builder still cause load warnings. They were kept.
 - The texture builder does not call `moonray_material_controls.connect` by itself.
+- husk without a usable camera repeats an error forever instead of ending.
 - A Painter plugin that exports the masks and names.
-- No new panel or tool was opened in a Houdini window, at the owner's request.
-- Not installed. The build that passed these tests is staged beside the main install.
+- The panels were checked as nodes. Nobody has looked at their layout in a window yet.
