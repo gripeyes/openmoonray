@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 42 unmerged branch check | [Closeout and fixtures](fork-notes/batch-42/README.md) | 255 local topic heads | Two active production topics. Volume light passed standalone C++ and ISPC layout checks. Implicit sidedness passed retained input and still fails native USD before the delegate. Diagnostics and rejected trials remain separate. |
 | Batch 41 transparent Beer weights | moonshine `perf/layer-walk-transparent-beer` | `16a8f80` from `1e7964d`, merged `b19f515` | Numerically tested, 40 bit-identical tables for each solver mode. Clear solver 17.80% faster, Veiled solver unchanged within spread. Guarded vector scratch render completed. Frame speedup unproven. [Report](fork-notes/batch-41/README.md) |
 | Batch 41 reciprocal smooth stack | [Reference and adding prototype](fork-notes/batch-41/README.md) | Standalone | Numerically tested. 8,400 directional checks, white furnace and reciprocal diffuse return. Matched smooth solver checks improved with draw count. Distinct buried smooth IOR remains held. No production lobe or eligibility change. |
 | Batch 40 Layer Walk on Veiled Face | moonshine `perf/layer-walk-exact-exit-column` | `e5d0a7a` from `53f52c3` | Merged, tested in a guarded renderer with a scratch DwaBase DSO. 40 bit-identical response tables, 6.5% lower solver time. Frame speedup unproven. Rough-crossing and stacked trials held. [Report](fork-notes/batch-40/README.md) |

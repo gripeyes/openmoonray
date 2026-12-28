@@ -44,3 +44,5 @@ Batch 39 records the [code-only geometry, camera and colour handoff](batch-39/RE
 Batch 40 records the [Veiled Face Layer Walk profile and real glitter and colour checks](batch-40/README.md).
 
 Batch 41 records the [programme audit, reciprocal smooth-layer reference and exact Beer weight optimization](batch-41/README.md).
+
+Batch 42 records the [branch closeout, light layouts and native USD sidedness probes](batch-42/README.md).
