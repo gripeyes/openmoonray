@@ -1,0 +1,5 @@
+fixture	RMS vs oracle %	RMS reciprocity residual %	max absolute buried flux error
+clear smooth shell	4.466	6.251	0.000000
+absorbing smooth shell	7.678	10.659	0.001779
+matched buried IOR	7.308	10.027	0.004003
+varying IOR, solver only	53.505	8.139	0.030344

@@ -8,6 +8,8 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 41 transparent Beer weights | moonshine `perf/layer-walk-transparent-beer` | `16a8f80` from `1e7964d`, merged `b19f515` | Numerically tested, 40 bit-identical tables for each solver mode. Clear solver 17.80% faster, Veiled solver unchanged within spread. Guarded vector scratch render completed. Frame speedup unproven. [Report](fork-notes/batch-41/README.md) |
+| Batch 41 reciprocal smooth stack | [Reference and adding prototype](fork-notes/batch-41/README.md) | Standalone | Numerically tested. 8,400 directional checks, white furnace and reciprocal diffuse return. Matched smooth solver checks improved with draw count. Distinct buried smooth IOR remains held. No production lobe or eligibility change. |
 | Batch 40 Layer Walk on Veiled Face | moonshine `perf/layer-walk-exact-exit-column` | `e5d0a7a` from `53f52c3` | Merged, tested in a guarded renderer with a scratch DwaBase DSO. 40 bit-identical response tables, 6.5% lower solver time. Frame speedup unproven. Rough-crossing and stacked trials held. [Report](fork-notes/batch-40/README.md) |
 | Batch 40 reference-space glitter | hdMoonray `fix/rest-reference-positions-layout` | `73b41d2` from `097d644` | Merged. Scratch ABI-compatible delegate passed six real glitter and rest-map comparisons. Full build and live viewport check pending. |
 | Batch 40 texture colour chart | [Checks](fork-notes/batch-40/checks.tsv) | ImageMap and MaterialX, `.tx` and `.exr` | Real scratch-delegate EXRs. Raw, Auto and named spaces passed the absolute OCIO check in requested scalar, vector and XPU and the vector hex variant at nine samples. |

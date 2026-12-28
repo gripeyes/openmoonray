@@ -38,3 +38,8 @@ Other deferred items include glitter stability, negative-lobe filters and unrela
 2. Measure Layer Walk on the sculpture and an eligible controlled fixture. Use a matched-error budget before making transport more complex. Prioritize reciprocity, buried reflections and anisotropic interfaces, then general microflake layers, depth-dependent SSS and multiscale displacement.
 3. Finish the Painter and Houdini weathering tools as inputs to the same material stack. Keep the texture builder responsible for UDIM assembly and conversion.
 4. Profile texture and geometry costs alongside layers. GPU work earns its place by matching CPU images and improving time to equivalent quality. Before choosing a guiding integration, recover the rationale for upstream removal at `82e2bb7`. The local commit removes the guide, sampler integration and frame hooks. Its message gives no reason. Keep optics and other parked research outside the current implementation work.
+
+## Sequence after Batch 41
+
+[Reconciled source and programme](batch-41/audit.md) records current features, held branches and remaining qualification.
+Advance physical layers first. Bring the deterministic smooth dielectric model into a candidate with separate specular-delta and reciprocal diffuse terms. Test equal-error cost against the current walk. Keep the existing fast mode and current eligibility while the candidate is qualified. Then measure rough and anisotropic interfaces with independent seeded walks. Once those transport interfaces are reliable, prototype general microflake extinction and phase in the existing layers with matched slab and Veiled Face checks. Continue authoring and production integration as separate streams.

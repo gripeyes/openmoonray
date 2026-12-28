@@ -41,3 +41,7 @@ Historical numerical harness and recorded profile, not a new sculpture timing. `
 Judge all three against matched image error, including layer table variation in addition to camera sampling noise. Keep a fixed light and view, log the actual fraction of walk-eligible points and compare the time needed to reach the same error. These are candidates for the next performance round.
 
 Batch 40 verified the walk on Veiled Face. The dominant sampled subroutine was rough-interface crossing. Its first optimization was held after a solver timing regression. The merged change classifies interior exit sectors without `atan2` and keeps the original calculation near sector boundaries. It reduced the isolated solver median from 1.854 to 1.733 ms/table with bit-identical tables. The 96 × 72 sculpture render was within the observed stock image and time spread. [Batch 40 measurements](batch-40/README.md)
+
+## Reciprocal smooth limit
+
+[Batch 41](batch-41/README.md) adds a dense intensity reference and a checked directional adding prototype for aligned smooth absorbing films over a Lambert substrate. Both separate delta reflection from diffuse return, including repeated internal returns. The prototype is standalone. The existing renderer still uses the exit table and keeps its eligibility. An exact identity Beer-weight optimization is merged. It benefits clear-layer solver fixtures, with no speedup established on Veiled Face.
