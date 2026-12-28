@@ -8,6 +8,9 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 40 Layer Walk on Veiled Face | moonshine `perf/layer-walk-exact-exit-column` | `e5d0a7a` from `53f52c3` | Merged, tested in a guarded renderer with a scratch DwaBase DSO. 40 bit-identical response tables, 6.5% lower solver time. Frame speedup unproven. Rough-crossing and stacked trials held. [Report](fork-notes/batch-40/README.md) |
+| Batch 40 reference-space glitter | hdMoonray `fix/rest-reference-positions-layout` | `73b41d2` from `097d644` | Merged. Scratch ABI-compatible delegate passed six real glitter and rest-map comparisons. Full build and live viewport check pending. |
+| Batch 40 texture colour chart | [Checks](fork-notes/batch-40/checks.tsv) | ImageMap and MaterialX, `.tx` and `.exr` | Real scratch-delegate EXRs. Raw, Auto and named spaces passed the absolute OCIO check in requested scalar, vector and XPU and the vector hex variant at nine samples. |
 | Batch 39 offline camera error | hdMoonray `fix/offline-missing-camera`, `fix/offline-camera-terminal-status` | `eb2a443`, `13e0a2d` | Merged, not built. Source only, render pass syntax-checked. Real husk exit check pending. [Report](fork-notes/batch-39/README.md) |
 | Batch 39 Houdini `rest` to `ref_P` | hdMoonray `fix/rest-reference-positions` | `1cfa49f` from `ba95522` | Merged, not built. Source only, production files and test syntax-checked. Native glitter test pending. |
 | Batch 39 implicit shape sidedness | hdMoonray `fix/implicit-shape-sidedness` | `918e800` from `4573d68` | Held. Standalone SDK retained-input test passed. Native USD source omitted authored sidedness for all five shapes. |

@@ -1,15 +1,16 @@
 # State, bugs, colour and next work
 
-Updated for the Batch 39 code handoff, 28 December 2026. Read this first. Commits per topic are in `../MOONRAY_UPGRADE_PLAN.md`, panels in `UI.md`.
+Updated after the Batch 40 renderer checks, 28 December 2026. Read this first. Commits per topic are in `../MOONRAY_UPGRADE_PLAN.md`, panels in `UI.md`.
 
 ## What is where
 
 | Place | Content |
 | --- | --- |
-| `mac-houdini22` in all 20 submodules | batch 38 and the Batch 39 camera, reference-position and MaterialX changes merged, clean, local only |
+| `mac-houdini22` in all 20 submodules | Batch 39 camera and MaterialX fixes plus Batch 40 reference positions and Layer Walk exit sectors, clean, local only |
 | Main install | batch 37. **Batch 38 is not installed**: the owner stopped the install and the previous version was put back |
 | Staged build | batch 38 complete, one hdMoonray file and the Houdini files newer than the main install |
 | Batch 39 | [Code and SDK checks](batch-39/README.md). Needs a matched build. Implicit shape and volume light topics are held. |
+| Batch 40 | [Scratch runtime tests](batch-40/README.md). Layer Walk was profiled on Veiled Face, and reference glitter and colour paths were rendered. |
 
 "Merged, not built" in older plan rows is out of date for topics that are part of the installed build.
 
@@ -24,12 +25,11 @@ Updated for the Batch 39 code handoff, 28 December 2026. Read this first. Commit
 | Physical layers, one and three | render without errors, CPU. The three-layer fixture requests Layer Walk but falls back to fast transport with the default base specular. It also changes outer roughness. A controlled lower-layer comparison is still pending. See [layers](LAYERS.md). |
 | Refractive, dispersion, random walk skin | correct after the batch 38 fix, CPU and XPU |
 | Skin, normalized diffusion | render without errors, CPU |
-| Glitter | works in object space. Flake size is in scene units. The new `rest` to `ref_P` fallback is merged and syntax-checked, with a render still pending. |
+| Glitter | works in object space. Flake size is in scene units. The `rest` to `ref_P` fallback and explicit precedence passed in a scratch delegate render, including a shader using the original `rest`. Live testing is pending. |
 | Volumes | not tested in batch 38 |
 
 The GPU pass over the other materials was stopped. No material was slow on its own: 8 to 10 seconds for one ball.
-A claim that 64 x 64 pixels of the layered material take 151 seconds was not reproduced and not measured on the
-sculpture.
+Batch 35's special 64 × 64 fixture reached 100% in about 151 seconds and timed out before its EXR. Batch 40 is the first verified walk on the sculpture, with a different material fixture, resolution and sample count. Its exit-sector optimization is 6.5% faster in an isolated solver benchmark. The frame timings overlap stock variation.
 
 ## Bugs and gaps
 
@@ -55,7 +55,7 @@ sculpture.
   Auto follows the file rules. Data such as roughness, normal, height and masks must be Raw.
 - Linear tx files are read as linear for each tile, Raw stays untouched, also without a usable config.
 - Render output is scene linear. View transforms belong to Houdini, not to the renderer.
-- The [Batch 39 trace](batch-39/colour.md) follows `.tx` and `.exr` through ImageMap and MaterialX. The SDK check covers authored metadata and invalidation. An EXR and viewport chart with Karma is still pending.
+- The [Batch 39 trace](batch-39/colour.md) follows `.tx` and `.exr` through ImageMap and MaterialX. The Batch 40 scratch EXR tests matched the independent OCIO reference at nine samples in all three requested modes and in the vector hex variant. The one-sample film controls showed a small absolute shift. Live viewport and Karma comparison are pending.
 
 ## Next work, in this order
 

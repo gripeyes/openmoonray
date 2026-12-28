@@ -1,0 +1,22 @@
+check	mode	metric	result	status
+Veiled Face stock profile	vectorized	guard wall seconds	21	measured in a running renderer
+Veiled Face stock 96x72 first	vectorized	wall seconds	18.45	measured in a running renderer
+Veiled Face stock 96x72 repeat	vectorized	wall seconds	14.33	measured in a running renderer
+Veiled Face boundary candidate	vectorized	wall seconds	16.36	measured in a running renderer
+Veiled Face stock repeat RMS	vectorized	RGBA RMS	0.00448531	measured in a running renderer
+Veiled Face boundary candidate RMS against stock first, repeat	vectorized	RGBA RMS	0.00438592, 0.00093903	measured in a running renderer
+Layer Exit e5d0a7a paired solver benchmark	shared C++ solver	stock, candidate median ms/table	1.8541, 1.7331	numerically tested
+Layer Exit e5d0a7a tables	shared C++ solver	bit-identical float32 values	15480/15480	numerically tested
+Veiled Face exit-only optimization	vectorized	wall seconds	18.40	measured in a running renderer
+Veiled Face exit-only optimization against stock repeat	vectorized	RGBA RMS	0.00107794	measured in a running renderer
+Colour regular chart	scalar	texture patches within 0.003 of film controls	12/12	measured in a running renderer
+Colour regular chart	vectorized	texture patches within 0.003 of film controls	12/12	measured in a running renderer
+Colour regular chart	XPU requested	texture patches within 0.003 of film controls	12/12	measured in a running renderer
+Colour hex chart	vectorized	texture patches within 0.003 of film controls	12/12	measured in a running renderer
+Colour hex chart	vectorized	maximum texture difference from control	0.001390	measured in a running renderer
+Colour nominal reference	one-sample chart	maximum absolute error including film controls	0.005470	open at 0.003 absolute tolerance
+Colour nominal reference	nine-sample scalar chart	absolute patches passing	16/16	measured in a running renderer
+Colour nominal reference	nine-sample vector chart	absolute patches passing	16/16	measured in a running renderer
+Colour nominal reference	nine-sample XPU-requested chart	absolute patches passing	16/16	measured in a running renderer
+Colour nominal reference	nine-sample vector hex chart	absolute patches passing	16/16	measured in a running renderer
+Glitter atlas	vectorized requested	match and dissimilarity checks	6/6	measured in a running renderer

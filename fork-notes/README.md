@@ -40,3 +40,5 @@ Batch 37 covers the [light, filter, render and material controls](batch-37/READM
 Batch 38 covers the [MoonRay render node, panel check and material test](batch-38/README.md).
 
 Batch 39 records the [code-only geometry, camera and colour handoff](batch-39/README.md) and the [texture-to-EXR trace](batch-39/colour.md).
+
+Batch 40 records the [Veiled Face Layer Walk profile and real glitter and colour checks](batch-40/README.md).
