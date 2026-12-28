@@ -31,3 +31,5 @@ Build 01 includes the [installed MoonRay verification and rollback command](buil
 Batch 35 records the [Veiled Face controls, clean scene and technical tests](batch-35/README.md).
 
 Batch 36 covers the [Solaris connection and worker lifecycle](batch-36/README.md).
+
+Batch 37 covers the [light, filter, render and material controls](batch-37/README.md).
