@@ -1,6 +1,6 @@
 [submodule "arras/distributed/minicoord"]
 	path = arras/distributed/minicoord
-	url = ../minicoord
+	url = https://github.com/OpenMoonRay/minicoord
 	branch = main
 [submodule "arras/arras4_core"]
 	path = arras/arras4_core
@@ -28,7 +28,7 @@
 	branch = main
 [submodule "moonray/moonray_arras/mcrt_dataio"]
 	path = moonray/moonray_arras/mcrt_dataio
-	url = ../mcrt_dataio
+	url = https://github.com/OpenMoonRay/mcrt_dataio
 	branch = main
 [submodule "moonray/moonray_arras/mcrt_computation"]
 	path = moonray/moonray_arras/mcrt_computation
@@ -36,11 +36,11 @@
 	branch = main
 [submodule "moonray/moonray_arras/mcrt_messages"]
 	path = moonray/moonray_arras/mcrt_messages
-	url = ../mcrt_messages
+	url = https://github.com/OpenMoonRay/mcrt_messages
 	branch = main
 [submodule "moonray/moonray_gui"]
 	path = moonray/moonray_gui
-	url = ../moonray_gui
+	url = https://github.com/OpenMoonRay/moonray_gui
 	branch = main
 [submodule "moonray/hydra/hdMoonray"]
 	path = moonray/hydra/hdMoonray
@@ -48,11 +48,11 @@
 	branch = main
 [submodule "arras/arras_render"]
 	path = arras/arras_render
-	url = ../arras_render
+	url = https://github.com/OpenMoonRay/arras_render
 	branch = main
 [submodule "arras/distributed/arras4_node"]
 	path = arras/distributed/arras4_node
-	url = ../arras4_node
+	url = https://github.com/OpenMoonRay/arras4_node
 	branch = main
 [submodule "cmake_modules"]
 	path = cmake_modules
@@ -72,7 +72,7 @@
 	branch = main
 [submodule "rats"]
 	path = rats
-	url = ../rats
+	url = https://github.com/OpenMoonRay/rats
 	branch = main
 [submodule "moonray/materialx_shaders"]
 	path = moonray/materialx_shaders
