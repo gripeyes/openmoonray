@@ -2,14 +2,14 @@
 
 Written 2026-12-26. Updated as each topic lands.
 
-**Merged, not built. Standalone tests use selected sources and installed support libraries. The integrated Houdini 22 build and renderer checks remain pending. No changes were pushed.**
+**Merged, not built. Standalone tests use selected sources and installed support libraries. The integrated Houdini 22 build and renderer checks remain pending. Batch 43 published the integrated source to the owner fork on `mac-houdini22`.**
 
 ## Progress
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
 | Batch 43 native implicit sidedness | hdMoonray `fix/implicit-shape-sidedness` | `e9d142a`, merged `aafb2ef` | SDK-tested with and without the adapter. Five shapes, versioned variants, control meshes and lifecycle checks passed with the adapter. Full-stage reset anomaly reproduces upstream with either version. Full build and live viewport pending. [Report](fork-notes/batch-43/README.md) |
-| Batch 43 Volume Amount | MoonRay and scene_rdl2 `feature/volume-light-amount` | `3f30e92`, `f4aa0eb` | Held. Existing layout offsets and exported schema verified. Guarded scratch render reached preparation and timed out before EXR output. [Report](fork-notes/batch-43/README.md) |
+| Batch 43 Volume Amount | MoonRay and scene_rdl2 `feature/volume-light-amount` | `3f30e92`, `833eb30` | Published for review and held from main. Existing layout offsets and exported schema verified. Guarded scratch render reached preparation and timed out before EXR output. [Report](fork-notes/batch-43/README.md) |
 | Batch 42 unmerged branch check | [Closeout and fixtures](fork-notes/batch-42/README.md) | 255 local topic heads | Two active production topics. Volume light passed standalone C++ and ISPC layout checks. Implicit sidedness passed retained input and still fails native USD before the delegate. Diagnostics and rejected trials remain separate. |
 | Batch 41 transparent Beer weights | moonshine `perf/layer-walk-transparent-beer` | `16a8f80` from `1e7964d`, merged `b19f515` | Numerically tested, 40 bit-identical tables for each solver mode. Clear solver 17.80% faster, Veiled solver unchanged within spread. Guarded vector scratch render completed. Frame speedup unproven. [Report](fork-notes/batch-41/README.md) |
 | Batch 41 reciprocal smooth stack | [Reference and adding prototype](fork-notes/batch-41/README.md) | Standalone | Numerically tested. 8,400 directional checks, white furnace and reciprocal diffuse return. Matched smooth solver checks improved with draw count. Distinct buried smooth IOR remains held. No production lobe or eligibility change. |
