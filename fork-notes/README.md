@@ -46,3 +46,5 @@ Batch 40 records the [Veiled Face Layer Walk profile and real glitter and colour
 Batch 41 records the [programme audit, reciprocal smooth-layer reference and exact Beer weight optimization](batch-41/README.md).
 
 Batch 42 records the [branch closeout, light layouts and native USD sidedness probes](batch-42/README.md).
+
+Batch 43 records the [native sidedness fix, Volume Amount checks and fork publication](batch-43/README.md).
