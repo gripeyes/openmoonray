@@ -46,3 +46,22 @@ For a reproducible short watchdog test, use `HDMOONRAY_LOCAL_WATCHDOG_SECONDS=5`
 Helpers used for this batch were Luna low for test and build investigations, Sol medium for the source fixes, and Astra high for one independent source review before c and d. Weekly usage was 56% at batch start and 61% at handoff. Free disk was 16 GiB at handoff.
 
 [SideFX delegate retirement setting](https://www.sidefx.com/docs/hdk/_h_d_k__u_s_d_hydra.html)
+
+## Window test and install, 28 December 2026
+
+Claude built the recorded revisions (`b5a25da`), tested them in the real Houdini 22.0.508 Solaris viewport with the Veiled Face sculpture, and replaced the main install. Tools are in `window-test`. The scene was exported to USD first, because loading the `.hiplc` opens a licence dialog that waits for a click.
+
+| Check | Vectorized | XPU |
+|---|---|---|
+| Light, color gain, tint, metal, other material and back, displacement | all visible, first change after 0.35 to 0.80 s | all visible, 0.45 to 1.46 s |
+| Render process killed | new one after 0.4 s, picture back | new one after 0.5 s, picture back |
+| Restart, switch to Houdini VK and back, pause and resume | passed | passed |
+| Processes left after closing | none | none |
+
+Dragging a light with an edit every 0.15 s changed 14 of about 16 pictures, Karma CPU 15. With an edit every 0.04 s neither renderer showed a new picture before the drag stopped, so that limit is not in MoonRay. XPU dragging was not measured.
+
+Installed as `/Applications/MoonRay/installs/openmoonray`. The previous install is `openmoonray-before-live-20261228-115309` beside it. Normal Houdini loads the installed delegate. husk rendered both modes with equal mean brightness (0.02654), 99.85% of bundled intersections on the GPU. The edit test was repeated with the installed files: first change after 0.73 to 2.88 s, no long pause. That run reached its time limit before displacement and pause. An earlier run with the window covered and a second Houdini loading showed edits up to 7 s and one 5.8 s pause.
+
+`_ui_` load warnings: none left in either Veiled Face scene. Both still report incomplete asset definitions below `automated_texture_builder7`, which do not come from MoonRay.
+
+Failures on the way, all in the test and not in MoonRay: `_captureFramebuffer` blocked the window, `hou.exit` in a Qt callback hung Houdini for half an hour, large screenshots starved the redraw, a covered window gave wrong pictures, and the hard limit ended several runs early. The first install attempt was rolled back automatically because the check could not find its scene. SpektraSynthetic was often busy, so the times are upper values, not benchmarks.
