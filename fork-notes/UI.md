@@ -53,6 +53,14 @@ Properties of the light. The field of the same name in the MoonRay tab was never
 
 Both sides of geometry render by default. To hide back faces, set Side Type in Render Geometry Settings.
 
+Batch 39's Houdini SDK probe showed that native USD sphere, cube, cone, cylinder and capsule omit `doubleSided` before the mesh conversion. Side Type remains the explicit control for those shapes. No duplicate sidedness control was added.
+
+## Reference space and volume light controls
+
+The reference-position fallback uses existing Houdini `rest` data when a mesh has no explicit `ref_P`. It leaves both the existing glitter space menu and the original `rest` attribute available. The next matched build needs a reference-space glitter check on deforming geometry.
+
+The unmerged volume-light change prepares one **Volume Amount** control in MoonRay light Properties, a unitless multiplier with default 1. Its panel must come from `update_hdas.py` using metadata from the matching build. Check the visible range and help when generating that panel. Batch 39 made no changes to generated panels.
+
 ## Hidden settings
 
 They show again when a scene already sets one. Nothing was deleted.

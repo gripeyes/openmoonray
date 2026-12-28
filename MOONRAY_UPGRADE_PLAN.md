@@ -8,6 +8,12 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 39 offline camera error | hdMoonray `fix/offline-missing-camera`, `fix/offline-camera-terminal-status` | `eb2a443`, `13e0a2d` | Merged, not built. Source only, render pass syntax-checked. Real husk exit check pending. [Report](fork-notes/batch-39/README.md) |
+| Batch 39 Houdini `rest` to `ref_P` | hdMoonray `fix/rest-reference-positions` | `1cfa49f` from `ba95522` | Merged, not built. Source only, production files and test syntax-checked. Native glitter test pending. |
+| Batch 39 implicit shape sidedness | hdMoonray `fix/implicit-shape-sidedness` | `918e800` from `4573d68` | Held. Standalone SDK retained-input test passed. Native USD source omitted authored sidedness for all five shapes. |
+| Batch 39 MaterialX file colour | hdMoonray `fix/materialx-file-color-context` | `332e445`, `a46f0aa` | Merged, not built. SDK context and asset selection, authored edit/removal and invalidation tested. [File-to-EXR trace](fork-notes/batch-39/colour.md) |
+| Batch 39 Layer Walk evidence | [Layer notes](fork-notes/LAYERS.md) | Source audit and earlier results | Batch 38's comparison never isolated Layer Walk. Performance proposals await a matched-error sculpture profile. |
+| Batch 39 per-light volume amount | scene_rdl2 and MoonRay `feature/volume-light-amount` | `f4aa0eb`, `0dc855c` | Held for the next authorized build. Source only, C++ syntax-checked. ISPC layout, generated panel and renders pending. |
 | Batch 38 both sides of geometry | hdMoonray `fix/show-both-sides` | Glass and random walk skin were wrong on all geometry from Houdini. [Report](fork-notes/batch-38/README.md) | Merged, staged, measured on CPU and XPU. Not installed |
 | Batch 38 MoonRay render node and panels | moonray_dcc_plugins `feature/moonray-render-node` | One render node, dead and doubled settings hidden, glitter fix. [Panels](fork-notes/UI.md) | Merged, staged, node rendered on CPU and XPU. Panels not seen in a window. Not installed |
 | Build 01 preparation | [Audit](fork-notes/build-01/work.tsv) | Regular Metal rays merged and Makefiles shader patch rescued. | Built and staged. Native scalar, vector and XPU plus isolated Houdini Solaris smoke passed. Awaiting promotion review. |

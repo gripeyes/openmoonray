@@ -38,3 +38,5 @@ Batch 36 covers the [Solaris connection and worker lifecycle](batch-36/README.md
 Batch 37 covers the [light, filter, render and material controls](batch-37/README.md).
 
 Batch 38 covers the [MoonRay render node, panel check and material test](batch-38/README.md).
+
+Batch 39 records the [code-only geometry, camera and colour handoff](batch-39/README.md) and the [texture-to-EXR trace](batch-39/colour.md).

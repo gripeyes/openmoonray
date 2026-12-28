@@ -1,0 +1,28 @@
+# Batch 39 code handoff
+
+## Open and held
+
+- **Native USD `doubleSided` remains blocked.** A standalone probe against the Houdini 22 SDK authored `doubleSided=true` on a sphere, cube, cylinder, cone and capsule. The native USD scene index delivered no `mesh.doubleSided` for any of the five. The OpenUSD adapter maps non-inherited shape properties and omits this inherited value. The tessellator then supplies its own false value. `fix/implicit-shape-sidedness` at `918e800`, from `4573d68`, is held. Its standalone retained-scene test passed for all five with supplied sidedness and for an ordinary mesh, including edits and removal. It cannot restore information that the native source never sent. The existing two-sided render default and Side Type controls still apply. [USD adapter](https://raw.githubusercontent.com/PixarAnimationStudios/OpenUSD/v26.05/pxr/usdImaging/usdImaging/dataSourceImplicits-Impl.h), [tessellator](https://raw.githubusercontent.com/PixarAnimationStudios/OpenUSD/v26.05/pxr/imaging/hdsi/implicitSurfaceSceneIndex.cpp)
+- **Volume Amount is held for an approved build.** Separate `feature/volume-light-amount` branches carry `f4aa0eb` in scene_rdl2 from `71cd189` and `0dc855c` in MoonRay from `437cede`. The three changed translation units passed syntax checks. Nothing was merged or built.
+- **Layer comparison did not show a solver fault.** Batch 38's one- and three-layer fixtures used different top roughness. The three-layer fixture left the base specular at its default, so it was ineligible for Layer Walk. All three layers share IOR 1.5, the outer tint is common and the third layer is clear. The saved pictures cannot isolate the contribution of the second layer. No renderer code changed for this finding.
+- **No renderer runs in Batch 39.** The SDK tests do not establish renderer parity, output colour, a new performance result or the actual husk exit behaviour.
+
+## Merged
+
+| Topic | Base and code | Evidence |
+| --- | --- | --- |
+| Missing camera | hdMoonray `fix/offline-missing-camera`, `eb2a443` from `ab6c268`, and `fix/offline-camera-terminal-status`, `13e0a2d` from `f90168b` | **Source only.** `renderPass.cc` syntax-checked against Houdini 22. Buffered husk is recognised by its constructor `usdFilename` setting, including MPlay. Direct products validate cameras up front, and viewports can wait for a camera. A valid sibling pass cannot clear an offline failure. The camera test executable and actual husk exit status are pending. [SideFX contract](https://www.sidefx.com/docs/hdk/_h_d_k__u_s_d_hydra.html#USDHydraCriticalDelegateErrors) |
+| Reference positions | hdMoonray `fix/rest-reference-positions`, `1cfa49f` from `ba95522` | **Source only.** Production files and regression test syntax-checked. Houdini `rest` supplies raw `ref_P` with the original interpolation when no explicit `ref_P` exists. The original `rest` remains available to shaders. Tests cover add, edit, block, reset, precedence and deletion. The renderer test is pending. |
+| MaterialX file colour | hdMoonray `fix/materialx-file-color-context`, `332e445` from `4573d68`, followed by `a46f0aa` | **Numerically tested against the Houdini SDK.** An empty colour token in one context no longer hides a matching authored value. Selection checks the shader identity, full node path and file asset including the resolved path when both sides have one. The MoonRay context is preferred. A standalone test of the production lookup passed retained-context cases and a real USD scene-index add/change/clear with matching material dirties. Missing opinions keep the shader's old fallback. |
+
+[Texture-to-EXR trace](colour.md) covers Auto, Raw and a named space in ImageMap and MaterialX for `.tx` and `.exr`. [Layer Walk notes](../LAYERS.md) separate previous measurements from three proposals to test at matched image error. [Programme](../PROGRAMME.md) records the development order after qualification.
+
+## Held volume light source
+
+The native light setting `volume_multiplier` defaults to 1 and clamps negative values to zero. It scales directly sampled light in single scattering and the approximate multiple-scattering estimator. Zero skips that light's scattering contribution. The surface-light, visibility, indirect surface-return and volume self-emission paths keep their existing behavior. The generic Hydra native attribute path can pass the setting to RDL. The source metadata places one **Volume Amount** control in light Properties. Validate the shared C++/ISPC layout, regenerate the panel from the matching build and test 0, 0.5, 1 and greater than 1 in scalar, vector and XPU. Compare a default scene, a mixed surface/volume scene and a portal fixture before merging and promoting the pair.
+
+## Build and render checks still needed
+
+At the next authorized build, run the camera and primvar regressions. Use husk with no camera, a valid camera and a removed camera. Render reference-space glitter on a deforming mesh with `rest`, explicit `ref_P` and neither, and confirm old maps reading `rest` still behave. Check the texture chart in scalar, vector and XPU and compare linear EXRs before viewing through a display transform. Exercise live MaterialX edits using the same filename. Keep the two-layer contrast and Layer Walk timing as separately controlled tests.
+
+Helpers used were Luna low for source and SDK inventory, Sol medium for code, Terra medium for existing images and layer evidence, and Astra high for one independent review. Weekly usage was 30% at the start and 32% at handoff. Free disk was 12 GiB. SpektraSynthetic took priority during compile windows.

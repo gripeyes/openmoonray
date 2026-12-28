@@ -31,3 +31,10 @@ No development started. After the first build, first measure large lights and po
 |11|Native Metal|Potentially high throughput, unmeasured|Very high, backend parity|Very large|
 
 Other deferred items include glitter stability, negative-lobe filters and unrelated Hydra changes. Earlier Cryptomatte notes remain in batch-03/programme-previous.md.
+
+## Sequence after Batch 39
+
+1. Qualify the current controls, Painter masks, old scenes and scalar/vector/XPU output. Track Cryptomatte, deep and LPE delivery through Solaris and Nuke as separate integration work.
+2. Measure Layer Walk on the sculpture and an eligible controlled fixture. Use a matched-error budget before making transport more complex. Prioritize reciprocity, buried reflections and anisotropic interfaces, then general microflake layers, depth-dependent SSS and multiscale displacement.
+3. Finish the Painter and Houdini weathering tools as inputs to the same material stack. Keep the texture builder responsible for UDIM assembly and conversion.
+4. Profile texture and geometry costs alongside layers. GPU work earns its place by matching CPU images and improving time to equivalent quality. Before choosing a guiding integration, recover the rationale for upstream removal at `82e2bb7`. The local commit removes the guide, sampler integration and frame hooks. Its message gives no reason. Keep optics and other parked research outside the current implementation work.
