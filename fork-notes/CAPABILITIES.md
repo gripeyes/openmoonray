@@ -78,7 +78,7 @@ The CPU column is the vectorized renderer.
 | Switch, TwoSided | Runtime | Runtime for fixed switch and sided hits |
 | Layer, Mix, Adjust, ColorCorrect | Runtime | Missing |
 | Hair family | Runtime on balls, not on curves | Missing |
-| MaterialX graphs | Runtime for nodes in `moonray/materialx_shaders/ShaderStatus.md` | Runtime for selected float and RGB math programs. Other nodes remain gated |
+| MaterialX graphs | Runtime for nodes in `moonray/materialx_shaders/ShaderStatus.md` | Runtime for selected float, RGB and vector math, compositing, checker, split, ramp and texture coordinate programs. Other nodes remain gated |
 
 ## 3. Textures
 
@@ -102,7 +102,7 @@ The CPU column is the vectorized renderer.
 | Analytic spheres, boxes and points | Runtime | Runtime including moving points. Explicit point frames and presence shadows remain gated |
 | Curves, hair | Runtime | Missing |
 | Volumes | not tested by this fork since batch 38 | Missing |
-| Motion blur | Runtime | Runtime for perspective camera with fixed intrinsics, meshes and instances. Rigid motion on rect, dome, distant and associated filters tested |
+| Motion blur | Runtime | Runtime for perspective zoom, stereo, orthographic, filter types 3–5, disk, polygon and image lenses, meshes and instances. Rigid motion on rect, dome, distant and associated filters tested |
 
 ## 5. Lights and filters
 

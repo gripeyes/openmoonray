@@ -25,7 +25,7 @@ if kind in ('camera-pan','camera-turn'):
     text = text.replace(start, f'blur({start},{end}),["mb_shutter_bias"]={bias}')
     for name in ('motionvec','dPds','dPdt'):
         text += output(name, f'["result"]="state variable",["state_variable"]="{name}",["channel_format"]="float"')
-elif kind.startswith('motion-'):
+elif kind.startswith(('motion-', 'proj-')):
     text = Path(kind + '.rdla').read_text()
     text += output('motionvec', '["result"]="state variable",["state_variable"]="motionvec",["channel_format"]="float"')
 elif kind == 'subsurface-properties':
@@ -86,7 +86,7 @@ def means(mode):
         expected = [n+'albedo.'+c for n in ('G','RG','TG','M','RM','TM','D') for c in 'RGB']
     if kind.startswith('camera-'):
         expected = [n+'.'+c for n in ('dPds','dPdt','motionvec') for c in ('XY' if n == 'motionvec' else 'XYZ')]
-    if kind.startswith('motion-'):
+    if kind.startswith(('motion-', 'proj-')):
         expected = ['motionvec.X','motionvec.Y']
     if sorted(channels) != sorted(expected):
         raise SystemExit(f'unexpected channels {channels}')

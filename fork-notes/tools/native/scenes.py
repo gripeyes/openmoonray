@@ -1058,3 +1058,73 @@ for j in range(19):
     right_maps+=map_node('OpMap','right'+str(j),operation=1,op1='Rgb(.95,.94,.93)',op2=right_arg)
     right_arg=map_bind('OpMap','right'+str(j))
 scene('register-subtract',[map_ball(right_arg)],[key,env],maps=right_maps)
+
+def mx_group(name,entries):
+    maps=''
+    mats=[]
+    for i,(kind,attrs) in enumerate(entries):
+        kind='ND_'+kind
+        path='mx'+str(i)
+        maps+=map_node(kind,path,**attrs)
+        mats.append(map_ball(map_bind(kind,path)))
+    scene('mx51-'+name,mats,[key,env],maps=maps)
+mx_group('trig',[(k+'_float',{'in':.4}) for k in ('sin','cos','tan','asin')])
+mx_group('math',[(k+'_float',{'in':v}) for k,v in [('acos',.87),('sqrt',.3),('ln',1.8),('exp',-.8)]])
+mx_group('signed',[('atan2_float',dict(in1=.3,in2=.5)),('safepower_float',dict(in1=.6,in2=.7)),
+    ('sign_float',{'in':.3}),('round_float',{'in':.77})])
+mx_group('vec',[('normalize_vector3',{'in':'Vec3(.2,.3,.4)'}),('magnitude_vector2',{'in':'Vec2(.2,.4)'}),
+    ('dotproduct_vector3',dict(in1='Vec3(.2,.4,.7)',in2='Vec3(.6,.4,.2)')),
+    ('crossproduct_vector3',dict(in1='Vec3(1,0,0)',in2='Vec3(0,.8,0)'))])
+mx_group('vecops',[('distance_vector2',dict(in1='Vec2(.5,.2)',in2='Vec2(.1,.7)')),
+    ('reflect_vector3',{'in':'Vec3(.3,-.6,.1)','normal':'Vec3(0,1,0)'}),
+    ('sin_vector2',{'in':'Vec2(.9,.2)'}),('add_vector3FA',dict(in1='Vec3(.5,.3,.1)',in2=.15))])
+mx_group('bound',[('sin_vector3',{'in':'Vec3(.7,.5,.3)'}),
+    ('normalize_vector3',{'in':map_bind('ND_sin_vector3','mx0','Vec3(.2,.8,.2)')}),
+    ('multiply_vector2',dict(in1=map_bind('ND_sin_vector3','mx0','Vec2(.3,1)'),in2='Vec2(.5,.9)'))])
+
+for n,ops in enumerate([('mix','plus','minus','difference'),('overlay','screen','burn','dodge')]):
+    mx_group('comp'+str(n),[(op+'_color3',dict(bg='Rgb(.45,.65,.25)',fg='Rgb(.35,.25,.7)',mix=.55)) for op in ops])
+mx_group('adjust',[('contrast_color3FA',{'in':'Rgb(.3,.5,.75)','amount':1.4,'pivot':.4}),
+    ('luminance_color3',{'in':'Rgb(.6,.4,.7)'}),('saturate_color3',{'in':'Rgb(.2,.6,.35)','amount':1.25}),
+    ('smoothstep_color3',{'in':'Rgb(.2,.5,.7)','low':'Rgb(.9,.2,.3)','high':'Rgb(.1,.7,.3)'})])
+mx_group('combine',[('constant_color3',dict(value='Rgb(.65,.35,.15)')),
+    ('mix_color3_color3',dict(bg='Rgb(.1,.7,.5)',fg=map_bind('ND_constant_color3','mx0'),mix='Rgb(.25,.5,.95)')),
+    ('mix_vector2_vector2',dict(bg='Vec2(.25,.8)',fg='Vec2(.8,.3)',mix='Vec2(.75,.4)')),
+    ('mix_float',dict(bg=.35,fg=.75,mix=.8,disable='true'))])
+
+mx_a='Rgb(.2,.3,.8)'
+mx_b='Rgb(.9,.6,.1)'
+mx_group('ramps',[('ramplr_color3',dict(valuel=mx_a,valuer=mx_b)),
+    ('ramptb_color3',dict(valuet=mx_a,valueb=mx_b)),
+    ('ramp4_color3',dict(valuetl=mx_a,valuetr=mx_b,valuebl='Rgb(.3,.7,.1)',valuebr='Rgb(.5,.2,.6)'))])
+mx_group('splits',[('splitlr_color3',dict(valuel=mx_a,valuer=mx_b,center=.35)),
+    ('splittb_color3',dict(valuet=mx_a,valueb=mx_b,center=.8)),
+    ('checkerboard_color3',dict(color1=mx_a,color2=mx_b,uvtiling='Vec2(9,5)',uvoffset='Vec2(.2,-.4)'))])
+mx_group('coords',[('texcoord_vector2',dict(index=1)),
+    ('checkerboard_color3',dict(color1=mx_a,color2=mx_b,uvtiling='Vec2(5,9)',
+        texcoord=map_bind('ND_texcoord_vector2','mx0','Vec2(1,-1)'))),
+    ('texcoord_vector3',dict(index=2))])
+
+def projection_scene(name,kind,attrs,moving=False):
+    scene(name,[D(specular=0),D(roughness=.35),D(metallic=1,roughness=.45)],[key,env],
+          ',["enable_motion_blur"]=true,["motion_steps"]={-.25,.25}')
+    camera='rotate(-14,1,0,0)*translate(0,1.4,4.2)'
+    if moving:camera='blur('+camera+',rotate(-17,1,0,0)*translate(.12,1.4,4.2))'
+    file=name+'.rdla'
+    text=open(file).read().replace('PerspectiveCamera("/cam"){["node_xform"]=rotate(-14,1,0,0)*translate(0,1.4,4.2),["focal"]=26}',
+        kind+'Camera("/cam"){["node_xform"]='+camera+','+attrs+'}')
+    open(file,'w').write(text)
+projection_scene('proj-zoom','Perspective','["focal"]=blur(20,32)')
+projection_scene('proj-track','Perspective','["focal"]=blur(20,32)',True)
+projection_scene('proj-eye','Perspective','["focal"]=26,["stereo_view"]=1,["stereo_interocular_distance"]=.15',True)
+projection_scene('proj-ortho','Orthographic','["film_width_aperture"]=4.2')
+projection_scene('proj-ortho-move','Orthographic','["film_width_aperture"]=4.2',True)
+projection_scene('proj-ortho-lens','Orthographic','["film_width_aperture"]=4.2,["dof"]=true,["dof_focus_distance"]=3.9,["dof_aperture"]=5')
+
+for mode in (3,4,5):
+    scene('proj-filter-'+str(mode),[D(specular=0),D(roughness=.35)],[key,env],
+          ',["pixel_filter"]='+str(mode)+',["pixel_filter_width"]=5')
+for aperture,attr in [('disk','["bokeh_sides"]=0'),('polygon','["bokeh_sides"]=3,["bokeh_angle"]=22'),
+                      ('image','["bokeh_image"]="tx/corners.tx"')]:
+    projection_scene('proj-lens-'+aperture,'Perspective',
+        '["focal"]=26,["dof"]=true,["dof_focus_distance"]=2.8,["dof_aperture"]=.5,["bokeh"]=true,'+attr)
