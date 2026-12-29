@@ -12,11 +12,11 @@ On entering from air, resolve the existing base. Evaluate film textures only for
 
 Fast mode adds backscatter above the base and applies the remaining RGB throughput once through BsdfBuilder. The solver sums internal returns, including absorption on both crossings. EON, sheen, subsurface, metal and glass retain native lobe or subsurface sampling. Flux weighting cannot refract a buried highlight or change its width. Glass and subsurface remain approximations.
 
-Layer Walk is optional. For plain pigment and eligible rough metals it samples 4096 buried paths, bounded at 512 events each. A paired white estimate restores missing rough-interface energy. The direct interface stays separate. A projected 8 by 16 angular response uses FlatDiffuse evaluation, sampling and cosine PDF. Uncovered base remains native. Mixed materials, subsurface, glass, mirrors and high scattering depths use fast transport. Both modes are directional approximations without guaranteed reciprocity. Vector medium IOR currently assumes air.
+Accurate Layers (`layer_walk`) is optional. Since batch 46 every evaluation walks through the layers once and connects each event to the light, without a table. It covers plain pigment and metal under up to three layers, with mirrors, rough and brushed metal, bumps, particles and scattering depths up to 8. Other bases, film and deeper scattering use fast transport. It is reciprocal within noise. Fast mode is a directional approximation. Vector medium IOR currently assumes air. See [batch 46](batch-46/README.md).
 
 ## Budget and validation
 
-The shared C++ solver runs per active lane. ISPC evaluates textures, constructs lobes and samples the result. Solver output occupies 24 bytes per fast point or 1548 bytes per walk point including the RGB integral. These sizes exclude native lobes, arena alignment and temporary storage. See [measurements](batch-06/README.md) for what was tested and [the earlier design](batch-06/design-before.md) for the polished-pigment derivation.
+The shared C++ solver runs per active lane. ISPC evaluates textures, constructs lobes and samples the result. Solver output occupies 24 bytes per fast point or 416 bytes per accurate point. These sizes exclude native lobes, arena alignment and temporary storage. See [measurements](batch-06/README.md) for what was tested and [the earlier design](batch-06/design-before.md) for the polished-pigment derivation.
 
 ## Combined validation
 
@@ -31,6 +31,8 @@ Source trace and inspection of the saved renders. Both fixtures used albedo 0.8,
 The three-layer fixture requested Layer Walk but left the base at specular 1 and metallic 0. Those settings pass neither the pigment gate, which requires specular 0, nor the rough metal gate, which requires metallic 1. With the normal USD defaults, the source therefore uses fast flux adding for both fixtures. The 9 s and 8 s recorded in Batch 38 cover whole jobs. They give no estimate of Layer Walk cost. The common outer tint, matched indices and clear third layer explain why similar orange pictures are plausible. The comparison cannot show how much of the difference came from layer 2, the outer roughness or sampling. No fault was demonstrated, so the solver stayed untouched. A controlled follow-up holds outer roughness, mode, base and lighting fixed, then toggles only layer 2 or 3. Include a buried absorbing layer with a contrasting IOR and an independently eligible walk fixture.
 
 ## Layer Walk cost at equal noise
+
+History. The table solver described here was replaced in batch 46.
 
 Historical numerical harness and recorded profile, not a new sculpture timing. `LayerExit.h` builds a 387-float response per eligible point. `LayerWalk.h` traces 4,096 paths per distinct compatible group of RGB channels, up to 12,288 paths in the three-group case, each bounded at 512 events. Boundary sampling, scattering paths and the paired white normalization are setup work. The projected 8 by 16 table is cheap to draw from once built. ISPC currently invokes the C++ solver one active lane at a time. Batch 35's special 64 × 64 quality probe sampled 1,102 of 1,128 active worker stacks inside the solver and timed out before the final EXR. Batch 38 did not reproduce that test, and neither batch measured this cost on the sculpture.
 

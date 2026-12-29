@@ -51,3 +51,5 @@ Batch 43 records the [native sidedness fix, Volume Amount checks and fork public
 
 Batch 44 is the [build and install of batches 38 to 43](batch-44/README.md).
 Batch 45 fixes [GPU memory, a glitter crash and the filter tool, and adds the weathering node](batch-45/README.md).
+
+Batch 46 adds [accurate layers, fibers, growth over time, less memory for displacement and better close lights](batch-46/README.md).

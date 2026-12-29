@@ -7,9 +7,10 @@ Sources are in `moonray/moonray_dcc_plugins`. Generated files must match their s
 | **MoonRay** render node | `scripts/build_moonray_render.py` | `otls/Lop::DW_MOONRAY::moonray::1.hda` |
 | MoonRay RenderVars | `scripts/build_moonray_rendervars.py` | HDA |
 | MoonRay Light Filter, one menu entry per filter | `scripts/build_moonray_lightfilter.py`, `moonray_light_filter_state.py` | HDA with viewport handles |
-| MoonRay Weathering | `scripts/build_moonray_weathering.py` | SOP. Writes `weather_runoff`, `weather_pool`, `weather_deposit` and `weather_wear`, optional relief |
+| MoonRay Weathering | `scripts/build_moonray_weathering.py` | SOP. Writes `weather_runoff`, `weather_pool`, `weather_deposit`, `weather_wear` and `weather_growth`, optional relief. Age, Growth and a Textures folder that saves the masks as images |
 | MoonRay tabs on Render Settings, lights, Render Geometry Settings, cameras | `scripts/update_hdas.py`, `solaris_panel_layout.py` | `soho/parameters/HdMoonrayRendererPlugin_*.ds` |
 | Material nodes | `update_hdas.py`, `solaris_panel_layout.py` | `otls/Vop::DW_MOONRAY::*.hda` |
+| Layers and fibers on materials | Physical Layers on DwaBase: Accurate Layers, and Particles with Particle Roughness per layer. Fibers and Fiber Direction with random walk on DwaBase, Skin, Toon and SolidDielectric | same files |
 | Tab menu tools | `python3.13libs/moonray_tools.py`, `toolbar/MoonRayTools.shelf` | |
 | Material builder, presets and texture controls, painted layers | `moonray_material_builder.py`, `moonray_material_controls.py`, `moonray_layers.py` | |
 | Nodes hidden from the menu | `houdini/OPcustomize` | |

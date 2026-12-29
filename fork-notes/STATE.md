@@ -1,13 +1,13 @@
 # State, bugs, colour and next work
 
-Updated 29 December 2026 after the batch 45 install. Read this first. Commits per topic are in `../MOONRAY_UPGRADE_PLAN.md`, panels in `UI.md`.
+Updated 29 December 2026 after the batch 46 install. Read this first. Commits per topic are in `../MOONRAY_UPGRADE_PLAN.md`, panels in `UI.md`.
 
 ## What is where
 
 | Place | Content |
 | --- | --- |
-| `mac-houdini22` in all 20 submodules | everything merged up to batch 45, clean. GitHub has it up to batch 43 |
-| Main install | everything up to batch 45, installed 29 December 2026. [Checks and faults](batch-45/README.md) |
+| `mac-houdini22` in all 20 submodules | everything merged up to batch 46, clean. GitHub has it up to batch 43 |
+| Main install | everything up to batch 46, installed 29 December 2026. [Checks and faults](batch-46/README.md) |
 | Not merged | Volume Amount on `feature/volume-light-amount` in moonray and scene_rdl2. Its test render timed out |
 
 "Merged, not built" in older plan rows is out of date for topics that are part of the installed build.
@@ -20,7 +20,7 @@ Updated 29 December 2026 after the batch 45 install. Read this first. Commits pe
 | Adjust, ColorCorrect, Layer, Mix, Switch, TwoSided | render correctly, CPU |
 | Hair, HairDiffuse, HairToon, HairColorCorrect, HairLayer | render without errors on balls, CPU. Not tested on curves |
 | EON, porous diffuse, measured metals, thin film, clearcoat darkening, LTC sheen, iridescence, anisotropy, microfacet normals | render without errors, CPU |
-| Physical layers, one and three | render without errors, CPU. The three-layer fixture requests Layer Walk but falls back to fast transport with the default base specular. It also changes outer roughness. A controlled lower-layer comparison is still pending. See [layers](LAYERS.md). |
+| Physical layers, one to three | Accurate mode matches an independent path tracer, CPU and XPU. Needs a plain pigment or full metal base, otherwise the fast mode is used. Fast mode is about 15 percent too bright for an absorbing lacquer. See [layers](LAYERS.md). |
 | Refractive, dispersion, random walk skin | correct after the batch 38 fix, CPU and XPU |
 | Skin, normalized diffusion | render without errors, CPU |
 | Glitter | works in object space, CPU and XPU. Flake size is in scene units, so new material builders start with 5 mm. The renderer crash with dense flakes is fixed in batch 45. |
@@ -62,9 +62,9 @@ Batch 35's special 64 × 64 fixture reached 100% in about 151 seconds and timed 
 2. Broader GPU against CPU pass over layered materials and textures.
 3. Try MoonRay Weathering on the sculpture and tune Feature Size and the mask strengths.
 4. Painter plugin: export named masks with UDIMs, then rebuild the layers in Houdini with `moonray_layers.build`.
-5. Cost of layered materials. Profile the sculpture first, then make the walk cheaper at equal noise.
-6. Layer interaction, then pigment layers. Papers and decisions are in `papers.tsv`, the ranking in `PROGRAMME.md`.
-7. Weathering growth over time and dust direction, if the masks prove useful.
+5. Rare bright samples in dusty lacquer with accurate layers.
+6. Pigment layers. Papers and decisions are in `papers.tsv`, the ranking in `PROGRAMME.md`.
+7. Dust direction for weathering, if the masks prove useful.
 8. Window lighting with HDRI and portals.
 9. Cryptomatte, deep and checkpoint.
-10. Path guiding, atmosphere, spectral. Caustics and lens simulation were dropped by the owner.
+10. Atmosphere, spectral. The old path guiding was tested in batch 46 and is not worth reviving. Caustics and lens simulation were dropped by the owner.

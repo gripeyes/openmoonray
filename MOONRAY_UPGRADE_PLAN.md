@@ -8,6 +8,13 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 46 accurate layers and particles | moonray, moonshine `feature/layered-transport` | merged `eb26139`, `767b7d6` | Installed 29 December 2026. Measured, CPU and XPU. Off by default. [Report](fork-notes/batch-46/README.md) |
+| Batch 46 fibers in random walk | moonray, moonshine `feature/fibrous-interior` | merged `7c881fd`, `83f6442` | Installed 29 December 2026. Measured, CPU and XPU. Off by default. [Report](fork-notes/batch-46/README.md) |
+| Batch 46 close lights | moonray `feature/close-light-sampling` | merged `a8f7aec` | Installed 29 December 2026. Measured, CPU and XPU. [Report](fork-notes/batch-46/README.md) |
+| Batch 46 displacement memory | moonray `feature/displacement-memory` | merged `2378a1d` | Installed 29 December 2026. Measured, CPU. [Report](fork-notes/batch-46/README.md) |
+| Batch 46 weathering over time | moonray_dcc_plugins `feature/weathering-over-time` | merged `4eab71b` | Installed 29 December 2026. Tested in Houdini without a window. [Report](fork-notes/batch-46/README.md) |
+| Batch 46 panels for layers and fibers | moonray_dcc_plugins `feature/layer-and-fiber-controls` | merged `6b0f2af` | Installed 29 December 2026. Tested in Houdini without a window. [Report](fork-notes/batch-46/README.md) |
+| Batch 46 path guiding | not merged | none | Tested in scratch, slower than plain sampling. [Report](fork-notes/batch-46/README.md) |
 | Batch 45 subdivision budget | hdMoonray `fix/subdivision-budget` | merged `4e61bb6` | Installed 29 December 2026. Measured, CPU and XPU. [Report](fork-notes/batch-45/README.md) |
 | Batch 45 primvar readers | hdMoonray `feature/materialx-primvar-reader` | merged `f11f24c` | Installed 29 December 2026. Measured, CPU and XPU. [Report](fork-notes/batch-45/README.md) |
 | Batch 45 Metal memory budget | moonray `fix/metal-memory-budget` | merged `4dd0a35` | Installed 29 December 2026. The limit itself is source only. [Report](fork-notes/batch-45/README.md) |
