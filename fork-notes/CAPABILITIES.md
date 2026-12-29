@@ -40,7 +40,7 @@ The CPU column is the vectorized renderer.
 | GGX, Beckmann, second specular, metal | Runtime | Runtime | |
 | Anisotropic metal and gloss | Runtime | Runtime | map on the direction |
 | Measured, RGB optical and constant artist conductor films | Runtime | Runtime, including thickness maps | Varying artist optical colors, unresolved atlas intervals |
-| Base dielectric and clearcoat films | Runtime | Runtime including thickness maps | Layer film, mapped IOR, coat on glass |
+| Base dielectric and clearcoat films | Runtime | Runtime including thickness maps | Mapped IOR, coat on glass |
 | Clearcoat with bending and absorption | Runtime | Runtime | on glass |
 | Clearcoat darkening, roughening, internal reflections | Runtime | Runtime including return furnace | Coat on glass |
 | Fuzz, absorbing fuzz, LTC sheen | Runtime | Runtime | |
@@ -48,7 +48,8 @@ The CPU column is the vectorized renderer.
 | Brushed glass | Runtime | Runtime with mapped brushing and shared or independent widths, noisy grazing transmission | Thin geometry or unit relative index |
 | Glass, thin glass, own roughness and index | Runtime | Runtime including primary Abbe dispersion | nested priority, spectral noise |
 | Translucency | Runtime | Runtime | live switching not tested |
-| Physical layers, accurate, up to three | Numeric and Runtime | Runtime, including dense and mapped LayerFlux paths, measured conductors and filmed substrates | Layer film and unsupported substrate lobes |
+| Physical layers, accurate, up to three | Numeric and Runtime | Runtime, including dense and mapped LayerFlux paths, measured conductors and filmed substrates | Varying incident or substrate index at filmed interfaces and unsupported substrate lobes |
+| Physical interface films | Runtime | Runtime on three slots, direct and buried, mapped thickness | Varying IOR |
 | Physical layers, fast | Runtime | Runtime | Inherits CPU brightness bias, see LAYERS.md |
 | Independent accurate layer normals | Runtime | Runtime for constants and supported map slots | Unsupported map graphs and bases |
 | Polished pigment | Numeric and Runtime | Runtime including furnace and switch | Smooth interface only |
@@ -76,7 +77,8 @@ The CPU column is the vectorized renderer.
 | Skin and Velvet v2 | Runtime | Runtime for moisture, artist-distance walk, fibers and velvet coverage |
 | Fabric and Toon | Runtime | Missing |
 | Switch, TwoSided | Runtime | Runtime for fixed switch and sided hits |
-| Layer, Mix, Adjust, ColorCorrect | Runtime | Missing |
+| Layer and Mix | Runtime | Missing |
+| Adjust and ColorCorrect | Runtime | Runtime on mesh adjustment fields and mapped or nested correction, HDR emission | Nested adjustments, corrected fractional presence, SSS, layered and filmed inputs |
 | Hair family | Runtime on balls, not on curves | Missing |
 | MaterialX graphs | Runtime for nodes in `moonray/materialx_shaders/ShaderStatus.md` | Runtime for selected float, RGB and vector math, compositing, checker, split, ramp and texture coordinate programs. Other nodes remain gated |
 

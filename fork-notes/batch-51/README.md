@@ -4,7 +4,7 @@ Based on superproject 1e7189f and MoonRay de0ebe8. Local MoonRay merge e3179ed i
 
 ## Evidence and failures
 
-[Paired comparisons](results.tsv) cover 166 CPU vectorized and native Metal scene pairs across incremental candidates. Each pair has identical scene hashes, matching sample settings, verified log and image digests and an explicit native completion record. Fixed and tilt rows use the corrected GPU image with the original CPU reference. Pixel samples are per axis. The residual includes noise from both renders. A zero reference mean uses absolute units. Channel averages can hide local errors.
+[Paired comparisons](results.tsv) cover 186 CPU vectorized and native Metal scene pairs across incremental candidates. Each pair has identical scene hashes, matching sample settings, verified log and image digests and an explicit native completion record. Fixed and tilt rows use the corrected GPU image with the original CPU reference. Pixel samples are per axis. The residual includes noise from both renders. A zero reference mean uses absolute units. Channel averages can hide local errors.
 
 - The first clearcoat return furnace was 43.96% bright in red. Using the CPU Fresnel scale separately from sampling weight reduced the mean difference to 0.38%. CPU and Metal peaks were 1.127 and 1.116. Return and control scenes differed by at most 0.42%. The legacy layer furnace still inherits CPU energy bias. These comparisons do not establish conservation, reciprocal transport or agreement of every sampling PDF.
 - Independent source review found insufficient layer lobe capacity, an incorrect legacy isotropic distribution and precision loss on distant spheres. The fixes allow 13 lobes, use Beckmann and stabilize the spherical cap computation. Layered base, dense and fast comparisons differ by up to 0.60%. Structured fuzz and polished pigment tests included white surroundings.
@@ -27,6 +27,10 @@ Based on superproject 1e7189f and MoonRay de0ebe8. Local MoonRay merge e3179ed i
 | Batch 51 warm Metal at 802250b | 64 | 26.74 | 10.03% | 1.40× |
 | Batch 51 cold Metal at 5023be2 | 64 | 29.00 | 10.03% | 1.29× |
 | Batch 51 warm Metal at 5023be2 | 64 | 26.90 | 10.03% | 1.40× |
+| Batch 51 first cached run at 6ef7ec3 | 64 | 27.37 | 10.03% | 1.37× |
+| Batch 51 repeat at 6ef7ec3 | 64 | 27.18 | 10.03% | 1.38× |
+
+At 6ef7ec3 program preparation took 9 and 2 ms. Both runs used cached pipelines and peaked at 1168 and 1166 MB. The repeat matched 5023be2 in oiiotool. Weekly usage reached 43% and available disk was 8.8 GiB.
 
 The 5023be2 warm output matched 802250b in oiiotool. Program preparation took 1618 and 8 ms. Peak memory was 1171 and 1167 MB.
 
@@ -90,10 +94,16 @@ Feature/metal-cookie-projection merged as 5023be2. Nine 25 spp pairs exercised o
 
 MoonRay feature/metal-layer-base-filter from 5023be2 merged at 9140e9c. The 36 spp CPU conductor run exceeded 120 seconds. At 16 spp CPU took 85.36 s and native Metal 2.13 s, with up to 70.25% residual. This is a fixed-sample comparison only. The dielectric, coated and iridescent comparison shifted up to 0.04%. Metal initially attenuated compensation by layer transmission. Following the CPU order reduced the accurate metal crop red error from 16.7% to 0.013% and the full variance scene maximum mean shift from 2.15% to 0.16%. The filtered two-sphere control improved from 3.89% to 0.26% and the plain control remained at 0.24%. This matches the historical CPU compensation convention and carries its energy limitations forward.
 
+## Physical interface films and DWA wrappers
+
+From 9140e9c, feature/metal-layer-films merged as 2235864. Six 16 spp comparisons covered the three slots, full and partial occlusion, skipped slots, zero thickness and a thickness map. Native mean shifts reached 0.50%, residuals reached 52.70%. The CPU integrates a buried interface at the exact cosine. Metal interpolates a preintegrated angular table for the corresponding incident medium.
+
+Feature/metal-dwa-color merged as 5edd6f3. Four comparisons of diffuse, metallic, emissive and fuzzy bases covered off, hue and saturation, mapped mix and nested TMI. Shifts stayed within 0.02%. Fractional presence correctly failed the native harness because the ISPC wrapper converts it to a boolean. Feature/metal-dwa-adjust merged as 6ef7ec3. Ten comparisons covered mesh specular overrides, roughness remapping, scalar and RGB gain, presence, disable flags, emission and off. Preserving an implicit outer lobe independently of scene specialization changed the plain specular test maximum shift from 0.42% to 0.57%, with lower residuals. Presence remained visibly noisier. Adjust on instance-specific overrides and combined wrappers still needs direct testing.
+
 ## Outstanding conditions
 
-- Film on an individual physical interface needs direct and buried response tables. Varying artist conductor colors need additional film dimensions. Film IOR is uniform in the current schema. Coat on glass, thin and unit-index brushed transmission and nested dielectric priorities need coupled interface or spectral state. Microfacet normals under coats and physical layers need coupled escape handling. Glitter needs sampled flake state. Unsupported diffuse roughness remains gated.
-- Trace sets and crease attenuation are missing. Mixed surface and volume fields require separate coordinates and derivatives. Dedicated Fabric, Toon and hair closures and Layer, Mix, Adjust and ColorCorrect material composition remain open. Switch needs a fixed choice. Selectors reject layered or filmed children, subsurface and nonopaque presence.
+- Varying substrate and incident indices at a filmed layer need additional response dimensions. Varying artist conductor colors need additional film dimensions. Film IOR is uniform in the current schema. Coat on glass, thin and unit-index brushed transmission and nested dielectric priorities need coupled interface or spectral state. Microfacet normals under coats and physical layers need coupled escape handling. Glitter needs sampled flake state. Unsupported diffuse roughness remains gated.
+- Trace sets and crease attenuation are missing. Mixed surface and volume fields require separate coordinates and derivatives. Dedicated Fabric, Toon and hair closures and Layer and Mix material blending remain open. Both new wrappers reject sided, layered, filmed, SSS and darkened coat inputs. ColorCorrect also excludes fractional presence and iridescent ramps. Adjust cannot nest another Adjust. Switch needs a fixed choice. Selectors reject layered or filmed children, subsurface and nonopaque presence.
 - Programs remain bounded to 128 instructions, 64 levels and 16 live results. Triplanar, hex, other noise families, larger ramps, alternate coordinate transforms, full derivative propagation, and remaining MaterialX nodes need graph lowering and filtering. Singular arithmetic and out-of-range integer inputs remain unqualified.
 - Untested integer primvars and unsupported instance keys, autobump, curves, hair, explicit point frames, presence on analytic shapes, full nested motion vectors, time-varying primvars, non-rigid light motion, heterogeneous volumes and VDB remain open. Animated orthographic scale remains unqualified.
 - Mesh emitters, remaining distant and spot shaping, terminating lights, VDB filters, and groups over eight levels need emitter or filter data. Large rigs still enumerate lights. IES uses geometric PDFs without a dedicated importance mixture.

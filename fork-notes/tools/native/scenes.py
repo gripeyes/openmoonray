@@ -1184,3 +1184,71 @@ def layer_control51(label,variance):
     file.write_text(file.read_text().replace('["image_width"]=320','["image_width"]=128').replace('["image_height"]=160','["image_height"]=64'))
 layer_control51('bare',{})
 layer_control51('filtered',dict(normal_AA_strategy=2,normal_variance='Vec3(.17,.05,-.06)'))
+
+def interface51(label,target,thickness,upper):
+    layer_list=[dict(mask=upper,ior=1.32,roughness=.21,thickness_mm=.1),
+                dict(mask=.68,ior=1.46,roughness=.32,anisotropy=.32,thickness_mm=.2),
+                dict(mask=.8,ior=1.6,roughness=.3,thickness_mm=.08)]
+    scene('interface51-'+label,[Y(dict(specular=metal,metallic=metal,roughness=.26,
+        metallic_color='Rgb(.6,.5,.4)',albedo='Rgb(.35,.25,.18)',film_target=target,film_ior=1.91,
+        film_thickness_nm=thickness), *layer_list) for metal in (0,1)], [key,env],
+        maps='ImageMap("/iface"){["texture"]="tx/film-thickness.exr",["source_color_space"]="raw"}\n' if isinstance(thickness,str) else '')
+    file=Path('interface51-'+label+'.rdla')
+    file.write_text(file.read_text().replace('["image_width"]=320','["image_width"]=128').replace('["image_height"]=160','["image_height"]=64'))
+interface51('top',3,370,.86)
+interface51('hidden',4,230,1)
+interface51('mixed',5,380,.45)
+interface51('skip',5,440,0)
+interface51('map',3,'bind(ImageMap("/iface"),1000)',.8)
+interface51('zero',4,0,.7)
+
+def color_wrapper51(label,options,second=None):
+    leaves=[D(albedo='Rgb(.6,.15,.09)',specular=0),D(metallic=1,roughness=.4,metallic_color='Rgb(.25,.55,.13)'),
+            D(show_emission='true',emission='Rgb(350,120,75)',specular=0,albedo='Rgb(0,0,0)'),
+            D(show_fuzz='true',fuzz=.65,fuzz_albedo='Rgb(.5,.2,.3)',albedo='Rgb(.25,.45,.6)')]
+    decl='CheckerboardMap("/grade51"){["num_u_tiles"]=7,["num_v_tiles"]=5}\n'
+    wrappers=[]
+    for i,leaf in enumerate(leaves):
+        tag='gradeLeaf'+str(i)
+        decl+=selector_decl(tag,leaf)
+        ref=f'DwaBaseMaterial("/{tag}")'
+        if second:
+            decl+=selector_decl('inner'+str(i),('DwaColorCorrectMaterial','["input_material"]='+ref+','+second))
+            ref=f'DwaColorCorrectMaterial("/inner{i}")'
+        wrappers.append(('DwaColorCorrectMaterial','["input_material"]='+ref+','+options))
+    scene('wrapper51-'+label,wrappers,[key,env],maps=decl)
+color_wrapper51('sat','["gain"]=.6,["saturation"]=.45,["hue_shift"]=.2')
+color_wrapper51('map','["mix"]=bind(CheckerboardMap("/grade51"),.85),["gain"]=1.4,["saturation"]=.2')
+color_wrapper51('stack','["TMI_enabled"]=true,["TMI"]=Rgb(.25,-.11,.3),["mix"]=.5','["gain"]=.8,["hue_shift"]=.31')
+color_wrapper51('off','["on"]=false,["gain"]=0')
+
+scene('wrapper51-presence-reject',[('DwaColorCorrectMaterial','["input_material"]=DwaBaseMaterial("/cut")')],
+      [key,env],maps=selector_decl('cut',D(presence=.35)))
+
+def adjust51(label,fields,controls='',child=None):
+    if child is None: child=D(specular=.7,roughness=.38,albedo='Rgb(.6,.15,.07)')
+    name='adjust51-'+label
+    decl=selector_decl('adjustBase',child)+'CheckerboardMap("/ckAdj"){["num_u_tiles"]=7,["num_v_tiles"]=5}\n'
+    wrapper=('DwaAdjustMaterial','["input_material"]=DwaBaseMaterial("/adjustBase")'+controls)
+    scene(name,[wrapper,wrapper,child],[key,env],maps=decl)
+    file=Path(name+'.rdla')
+    data=file.read_text().replace('["image_width"]=320','["image_width"]=160').replace('["image_height"]=160','["image_height"]=80')
+    names=[]
+    for i,(field,v) in enumerate(fields.items()):
+        kind='color' if str(v).startswith('Rgb') else 'float'
+        names.append(f'UserData("/aj{i}")')
+        data=names[-1]+'{["%s_key"]="%s",["%s_values_0"]={%s}}\n'%(kind,field,kind,v)+data
+    token='RdlMeshGeometry("/g0"){'
+    if names:data=data.replace(token,token+'["primitive_attributes"]={'+','.join(names)+'},')
+    file.write_text(data)
+adjust51('emission',{},',["emission_mode"]=1,["emission"]=Rgb(280,40,120),["mix"]=bind(CheckerboardMap("/ckAdj"),1)')
+adjust51('disable',{},',["disable_diffuse"]=true,["disable_clearcoat"]=true',D(show_clearcoat='true',clearcoat=.6,clearcoat_roughness=.25,albedo='Rgb(.35,.25,.12)'))
+adjust51('hue',dict(color_hue_shift=.35,color_saturation=.65,color_gain=.78),',["mix"]=.8')
+adjust51('gain',dict(color_gain='Rgb(.1,2.1,1.3)'))
+adjust51('surface',dict(roughness_set=.6,roughness_set_blend=.77,roughness_mult=1.2,specular_mult=.35))
+adjust51('remap',dict(roughness_remap_in_min=0,roughness_remap_in_max=.8,roughness_remap_out_min=.35,roughness_remap_out_max=.87))
+adjust51('presence',dict(presence_set=.3,presence_set_blend=.8,presence_mult=.72))
+adjust51('spec',dict(specular_set=.18,specular_set_blend=.84),child=D(show_clearcoat='true',clearcoat=.8,clearcoat_roughness=.25,albedo='Rgb(.35,.25,.12)'))
+
+adjust51('plain-spec',dict(specular_set=.7,specular_set_blend=.5))
+adjust51('off',dict(specular_mult=0,color_gain=.2,presence_mult=.2),',["on"]=false')
