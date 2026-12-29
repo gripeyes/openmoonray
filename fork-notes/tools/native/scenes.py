@@ -959,3 +959,20 @@ facet_materials = [dict(roughness=.32,metallic=1),dict(roughness=.28,metallic=1,
 facet_scene('strong','relief',facet_materials,[key,env])
 facet_scene('flat','flat',facet_materials,[key,env])
 facet_scene('furnace','relief',facet_materials[:2],[('EnvLight','["intensity"]=1')])
+
+def legacy_medium(radius,**kwargs):
+    attrs = dict(bssrdf=2,walk_input=0,scattering_radius=radius,
+                 scattering_color='Rgb(.85,.55,.3)',specular=0,albedo='Rgb(.8,.5,.35)')
+    return D(**(attrs | kwargs))
+scene('legacy-walk',[legacy_medium(r) for r in (.02,.2,1.2)],[key,env])
+scene('legacy-white',[legacy_medium(r,albedo='Rgb(1,1,1)',scattering_color='Rgb(1,1,1)')
+                      for r in (.05,.5,1.2)],[('EnvLight','["intensity"]=1')])
+scene('legacy-mixed',[legacy_medium(.12,specular=.5,roughness=.38),
+                      legacy_medium(.45,scattering_color='bind(CheckerboardMap("/r"),Rgb(1,1,1))'),
+                      dwa_family('Skin',bssrdf=2,scattering_radius=.12,albedo='Rgb(.5,.2,.1)')],
+      [key,env],maps='CheckerboardMap("/r"){["color_A"]=Rgb(.2,.3,.1),["color_B"]=Rgb(.9,.6,.3)}\n')
+
+for mode in (0,1):
+    scene('diffusion-'+str(mode),[legacy_medium(r,bssrdf=mode) for r in (.005,.05,.22,.85)],[key,env])
+    scene('diffusion-white-'+str(mode),[legacy_medium(r,bssrdf=mode,albedo='Rgb(.9,.9,.9)',
+          scattering_color='Rgb(1,1,1)') for r in (.01,.15,.6)],[('EnvLight','["intensity"]=1')])
