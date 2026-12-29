@@ -207,3 +207,7 @@ Run python3 fork-notes/tools/native/subsurface_numeric.py for 20 probability che
 Use fork-notes/tools/native/visibility.sh with moving-active-rect, moving-rod, moving-sun-matte and map-image. Inspect both key.vis and total.vis. The moving-active fixtures set the per-light mb switch. The moving fixtures without it exercise the static control. The lpe.sh output includes pre and preDiffuse alongside beauty.
 
 Batch 51 camera fixtures use proj-* in scenes.py. Run material_outputs.sh proj-track proj-eye proj-ortho-move to compare motion channels separately. Include corners.tx in aperture provenance.
+
+The spectral-* scenes use pixel_samples 8, the cookie-* scenes use 5. Check native completion and texture provenance. Inspect spectral residuals separately from channel means.
+
+For substrate-conductor use SECONDS_EACH=360 and pixel_samples 4. Use 6 for substrate-variance and substrate-dielectric, 8 for control51-bare and control51-filtered. Compare the 80×90 crop starting at (240,25) on the variance fixture.

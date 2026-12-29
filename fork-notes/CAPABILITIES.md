@@ -45,17 +45,17 @@ The CPU column is the vectorized renderer.
 | Clearcoat darkening, roughening, internal reflections | Runtime | Runtime including return furnace | Coat on glass |
 | Fuzz, absorbing fuzz, LTC sheen | Runtime | Runtime | |
 | Fuzz made of flakes or threads | Runtime | Runtime including mapped structure | |
-| Brushed glass | Runtime | Runtime with shared or independent widths, noisy grazing transmission | Thin geometry or unit relative index |
-| Glass, thin glass, own roughness and index | Runtime | Runtime | dispersion, nested priority |
+| Brushed glass | Runtime | Runtime with mapped brushing and shared or independent widths, noisy grazing transmission | Thin geometry or unit relative index |
+| Glass, thin glass, own roughness and index | Runtime | Runtime including primary Abbe dispersion | nested priority, spectral noise |
 | Translucency | Runtime | Runtime | live switching not tested |
-| Physical layers, accurate, up to three | Numeric and Runtime | Runtime, including dense and mapped LayerFlux paths | Layer film and unsupported substrate lobes |
+| Physical layers, accurate, up to three | Numeric and Runtime | Runtime, including dense and mapped LayerFlux paths, measured conductors and filmed substrates | Layer film and unsupported substrate lobes |
 | Physical layers, fast | Runtime | Runtime | Inherits CPU brightness bias, see LAYERS.md |
 | Independent accurate layer normals | Runtime | Runtime for constants and supported map slots | Unsupported map graphs and bases |
 | Polished pigment | Numeric and Runtime | Runtime including furnace and switch | Smooth interface only |
 | Glitter | Runtime | Missing | `show_glitter` |
 | Microfacet normals | Numeric and Runtime | Runtime on uncoated glossy bases | Clearcoat and physical layers |
 | Toksvig normal filtering | Runtime | Runtime | |
-| Directional normal filtering | Numeric and Runtime | Runtime on metal, mixed dielectric, glass and underlying bases below coat or fuzz | Physical layers |
+| Directional normal filtering | Numeric and Runtime | Runtime on metal, mixed dielectric, glass and underlying bases below coat, fuzz or physical layers | Individual interfaces use authored roughness |
 | Iridescence | Runtime | Runtime | DWA hue, RGB and HSV ramp, mapped thickness and base or coat targets |
 | Skin: physical random walk, forward scattering, exit index | Runtime | Runtime | |
 | DwaBase walk interior and fibers | Runtime | Runtime with UV maps and spatial fields sampled at collisions | Mixed surface and interior dependencies |
@@ -118,7 +118,7 @@ The CPU column is the vectorized renderer.
 | Decay, intensity, rod, barn doors, color ramp, combine in five modes | Runtime | Runtime |
 | Combine inside combine | Runtime | Runtime, eight group levels maximum |
 | Path selection for intensity filters | Runtime | Runtime for all six indirect modes |
-| Cookie, VDB | Runtime | Missing |
+| Cookie, VDB | Runtime | Runtime for original map projection, v2 image, spherical, blur and combined cookies. VDB missing |
 | Volume Amount | Source, held on a branch | Missing |
 
 ## 6. Pictures

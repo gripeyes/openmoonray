@@ -1128,3 +1128,59 @@ for aperture,attr in [('disk','["bokeh_sides"]=0'),('polygon','["bokeh_sides"]=3
                       ('image','["bokeh_image"]="tx/corners.tx"')]:
     projection_scene('proj-lens-'+aperture,'Perspective',
         '["focal"]=26,["dof"]=true,["dof_focus_distance"]=2.8,["dof_aperture"]=.5,["bokeh"]=true,'+attr)
+
+for label,lights in [('studio',[key,env]),('white',[('EnvLight','["intensity"]=1')])]:
+    scene('spectral-'+label,[D(specular=1,transmission=1,roughness=r,use_dispersion='true',
+          dispersion_abbe_number=v) for r,v in ((0,6),(.2,12),(.45,34),(.65,60))],lights,
+          floor=D(albedo='Rgb(1,1,1)',specular=0))
+scene('spectral-brush',[D(specular=1,roughness=.45,metallic=a,transmission=1-a,anisotropy=.75,
+      shading_tangent=map_bind('AttributeMap','brush-st','Vec2(1,1)')) for a in (0,1)],
+      [key,env],maps=map_node('AttributeMap','brush-st',map_type=2))
+
+def cookie_fixture(label,kind,options,nested=False):
+    ref='CookieLightFilter_v2("/cookie")'
+    decl=ref+'{["texture"]="tx/corners.tx",["projector_type"]='+str(kind)+',["node_xform"]=rotate(-40,1,0,0)*translate(0,2.6,2.6)'+options+'}\n'
+    if nested:
+        decl+='CombineLightFilter("/group"){["mode"]=0,["light_filters"]={'+ref+'}}\n'
+        ref='CombineLightFilter("/group")'
+    scene('cookie-'+label,[D(specular=0)]*3,[('RectLight','["node_xform"]=rotate(-70,1,0,0)*translate(0,2.6,.9),["width"]=1,["height"]=.6,["intensity"]=12,["light_filters"]={'+ref+'}')],maps=decl)
+cookie_fixture('perspective',0,',["projector_focal"]=35')
+cookie_fixture('ortho',1,',["projector_film_width_aperture"]=3,["outside_projection"]=1')
+cookie_fixture('sphere',2,',["invert"]=true,["density"]=.7')
+for blur in (0,1):
+    cookie_fixture('nested-'+str(blur),0,',["blur_type"]='+str(blur)+',["blur_near_value"]=.08,["blur_mid_value"]=.16,["blur_far_value"]=.24',True)
+
+for label,graph,ref in [
+    ('checks','CheckerboardMap("/ck"){["num_u_tiles"]=7,["num_v_tiles"]=5}\n','CheckerboardMap("/ck")'),
+    ('image','ImageMap("/ck"){["texture"]="tx/corners.tx",["source_color_space"]="raw"}\n','ImageMap("/ck")'),
+    ('st','AttributeMap("/ck"){["map_type"]=2}\n','AttributeMap("/ck")')]:
+    scene('cookie-map-'+label,[D(specular=0)]*3,[('RectLight','["node_xform"]=rotate(-70,1,0,0)*translate(0,2.6,.9),["width"]=1,["height"]=.6,["intensity"]=12,["light_filters"]={CookieLightFilter("/ckProj")}')],
+          maps=graph+'CookieLightFilter("/ckProj"){["texture_map"]='+ref+',["node_xform"]=rotate(-40,1,0,0)*translate(0,2.6,2.6),["projector_focal"]=35}\n')
+
+scene('cookie-mixed',[D(specular=0)]*3,[('RectLight','["node_xform"]=rotate(-70,1,0,0)*translate(0,2.6,.9),["width"]=1,["height"]=.6,["intensity"]=12,["light_filters"]={CombineLightFilter("/cc")}')],maps='''
+CheckerboardMap("/ck"){["num_u_tiles"]=7,["num_v_tiles"]=5}
+CookieLightFilter("/ckProj"){["texture_map"]=CheckerboardMap("/ck"),["node_xform"]=rotate(-40,1,0,0)*translate(0,2.6,2.6),["projector_focal"]=35}
+CookieLightFilter_v2("/ckImg"){["texture"]="tx/corners.tx",["node_xform"]=rotate(-40,1,0,0)*translate(0,2.6,2.6)}
+CombineLightFilter("/cc"){["mode"]=0,["light_filters"]={CookieLightFilter("/ckProj"),CookieLightFilter_v2("/ckImg")}}
+''')
+
+def substrate51(**kw):
+    base=dict(specular=1,roughness=.32,metallic=1,metallic_color='Rgb(.8,.45,.2)',metallic_edge_color='Rgb(.9,.7,.5)')
+    return Y(base | kw,dict(mask=.63,ior=1.45,roughness=.22,thickness_mm=.17,absorption='Rgb(.8,.6,.35)'),
+             dict(mask=.42,ior=1.28,roughness=.17,scattering='Rgb(.1,.2,.3)'))
+scene('substrate-conductor',[substrate51(metal_optics=2),substrate51(film_target=1,film_thickness_nm=320),
+     substrate51(film_target=1,metal_optics=1,film_thickness_nm='bind(ImageMap("/sfilm"),1000)'),
+     substrate51(film_target=1,film_thickness_nm=470,anisotropy=.61)],[key,env],
+     maps='ImageMap("/sfilm"){["texture"]="tx/film-thickness.exr",["source_color_space"]="raw"}\n')
+scene('substrate-dielectric',[substrate51(metallic=0,film_target=1,film_thickness_nm=330),
+     substrate51(metallic=0,show_clearcoat='true',clearcoat=.8,film_target=2,film_thickness_nm=220),
+     substrate51(iridescence=1,iridescence_thickness=2.4)],[key,env])
+scene('substrate-variance',[substrate51(normal_AA_strategy=2,normal_variance='Vec3(.17,.05,-.06)',
+     metallic=a,layer_walk=b) for a in (0,1) for b in ('false','true')],[key,env])
+
+def layer_control51(label,variance):
+    scene('control51-'+label,[substrate51(metallic=1,layer_walk=b,**variance) for b in ('false','true')],[key,env])
+    file=Path('control51-'+label+'.rdla')
+    file.write_text(file.read_text().replace('["image_width"]=320','["image_width"]=128').replace('["image_height"]=160','["image_height"]=64'))
+layer_control51('bare',{})
+layer_control51('filtered',dict(normal_AA_strategy=2,normal_variance='Vec3(.17,.05,-.06)'))

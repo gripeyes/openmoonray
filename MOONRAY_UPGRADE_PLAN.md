@@ -8,6 +8,8 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 51 • layered optical bases | moonray from 5023be2 | 9140e9c | Measured and filmed substrates, iridescent base selection and directional variance. Five native comparisons including matched filtering controls. |
+| Batch 51 • glass and cookie projections | moonray from 61d2fef | 27f3a60, 5023be2 | Three 64 spp glass and brush tests, nine 25 spp cookie tests. Staged and verified native. Spectral transmission remains noisy. |
 | Batch 51 • MaterialX and camera | moonray from 802250b | c2452d8, 61d2fef | Staged and verified 25 native pairs and three motion outputs. Lens images remain noisy. |
 | Batch 51 • iridescence and map scheduling | moonray from 25119d0 | b640cb4, 802250b | Staged and verified native hue, ramp, coat and mapped responses plus seven graph pairs. Excess depth correctly failed. |
 | Batch 51 • visibility, texture footprints and lobe properties | moonray from 6041f07 | 6c7117c, 33fc620, 25119d0 | Staged and rendered natively. Visibility, signed and tiled normals, texture blur and 69 material channels tested. |

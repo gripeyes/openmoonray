@@ -4,7 +4,7 @@ Based on superproject 1e7189f and MoonRay de0ebe8. Local MoonRay merge e3179ed i
 
 ## Evidence and failures
 
-[Paired comparisons](results.tsv) cover 149 CPU vectorized and native Metal scene pairs across incremental candidates. Each pair has identical scene hashes, matching sample settings, verified log and image digests and an explicit native completion record. Fixed and tilt rows use the corrected GPU image with the original CPU reference. Pixel samples are per axis. The residual includes noise from both renders. A zero reference mean uses absolute units. Channel averages can hide local errors.
+[Paired comparisons](results.tsv) cover 166 CPU vectorized and native Metal scene pairs across incremental candidates. Each pair has identical scene hashes, matching sample settings, verified log and image digests and an explicit native completion record. Fixed and tilt rows use the corrected GPU image with the original CPU reference. Pixel samples are per axis. The residual includes noise from both renders. A zero reference mean uses absolute units. Channel averages can hide local errors.
 
 - The first clearcoat return furnace was 43.96% bright in red. Using the CPU Fresnel scale separately from sampling weight reduced the mean difference to 0.38%. CPU and Metal peaks were 1.127 and 1.116. Return and control scenes differed by at most 0.42%. The legacy layer furnace still inherits CPU energy bias. These comparisons do not establish conservation, reciprocal transport or agreement of every sampling PDF.
 - Independent source review found insufficient layer lobe capacity, an incorrect legacy isotropic distribution and precision loss on distant spheres. The fixes allow 13 lobes, use Beckmann and stabilize the spherical cap computation. Layered base, dense and fast comparisons differ by up to 0.60%. Structured fuzz and polished pigment tests included white surroundings.
@@ -25,6 +25,10 @@ Based on superproject 1e7189f and MoonRay de0ebe8. Local MoonRay merge e3179ed i
 | Batch 51 cold Metal | 64 | 28.25 | 10.03% | 1.33× |
 | Batch 51 warm Metal at 06b511a | 64 | 26.39 | 10.03% | 1.42× |
 | Batch 51 warm Metal at 802250b | 64 | 26.74 | 10.03% | 1.40× |
+| Batch 51 cold Metal at 5023be2 | 64 | 29.00 | 10.03% | 1.29× |
+| Batch 51 warm Metal at 5023be2 | 64 | 26.90 | 10.03% | 1.40× |
+
+The 5023be2 warm output matched 802250b in oiiotool. Program preparation took 1618 and 8 ms. Peak memory was 1171 and 1167 MB.
 
 Cold and warm images matched. Cold and warm program preparation took 1616 and 6 ms at 802250b. Peak memory was 1166 and 1169 MB. Image residency accounted for 430 MB. A single warm timing cannot establish a convergence or throughput improvement.
 
@@ -76,12 +80,22 @@ MoonRay feature/metal-map-registers from b640cb4 merged at 802250b. NativeScene.
 
 MoonRay c2452d8 from 802250b adds typed math, color composition, texture coordinates, ramps, splits and checker. Thirteen 16 spp comparisons differed by at most 0.07% in channel means. Camera merge 61d2fef adds animated projection, stereo, orthographic rays, filter and aperture distributions. Six 16 spp camera comparisons shifted at most 0.16%. Motion channel means differed by up to 0.000261 for tracking zoom, 0.000024 for stereo and 0.000009 for moving orthographic. Filter types 3–5 shifted at most 0.04%. Lens means shifted at most 0.58% with 34.60–36.14% residuals. The CPU warned about unsupported 1×1 mips. The image aperture test verifies execution and average brightness only. Distinct highlight shapes still need visual qualification.
 
+## Brushed glass, dispersion and cookies
+
+MoonRay feature/metal-spectral-glass from 61d2fef merged as 27f3a60. Three native 64 spp tests covered a mapped brush direction, studio lighting and white surroundings. The shader uses the Moonshine primary-only split. Studio RGB mean shifts stayed within 0.26% but residuals reached 81.08%. The white test shifted at most 0.24% with residuals up to 25.07%. Colored speckles remain conspicuous. These comparisons do not prove energy conservation.
+
+Feature/metal-cookie-projection merged as 5023be2. Nine 25 spp pairs exercised original checker, image, ST, mixed original and v2 projection, v2 perspective, orthographic, inverted spherical and two nested blur modes. The largest mean shift was 0.38%. The perspective image showed matching red and green projected regions and boundaries. Individual projector motion and pole behavior remain unqualified. The image path limits each texture to 16 million texels and checks combined curve storage before appending.
+
+## Optical substrates and physical layer coverage
+
+MoonRay feature/metal-layer-base-filter from 5023be2 merged at 9140e9c. The 36 spp CPU conductor run exceeded 120 seconds. At 16 spp CPU took 85.36 s and native Metal 2.13 s, with up to 70.25% residual. This is a fixed-sample comparison only. The dielectric, coated and iridescent comparison shifted up to 0.04%. Metal initially attenuated compensation by layer transmission. Following the CPU order reduced the accurate metal crop red error from 16.7% to 0.013% and the full variance scene maximum mean shift from 2.15% to 0.16%. The filtered two-sphere control improved from 3.89% to 0.26% and the plain control remained at 0.24%. This matches the historical CPU compensation convention and carries its energy limitations forward.
+
 ## Outstanding conditions
 
-- Layer films and measured optical layers need matching interface tables. Varying artist conductor colors need additional film dimensions. Film IOR is uniform in the current schema. Coat on glass, thin and unit-index brushed transmission, dispersion, and nested dielectric priorities need coupled interface or spectral state. Microfacet normals under coats and physical layers need coupled escape handling. Glitter needs sampled flake state. Directional variance on physical layers remains gated. Mapped anisotropy direction and unsupported diffuse roughness remain gated.
+- Film on an individual physical interface needs direct and buried response tables. Varying artist conductor colors need additional film dimensions. Film IOR is uniform in the current schema. Coat on glass, thin and unit-index brushed transmission and nested dielectric priorities need coupled interface or spectral state. Microfacet normals under coats and physical layers need coupled escape handling. Glitter needs sampled flake state. Unsupported diffuse roughness remains gated.
 - Trace sets and crease attenuation are missing. Mixed surface and volume fields require separate coordinates and derivatives. Dedicated Fabric, Toon and hair closures and Layer, Mix, Adjust and ColorCorrect material composition remain open. Switch needs a fixed choice. Selectors reject layered or filmed children, subsurface and nonopaque presence.
 - Programs remain bounded to 128 instructions, 64 levels and 16 live results. Triplanar, hex, other noise families, larger ramps, alternate coordinate transforms, full derivative propagation, and remaining MaterialX nodes need graph lowering and filtering. Singular arithmetic and out-of-range integer inputs remain unqualified.
 - Untested integer primvars and unsupported instance keys, autobump, curves, hair, explicit point frames, presence on analytic shapes, full nested motion vectors, time-varying primvars, non-rigid light motion, heterogeneous volumes and VDB remain open. Animated orthographic scale remains unqualified.
-- Mesh emitters, remaining distant and spot shaping, terminating lights, cookie and VDB filters, and groups over eight levels need emitter or filter data. Large rigs still enumerate lights. IES uses geometric PDFs without a dedicated importance mixture.
+- Mesh emitters, remaining distant and spot shaping, terminating lights, VDB filters, and groups over eight levels need emitter or filter data. Large rigs still enumerate lights. IES uses geometric PDFs without a dedicated importance mixture.
 - Secondary, labeled and LPE-bound material AOVs, wires, remaining derivatives, heat maps and display filters need more event and film data. LPEs are limited to 32 outputs and 4096 states. Advanced Cryptomatte, reflected, refracted and multi-presence payloads, native deep, checkpoint and resume need persistent per-sample records. Sample maps, fast preview, real-time, multi-machine and path visualization modes remain gated.
 - Interactive editing, cancellation during a large mesh, long sessions, renderer switching, auxiliary-only products and visible production qualification remain unverified on this candidate. Direct remains in process. Arras remains available separately.
