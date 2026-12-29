@@ -4,18 +4,24 @@ Findings, measurements and tools behind this fork. Upstream documentation stays 
 
 | File | What it holds |
 |---|---|
-| `STATE.md` | **Start here.** What works, open bugs, colour management, next work |
+| `HANDOVER.md` | **Start here.** Where everything is, what is missing, where to continue |
+| `CAPABILITIES.md` | What exists and how far it is proven, CPU against native Metal |
+| `ARCHITECTURE.md` | How native Metal and the direct Solaris renderer work |
+| `TESTING.md` | Every test as a command, and the list for a Houdini window |
+| `STATE.md` | Open bugs, colour management, next work on the sculpture |
 | `UI.md` | Every Houdini panel, how it is built and why settings are hidden |
 | `METAL.md` | Metal on Apple Silicon: what works, timings, limits, wavefront plan |
 | `LAYERS.md` | Physical layers in DwaBase and why they are built that way |
 | `PROGRAMME.md` | Material programme and parked ideas, ranked |
-| `BUILD_AND_TEST.md` | How to do the first full build and what to check |
+| `BUILD_AND_TEST.md` | How to build and switch the install |
 | `PRS.md` | Review notes for each topic branch, for possible upstream use |
 | `papers.tsv` | Papers read and the decision on each |
 | `results.tsv` | Every recorded test, including rejected and superseded ones |
 | `batch-NN/` | Report, code maps and final tables of each batch |
 | `prompts/` | The instructions given for each batch. `index.json` shows which were parked or replaced |
 | `tools/metal-kit` | Runs a scratch Metal library in an installed MoonRay and compares rays with Embree |
+| `tools/native` | Scenes, comparisons, live edits and the build script of batch 48 |
+| `tools/install` | Switches the install and puts the old one back if a check fails |
 | `tools/guarded-render.sh` | One small husk render that stops when the Mac gets busy |
 | `tools/harness` | Small benchmarks and previews for lobes and subsurface scattering |
 

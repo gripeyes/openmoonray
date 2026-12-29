@@ -1,0 +1,91 @@
+#usda 1.0
+( subLayers = [ @./native.usda@ ]
+  renderSettingsPrimPath = "/Render/rs" )
+def Scope "Render" {
+    def RenderSettings "rs" {
+        rel products = </Render/p>
+        rel camera = </cam>
+        uniform int2 resolution = (384, 96)
+    }
+    def RenderProduct "p" {
+        rel camera = </cam>
+        uniform token productType = "raster"
+        token productName = "crypto.exr"
+        uniform int2 resolution = (384, 96)
+        rel orderedVars = [</Render/Vars/beauty>, </Render/Vars/cryptomatte00>, </Render/Vars/cryptomatte01>, </Render/Vars/cryptomatte02>, </Render/Vars/normal>, </Render/Vars/depth>, </Render/Vars/diffuse>, </Render/Vars/specular>]
+    }
+    def Scope "Vars" {
+        def RenderVar "beauty" {
+            uniform token dataType = "color4f"
+            uniform string sourceName = "color"
+            uniform token sourceType = "raw"
+            custom string driver:parameters:aov:name = "beauty"
+            custom token driver:parameters:aov:format = "color4f"
+            custom string driver:parameters:aov:husk:name = "C"
+            custom token driver:parameters:aov:husk:format = "color4f"
+        }
+        def RenderVar "cryptomatte00" {
+            uniform token dataType = "color4f"
+            uniform string sourceName = "cryptomatte00"
+            uniform token sourceType = "raw"
+            custom string driver:parameters:aov:name = "cryptomatte00"
+            custom token driver:parameters:aov:format = "color4f"
+            custom string driver:parameters:aov:husk:name = "cryptomatte00"
+            custom token driver:parameters:aov:husk:format = "color4f"
+        }
+        def RenderVar "cryptomatte01" {
+            uniform token dataType = "color4f"
+            uniform string sourceName = "cryptomatte01"
+            uniform token sourceType = "raw"
+            custom string driver:parameters:aov:name = "cryptomatte01"
+            custom token driver:parameters:aov:format = "color4f"
+            custom string driver:parameters:aov:husk:name = "cryptomatte01"
+            custom token driver:parameters:aov:husk:format = "color4f"
+        }
+        def RenderVar "cryptomatte02" {
+            uniform token dataType = "color4f"
+            uniform string sourceName = "cryptomatte02"
+            uniform token sourceType = "raw"
+            custom string driver:parameters:aov:name = "cryptomatte02"
+            custom token driver:parameters:aov:format = "color4f"
+            custom string driver:parameters:aov:husk:name = "cryptomatte02"
+            custom token driver:parameters:aov:husk:format = "color4f"
+        }
+        def RenderVar "normal" {
+            uniform token dataType = "normal3f"
+            uniform string sourceName = "N"
+            uniform token sourceType = "raw"
+            custom string driver:parameters:aov:name = "normal"
+            custom token driver:parameters:aov:format = "normal3f"
+            custom string driver:parameters:aov:husk:name = "normal"
+            custom token driver:parameters:aov:husk:format = "normal3f"
+        }
+        def RenderVar "depth" {
+            uniform token dataType = "float"
+            uniform string sourceName = "Z"
+            uniform token sourceType = "raw"
+            custom string driver:parameters:aov:name = "depth"
+            custom token driver:parameters:aov:format = "float"
+            custom string driver:parameters:aov:husk:name = "depth"
+            custom token driver:parameters:aov:husk:format = "float"
+        }
+        def RenderVar "diffuse" {
+            uniform token dataType = "color3f"
+            uniform string sourceName = "C<RD>.*L"
+            uniform token sourceType = "lpe"
+            custom string driver:parameters:aov:name = "diffuse"
+            custom token driver:parameters:aov:format = "color3f"
+            custom string driver:parameters:aov:husk:name = "diffuse"
+            custom token driver:parameters:aov:husk:format = "color3f"
+        }
+        def RenderVar "specular" {
+            uniform token dataType = "color3f"
+            uniform string sourceName = "C<RG>.*L"
+            uniform token sourceType = "lpe"
+            custom string driver:parameters:aov:name = "specular"
+            custom token driver:parameters:aov:format = "color3f"
+            custom string driver:parameters:aov:husk:name = "specular"
+            custom token driver:parameters:aov:husk:format = "color3f"
+        }
+    }
+}

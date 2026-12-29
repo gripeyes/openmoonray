@@ -1,0 +1,26 @@
+Batch 49: continue native Metal. Work in /Applications/MoonRay/source/openmoonray-v2026.51.0.
+
+Read first, completely: AGENTS.md, fork-notes/HANDOVER.md, fork-notes/CAPABILITIES.md. Then the parts of
+fork-notes/ARCHITECTURE.md and fork-notes/TESTING.md that your topic needs. They replace research. Do not repeat it.
+
+Goal: native Metal draws what the CPU draws, topic by topic, in the order of HANDOVER.md section 7. A frame that falls
+back to GPU + CPU is not native Metal, never report it as such. Never simplify a material to get it accepted.
+
+Before you start, ask the owner two things: may you build in ~/coding/moonray-build, and which disk floor holds,
+2 or 10 GB. Without the first yes write code and check it with small compiles only.
+
+Limits
+- No install, push, pull request, branch deletion or history rewrite. Do not change installs or other projects.
+- One render or build at a time, 4 threads. Nothing heavy while SpektraSynthetic builds or the owner works in Houdini.
+- A visible Houdini window only when the owner says so.
+- Set model and effort for every helper, as AGENTS.md says. At most two.
+
+For each topic
+1. Branch from mac-houdini22. Put mathematics in the shared headers under shading/bsdf, for C++, ISPC and Metal.
+2. Write the whole topic, then test it once: a scene in fork-notes/tools/native/scenes.py, compare.sh against the CPU,
+   same.sh for old scenes if CPU code changed, live/run.sh if Hydra or the engine changed.
+3. Remove the refuse only when the comparison passes. Add the row in CAPABILITIES.md with the level it really reached.
+4. Commit with sign-off, merge into the local mac-houdini22, pin in the super-repository, plan row.
+
+Done means: every repository clean on mac-houdini22, fork-notes/batch-49/README.md with failures first, HANDOVER.md,
+CAPABILITIES.md and STATE.md updated, speed measured at equal noise.

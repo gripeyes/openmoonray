@@ -1,0 +1,157 @@
+# Architecture: native Metal and the direct Solaris renderer
+
+State of batch 48. Paths without a prefix are below `moonray/moonray/lib/rendering`. Line numbers move, names do not, so
+search for the names.
+
+## 1. Execution modes
+
+| Mode | Who does what | Entry |
+| --- | --- | --- |
+| scalar | C++, one ray at a time. The reference for identity tests | `pbr/integrator/PathIntegrator.cc` |
+| vectorized | ISPC, bundles of rays | `PathIntegratorBundled.ispc`, `BsdfOneSampler.ispc` |
+| xpu | as vectorized, but shadow rays run on the GPU. Shading is on the CPU | `rt/gpu/` |
+| metal | whole light paths on the GPU | `rndr/native/`, `rt/gpu/metal/native/` |
+
+Metal is the desired mode only. `RenderContext` runs it as XPU with a `NativeRenderer` beside it (`FrameState::mNative`).
+So the CPU always has a complete scene and the fall back needs no second preparation. **A frame that fell back is XPU, not
+native Metal.** The log says which one it was.
+
+## 2. One native frame
+
+`RenderFrame.cc` calls `RenderDriver::nativeRenderFrame` in `rndr/RenderFrameNative.cc`.
+
+1. `NativeRenderer::begin` (`rndr/native/NativeRenderer.mm`) prepares in this order. The log gives the time of each step.
+   1. `NativeScene::update` turns materials, lights, filters, camera and outputs into plain tables. Anything it cannot say
+      exactly goes to `refuse(...)`.
+   2. `MetalGPUAccelerator::waitUntilReady` and `findNativeObstacle`: ray structures and geometry kinds.
+   3. `preparePipelines`: the GPU program for what this scene uses.
+   4. `loadTextures`, `prepareGeometry`, `loadLightImages`, buffers.
+2. A refusal returns `UNSUPPORTED`, the reasons are logged and the ordinary XPU frame starts.
+3. Interactive frames first draw 4, 16 and 64 pixels per tile, then whole passes that double, limited to about 0.2 s and
+   later 1 s. Batch frames draw whole passes only.
+4. `renderPass` adds samples to a list of pixels. The CPU then adds the sums to the film. This is the only per pixel work
+   of the CPU, besides the choice of pixels in adaptive sampling, which uses the film's own code.
+5. A GPU error clears the film and starts the frame again in XPU. The native renderer then stays off for that session.
+
+### On the GPU
+
+`rt/gpu/metal/native/Native.metal.h` is included by `MetalGPUPrograms.metal`, so it is part of the one Metal library.
+
+| Kernel | Work |
+| --- | --- |
+| `nativeClear` | empties the pixels of a pass |
+| `nativeBegin` | camera rays: pixel filter, lens, one path per pixel |
+| `nativePrepare` | turns the queue that was filled into the next indirect dispatch. Drops it if the CPU asked to stop |
+| `nativeStep` | one surface per path: hit, material, lights with MIS, layers, next direction or end |
+
+There are two queues of live paths, at most 2^18 paths at once (`sMaxPaths`), and two command buffers in flight.
+`stepPath` holds the integrator. `NativeWalk.h` continues a walk below the skin across dispatches.
+
+| File | Content |
+| --- | --- |
+| `NativeTypes.h` | every struct that C++ and Metal share: `Material`, `Light`, `LightFilter`, `Layer`, `Frame`, `Path` |
+| `NativeMath.h` | random numbers (Owen scrambled Sobol), frames, transforms, pixel filters |
+| `NativeSurface.h` | textures, Fresnel, lobes, `buildSurface`, `sampleLobe`, `evalSurface` |
+| `NativeLight.h` | `sampleLight`, `lightAlong`, shaping, filters |
+| `NativeWalk.h` | random walk skin |
+
+## 3. Shared mathematics
+
+The rule: one definition where C++, ISPC and Metal can read it. Headers do this with three branches, `ISPC`,
+`__METAL_VERSION__` and C++. `shading/bsdf/GgxLayer.h` is the shortest example.
+
+| Mathematics | C++ | ISPC | Metal | Where |
+| --- | --- | --- | --- | --- |
+| EON diffuse | shared | shared | shared | `shading/bsdf/Eon.h` |
+| Porous diffuse | shared | shared | shared | `VmfDiffuse.h` |
+| LTC sheen | shared | shared | shared | `LtcSheen.h` |
+| Energy of rough layers | shared | shared | shared | `GgxLayer.h` |
+| Accurate layers, grains, flakes, threads | shared | calls C++ per lane | shared | `LayeredTransport.h`, `LayeredEnergy.h`, `Microflake.h` |
+| Shaping of area lights | shared | shared | shared | `pbr/light/AreaShaping.hh` |
+| Measured metal and film | shared | table from C++ | table from C++, 512 angles | `FilmOptics.h`, `NativeScene::addMetal` |
+| Energy tables for GGX, glass, velvet, skin albedo | owner | owner | copied at start from C++ | `copyTo` in `ReflectionAlbedo.h`, `TransmissionAlbedo.h`, `VelvetAlbedo.h`; `WalkAlbedo.h` |
+| GGX, Beckmann, anisotropic and glass lobes | own | own | **own copy** | `cook_torrance/`, `NativeSurface.h` |
+| Clearcoat over a base | own | own | **own copy** | `under/`, `NativeSurface.h` |
+| Light sampling, spots, light filters, random walk | own | own | **own copy** | `pbr/light/`, `pbr/lightfilter/`, `NativeLight.h`, `NativeWalk.h` |
+| Polished pigment | shared | shared | missing | `PigmentCoat.h` |
+| Reflections inside the clearcoat | shared | shared | missing | `CoatEscape.h` |
+| Directional normal filtering | shared | shared | missing | `DirectionalRoughness.h` |
+| Microfacet normals | shared | shared | missing | `NormalFacets.h` |
+
+"Own copy" is tested against the CPU by pictures only, so a change on one side has to be repeated on the other. The last
+four rows are the cheapest to port: add a Metal branch to the header and call it.
+
+## 4. Programs made for a scene
+
+- `native::Features` in `NativeTypes.h` has nine bits: layers, glass, coat, fuzz, walk, translucency, surface extras, light
+  extras, light paths. `NativeScene::features()` sets them. `kFeatures` is a Metal function constant and the constants
+  below it in `NativeSurface.h` guard the branches, so unused code is left out. The sculpture went from 9.6 to 6.6 s.
+- `preparePipelines` takes the exact saved program. If there is none it draws with a more general one and makes the exact
+  one on a thread in the background. `takeMade` swaps at the start of a pass. Both give the same picture.
+- With no program at all the frame waits. It takes 8 to 19 s, once per build. Houdini is not blocked by it.
+- Saved in `~/Library/Caches/MoonRay/native-<bits>.metalarchive`. A changed library makes them anew. Deleting is safe.
+- A new feature needs: its case in `NativeScene`, the code behind a constant, and a bit only if it costs time when unused.
+
+## 5. When a frame falls back
+
+The code is the list: every call of `refuse` in `rndr/native/NativeScene.cc`, the returned texts in
+`rndr/native/NativeFilters.cc`, and `findNativeObstacle` in `rt/gpu/metal/MetalGPUAccelerator.mm`. One reason is enough
+for the whole frame. [CAPABILITIES.md](CAPABILITIES.md) sorts them by topic. Never remove a `refuse` before the
+comparison with the CPU passes.
+
+**Instances nearly always fall back.** `RdlInstancerGeometry` gives every instance a `shadow_ray_epsilon`, because
+`use_reference_attributes` is on by default (`geom/InstanceProceduralLeaf.cc`), and hdMoonray does not turn it off. The
+GPU refuses instances with values of their own. With the setting off, turned and stretched instances in one and two
+levels match the CPU.
+
+## 6. Direct Solaris renderer
+
+In `moonray/hydra/hdMoonray`. The menu name is Moonray (Direct), the id `HdMoonrayRendererDebugPlugin`.
+
+| Part | Work |
+| --- | --- |
+| `lib/hydramoonray/` | common to Arras and Direct: prims, materials, lights, render variables, products |
+| `plugin/hd_moonray/ArrasRenderer.cc` | the default. MoonRay runs in helper processes, so a crash does not reach Houdini |
+| `plugin/hd_moonray_debug/RndrRenderer.cc` | Hydra's side of the direct renderer, one per viewport. Denoises on a task |
+| `plugin/hd_moonray_debug/DirectEngine.cc` | owns MoonRay: one driver, one film, one thread, a `Session` per viewport |
+
+**The two scenes.** Hydra edits a scene of its own, in proxy mode, without geometry or live materials. `endUpdate` writes
+what changed into bytes and gives them to `DirectEngine::submit`. The engine's thread reads them into the scene that
+renders. So Houdini never waits for MoonRay's preparation.
+
+**Coalescing.** One update waits at most. While it waits, edits gather in Hydra's scene and `canSubmit` says no.
+
+**States.** `IDLE`, `WANTED`, `PREPARING`, `RENDERING`, `COMPLETE`, `FAILED`, guarded by `mMutex`. The film has `mFilmMutex`,
+always locked before `mMutex`. `withPicture` tries that lock and never waits, so Houdini keeps the last picture instead.
+
+**Who goes first.** The viewport edited last. Others wait and keep their picture. A new edit lets the running frame show
+its first picture first (at most 500 ms, then 50 ms to copy it), otherwise fast dragging would show nothing.
+
+**Stopping.** `stopFrame` cancels the render threads. The native renderer polls every 0.2 ms and sets a flag that
+`nativePrepare` reads, which ends the GPU work in 2 to 5 ms. The preparation of one large mesh cannot be cancelled.
+
+**Failure.** If an update cannot be read, the session asks for the whole scene the next time (`needsWholeScene`). An
+exception in preparation ends in `FAILED` with a message, not in a crash. A real crash takes Houdini down.
+
+## 7. Who owns what, and for how long
+
+| Resource | Owner | Ends |
+| --- | --- | --- |
+| Engine, driver, film, render threads | `gEngine` | with the last viewport, joined in `DirectEngine::close` |
+| Scene and `RenderContext` | `Session`, touched only by the engine thread | `erase` |
+| `NativeRenderer` and its buffers | `RenderContext::mNative` | with the context, or when another mode is chosen |
+| Ray structures of a mesh | shared pointer `MetalGPUTriangleStructure`, found again by `findShape` | when no scene uses the shape |
+| Prepared mesh data | `BakedMesh`, kept while the serial of `GeometryManager` and the structure stay the same | next edit of that mesh |
+| Image tiles | `mTiles`, by file | when no material uses the file, or its date changed. Checked every frame |
+| Programs being made | the background thread and the renderer, through `Making` | thread ends by itself, nobody waits for it |
+| Metal objects | `Held<...>`, the files are compiled without ARC | its destructor |
+
+Mesh points are in render space, so moving an object changes them. The structure is adjusted instead of rebuilt while
+sampled points keep their distance to the first point within 5 percent (`canMoveTo`). Shifting always passes, turning or
+deforming a lot does not and rebuilds it. Edited structures are not compacted.
+
+## 8. Names of settings
+
+`HDMOONRAY_EXEC_MODE`, `HDMOONRAY_THREADS`, `HDMOONRAY_LOCAL_RESERVED_CORES`, `HDMOONRAY_MAX_FPS`, `HDMOONRAY_INFO` (log),
+`HDMOONRAY_RDLA_OUTPUT` (write the scene). `MOONRAY_METAL4`, `MOONRAY_METAL_OVERLAP` and `MOONRAY_METAL_UPDATE` steer the ray structures
+and the XPU queue. The last two were measured in batch 47 and stay off.

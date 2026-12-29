@@ -1,0 +1,613 @@
+#usda 1.0
+(
+    doc = """Generated from Composed Stage of root layer 
+"""
+    framesPerSecond = 24
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Render/rendersettings"
+    timeCodesPerSecond = 24
+)
+
+def HoudiniLayerInfo "HoudiniLayerInfo" (
+    customData = {
+        int HoudiniCreatorNode = 14
+        int[] HoudiniEditorNodes = [14, 10, 15, 20, 21, 29, 30, 128, 25, 26]
+    }
+)
+{
+}
+
+def Sphere "b0" (
+    apiSchemas = ["MaterialBindingAPI"]
+    customData = {
+        int[] HoudiniPrimEditorNodes = [11]
+    }
+)
+{
+    float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+    rel material:binding = </mat/m0>
+    double radius = 1 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [11]
+        }
+    )
+    float3 xformOp:rotateXYZ = (0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (-3.3, 0, 0)
+    float3 xformOp:translate:pivot = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:translate:pivot", "xformOp:rotateXYZ", "xformOp:scale", "!invert!xformOp:translate:pivot"] (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [11]
+        }
+    )
+}
+
+def Sphere "b1" (
+    apiSchemas = ["MaterialBindingAPI"]
+    customData = {
+        int[] HoudiniPrimEditorNodes = [12]
+    }
+)
+{
+    float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+    rel material:binding = </mat/m1>
+    double radius = 1 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [12]
+        }
+    )
+    float3 xformOp:rotateXYZ = (0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (-1.0999999999999996, 0, 0)
+    float3 xformOp:translate:pivot = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:translate:pivot", "xformOp:rotateXYZ", "xformOp:scale", "!invert!xformOp:translate:pivot"] (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [12]
+        }
+    )
+}
+
+def Sphere "b2" (
+    apiSchemas = ["MaterialBindingAPI"]
+    customData = {
+        int[] HoudiniPrimEditorNodes = [13]
+    }
+)
+{
+    float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+    rel material:binding = </mat/m2>
+    double radius = 1 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [13]
+        }
+    )
+    float3 xformOp:rotateXYZ = (0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (1.1000000000000005, 0, 0)
+    float3 xformOp:translate:pivot = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:translate:pivot", "xformOp:rotateXYZ", "xformOp:scale", "!invert!xformOp:translate:pivot"] (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [13]
+        }
+    )
+}
+
+def Sphere "b3" (
+    apiSchemas = ["MaterialBindingAPI"]
+    customData = {
+        int[] HoudiniPrimEditorNodes = [14]
+    }
+)
+{
+    float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+    rel material:binding = </mat/m3>
+    double radius = 1 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [14]
+        }
+    )
+    float3 xformOp:rotateXYZ = (0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (3.3000000000000007, 0, 0)
+    float3 xformOp:translate:pivot = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:translate:pivot", "xformOp:rotateXYZ", "xformOp:scale", "!invert!xformOp:translate:pivot"] (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [14]
+        }
+    )
+}
+
+def Scope "mat"
+{
+    def Material "m0" (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [16]
+        }
+    )
+    {
+        token outputs:moonray:surface.connect = </mat/m0/m0.outputs:out>
+
+        def Shader "m0" (
+            apiSchemas = ["NodeGraphNodeAPI"]
+            customData = {
+                bool HoudiniHasAutoPreviewShader = 1
+            }
+        )
+        {
+            uniform token info:id = "DwaBaseMaterial"
+            color3f inputs:albedo = (0.9, 0.7, 0.6)
+            token inputs:bssrdf = "random walk"
+            color3f[] inputs:iridescence_colors = [(1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1), (1, 0, 1), (1, 0, 0)] (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            token inputs:iridescence_interpolations = "hermite" (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            float[] inputs:iridescence_positions = [0, 0.167, 0.333, 0.5, 0.667, 0.833, 1] (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            int inputs:iridescence_ramp = 7 (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            color3f inputs:scattering_color = (1, 0.6, 0.5)
+            float inputs:specular = 0
+            color3f inputs:walk_distance_mm = (400, 250, 200)
+            token inputs:walk_input = "artist distance"
+            token outputs:out
+            uniform float2 ui:nodegraph:node:pos = (0, 0)
+        }
+    }
+
+    def Material "m1" (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [17]
+        }
+    )
+    {
+        token outputs:moonray:surface.connect = </mat/m1/m1.outputs:out>
+
+        def Shader "m1" (
+            apiSchemas = ["NodeGraphNodeAPI"]
+            customData = {
+                bool HoudiniHasAutoPreviewShader = 1
+            }
+        )
+        {
+            uniform token info:id = "DwaBaseMaterial"
+            color3f inputs:albedo = (0.9, 0.7, 0.6)
+            token inputs:bssrdf = "random walk"
+            color3f[] inputs:iridescence_colors = [(1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1), (1, 0, 1), (1, 0, 0)] (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            token inputs:iridescence_interpolations = "hermite" (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            float[] inputs:iridescence_positions = [0, 0.167, 0.333, 0.5, 0.667, 0.833, 1] (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            int inputs:iridescence_ramp = 7 (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            color3f inputs:scattering_color = (1, 0.6, 0.5)
+            float inputs:specular = 0
+            color3f inputs:walk_distance_mm = (400, 250, 200)
+            vector3f inputs:walk_fiber_direction = (1, 0, 0)
+            float inputs:walk_fibers = 0
+            token inputs:walk_input = "artist distance"
+            token outputs:out
+            uniform float2 ui:nodegraph:node:pos = (0, 0)
+        }
+    }
+
+    def Material "m2" (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [18]
+        }
+    )
+    {
+        token outputs:moonray:surface.connect = </mat/m2/m2.outputs:out>
+
+        def Shader "m2" (
+            apiSchemas = ["NodeGraphNodeAPI"]
+            customData = {
+                bool HoudiniHasAutoPreviewShader = 1
+            }
+        )
+        {
+            uniform token info:id = "DwaBaseMaterial"
+            color3f inputs:albedo = (0.7, 0.3, 0.1)
+            color3f[] inputs:iridescence_colors = [(1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1), (1, 0, 1), (1, 0, 0)] (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            token inputs:iridescence_interpolations = "hermite" (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            float[] inputs:iridescence_positions = [0, 0.167, 0.333, 0.5, 0.667, 0.833, 1] (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            int inputs:iridescence_ramp = 7 (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            float inputs:layer_1_mask = 1
+            color3f inputs:layer_1_scattering = (1.5, 1.5, 1.5)
+            float inputs:layer_1_thickness_mm = 1
+            int inputs:physical_layers = 1
+            int inputs:layer_walk = 1
+            float inputs:specular = 0
+            token outputs:out
+            uniform float2 ui:nodegraph:node:pos = (0, 0)
+        }
+    }
+
+    def Material "m3" (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [19]
+        }
+    )
+    {
+        token outputs:moonray:surface.connect = </mat/m3/m3.outputs:out>
+
+        def Shader "m3" (
+            apiSchemas = ["NodeGraphNodeAPI"]
+            customData = {
+                bool HoudiniHasAutoPreviewShader = 1
+            }
+        )
+        {
+            uniform token info:id = "DwaBaseMaterial"
+            color3f inputs:albedo = (0.7, 0.3, 0.1)
+            color3f[] inputs:iridescence_colors = [(1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1), (1, 0, 1), (1, 0, 0)] (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            token inputs:iridescence_interpolations = "hermite" (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            float[] inputs:iridescence_positions = [0, 0.167, 0.333, 0.5, 0.667, 0.833, 1] (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            int inputs:iridescence_ramp = 7 (
+                customData = {
+                    string rampbasisattr = "inputs:iridescence_interpolations"
+                    bool rampbasisisarray = 0
+                    string rampcountattr = "inputs:iridescence_ramp"
+                    string rampposattr = "inputs:iridescence_positions"
+                    string rampvalueattr = "inputs:iridescence_colors"
+                }
+            )
+            float inputs:layer_1_mask = 1
+            float inputs:layer_1_particle_roughness = 0.2
+            token inputs:layer_1_particles = "Flakes"
+            color3f inputs:layer_1_scattering = (1.5, 1.5, 1.5)
+            float inputs:layer_1_thickness_mm = 1
+            int inputs:layer_walk = 1
+            int inputs:physical_layers = 1
+            float inputs:specular = 0
+            token outputs:out
+            uniform float2 ui:nodegraph:node:pos = (0, 0)
+        }
+    }
+}
+
+def Camera "cam" (
+    apiSchemas = ["HoudiniViewportGuideAPI", "HoudiniCameraPlateAPI"]
+    customData = {
+        int[] HoudiniPrimEditorNodes = [20]
+    }
+)
+{
+    float2 clippingRange = (1, 1000000) (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    float exposure = 0 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    float focalLength = 0.5 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    float focusDistance = 5 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    float fStop = 0 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    float horizontalAperture = 0.20955 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    float horizontalApertureOffset = 0 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    asset houdini:backgroundimage = @@ (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    asset houdini:foregroundimage = @@ (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    float houdini:guidescale = 1 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    uniform bool houdini:inviewermenu = 1 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    token projection = "perspective" (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    double shutter:close = 0.25 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    double shutter:open = -0.25 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    float verticalAperture = 0.11787187 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    float verticalApertureOffset = 0 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+    float3 xformOp:rotateXYZ = (0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (0, 0, 14)
+    float3 xformOp:translate:pivot = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:translate:pivot", "xformOp:rotateXYZ", "xformOp:scale", "!invert!xformOp:translate:pivot"] (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [20]
+        }
+    )
+}
+
+def SphereLight "l1" (
+    apiSchemas = ["HoudiniViewportLightAPI", "HoudiniViewportGuideAPI"]
+    customData = {
+        int[] HoudiniPrimEditorNodes = [21]
+    }
+)
+{
+    float2 houdini:clippingRange = (0.001, 10000) (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [21]
+        }
+    )
+    float houdini:guidescale = 1 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [21]
+        }
+    )
+    uniform bool houdini:inviewermenu = 1 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [21]
+        }
+    )
+    color3f inputs:color = (1, 1, 1) (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [21]
+        }
+    )
+    float inputs:diffuse = 1 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [21]
+        }
+    )
+    bool inputs:enableColorTemperature = 0 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [21]
+        }
+    )
+    float inputs:exposure = 0 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [21]
+        }
+    )
+    float inputs:intensity = 60 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [21]
+        }
+    )
+    bool inputs:normalize = 0 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [21]
+        }
+    )
+    float inputs:specular = 1 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [21]
+        }
+    )
+    rel light:filters
+    bool treatAsPoint = 1 (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [21]
+        }
+    )
+    float3 xformOp:rotateXYZ = (0, 0, 0)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (3, 5, 5)
+    float3 xformOp:translate:pivot = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:translate:pivot", "xformOp:rotateXYZ", "xformOp:scale", "!invert!xformOp:translate:pivot"] (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [21]
+        }
+    )
+}
+
+def Scope "Render"
+{
+    def Scope "Vars"
+    {
+        def Scope "moonray"
+        {
+            def RenderVar "beauty" (
+                apiSchemas = ["HuskRenderVarAPI"]
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [29]
+                }
+            )
+            {
+                uniform token dataType = "color4f" (
+                    customData = {
+                        int[] HoudiniPrimEditorNodes = [29]
+                    }
+                )
+                custom int driver:parameters:aov:clearValue = 0
+                custom token driver:parameters:aov:format = "color4f"
+                token driver:parameters:aov:husk:format = "color4f" (
+                    customData = {
+                        int[] HoudiniPrimEditorNodes = [29]
+                    }
+                )
+                string driver:parameters:aov:husk:name = "C" (
+                    customData = {
+                        int[] HoudiniPrimEditorNodes = [29]
+                    }
+                )
+                custom bool driver:parameters:aov:multiSampled = 0
+                custom string driver:parameters:aov:name = "color"
+                uniform string sourceName = "color" (
+                    customData = {
+                        int[] HoudiniPrimEditorNodes = [29]
+                    }
+                )
+                uniform token sourceType = "raw" (
+                    customData = {
+                        int[] HoudiniPrimEditorNodes = [29]
+                    }
+                )
+            }
+        }
+    }
+
+    def RenderProduct "rendersettings_image"
+    {
+        rel orderedVars = </Render/Vars/moonray/beauty>
+        token productName = "native.exr"
+        uniform token productType = "raster"
+    }
+
+    def RenderSettings "rendersettings"
+    {
+        rel camera = </cameras/camera1>
+        rel products = </Render/rendersettings_image>
+        uniform int2 resolution = (1280, 720)
+    }
+}
+

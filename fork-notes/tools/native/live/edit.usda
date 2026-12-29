@@ -34,7 +34,7 @@ over "mat"
         def Shader "t"
         {
             uniform token info:id = "ImageMap"
-            asset inputs:texture = @tx/A.<UDIM>.exr@
+            asset inputs:texture = @./tx/A.<UDIM>.exr@
             token outputs:out
         }
     }

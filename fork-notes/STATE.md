@@ -40,13 +40,13 @@ Batch 35's special 64 × 64 fixture reached 100% in about 151 seconds and timed 
 | Item | Where to look | Size |
 | --- | --- | --- |
 | Batches 47 and 48 are built and staged, not installed | [47](batch-47/README.md), [48](batch-48/README.md) | needs the owner's OK |
-| GPU (Metal) sends many scenes to GPU + CPU: hair, volumes, glitter, MaterialX, fast layers | [list](batch-48/README.md) | large |
+| GPU (Metal) sends many scenes to GPU + CPU: instances, hair, volumes, glitter, MaterialX, fast layers | [table](CAPABILITIES.md) | large |
 | Strongly brushed metal is 0.9 to 1.5 percent too dark on the CPU under two lights | found in batch 48, cause unknown | small |
-| Direct renderer was not tried in a real Houdini window | [checks so far](batch-47/README.md) | small |
+| Direct renderer was not tried in a real Houdini window | [list of steps](TESTING.md) | small |
 | Direct renderer denoises without guides | `RndrRenderer::denoise` | small |
 | Lights have no amount for volumes | Held source topic scales a light's contribution to volume scattering. See the [Batch 39 report](batch-39/README.md). | scene_rdl2 rebuild, generated panel and render checks pending |
 | Color space authored on MaterialX `file` could be masked by another Hydra context | hdMoonray now matches the shader and file. SDK metadata edits and dirty notices passed. | matched build, two-format chart and hex roughness render pending |
-| Auxiliary-only AOVs can crash. Cryptomatte works since batch 48, with the direct renderer | hdMoonray render buffers | medium |
+| Auxiliary-only AOVs could crash. Source fix in batch 02, not run again since. Cryptomatte works with the direct renderer | hdMoonray render buffers | medium |
 | No checkpoint or resume from Houdini. Deep works since batch 48, with the direct renderer | hdMoonray has no path | medium |
 | husk repeats an error forever without an active camera | fix installed. The MoonRay node already refuses. | check a real husk exit |
 | Iridescence rules name a moisture setting that DwaBase does not have | upstream, only matters with specular off | none |
@@ -67,7 +67,9 @@ Batch 35's special 64 × 64 fixture reached 100% in about 151 seconds and timed 
 - Render output is scene linear. View transforms belong to Houdini, not to the renderer.
 - The [Batch 39 trace](batch-39/colour.md) follows `.tx` and `.exr` through ImageMap and MaterialX. The Batch 40 scratch EXR tests matched the independent OCIO reference at nine samples in all three requested modes and in the vector hex variant. The one-sample film controls showed a small absolute shift. Live viewport and Karma comparison are pending.
 
-## Next work, in this order
+## Next work
+
+For the renderer, native Metal and the direct Solaris renderer follow [HANDOVER.md](HANDOVER.md) 7. For the artwork:
 
 1. The owner works on the sculpture with the new install. Fix what that shows, starting with the panels.
 2. Broader GPU against CPU pass over layered materials and textures.
@@ -76,6 +78,5 @@ Batch 35's special 64 × 64 fixture reached 100% in about 151 seconds and timed 
 5. Rare bright samples in dusty lacquer with accurate layers.
 6. Pigment layers. Papers and decisions are in `papers.tsv`, the ranking in `PROGRAMME.md`.
 7. Dust direction for weathering, if the masks prove useful.
-8. Window lighting with HDRI and portals.
-9. Checkpoint.
-10. Atmosphere, spectral. The old path guiding was tested in batch 46 and is not worth reviving. Caustics and lens simulation were dropped by the owner.
+8. Checkpoint.
+9. Atmosphere, spectral. The old path guiding was tested in batch 46 and is not worth reviving. Caustics and lens simulation were dropped by the owner.

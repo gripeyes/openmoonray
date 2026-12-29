@@ -1,0 +1,170 @@
+# Handover after batch 48
+
+For the next developer, Codex or a person. 29 December 2026. **Read in this order:** `../AGENTS.md`, this page,
+[CAPABILITIES.md](CAPABILITIES.md) (what exists and how far it is proven), [ARCHITECTURE.md](ARCHITECTURE.md) (how it
+works), [TESTING.md](TESTING.md). [STATE.md](STATE.md) has the bugs, [UI.md](UI.md) the panels, `papers.tsv` the papers
+that were read and decided. Do not repeat research that is written down there.
+
+## 1. Where things are
+
+- **Code:** branch `mac-houdini22` in the super-repository and all 20 submodules. All finished work is merged and committed
+  locally. GitHub has batch 43. Nothing after it was pushed, and nothing may be.
+- **Staged:** `~/coding/moonray-build/install` is built from exactly this source, batches 47 and 48 included.
+- **Installed:** `/Applications/MoonRay/installs/openmoonray` is batch 46. Switching needs the owner's yes.
+- **Never tried in a Houdini window:** batches 47 and 48.
+
+### Batch 48 branches, all named `feature/metal-native`
+
+| Repository | Merge | Content |
+| --- | --- | --- |
+| moonray | `749016b` | the native renderer |
+| moonshine | `29d541b` | film optics moved to moonray, so that the GPU side can use them |
+| hdMoonray | `0c576e6` | background preparation, Cryptomatte, deep, light paths, deleted materials, Arras denoise |
+| moonray_dcc_plugins | `ed06445` | GPU mode and Cryptomatte in the MoonRay node |
+
+### Branches that are not merged, on purpose
+
+| Branch | Commits | Why |
+| --- | --- | --- |
+| moonray and scene_rdl2 `feature/volume-light-amount` | `3f30e92`, `833eb30` | the owner's hold. Test render timed out. Needs a long rebuild |
+| moonshine `perf/layer-walk-boundary-cost`, `-exit-column` | `4a021b6`, `112334d` | slower than what was merged. The solver was replaced in batch 46. History only |
+| arras4_core, hdMoonray, mcrt_computation `test/local-viewport-*-trace`, hdMoonray `test/solarislive-first-image-marker` | `bcb8229`, `600b184`, `4873ee9`, `ae7d831` | logging for one measurement |
+| moonray_dcc_plugins `dropped/python313-startup-hook` | `3590227` | not needed |
+
+## 2. What must stay
+
+- Every material, preset, panel and old scene the artist has. New looks are off by default. Hide controls, never delete.
+  Keep the RenderMan nodes in the material builder. `moonray_layers.build`, weathering and the texture builder keep working.
+- Arras stays the default and the safe way. CPU modes stay the reference. Scalar pictures of old scenes stay bit identical.
+- The fall back stays until the GPU gives the same picture. Say "GPU + CPU" when it is that. Never simplify a material.
+- Sampling, densities, MIS, meters, linear EXR, OCIO and the routing of layers.
+- Not wanted: HDRI portals as a project, a Substance Painter exporter, a separate final render program, the old path guiding,
+  licensing work, public pushes.
+
+## 3. Goals: what is missing on the GPU
+
+Prefixes: R = `moonray/moonray/lib/rendering`, S = `moonray/moonshine`. The GPU side is always `NativeScene.cc` (accept it),
+`NativeTypes.h` (carry it) and the named shader file (draw it).
+
+### 3.1 Materials
+
+| Goal | Existing CPU code to reuse | What to do on the GPU | Size |
+| --- | --- | --- | --- |
+| Microfacet normals | `R/shading/bsdf/NormalFacets.h`, `BsdfNormalFacets.h` | Metal branch in the header, wrap specular lobes in `NativeSurface.h` | small |
+| Directional normal filtering | `DirectionalRoughness.h`, `BsdfBuilder.cc` | Metal branch, variance map as a slot, two widths per lobe exist already for anisotropy | small |
+| Clearcoat internal reflections, darkening, roughening | `CoatEscape.h`, `under/BsdfUnderClearcoat.cc`, `S/lib/material/dwabase/DwaBase.cc` `coatedRoughness` | Metal branch, apply in `struct Coat` | medium |
+| Polished pigment | `PigmentCoat.h`, `npr/BsdfFlatDiffuse.h` | Metal branch, one more lobe | small |
+| Films on dielectrics, coat and layers | `FilmOptics.h`, table made like `NativeScene::addMetal`. CPU use: `S/dso/material/DwaBase/DwaBaseMaterial.cc`, `LayerFlux.h` | a table per film as for metal, read in `lobeFresnel` and in the layers | medium |
+| Bump per layer | `S/dso/material/DwaBase/PhysicalLayers.h`, `LayerExit.h` | `packInterface` already takes a normal. Pass `layer_N_normal` | small |
+| Layers over EON, porous, skin, coat, fuzz | not accurate on the CPU either: it uses the fast mode | first decide the CPU reference, `LAYERS.md` | large |
+| Fast physical layers | `LayerFlux.h`, `LayeredTransport.cc` | port as it is, or move scenes to accurate. Ask the owner: the pictures differ by about 15 percent | medium |
+| Dense or varying particles in layers | `LayeredTransport.h` is shared already | raise the limit `most * thickness > 8` in `addPhysicalLayers` and measure time and chain length | small |
+| Fuzz of flakes or threads | `Microflake.h` is shared already, `fabric/BsdfFabric.h` | new lobe that calls it | small |
+| Varying skin inside, fibers | `R/shading/WalkInterior.h`, `pbr/integrator/WalkMedium.h`, `PathIntegratorSubsurface.cc:1242` | density and color per flight, null collisions, direction from `Microflake.h`, in `NativeWalk.h`. Maps inside need 3.2 | large |
+| Diffusion and legacy skin | `R/shading/bssrdf/`, `PathIntegratorSubsurface.cc` | low value: they start bounces at the entry point. Offer artists the walk instead | large |
+| Glitter | `S/lib/material/glitter/Glitter.cc`, `BsdfStochasticFlakes.h` | flakes per hit in reference space, then lobes | large |
+| Iridescence, dispersion, brushed glass, nested priority, light sets per lobe | `BsdfIridescence.h`, `cook_torrance/`, `PathIntegratorUtil.cc` | one lobe or one path field each | small to medium each |
+| Fabric, Velvet, Toon, Metal, Refractive, Skin, Solid Dielectric | `S/dso/material/*`, most build on `S/lib/material/dwabase` | the shared attribute names make `addMaterial` reusable. Start with DwaMetal, DwaRefractive, DwaSkin | medium |
+| Layer, Mix, Switch, TwoSided, Adjust | `S/lib/material/dwabase/Blending.cc` | blend parameters as the CPU does, before lobes are built. Masks need 3.2 | medium |
+| Autobump | `R/geom/prim/Mesh.cc` `computeAutobumpNormal`, `R/geom/IntersectionInit.cc:166` | store the fine normal in the prepared corners, `NativeScene::bake` | medium |
+
+### 3.2 Procedural textures and MaterialX
+
+Today a `Slot` is a constant or one image. That is the largest reason for falling back after instances.
+
+- Recommended: a small program per slot. `NativeScene::addTexture` walks the map graph and writes instructions (image, constant,
+  coordinate, primvar, math, mix, ramp, noise) into a table. `evaluate` in `NativeSurface.h` runs them. No new GPU program per
+  graph, so edits stay quick. A deep or unknown graph keeps the fall back.
+- Alternative with more speed and longer waits: generate Metal code per graph. Decide after measuring the first one.
+- Order: constant and color correction maps, LayerMap, BlendMap, RampMap, the math nodes, primvars, transform and triplanar
+  coordinates, NoiseMap and NoiseWorleyMap, then the rest. Texture footprints need derivatives through the coordinate nodes.
+- Code: `S/dso/map/*`, `moonray/materialx_shaders/dso/map/*` and `lib/map/ispc`. `ShaderStatus.md` lists which MaterialX nodes the
+  CPU has at all. The noise there is already written in ISPC and is close to Metal.
+- Also missing: image saturation, contrast, temperature, turned normal maps, `texture_coordinates` other than st.
+
+### 3.3 Geometry
+
+| Goal | Existing code | What to do | Size |
+| --- | --- | --- | --- |
+| **Instances from Solaris** | `R/geom/InstanceProceduralLeaf.cc` adds `shadow_ray_epsilon` to each. `MetalGPUAccelerator::findNativeObstacle` refuses any value | accept the standard ones: read the epsilon per instance. Then constant primvars per instance beside `InstanceTransform` | **small, do first** |
+| Curves and hair | GPU intersection exists for XPU: `MetalGPUPrimitiveGroup.mm`, `MetalGPUPrograms.metal`. Lobes: `R/shading/bsdf/hair/` | hit attributes for curves, then the hair lobes. Round cubic curves are not on the GPU in XPU either | large |
+| Points, spheres | same | hit attributes | small |
+| Volumes | `R/pbr/integrator/PathIntegratorVolume.cc`, `Volume*Sampler.h`, `R/geom/prim/VdbVolume.cc` | grids as 3D textures, majorant grid, tracking in its own wave like the walk | very large |
+| Motion blur | intersection functions with motion exist in `MetalGPUPrograms.metal` | time per path in `nativeBegin`, corners at two times, `NATIVE_STEP` has the `moving` switch prepared | medium |
+
+### 3.4 Lights and filters
+
+IES (`R/pbr/light/IesProfile.h`, `IesSampling.hh`), pictures and shaping on distant lights, inward lights, curved falloff:
+small each, in `NativeLight.h`. Mesh lights (`MeshLight.cc`) need a triangle table and its sampling. Portal lights
+(`PortalLight.cc`) after that. Cookie filters (`CookieLightFilter*.cc`) need 3.2, VDB filters need volumes. Many lights:
+`R/pbr/light/LightTree.hh` is written for C++ and ISPC, native Metal samples every light of the list.
+
+### 3.5 Pictures
+
+| Goal | Where | Notes |
+| --- | --- | --- |
+| Material layers and labels | `addLayers` part of `NativeScene.cc`, `addToLayers` in `Native.metal.h` | labels are a number per material and lobe |
+| Visibility, unoccluded paths, motion vectors, wires | same | shadow rays know the first two |
+| Deep | `R/rndr/RenderOutputDriver*`, `R/pbr/core/DeepBuffer*` | bounded samples per pixel, merged by the CPU at the end of a pass |
+| Cryptomatte and deep through Arras | `moonray_arras/mcrt_messages`, `hdMoonray/plugin/hd_moonray/ArrasRenderer.cc` | today one float per pixel. Direct works, so this is only comfort |
+| Nuke | `TESTING.md` 7 | never opened there |
+
+## 4. Goals: faults and lifecycle
+
+| Fault | What is known | Next |
+| --- | --- | --- |
+| A product with only helper layers can crash | batch 02 fixed the unsafe read in scene_rdl2, tested only outside the renderer. Fixtures `alpha_aux`, `beauty_aux` in `/Applications/MoonRay/runtime-fixtures/moonray_rendervars` | run both 20 times with the staged build first. It may be gone |
+| One GPU denoise timeout in five, batch 47 | did not come back, cause unknown | OIDN 2.5 fixes a crash with several Metal devices. Upgrade, then repeat |
+| Direct denoises without albedo and normal | `RndrRenderer::denoise` passes no guides | render both layers when denoising is on, as Arras does |
+| Preparing one large mesh cannot be stopped | `RenderContext::startFrame`, `GeometryManager` | cancel points between meshes, then inside subdivision |
+| Opening the direct view can hold Houdini 50 to 480 ms | four runs on the sculpture, cause not looked at | time the calls in `DirectEngine::open` and the first Hydra sync |
+| Direct: a crash ends Houdini | by design | Arras is the safe way. A GPU helper process would be a new project |
+| Strongly brushed metal 0.9 to 1.5 percent dark on the CPU with two lights | scenes `brB brE brK`. The GPU sum of both lights agrees within 0.2 percent | look at the light samples of the anisotropic lobe, then decide: it changes old pictures |
+| Old crash logs of 28 and 29 December | thought to come from half finished builds, not proven | watch for new ones |
+
+## 5. Goals: speed
+
+Profile first. Known numbers are in `CAPABILITIES.md` 7 and `batch-48/README.md`.
+
+1. **Noise.** 14.4 against 10.6 percent at the same samples. Equal noise per sample would nearly double the speed at equal
+   quality. The CPU's sequences spread better over neighbor pixels. Compare `Random` in `NativeMath.h` with
+   `R/pbr/sampler`. This is worth more than any faster shader.
+2. **Dragging.** 19 pictures a second against 57 on the CPU, because a first pass of 4 pixels per tile costs as much as
+   preparation. Skip what an edit did not change in `NativeRenderer::begin`: a light edit still uploads every table.
+3. **First picture**, 0.8 against 0.3 s: programs from the archive, ray structures.
+4. **Sorting** paths by material before `nativeStep`, only if a profile shows idle lanes. Smaller `Path` and `Material`.
+5. **Max-class Macs**: `sMaxPaths` and the pass times are tuned on an M2. More paths and more commands in flight may help.
+6. Do not turn on Metal overlap or update again without a new reason. Both were measured in batch 47.
+
+## 6. OIDN
+
+- In use: 2.3.3, from `building/profiles/vfx2026.cmake`, called in `moonray/mcrt_denoise/lib/denoiser/OIDNDenoiserImpl.cc`.
+- **First go to 2.5.1.** It keeps the interface. 2.5.0 fixes a crash after several Metal devices were made and destroyed,
+  which is what viewports do, and wrong pictures on M5 Pro and Max. [Releases](https://github.com/RenderKit/oidn/releases)
+- **OIDN 3 cannot be used on a Mac yet.** At the end of December 2026 there is an alpha for Intel GPUs with XMX only, by press
+  reports. Apple GPUs are announced for later. Read the official notes again before any work.
+  [Report](https://www.cgchannel.com/2026/01/open-image-denoise-3-will-support-temporal-denoising/)
+- Prepare for it without waiting: motion vectors, stable albedo, normal and depth from native Metal, and a denoiser
+  interface that can keep the last frame. `oidnNewMetalDevice` takes our own command queue, which would save two copies.
+
+## 7. Recommended order
+
+1. Owner's yes, switch the install, then the window list in `TESTING.md` 6. Fix what it shows before anything new.
+2. Instances (3.3), the denoiser version and guides, the helper layer crash. Small, and every scene gains.
+3. Microfacet normals, directional filtering, polished pigment, layer bump, internal coat reflections: the headers wait.
+4. Noise per sample (5.1).
+5. Maps and MaterialX (3.2), then layered DWA materials, films and Autobump.
+6. Varying skin, glitter, curves and hair.
+7. Motion blur, mesh lights, deep.
+8. Volumes.
+
+**Each topic:** branch `feature/...` from `mac-houdini22`, code on the GPU side, a scene in `tools/native/scenes.py`, the `refuse` removed
+last, comparison with the CPU, one live run, commit with sign-off, local merge, pin, plan row, capability row.
+
+## 8. Rules that changed
+
+- The owner lowered the disk floor to **2 GB** on 29 December for the native Metal run. `AGENTS.md` still says 10. About
+  6.5 GB are free now. Ask which one holds if a job would go below 10.
+- "I don't think that testing every single thing step by step is the right approach": code a whole topic, test it once.
+- Builds in `~/coding/moonray-build` were allowed for that run only. A new run needs its own yes.
+- Never several renders at once: it nearly crashed the owner's Mac twice.

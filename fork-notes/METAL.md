@@ -1,4 +1,6 @@
-# Metal hybrid on Apple M2
+# Metal on Apple M2, history of the measurements
+
+**For today's renderer read [ARCHITECTURE.md](ARCHITECTURE.md) and [CAPABILITIES.md](CAPABILITIES.md).** Sections 1 to 6 are older stages.
 
 Keep CPU shading and lighting. Keep XPU optional. Shared buffers and Metal 4 are the defaults for explicit XPU on supported devices. The Metal 4 queue had the lowest instance median in the first series, while shared Metal 3.1 led in the second. The split scheduler remains experimental. No overall speedup is established.
 

@@ -56,3 +56,43 @@ Quit the test Houdini and close its terminal. Launch Houdini with the existing l
 - CIE 1931 observer and D65 data, International Commission on Illumination. Adapted weights are CC BY-SA 4.0. Preserve attribution, modification notes and the licence for adapted data in FilmData.md and TemperatureObserver.inc.
 - Optical constants from M. N. Polyanskiy’s RefractiveIndex.INFO database, CC0 1.0. FilmData.md lists individual measurements.
 - Retain the upstream Apache 2.0 file notices. See papers.tsv for method citations, links and licences. The scratch reference programs are separate from the install.
+
+## The build that is used every day
+
+The section above is the plan for a new, separate build. It was not used. All builds since 28 December go through
+`~/coding/moonray-build` (`src` a copy of the repository, `obj`, `install` the staged result), with the libraries of
+`/Applications/MoonRay/installs`. Every build needs the owner's yes. At least 2 GB must stay free, a build that touches
+`scene_rdl2` needs more. Leave 6 GB for it.
+
+```bash
+bash fork-notes/tools/native/build.sh moonray/moonray/lib/rendering/all
+```
+
+It copies the sources, compiles with two jobs, waits for SpektraSynthetic, stops when the disk gets full and stages the
+result. Without a target it builds all of ours. The Houdini nodes are generated files and are only copied.
+
+| Changed | Targets |
+| --- | --- |
+| renderer, Metal | `moonray/moonray/lib/rendering/all` |
+| a header in `shading/` or `pbr/` | that, and `moonray/moonshine/dso/material/all moonray/moonray/cmd/all moonray/moonray_arras/all moonray/hydra/hdMoonray/all` |
+| Hydra, Solaris | `moonray/hydra/hdMoonray/all` |
+| `moonray_dcc_plugins/scripts/build_moonray_*.py` | run the script in hython, then `build.sh` with the Hydra target |
+
+Only check the GPU program, a few seconds, from `moonray/moonray/lib/rendering`:
+
+```bash
+xcrun -sdk macosx metal -std=metal3.1 -ffast-math rt/gpu/metal/MetalGPUPrograms.metal -o /tmp/t.metallib
+```
+
+`-DMOONRAY_USE_METAL=ON` and plain Makefiles are set in that build folder. Unit tests: `ctest -R '^hdmoonray_'` in
+`obj/moonray/hydra/hdMoonray`, 7 of 7 pass. The `hats_` picture tests lack their files here and prove nothing.
+
+## Switching the install
+
+Only after the owner says yes to that switch, with Houdini closed. `tools/install/promote.sh` moves the old install to
+`openmoonray-before-live-<date>`, puts the candidate in its place, renders with it and moves the old one back if that
+fails. Copy the three files into an empty
+folder on the same volume, `cp -cR` the staged install there as `candidate`, replace the staged path in its setup
+scripts with the final one, add a small `normal-smoke.usda` of the owner's scene, then `VERIFY_MODES="vectorized xpu metal"
+bash promote.sh`. The metal check has not been run yet.
+Six such backups exist. Deleting any of them needs its own yes.

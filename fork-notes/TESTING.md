@@ -1,0 +1,150 @@
+# How to test, again and by anyone
+
+Everything here is in `tools/native`. It writes to `~/coding/moonray-dev/native-test` (`WORK`) and tests the staged
+MoonRay in `~/coding/moonray-build/install` (`INST`). Both can be set to something else. Needs `oiiotool`.
+
+Rules: **one render or build at a time**, at most 4 threads, at least 2 GB of disk free, nothing while the owner works in
+Houdini or SpektraSynthetic builds. The scripts refuse when another job runs. Do not test after every small step: write
+the whole topic, then run what it touches once.
+
+All commands start in `fork-notes/tools/native`. Each was run once on 29 December 2026, except
+those under a line that says **not run yet**.
+
+## 1. Prepare, half a minute
+
+```bash
+source env.sh && python3 scenes.py "$WORK/scenes" && bash live/build.sh
+```
+
+## 2. Same picture as the CPU
+
+```bash
+bash compare.sh vectorized metal gloss metal glass2 coat skin ly1
+```
+
+Prints noise and the difference in average color. Good is below 0.3 percent, and `blocks.py vectorized metal gloss`
+shows no patch that repeats at more samples. Above that, raise `pixel_samples` in the scene before you look for a
+fault: 8 x 8 samples of a small bright light can be 0.5 percent off by chance.
+
+| Scenes | What is in them |
+| --- | --- |
+| `diffuse gloss metal usd porous brushed optics` | base lobes, measured metal, film |
+| `glass glass2 glassk glasse translucent u-opacity presence presence2` | light passing through |
+| `coat fuzz skin skin2 ref-w one0 one1 one2 nb1 nb2 nb3` | layers of the old kind, skin, white furnaces |
+| `ly1 ly2 ly3 lyF` | physical layers, `lyF` is a white furnace |
+| `l-* s-*` | light types, spread, shaping, spots |
+| `f-*` | light filters, `f-combine-*` the five modes |
+| `i-one i-two flags` | instances in one and two levels, visibility and light linking |
+| `i-default` | must say "cannot draw", until instances with own values are done |
+
+A line "cannot draw this scene exactly" means the picture is GPU + CPU and proves nothing about native Metal.
+
+```bash
+bash lpe.sh glass2 coat
+```
+
+The same for ten light path layers. For adaptive sampling:
+
+```bash
+FRESH=1 ARGS="-scene_var sampling_mode 2 -scene_var max_adaptive_samples 144" bash compare.sh vectorized metal coat
+```
+
+```bash
+bash cryptomatte.sh
+```
+
+Coverage of every object on CPU and GPU through husk, and a deep file. Ids have to be the same, coverage within 0.1 percent.
+
+## 3. Old scenes unchanged on the CPU
+
+```bash
+bash same.sh /Applications/MoonRay/installs/openmoonray diffuse porous ly1
+```
+
+Compares the installed and the staged MoonRay. Scalar must say PASS. Vectorized differs from itself by up to 0.03.
+
+## 4. Edits while it renders, without a window
+
+```bash
+bash live/run.sh direct metal basic,look
+```
+
+`direct` or `arras`, then the mode, then the tests. Must end with ALL PASS.
+
+| Test | Checks |
+| --- | --- |
+| `basic pause size denoise aov` | light edits, pause, resize, denoise, layers |
+| `geo look moved` | geometry, UDIM, texture, displacement, material color, assignment, deletion, moved objects against a fresh view |
+| `two cycle mode switch` | two viewports, eight times open and close with memory, modes, both renderers. `aov mode switch` only with `direct` |
+| `feature` | clearcoat, fuzz and glass switched on while it renders, so new GPU programs are needed |
+| `drag` | pictures per second and the longest call |
+
+"Cannot find material" lines in `look` are expected, the test deletes one. Before a merge that touches Hydra or the
+engine run all of them for direct metal, direct vectorized and arras vectorized.
+
+Empty programs, as after an update: move `~/Library/Caches/MoonRay` away, run `feature`, look for a frozen host call.
+
+## 5. Speed and memory
+
+```bash
+bash picture.sh scene.rdlb metal name -scene_var sampling_mode 0 -scene_var pixel_samples 4
+```
+
+```bash
+MOVE=1 bash live/sculpture.sh direct metal
+```
+
+Ten minutes of edits, watch the memory, **not run yet**:
+
+```bash
+SOAK=600 LIM=700 bash live/sculpture.sh direct metal
+```
+
+The sculpture is private and not in the repository. Export the Houdini scene to `$WORK/veiled.usdc`, and set
+`HDMOONRAY_RDLA_OUTPUT` during one render to get a file for `picture.sh`. Any scene works for `picture.sh`.
+
+Speed counts only at equal quality. Make a long reference, `-scene_var pixel_samples 14`, then:
+
+```bash
+python3 equal_quality.py ref.exr name-vectorized name-metal
+```
+
+It wants the pictures and logs side by side. Noise goes down with the square root of time, so speed = time x noise².
+Compare total time with total time. Memory is the peak footprint that `picture.sh` prints.
+
+## 6. In a visible Houdini window
+
+**Never done for batches 47 and 48.** Only with the owner's yes, when nobody uses the Mac: the test needs its window in
+front and takes pictures of it. Source: `fork-notes/batch-36/window-test`. A run ends its own Houdini only.
+
+By hand, with the staged build and preferences of its own. The installed MoonRay stays untouched.
+**Not run yet**:
+
+```bash
+source env.sh && use_houdini metal && "$HOUDINI_INSTALL_DIR/Houdini FX 22.0.508.app/Contents/MacOS/houdinifx" -foreground
+```
+
+Save under another name first. Do the list with Moonray (Direct) in GPU (Metal) and vectorized, then with Moonray.
+
+| Step | Good |
+| --- | --- |
+| Open the scene, choose the renderer | first picture in a few seconds, once up to 20 s after an update, Houdini reacts |
+| Drag light, camera, a color | picture follows, no freeze |
+| Edit points, displacement, subdivision | old picture stays, new one comes, no freeze |
+| Undo and redo each of them five times | same picture as before |
+| Change and rebind a texture, delete a material, undo | right at once |
+| Two viewports with two cameras, close one | both finish, no restart loop |
+| Switch renderer and mode, pause, resume, restart, resize | no black or stale picture |
+| Denoise on a finished picture, on and off | changes at once |
+| Barn door, rod and decay handles | handle and picture agree |
+| Every tab of DwaBase, layers, MoonRay node, light filters | no dead or red control, texture builder graphs load |
+| One hour of normal work | memory stops growing after some minutes |
+| Delete the MoonRay view, quit Houdini | quits, no process left |
+
+Write down the build, the mode and each failure in `fork-notes/batch-NN/README.md`, also when all is good.
+
+## 7. Files for production
+
+From the MoonRay node, to disk: beauty with layers, Cryptomatte, deep. Then in Nuke, **not run yet**, the Cryptomatte node picks an
+object by name, DeepRead shows depth, layers add up to the beauty, colors match the linear EXR without a second view
+transform. Nothing of this was tried in Nuke.

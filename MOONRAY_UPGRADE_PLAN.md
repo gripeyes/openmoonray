@@ -2,12 +2,13 @@
 
 Written 2026-12-26. Updated as each topic lands.
 
-**Merged, not built. Standalone tests use selected sources and installed support libraries. The integrated Houdini 22 build and renderer checks remain pending. Batch 43 published the integrated source to the owner fork on `mac-houdini22`.**
+**Batches 1 to 46 are built and installed. Batches 47 and 48 are merged, built and staged, not installed. "Not built" in older rows is out of date. Where to continue: [handover](fork-notes/HANDOVER.md). Batch 43 published the source to the owner's fork, nothing after it was pushed.**
 
 ## Progress
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Handover after batch 48 | fork-notes only | this commit | [Handover](fork-notes/HANDOVER.md), [capabilities](fork-notes/CAPABILITIES.md), [architecture](fork-notes/ARCHITECTURE.md), [tests](fork-notes/TESTING.md). No renderer code changed |
 | Batch 48 GPU (Metal) renderer | moonray, moonshine, hdMoonray `feature/metal-native` | merged `749016b`, `29d541b`, `0c576e6` | Built and staged, not installed. Measured without a Houdini window. Opt-in, Auto stays the CPU. [Report](fork-notes/batch-48/README.md) |
 | Batch 48 Cryptomatte, light path layers, deep, deleted materials, Arras denoise | hdMoonray `feature/metal-native` | merged `0c576e6` | Built and staged, not installed. Measured. [Report](fork-notes/batch-48/README.md) |
 | Batch 48 mode menu and nodes | moonray_dcc_plugins `feature/metal-native` | merged `ed06445` | Staged, not installed. Checked in Houdini's Python, not in a window. [Report](fork-notes/batch-48/README.md) |
@@ -690,7 +691,9 @@ Items 22–24 change a shared function signature, so they must land together.
 
 ---
 
-## 9. What has not been checked
+## 9. What had not been checked before the first build
+
+History. The current list is in [CAPABILITIES.md](fork-notes/CAPABILITIES.md).
 
 First matched build checks when resumed by the owner
 

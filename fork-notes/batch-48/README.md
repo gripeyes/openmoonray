@@ -13,7 +13,8 @@ available. The hats picture tests cannot run here, their files are missing.
 - It draws only what it can draw correctly. Anything else sends the whole frame to GPU + CPU, and the log says why.
 - **Veiled Face, same quality: about 2.2 times faster than the CPU.** Same sample count: 4 times faster, with more noise.
 - The CPU is nearly free while it renders: 0.3 cores instead of 4.
-- Editing the sculpture does not block Houdini: 6 ms at most per call while dragging, about 50 ms at the start.
+- Editing the sculpture does not block Houdini: 6 ms at most per call while dragging. Opening the view
+  held it 50 to 480 ms, in four runs.
 - Cryptomatte, light path layers and deep images work from Houdini through the direct renderer.
 
 ## 1. Measured on the sculpture
@@ -72,7 +73,11 @@ Average color, GPU against CPU vectorized, balls under one or more lights. Rende
 | Glass, skin | +0.10 %, -0.15 to +0.04 % |
 | Physical layers, one to three | +0.07 to +0.20 % |
 | Rect, sphere, cylinder, spot, spread, shaping | -0.04 to +0.33 % |
-| Dome with a picture, opacity | +0.40, +0.45 % |
+| Dome with a picture, 400 samples | -0.03 % |
+| Opacity | +0.45 % |
+| Combined light filters, five modes | +0.13 to +0.38 % |
+| Visibility flags, one sided, light linking | +0.05 % |
+| Instances without values of their own, one and two levels | +0.09 to +0.57 %, with brushed metal in it |
 | Light filters | +0.12 to +0.21 % |
 | Light path layers | +0.10 to +0.18 % |
 | Cryptomatte coverage per object | within 0.02 %, same ids |
@@ -91,7 +96,8 @@ from itself by as much from run to run, so it cannot be proven that way.
   reflections, fuzz structure, diffusion skin, legacy random walk, light sets per lobe, nested priority. Materials other
   than DwaBase and USD Preview Surface.
 - **Lights**: IES, mesh and portal lights, cookie and VDB filters.
-- **Geometry**: hair and curves, points, volumes, motion blur, instances with values of their own, autobump.
+- **Geometry**: hair and curves, points, volumes, motion blur, autobump, instances with values of their own. That is
+  every instance from Solaris, because each gets a shadow offset by default.
 - **Pictures**: deep, material layers, heat map, checkpoint and resume, several machines, sharp pixel filters.
 - **Textures**: maps other than ImageMap, ImageNormalMap and the USD texture. So MaterialX graphs go to GPU + CPU.
 
@@ -127,8 +133,7 @@ no picture in Arras while the programs were made.
 | RenderVars node, 40 layers | pass |
 | Render node to disk, GPU mode and Cryptomatte, in Houdini's Python | pass |
 
-[Test program](live/stress.cc), [scene](live/edit.usda). The scene needs `native.usda`, four balls from Solaris, and flat
-grey tiles, which are not kept here.
+The tests, scenes and how to run them are in [TESTING.md](../TESTING.md).
 
 ## 6. Still open
 
