@@ -87,7 +87,10 @@ moonshine `567f03c` and rendered again, equal within 0.00001.
   within 0.1 percent.
 - New settings are written when changed and disappear when reset. Unused ones are greyed out.
 - Both weathering tests pass.
-- Not tested: changing the new settings while a viewport render runs.
+- Live edits through Hydra without a window ([live.cc](live.cc)), CPU and XPU: fibers, direction, accurate layers, particles,
+  layers off and on, material removed and put back, all edits cleared. Each edit changes only its ball and going back
+  gives the first picture again. 1 to 3 seconds each.
+- Not tested: the same edits in a Houdini window. The test window stayed behind another app and its pictures were blank.
 
 ## Path guiding: not worth bringing back
 
