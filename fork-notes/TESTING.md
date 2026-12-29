@@ -191,3 +191,7 @@ python3 "$NATIVE_TOOLS/test_sobol.py"
 ```
 
 Check constant covariance without an input normal against scalar. Use variance-bound to compare with ISPC. Require identical native images for film-folded versus film-reference, film-zero versus film-off and normal-variance-zero versus its reference. The mixed variance and unsupported OpMap fixtures must fail native provenance. See the [batch report](batch-50/README.md) for tolerances and failures.
+
+## Batch 51 additions
+
+After generating fixtures, use material_outputs.sh with specular-guides, camera-pan, camera-turn, motion-mesh, motion-instance or motion-both. The script checks exact channel names, finite values and maximum absolute channel mean difference at 0.002. These are aggregate tests. Use compare.sh vectorized metal with the scene names in [results.tsv](batch-51/results.tsv), removing the historical -fixed suffix. Set ARGS to -scene_var pixel_samples followed by the table value. Preserve provenance for each render. Photometric fixtures require the IES file. The residual tool reports absolute values for channels whose CPU mean is zero.

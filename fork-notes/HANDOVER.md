@@ -1,4 +1,10 @@
-# Handover after batch 50
+# Handover for batch 51
+
+[Batch 51 runtime results, source map and outstanding conditions](batch-51/README.md) supersede earlier limits. MoonRay is pinned at dacaab0. The staged build matches the merged source. Keep the installation on batch 46. Native execution was verified per fixture across incremental builds. The benchmark predates the last geometry, filter, map and guide changes.
+
+The bounded context and LayerFlux paths are in place. Extend the existing evaluators and retain explicit fallback for unsupported inputs. High residuals in split light sets, filtering of fine normals, layer energy bias and moving-instance outliers need targeted checks. Native deep and interactive production qualification are open.
+
+## Historical batch 50 handover
 
 [Batch 50 results and remaining gates](batch-50/README.md) supersede earlier status. The MoonRay merge is `de0ebe8`. The staged build is an incremental candidate. Keep the installation unchanged. Primary diffuse albedo and color outputs, Direct guided husk, nested combine filters, typed output overrides, independent layer normals, selected arithmetic and color maps, films, directional metal variance and UV-controlled fiber walks now have native runs. See the [matrix](CAPABILITIES.md) for exact boundaries.
 

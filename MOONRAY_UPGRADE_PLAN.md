@@ -2,12 +2,13 @@
 
 Written 2026-12-26. Updated as each topic lands.
 
-**Batches 1 to 46 are built and installed. Batches 47 and 48 are merged, built and staged, not installed. "Not built" in older rows is out of date. Where to continue: [handover](fork-notes/HANDOVER.md). Batch 43 published the source to the owner's fork, nothing after it was pushed.**
+**Batches 1 to 46 are built and installed. Batches 47 through 51 are merged, built and staged, not installed. "Not built" in older rows is out of date. Where to continue: [handover](fork-notes/HANDOVER.md). Batch 43 published the source to the owner's fork, nothing after it was pushed.**
 
 ## Progress
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 51 • native graph and transport | moonray feature/metal-graph-transport from de0ebe8 and dependent topics | e3179ed, c48a100, dacaab0 | Incrementally built and staged, 75 paired beauty fixtures plus state, guide, husk and Nuke terminal checks across builds. [Limits and results](fork-notes/batch-51/README.md). |
 | Batch 50 • native shading and outputs | moonray `feature/metal-material-parity` from `ed78b24` | eight commits through `cc0b676`, merged `de0ebe8` | [Staged, native runtime and limitations](fork-notes/batch-50/README.md). Films, independent normals, directional variance, fiber walks, graph operations, instance outputs, filters and diffuse guides. Veiled Face warm 64 spp 27.54 s, 1.36× estimated equal quality. Full parity and visible production qualification remain open. |
 | Batch 49 • instances, map programs, auxiliary snapshots and Direct guides | moonray, mcrt_denoise, hdMoonray, native tools | moonray `04b48b0`, `e3bd6c7`, `ed78b24` · mcrt_denoise `8b5f766` + sign-off `f2ac9cc` · hdMoonray `ae1a073` | Locally merged, incrementally built and staged, main install at 46. [Report, failures and open qualification](fork-notes/batch-49/README.md). Native PointInstancer picking, blends, 40 uniform aux runs, OIDN 2.5.1 and Nuke terminal checks. Visible Direct trial inconclusive. Veiled Face warm estimate 1.4× at matched noise. Still needs a real dependency build of the VFX 2026 OIDN/ISPC pins and host coexistence validation. |
 | Handover after batch 48 | fork-notes only | this commit | [Handover](fork-notes/HANDOVER.md), [capabilities](fork-notes/CAPABILITIES.md), [architecture](fork-notes/ARCHITECTURE.md), [tests](fork-notes/TESTING.md). No renderer code changed |

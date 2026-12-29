@@ -15,7 +15,24 @@ import sys
 kind, stem = sys.argv[1:]
 def output(name, attrs):
     return f'\nRenderOutput("/{name}"){{{attrs},["channel_name"]="{name}",["file_name"]="{stem}-layers.exr"}}\n'
-if kind == 'attributes':
+if kind in ('camera-pan','camera-turn'):
+    text = Path('state-program.rdla').read_text()
+    start = 'rotate(-14,1,0,0)*translate(0,1.4,4.2)'
+    end = 'rotate(-14,1,0,0)*translate(.35,1.4,4.2)' if kind == 'camera-pan' else 'rotate(-19,1,0,0)*translate(.07,1.4,4.2)'
+    bias = 0 if kind == 'camera-pan' else .5
+    assert start in text
+    text = text.replace('SceneVariables{','SceneVariables{["enable_motion_blur"]=true,["motion_steps"]={-.25,.25},')
+    text = text.replace(start, f'blur({start},{end}),["mb_shutter_bias"]={bias}')
+    for name in ('motionvec','dPds','dPdt'):
+        text += output(name, f'["result"]="state variable",["state_variable"]="{name}",["channel_format"]="float"')
+elif kind.startswith('motion-'):
+    text = Path(kind + '.rdla').read_text()
+    text += output('motionvec', '["result"]="state variable",["state_variable"]="motionvec",["channel_format"]="float"')
+elif kind == 'specular-guides':
+    text = Path(kind + '.rdla').read_text()
+    for prefix in ('G','RG','TG','M','RM','TM','D'):
+        text += output(prefix+'albedo', f'["result"]="material aov",["material_aov"]="{prefix}.albedo"')
+elif kind == 'attributes':
     text = Path('i-two.rdla').read_text()
     for name, node, count in [('many', 'inner', 4), ('group', 'outer', 2)]:
         target = f'RdlInstancerGeometry("/{name}"){{'
@@ -49,6 +66,12 @@ def means(mode):
     channels = re.search(r'channel list: (.*)', text)[1].split(', ')
     expected = (['amount', 'tint.R', 'tint.G', 'tint.B'] if kind == 'attributes' else
                 [prefix+prop+'.'+c for prefix in ('D','RD','TD') for prop in ('albedo','color') for c in 'RGB'])
+    if kind == 'specular-guides':
+        expected = [n+'albedo.'+c for n in ('G','RG','TG','M','RM','TM','D') for c in 'RGB']
+    if kind.startswith('camera-'):
+        expected = [n+'.'+c for n in ('dPds','dPdt','motionvec') for c in ('XY' if n == 'motionvec' else 'XYZ')]
+    if kind.startswith('motion-'):
+        expected = ['motionvec.X','motionvec.Y']
     if sorted(channels) != sorted(expected):
         raise SystemExit(f'unexpected channels {channels}')
     for stat in ['NanCount','InfCount']:
@@ -56,7 +79,7 @@ def means(mode):
         if len(counts) != len(channels) or any(map(int, counts)):
             raise SystemExit(f'invalid {stat}')
     values = list(map(float, re.search(r'Stats Avg: ([^(]+)', text)[1].split()))
-    if len(values) != len(channels) or not all(map(math.isfinite, values)) or max(values) <= 0:
+    if len(values) != len(channels) or not all(map(math.isfinite, values)) or max(map(abs, values)) <= 0:
         raise SystemExit('invalid means')
     return dict(zip(channels, values))
 

@@ -450,3 +450,471 @@ def walk_white(**params):
 scene('walk-furnace', [walk_white(), walk_white(walk_interior_density=.25),
                         walk_white(walk_fibers=.8), walk_white(walk_fibers=.8,walk_interior_density=.3)],
       [('EnvLight','["intensity"]=1')],floor=D(albedo='Rgb(1,1,1)',specular=0))
+
+# State-driven programs and the two physical layer exit models.
+state_maps = (
+    'AttributeMap("/pos"){["map_type"]=1}\n'
+    'AttributeMap("/st"){["map_type"]=2}\n'
+    'AttributeMap("/shade"){["map_type"]=3}\n'
+    'AttributeMap("/view"){["map_type"]=20}\n'
+    'CheckerboardMap("/space"){["texture_coordinates"]=1,["input_texture_coordinates"]=bind(AttributeMap("/pos")),'
+    '["color_A"]=Rgb(.15,.55,.3),["color_B"]=Rgb(.85,.25,.6)}\n'
+    'CheckerboardMap("/uv"){["num_u_tiles"]=7,["num_v_tiles"]=5}\n'
+    'BlendMap("/limits"){["color_A"]=Rgb(.2,.3,.5),["color_B"]=Rgb(.85,.4,.3),'
+    '["threshold_min"]=bind(AttributeMap("/st"),.5),["threshold_max"]=1,["blend_amount"]=.5}\n')
+def from_map(kind, name):
+    return 'bind(%s("/%s"),Rgb(1,1,1))'%(kind,name)
+scene('state-program', [D(specular=0,albedo=from_map(k,v)) for k,v in [
+    ('AttributeMap','st'), ('CheckerboardMap','space'), ('CheckerboardMap','uv'),('BlendMap','limits')
+]], [key,env], maps=state_maps)
+scene('walk-position',[interior(walk_interior_density='bind(CheckerboardMap("/space"),1)'),
+    interior(walk_interior_color=from_map('CheckerboardMap','space')),
+    interior(walk_fibers=.75,walk_fiber_direction='bind(AttributeMap("/pos"))')],[key,env],maps=state_maps)
+def fast(base,*layers):
+    return Y(dict(base,layer_walk='false'),*layers)
+dense = dict(milk,thickness_mm=2)
+scene('layer-fast',[fast(o,lac),fast(o,lac,milk),fast(o,dict(lac,mask=.6)),fast(dict(met,anisotropy=0),lac)],[key,env])
+scene('layer-dense',[Y(o,dense),Y(o,dict(dense,particles=1)),Y(o,dict(dense,particles=2)),Y(o,dict(milk,scattering='bind(CheckerboardMap("/space"),Rgb(145,90,90))'))],[key,env],maps=state_maps)
+scene('layer-bases',[Y(dict(o,specular=1,roughness=.35),lac),Y(dict(o,use_eon='true',diffuse_roughness=.5),milk),
+    Y(dict(o,show_fuzz='true',fuzz=.5),lac),Y(dict(o,show_clearcoat='true',clearcoat=.5),milk)],[key,env])
+scene('layer-white',[fast(w,clear),fast(w,cloud),Y(w,dense),Y(w,clear)],[('EnvLight','["intensity"]=1')],floor=blk)
+
+
+def attribute_decl(name, index):
+    return ('AttributeMap("/' + name + '"){["map_type"]=0,["primitive_attribute_name"]="' + name +
+            '",["primitive_attribute_type"]=%d,["default_value"]=Rgb(.15,.25,.35)}\n'%index)
+def attr_ball(name):
+    return D(specular=0, albedo='bind(AttributeMap("/'+name+'"),Rgb(1,1,1))')
+attrs = [('glaze',3),('amount',0),('uvpair',1),('axis',2)]
+scene('primvar-mesh', [attr_ball(k) for k,_ in attrs], [key,env],
+      maps=''.join(attribute_decl(*a) for a in attrs))
+with open('primvar-mesh.rdla') as stream:
+    data = stream.read()
+for j,(field,kind,value) in enumerate([('glaze','color','Rgb(.3,.55,.7)'),('amount','float','.6'),
+                                        ('uvpair','vec2f','Vec2(.2,.8)'),('axis','vec3f','Vec3(.2,.1,.9)')]):
+    decl='UserData("/data%d"){["%s_key"]="%s",["%s_values_0"]={%s}}\n'%(j,kind,field,kind,value)
+    token='RdlMeshGeometry("/g%d"){'%j
+    data=data.replace(token,decl+token+'["primitive_attributes"]={UserData("/data%d")},'%j)
+with open('primvar-mesh.rdla','w') as stream:
+    stream.write(data)
+with open('i-two.rdla') as stream:
+    data = stream.read()
+import re
+for j in range(2):
+    data=re.sub(r'DwaBaseMaterial\("/m%d"\)\{[^\n]*'%j,
+                'DwaBaseMaterial("/m%d"){%s}'%(j,attr_ball('glaze')[1]),data)
+token='RdlInstancerGeometry("/many"){'
+data=attribute_decl('glaze',3)+data.replace(token,
+    'UserData("/paints"){["color_key"]="glaze",["color_values_0"]={Rgb(1,0,0),Rgb(0,1,0),Rgb(0,0,1),Rgb(.4,.1,.7)}}\n'+token+
+    '["primitive_attributes"]={UserData("/paints")},')
+with open('primvar-instance.rdla','w') as stream:
+    stream.write(data)
+
+# Per-lobe sets. Inspect the red/blue components of the diffuse and glossy
+# LPEs in lightsets-split. Compare lightsets-shared against its unlinked twin.
+def lightset_scene(name, balls, floor, sets, depth=5):
+    lights = [
+        ('EnvLight', '["intensity"]=.6,["visible_in_camera"]=0,["color"]=Rgb(1,0,0)'),
+        ('EnvLight', '["intensity"]=.6,["visible_in_camera"]=0,["color"]=Rgb(0,0,1)'),
+    ]
+    scene(name, balls, lights, floor=floor)
+    with open(name + '.rdla') as source:
+        text = source.read()
+    definitions = ''.join(
+        'LightSet("/%s"){%s}\n' % (label, ','.join('EnvLight("/l%d")' % i for i in indices))
+        for label, indices in sets.items()
+    )
+    text = text.replace('LightSet("/ls"){', definitions + 'LightSet("/ls"){', 1)
+    text = text.replace('["max_depth"]=5', '["max_depth"]=%d' % depth, 1)
+    with open(name + '.rdla', 'w') as destination:
+        destination.write(text)
+
+lightset_black = D(albedo='Rgb(0,0,0)', specular=0)
+lightset_base = dict(albedo='Rgb(.6,.6,.6)', specular=1, roughness=.35)
+lightset_refs = {label: 'LightSet("/%s")' % label for label in ('red', 'blue', 'both', 'empty')}
+lightset_defs = dict(red=(0,), blue=(1,), both=(0, 1), empty=())
+lightset_split = D(**lightset_base, diffuse_lightset=lightset_refs['red'], specular_lightset=lightset_refs['blue'])
+lightset_scene('lightsets-split', [lightset_split], lightset_black, lightset_defs, depth=0)
+lightset_scene('lightsets-shared', [D(**lightset_base, diffuse_lightset=lightset_refs['both'],
+                                     specular_lightset=lightset_refs['both'])], lightset_black, lightset_defs, depth=0)
+lightset_scene('lightsets-unlinked', [D(**lightset_base)], lightset_black, {}, depth=0)
+lightset_scene('lightsets-empty', [D(**lightset_base, diffuse_lightset=lightset_refs['empty'],
+                                    specular_lightset=lightset_refs['empty'])], lightset_black, lightset_defs, depth=0)
+lightset_scene('lightsets-inherited', [lightset_split, lightset_split],
+               D(albedo='Rgb(.6,.6,.6)', specular=0, diffuse_lightset=lightset_refs['blue']), lightset_defs)
+
+# DWA family defaults, authored switches, and explicit DwaBase equivalents.
+def dwa_family(family, **attributes):
+    return 'Dwa' + family + 'Material', ','.join('["%s"]=%s' % item for item in attributes.items())
+
+family_defaults = [dwa_family(family) for family in ('Metal', 'Emissive', 'SolidDielectric', 'Refractive')]
+scene('dwa-families-defaults', family_defaults, [key, env])
+scene('dwa-families-defaults-reference', [
+    dwa_family('Base', metallic=1, show_diffuse='false'),
+    dwa_family('Base', show_emission='true', show_specular='false', show_diffuse='false'),
+    dwa_family('Base'),
+    dwa_family('Base', transmission=1, show_diffuse='false'),
+], [key, env])
+
+family_metal = {'metallic color': 'Rgb(.9,.6,.3)', 'metallic_edge_color': 'Rgb(1,.9,.7)',
+                'roughness': .35, 'secondary_specular': .4, 'secondary_roughness': .15}
+family_solid = {'albedo': 'Rgb(.5,.4,.25)', 'use_eon': 'true', 'diffuse_roughness': .5,
+                'specular': .25}
+family_glass = {'transmission color': 'Rgb(.65,.8,.9)', 'roughness': .15,
+                'use_independent_transmission_roughness': 'true',
+                'independent_transmission_roughness': .3, 'casts_caustics': 'true'}
+scene('dwa-families-controls', [
+    dwa_family('Metal', **family_metal),
+    dwa_family('Emissive', show_emission='false', emission='Rgb(3,2,1)'),
+    dwa_family('SolidDielectric', **family_solid),
+    dwa_family('Refractive', **family_glass),
+], [key, env])
+scene('dwa-families-controls-reference', [
+    dwa_family('Base', metallic=1, show_diffuse='false', **family_metal),
+    dwa_family('Base', show_specular='false', show_diffuse='false'),
+    dwa_family('Base', **family_solid),
+    dwa_family('Base', transmission=1, show_diffuse='false', **family_glass),
+], [key, env])
+
+scene('dwa-families-emission-map', [
+    dwa_family('Emissive', emission_color='bind(CheckerboardMap("/emit"),Rgb(1,1,1))'),
+    dwa_family('Emissive', emission='Rgb(0,.35,1.2)'),
+    dwa_family('Emissive', emission='Rgb(.8,0,.2)'),
+    dwa_family('Refractive', **{'show transmission': 'false', 'roughness': .25}),
+], [key, env], maps=(
+    'CheckerboardMap("/emit"){["num_u_tiles"]=7,["num_v_tiles"]=5,'
+    '["color_A"]=Rgb(-.25,.35,1.2),["color_B"]=Rgb(.8,-.4,.2)}\n'
+))
+
+noise_kind = 'NoiseMap_v2'
+noise_maps = (
+    map_node(noise_kind, 'noise-render', space=0, seed=3, frequency_multiplier=12,
+             max_level=2.5, persistence=.45, lacunarity=2.3, distortion=.7,
+             bias=.45, gain=.6, color_A='Rgb(.12,.2,.3)', color_B='Rgb(.8,.66,.42)')
+    + map_node(noise_kind, 'noise-rgb', space=6, seed=20, color='true', frequency_multiplier=9,
+               translation='Vec3(.2,.3,.4)', rotation='Vec3(14,-21,31)', scale='Vec3(1,.6,1.3)',
+               rotation_order=2, transformation_order=0, use_smoothstep='true',
+               smoothstep='Vec2(.2,.8)', invert='true', amplitude=.8)
+    + map_node('AttributeMap', 'noise-pos', map_type=1)
+    + map_node(noise_kind, 'noise-input', space=7, seed=-2, frequency_multiplier=18, max_level=2.25,
+               input_texture_coordinates='bind(AttributeMap("/noise-pos"))',
+               color_A='Rgb(.2,.25,.3)', color_B=map_bind(noise_kind, 'noise-rgb'))
+    + map_node(noise_kind, 'noise-origin', space=7, input_texture_coordinates='Vec3(0,0,0)')
+)
+scene('map-noise', [map_ball(map_bind(noise_kind, name)) for name in
+                    ('noise-render', 'noise-rgb', 'noise-input', 'noise-origin')], [key, env], maps=noise_maps)
+scene('walk-noise', [interior(walk_interior_density=map_bind(noise_kind, 'noise-render', '.7')),
+                     interior(walk_interior_density=map_bind(noise_kind, 'noise-input', '.7')),
+                     interior(walk_interior_color=map_bind(noise_kind, 'noise-render')),
+                     interior(walk_interior_density=.35)], [key, env], maps=noise_maps)
+
+
+# ImageNormalMap orientation. Reuse the variance test's asymmetric signed slopes,
+# sampled with reduced U scale so several stripes survive the thumbnail's mip.
+def normal_orientation_scene(name, transforms, texture='tx/variance-normal.tx'):
+    maps, mats = [], []
+    for i, transform in enumerate(transforms):
+        normal = f'ImageNormalMap("/orientedNormal{i}")'
+        attrs = {'tangent_space_normal_texture': f'"{texture}"', **transform}
+        maps.append(normal + '{' + ','.join(f'["{attr}"]={value}' for attr, value in attrs.items()) + '}\n')
+        mats.append(D(albedo='Rgb(.45,.32,.2)', roughness=.35, input_normal=normal))
+    scene(name, mats, [key, env], maps=''.join(maps))
+
+
+normal_orientation_scene('normal-orientation', [
+    dict(scale='Vec2(.0625,1)'),
+    dict(scale='Vec2(.0625,1)', rotation_angle=90),
+    dict(scale='Vec2(-.0625,1)', offset='Vec2(.0625,0)'),
+    dict(scale='Vec2(.0625,-1)', offset='Vec2(0,1)'),
+])
+normal_orientation_scene('normal-orientation-combined', [
+    dict(scale='Vec2(.0625,1)', rotation_angle=37, rotation_center='Vec2(.2,.7)'),
+    dict(scale='Vec2(-.0625,1)', offset='Vec2(.0625,0)', rotation_angle=37, rotation_center='Vec2(.2,.7)'),
+    dict(scale='Vec2(.0625,-1)', offset='Vec2(0,1)', rotation_angle=37, rotation_center='Vec2(.2,.7)'),
+])
+normal_orientation_scene('normal-orientation-flat', [
+    {},
+    dict(scale='Vec2(-1,1)', offset='Vec2(1,0)', rotation_angle=37),
+], texture='tx/flat.tx')
+
+# Material selectors and direct-material references. Append to scenes.py.
+def selector_decl(name, material):
+    kind, attributes = material
+    return f'{kind}("/{name}"){{{attributes}}}\n'
+
+selector_red = D(albedo='Rgb(.75,.12,.08)', specular=0)
+selector_blue = D(albedo='Rgb(.08,.2,.7)', specular=0)
+selector_leaves = (
+    selector_decl('selector-red', selector_red)
+    + selector_decl('selector-blue', selector_blue)
+    + selector_decl('selector-unused', D(presence=.25))
+)
+
+def switch_material(choice, **inputs):
+    return dwa_family('Switch', choice=choice, **inputs)
+
+switch_inputs = {
+    'material0': 'DwaBaseMaterial("/selector-red")',
+    'material31': 'DwaBaseMaterial("/selector-unused")',
+    'material63': 'DwaBaseMaterial("/selector-blue")',
+}
+nested_switch = selector_decl('selector-nested', switch_material(63, **switch_inputs))
+scene('material-switch', [
+    switch_material(0, **switch_inputs),
+    switch_material(63, **switch_inputs),
+    switch_material(8, material8='DwaSwitchMaterial("/selector-nested")'),
+], [key, env], maps=selector_leaves + nested_switch)
+scene('material-switch-ref', [selector_red, selector_blue, selector_blue], [key, env])
+
+def sided_card(name, center, back):
+    x0, x1 = center - .43, center + .43
+    corners = f'Vec3({x0},.17,0),Vec3({x1},.17,0),Vec3({x1},1.04,0),Vec3({x0},1.04,0)'
+    winding = '0,3,2,1' if back else '0,1,2,3'
+    uv = 'Vec2(0,0),Vec2(0,1),Vec2(1,1),Vec2(1,0)' if back else 'Vec2(0,0),Vec2(1,0),Vec2(1,1),Vec2(0,1)'
+    return (f'RdlMeshGeometry("/{name}"){{["vertex_list_0"]={{{corners}}},'
+            f'["vertices_by_index"]={{{winding}}},["face_vertex_count"]={{4}},'
+            f'["uv_list"]={{{uv}}},["is_subd"]=false}}\n')
+
+def sided_scene(name, materials, children=''):
+    scene(name, materials, [key, env], maps=children)
+    path = name + '.rdla'
+    with open(path) as source:
+        lines = source.readlines()
+    for i, back in enumerate((False, True)):
+        prefix = f'RdlMeshGeometry("/g{i}"){{'
+        line = next(j for j, value in enumerate(lines) if value.startswith(prefix))
+        lines[line] = sided_card(f'g{i}', (i - .5) * 1.05, back)
+    with open(path, 'w') as destination:
+        destination.writelines(lines)
+
+sided_front = dict(albedo='Rgb(.7,.12,.09)', roughness=.3)
+sided_back = dict(albedo='Rgb(.08,.2,.7)', roughness=.55)
+sided_material = dwa_family('TwoSided', front_material='DwaBaseMaterial("/sided-front")',
+                            back_material='DwaBaseMaterial("/sided-back")', fallback_specular_model=1)
+def sided_leaves(**back_options):
+    return (selector_decl('sided-front', D(**sided_front, specular_model=0))
+            + selector_decl('sided-back', D(**sided_back, specular_model=1, **back_options)))
+
+sided_scene('material-two-sided', [sided_material, sided_material], sided_leaves())
+sided_scene('material-two-sided-ref', [
+    D(**sided_front, specular_model=1, thin_geometry='true'),
+    D(**sided_back, specular_model=1, thin_geometry='true'),
+])
+sided_scene('material-two-sided-presence-fallback', [sided_material, sided_material], sided_leaves(presence=.25))
+
+for shape in ('Sphere', 'Cylinder'):
+    for location, radius in (('inside', 5), ('outside', .6)):
+        placement = 'translate(0,1,0)' if location == 'inside' else 'translate(0,3,2)'
+        height = ',["height"]=9' if shape == 'Cylinder' else ''
+        params = f'["node_xform"]={placement},["sidedness"]=1,["radius"]={radius},["intensity"]=4{height}'
+        scene(f'l-inward-{shape.lower()}-{location}', [D(specular=0), D(specular=.5,roughness=.4)],
+              [(shape+'Light', params)])
+
+# Asymmetric type C and scaled polar angles exercise both coordinate axes.
+with open('native.ies','w') as ies:
+    ies.write('IESNA:LM-63-2002\nTILT=NONE\n1 -1 1 4 3 1 2 0 0 0 1 1 5\n'
+              '0 30 90 180 0 90 180\n1 .35 .02 0 1 .8 .6 0 1 .2 .1 0\n')
+for kind, size in [('Rect','["width"]=1,["height"]=1'), ('Disk','["radius"]=.5'),
+                   ('Sphere','["radius"]=.3'), ('Spot','["lens_radius"]=.3')]:
+    attrs = '["node_xform"]=rotate(-50,1,0,0)*translate(0,3,2.5),["intensity"]=8,' + size
+    attrs += ',["use_ies"]=true,["ies_file"]="native.ies",["ies_angle_scale"]=.8'
+    scene('ies-'+kind.lower(), [D(specular=0), D(specular=.4,roughness=.35)], [(kind+'Light',attrs)])
+
+scene('primvar-missing', [attr_ball('missingRGB'),attr_ball('missingInt')], [key,env],
+      maps=attribute_decl('missingRGB',3)+attribute_decl('missingInt',4))
+
+for source, name in [('i-one','motion-instance'),('primvar-instance','motion-nested')]:
+    with open(source+'.rdla') as stream:
+        text=stream.read()
+    token='RdlInstancerGeometry("/many"){'
+    assert token in text
+    text=text.replace(token,token+'["velocities"]={Vec3(24,0,0),Vec3(0,22,0),Vec3(-16,0,0),Vec3(0,12,10)},')
+    text=text.replace('SceneVariables{','SceneVariables{["enable_motion_blur"]=true,["motion_steps"]={-.25,.25},')
+    with open(name+'.rdla','w') as stream:
+        stream.write(text)
+
+import re
+for source, name in [('state-program','motion-mesh'),('motion-nested','motion-both')]:
+    with open(source+'.rdla') as stream:
+        text=stream.read()
+    if source=='state-program':
+        text=text.replace('SceneVariables{','SceneVariables{["enable_motion_blur"]=true,["motion_steps"]={-.25,.25},')
+    def deform(match):
+        def bend(p):
+            x,y,z=map(float,p.group(1).split(','))
+            return f'Vec3({x+y*.6},{y*1.35},{z})'
+        end=re.sub(r'Vec3\(([^)]*)\)',bend,match.group(2))
+        return match.group(0)+',["vertex_list_1"]='+end
+    text,n=re.subn(r'(RdlMeshGeometry\("/g\d+"\)\{\["vertex_list_0"\]=)(\{[^}]+\})',deform,text)
+    assert n
+    with open(name+'.rdla','w') as stream:
+        stream.write(text)
+
+# RampMap coverage, including sorted controls, scalar input and a walk using P.
+ramp_kind = 'RampMap'
+ramp_colors = '{Rgb(.15,.55,.8),Rgb(.8,.19,.12),Rgb(.08,.14,.21),Rgb(.8,.78,.27)}'
+ramp_points = dict(positions='{.62,1,0,.29}', colors=ramp_colors)
+ramp_maps = (
+    map_node('AttributeMap', 'ramp-st', map_type=2)
+    + map_node('AttributeMap', 'ramp-position', map_type=1)
+    + map_node('ConstantColorMap', 'ramp-signal', color_value='Rgb(.15,.6,.75)')
+    + map_node(ramp_kind, 'ramp-uv', **ramp_points, ramp_type=0, space=6,
+               interpolations='{4,1,1,2}', uv_wave='Vec2(.06,.03)', uv_repeat='Vec2(2,1.5)')
+    + map_node(ramp_kind, 'ramp-render', **ramp_points, ramp_type=1, space=0,
+               interpolations='{6,1,6,6}', wrap_type=1)
+    + map_node(ramp_kind, 'ramp-explicit', **ramp_points, ramp_type=3, texture_coordinates=1,
+               input_texture_coordinates='bind(AttributeMap("/ramp-st"),Vec3(.7,.5,.3))',
+               interpolations='{5,1,5,5}')
+    + map_node(ramp_kind, 'ramp-input', **ramp_points, ramp_type=8,
+               input='bind(ConstantColorMap("/ramp-signal"),.75)', interpolations='{0,1,0,3}')
+    + map_node(ramp_kind, 'ramp-diagonal', **ramp_points, ramp_type=2, space=6,
+               interpolations='{1,1,1,1}')
+    + map_node(ramp_kind, 'ramp-circular', **ramp_points, ramp_type=4, space=6,
+               interpolations='{1,1,1,1}')
+    + map_node(ramp_kind, 'ramp-box', **ramp_points, ramp_type=5, space=6,
+               interpolations='{1,1,1,1}')
+    + map_node(ramp_kind, 'ramp-product', **ramp_points, ramp_type=6, space=6,
+               interpolations='{1,1,1,1}')
+    + map_node(ramp_kind, 'ramp-four-corner', **ramp_points, ramp_type=7, texture_coordinates=1,
+               input_texture_coordinates='Vec3(.75,.35,0)', interpolations='{0,0,0,0}')
+    + map_node(ramp_kind, 'ramp-walk-position', **ramp_points, ramp_type=1, texture_coordinates=1,
+               input_texture_coordinates='bind(AttributeMap("/ramp-position"))', interpolations='{1,1,1,1}')
+)
+for ramp_scene, ramp_names in (
+        ('map-ramp', ('ramp-uv', 'ramp-render', 'ramp-explicit', 'ramp-input')),
+        ('map-ramp-shapes', ('ramp-diagonal', 'ramp-circular', 'ramp-box', 'ramp-product')),
+        ('map-ramp-corner', ('ramp-four-corner',))):
+    scene(ramp_scene, [map_ball(map_bind(ramp_kind, name)) for name in ramp_names],
+          [key, env], maps=ramp_maps)
+scene('walk-ramp', [interior(walk_interior_density=map_bind(ramp_kind, name, '.7')) for name in
+                    ('ramp-render', 'ramp-walk-position', 'ramp-uv', 'ramp-input')],
+      [key, env], maps=ramp_maps)
+
+def graded(name, **settings):
+    return map_node('ImageMap',name,texture='"tx/variance-normal.tx"',source_color_space='"raw"',**settings)
+grade_controls = dict(saturation_enabled='true',saturation='Rgb(.6,.9,.4)',contrast_enabled='true',
+                      contrast='Rgb(.7,.9,1.05)',gamma_enabled='true',gamma_adjust='Rgb(1.8,1.2,.9)',
+                      gain_offset_enabled='true',gain='Rgb(.6,.7,.5)',offset_adjust='Rgb(.04,.05,.1)',
+                      TMI_control_enabled='true',TMI='Vec3(.2,.25,-.2)')
+grades = (map_node('AttributeMap','grade-st',map_type=2)
+          + graded('grade-all', **grade_controls)
+          + graded('grade-coords', texture_coordinates=2,input_texture_coordinates='bind(AttributeMap("/grade-st"))',
+                   rotation_angle=35, **grade_controls)
+          + graded('grade-invalid', texture_coordinates=2,input_texture_coordinates='Vec3(.2,.3,-1)')
+          + graded('grade-constant', texture_coordinates=2,input_texture_coordinates='Vec3(.4,.6,0)',**grade_controls))
+scene('image-grade',[map_ball(map_bind('ImageMap','grade-'+name)) for name in
+                     ('all','coords','invalid','constant')], [key,env], maps=grades)
+
+def under(**parameters):
+    return D(**dict(dict(show_clearcoat='true', clearcoat=1,clearcoat_refractive_index=1.5,
+                         clearcoat_roughness=.35,roughness=.4,albedo='Rgb(.7,.35,.2)'),**parameters))
+scene('coat-parameters',[
+    under(clearcoat_darkening='true',specular=0),
+    under(clearcoat_roughening='true',roughness=.12),
+    under(clearcoat_darkening='true',clearcoat_bending='false',metallic=1,metallic_color='Rgb(.8,.4,.25)'),
+    under(clearcoat_darkening='true',clearcoat_roughening='true',clearcoat=.6)], [key,env])
+def returns_coat(**p):
+    return under(clearcoat_internal_reflections='true',clearcoat_bending='true', **p)
+scene('coat-returns',[
+    returns_coat(metallic=1,metallic_color='Rgb(.8,.55,.3)',roughness=.65),
+    returns_coat(metallic=1,metallic_color='Rgb(.8,.55,.3)',roughness=.24),
+    returns_coat(clearcoat_roughening='true',clearcoat_darkening='true'),
+    returns_coat(roughness=.5,clearcoat_thickness=.5,clearcoat_attenuation_color='Rgb(.85,.5,.4)')], [key,env])
+scene('coat-furnace', [returns_coat(metallic=1,metallic_color='Rgb(.99,.99,.99)',roughness=r)
+                       for r in (.1,.35,.6,.85)], [('EnvLight','["intensity"]=1')],floor=D(specular=0,albedo='Rgb(0,0,0)'))
+
+def structured_fuzz(kind, **extra):
+    return D(**dict(dict(specular=0,show_fuzz='true',fuzz_structure=kind,fuzz=1,fuzz_density=1,
+                         fuzz_roughness=.35,fuzz_albedo='Rgb(.72,.42,.18)',albedo='Rgb(.08,.15,.4)'),**extra))
+scene('fuzz-structured',[structured_fuzz(1),structured_fuzz(2),structured_fuzz(2,fuzz_thread_angle=90),
+                         structured_fuzz(1,fuzz_density=3,fuzz_roughness=.15)], [key,env])
+scene('fuzz-mapped',[structured_fuzz(2, fuzz_thread_angle='bind(CheckerboardMap("/fuzz-mask"),90)',
+                                     fuzz_density='bind(CheckerboardMap("/fuzz-mask"),3)'),
+                     structured_fuzz(1, fuzz=.5,specular=1,roughness=.4,show_clearcoat='true'),
+                     structured_fuzz(2,specular=1,metallic=1,metallic_color='Rgb(.65,.4,.15)')], [key,env],
+      maps='CheckerboardMap("/fuzz-mask"){["color_A"]=Rgb(.25,.25,.25),["color_B"]=Rgb(.9,.9,.9)}\n')
+scene('fuzz-furnace', [structured_fuzz(kind,fuzz_roughness=r,albedo='Rgb(1,1,1)',fuzz_albedo='Rgb(1,1,1)')
+                       for kind in (1,2) for r in (.2,.75)], [('EnvLight','["intensity"]=1')],floor=D(specular=0,albedo='Rgb(0,0,0)'))
+
+def polished(**extra):
+    return under(**dict(dict(specular=0,polished_pigment='true',clearcoat_bending='true',
+                             clearcoat_roughness=0,albedo='Rgb(.6,.35,.15)'),**extra))
+scene('pigment', [polished(),polished(clearcoat=.4),polished(clearcoat_refractive_index=1),
+                  polished(clearcoat_thickness=1,clearcoat_attenuation_color='Rgb(.95,.6,.35)')], [key,env])
+scene('pigment-furnace', [polished(clearcoat_refractive_index=eta,albedo='Rgb(.99,.99,.99)')
+                           for eta in (1,1.1,1.5,2.1)], [('EnvLight','["intensity"]=1')],floor=D(specular=0,albedo='Rgb(0,0,0)'))
+scene('pigment-switch', [polished(clearcoat_roughness=.25),polished(clearcoat_darkening='true'),
+                          polished(clearcoat='bind(CheckerboardMap("/paint"),1)')], [key,env],
+      maps='CheckerboardMap("/paint"){["color_A"]=Rgb(.15,.15,.15),["color_B"]=Rgb(.85,.85,.85)}\n')
+
+def analytic_scene(name,kind,params,extra=''):
+    maps = 'CheckerboardMap("/ceramic"){["color_A"]=Rgb(.2,.6,.35),["color_B"]=Rgb(.8,.3,.1)}\n'
+    scene(name,[D(specular=0,albedo='bind(CheckerboardMap("/ceramic"),Rgb(1,1,1))'),
+                D(specular=.6,roughness=.35,albedo='Rgb(.3,.4,.7)')],[key,env],extra=extra,maps=maps)
+    file=name+'.rdla'
+    with open(file) as stream:
+        data=stream.read()
+    for i,attr in enumerate(params):
+        obj=f'RdlMeshGeometry("/g{i}")'
+        start=data.index(obj)
+        end=data.index('\n',start)
+        data=(data[:start]+obj+'{'+attr+'}'+data[end:]).replace(obj,f'{kind}("/g{i}")')
+    with open(file,'w') as stream:
+        stream.write(data)
+analytic_scene('shape-spheres','SphereGeometry',[
+    '["radius"]=.64,["node_xform"]=translate(-.75,.65,0)',
+    '["radius"]=.68,["zmin"]=-.35,["phi_max"]=270,["node_xform"]=rotate(34,0,1,0)*translate(.8,.7,0)'])
+analytic_scene('shape-boxes','BoxGeometry',[
+    '["size"]=Vec3(.95,.9,.65),["node_xform"]=rotate(28,0,1,0)*translate(-.8,.46,0)',
+    '["size"]=Vec3(1,.8,1),["node_xform"]=translate(.8,.4,0)'])
+points=['["vertex_list_0"]={Vec3(-.7,.45,0),Vec3(-1.3,.15,.4)},["radius_list"]={.45,.15}',
+        '["vertex_list_0"]={Vec3(.7,.5,0),Vec3(.1,.2,.3)},["radius_list"]={.5,.2}']
+analytic_scene('shape-points','RdlPointGeometry',points)
+analytic_scene('shape-point-motion','RdlPointGeometry',
+               [p+',["velocity_list_0"]={Vec3(14,0,0),Vec3(0,22,0)}' for p in points],
+               ',["enable_motion_blur"]=true,["motion_steps"]={-.25,.25}')
+
+for mode in range(1,7):
+    filtered('path-'+str(mode), 'IntensityLightFilter("/path"){["light_path_selection"]=%d,["color"]=Rgb(0,.3,1)}'%mode, ['IntensityLightFilter("/path")'])
+
+for group in ((7,8,10,13),(14,18,20,21),(22,23,24,25),(26,27,28,29),(30,31,32,33),(34,35,36,37),(38,39,40)):
+    nodes = ''
+    materials = []
+    for op in group:
+        integer = 34 <= op <= 38
+        path = 'operation-'+str(op)
+        nodes += map_node('OpMap', path, operation=op, tolerance=.12,
+                          op1='Rgb(2,1,3)' if integer else 'Rgb(0,.52,.9)',
+                          op2='Rgb(1,2,1)' if integer else 'Rgb(.1,.45,0)', clamp='true')
+        materials.append(map_ball(map_bind('OpMap', path, 'Rgb(.1,.1,.1)' if integer else 'Rgb(.75,.75,.75)')))
+    scene('operations-'+str(group[0]), materials, [key,env], maps=nodes)
+
+scene('specular-guides', [D(specular=1,transmission=1,roughness=r) for r in (0,.4)] +
+      [D(specular=1,metallic=1,roughness=r) for r in (0,.35)], [key,env])
+
+def usd_wrap_scene(smode):
+    import re
+    from pathlib import Path
+    name = 'usd-wrap-'+str(smode)
+    nodes = 'UsdPrimvarReader_float2("/reader"){["varname"]="st"}\n'
+    mats = []
+    for tmode in range(4):
+        path = 'uv-'+str(tmode)
+        nodes += map_node('UsdUVTexture',path,file='"tx/variance-normal.tx"',sourceColorSpace=0,
+                          wrapS=smode,wrapT=tmode,st='bind(UsdPrimvarReader_float2("/reader"),Vec2(1,1))')
+        mats.append(U(diffuseColor=map_bind('UsdUVTexture',path),roughness=.7))
+    scene(name, mats, [key,env], maps=nodes)
+    file=Path(name+'.rdla')
+    def repeat(match):
+        return 'Vec2(%g,%g)' % tuple(3*float(v)-1 for v in match.groups())
+    file.write_text(re.sub(r'Vec2\(([^,]+),([^)]+)\)', repeat, file.read_text()).replace('reader"),Vec2(2,2)', 'reader"),Vec2(1,1)'))
+for smode in range(4):
+    usd_wrap_scene(smode)
+
+subprocess.run(['oiiotool','--threads','4','--create','32x32','3',
+                '--fill:color=.8,.1,.3','32x32','--fill:color=.1,.7,.2','19x32+0+0',
+                '--fill:color=.1,.2,.9','13x12+0+0','-d','half','-otex','tx/corners.tx'],check=True)
+from pathlib import Path
+for smode in range(4):
+    data = Path(f'usd-wrap-{smode}.rdla').read_text()
+    Path(f'usd-corners-{smode}.rdla').write_text(data.replace('variance-normal.tx','corners.tx'))

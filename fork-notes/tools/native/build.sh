@@ -10,6 +10,11 @@ export MOONRAY_WORK_ROOT=$MOONRAY_BUILD ISPC=${ISPC:-/Applications/MoonRay/insta
 [ $# -gt 0 ] || set -- moonray/materialx_shaders/all moonray/mcrt_denoise/all moonray/moonray/lib/rendering/all moonray/moonray/lib/application/all moonray/moonray/cmd/all moonray/moonray_arras/all moonray/hydra/hdMoonray/all moonray/moonshine/dso/material/all
 busy() { pgrep -x 'swift-frontend|husk|execComp|houdinifx' >/dev/null; }
 while busy; do sleep 5; done
+# Invoking Makefile2 directly bypasses CMake's normal dependency check.
+# Refresh changed source build rules before requesting the incremental targets.
+if find "$S" \( -name CMakeLists.txt -o -name '*.cmake' \) -newer "$O/Makefile" -print -quit | grep -q .; then
+    bash "$MOONRAY_BUILD/configure.sh" > "$WORK/configure.log" 2>&1 || { tail -12 "$WORK/configure.log"; exit 1; }
+fi
 set -m; nice -n 10 make -f CMakeFiles/Makefile2 -C "$O" -j2 "$@" > "$L" 2>&1 & p=$!
 while kill -0 $p 2>/dev/null; do
     [ "$(df -g "$MOONRAY_BUILD" | awk 'NR==2{print $4}')" -lt $((MIN_FREE_GIB + 1)) ] && { kill -TERM -- -$p; echo "stopped, disk low"; exit 3; }

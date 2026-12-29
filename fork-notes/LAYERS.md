@@ -47,3 +47,7 @@ Batch 40 verified the walk on Veiled Face. The dominant sampled subroutine was r
 ## Reciprocal smooth limit
 
 [Batch 41](batch-41/README.md) adds a dense intensity reference and a checked directional adding prototype for aligned smooth absorbing films over a Lambert substrate. Both separate delta reflection from diffuse return, including repeated internal returns. The prototype is standalone. The existing renderer still uses the exit table and keeps its eligibility. An exact identity Beer-weight optimization is merged. It benefits clear-layer solver fixtures, with no speedup established on Veiled Face.
+
+## Batch 51 native transport
+
+NativeSurface.h evaluates layer slots at the hit. It keeps the accurate solver for eligible plain pigment or metal. Legacy settings, complex bases, scattering above the supported optical depth and varying particle parameters use NativeLayerFlux.h. Partial masks select coverage subsets and RGB adding terms. This preserves the CPU path choice and its known legacy brightness bias. Compare layer-fast, layer-dense, layer-bases and layer-white in the [paired results](batch-51/results.tsv). A comparison against CPU cannot independently certify energy conservation.
