@@ -1,12 +1,12 @@
 # State, bugs, colour and next work
 
-Updated 29 December 2026 after batch 48. Installed is batch 46. Read this first. Commits per topic are in `../MOONRAY_UPGRADE_PLAN.md`, panels in `UI.md`.
+Updated 29 December 2026 after batch 49. Installed is batch 46. Read this first. Commits per topic are in `../MOONRAY_UPGRADE_PLAN.md`, panels in `UI.md`.
 
 ## What is where
 
 | Place | Content |
 | --- | --- |
-| `mac-houdini22` in all 20 submodules | everything merged up to batch 48, clean. GitHub has it up to batch 43 |
+| `mac-houdini22` in all 20 submodules | everything merged up to batch 49, clean. GitHub has it up to batch 43 |
 | Main install | everything up to batch 46, installed 29 December 2026. [Checks and faults](batch-46/README.md) |
 | Not merged | Volume Amount on `feature/volume-light-amount` in moonray and scene_rdl2. Its test render timed out |
 
@@ -39,14 +39,14 @@ Batch 35's special 64 × 64 fixture reached 100% in about 151 seconds and timed 
 
 | Item | Where to look | Size |
 | --- | --- | --- |
-| Batches 47 and 48 are built and staged, not installed | [47](batch-47/README.md), [48](batch-48/README.md) | needs the owner's OK |
-| GPU (Metal) sends many scenes to GPU + CPU: instances, hair, volumes, glitter, MaterialX, fast layers | [table](CAPABILITIES.md) | large |
+| Batches 47–49 are staged. Main install stays at 46 | [47](batch-47/README.md), [48](batch-48/README.md) | needs the owner's OK |
+| GPU (Metal) sends many scenes to GPU + CPU: custom instance attributes, hair, volumes, glitter, MaterialX, fast layers | [table](CAPABILITIES.md) | large |
 | Strongly brushed metal is 0.9 to 1.5 percent too dark on the CPU under two lights | found in batch 48, cause unknown | small |
-| Direct renderer was not tried in a real Houdini window | [list of steps](TESTING.md) | small |
-| Direct renderer denoises without guides | `RndrRenderer::denoise` | small |
+| Direct window trial had obscured captures and no native completion marker | [list of steps](TESTING.md) | small |
+| Direct needs tagged guide outputs. Automatic guide creation remains open | `RndrRenderer::denoise` | small |
 | Lights have no amount for volumes | Held source topic scales a light's contribution to volume scattering. See the [Batch 39 report](batch-39/README.md). | scene_rdl2 rebuild, generated panel and render checks pending |
 | Color space authored on MaterialX `file` could be masked by another Hydra context | hdMoonray now matches the shader and file. SDK metadata edits and dirty notices passed. | matched build, two-format chart and hex roughness render pending |
-| Auxiliary-only AOVs could crash. Source fix in batch 02, not run again since. Cryptomatte works with the direct renderer | hdMoonray render buffers | medium |
+| Direct uniform alpha/beauty aux now clear absent odd data. 40 clean husk exits. Adaptive output and Arras still need separate checks | hdMoonray render buffers | medium |
 | No checkpoint or resume from Houdini. Deep works since batch 48, with the direct renderer | hdMoonray has no path | medium |
 | husk repeats an error forever without an active camera | fix installed. The MoonRay node already refuses. | check a real husk exit |
 | Iridescence rules name a moisture setting that DwaBase does not have | upstream, only matters with specular off | none |

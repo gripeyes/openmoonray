@@ -1,0 +1,42 @@
+#usda 1.0
+(
+    subLayers = [@./edit.usda@]
+    metersPerUnit = 1
+    upAxis = "Y"
+    renderSettingsPrimPath = "/Render/rendersettings"
+)
+over "mat"
+{
+    over "mt"
+    {
+        over "s"
+        {
+            color3f inputs:albedo.connect = </mat/mt/blend.outputs:out>
+        }
+        def Shader "blend"
+        {
+            uniform token info:id = "BlendMap"
+            color3f inputs:color_A.connect = </mat/mt/t.outputs:out>
+            color3f inputs:color_B = (0.12, 0.53, 0.32)
+            float inputs:blend_amount = 0.25
+            token outputs:out
+        }
+    }
+}
+def PointInstancer "copies"
+{
+    rel prototypes = [</copies/prototype>]
+    int[] protoIndices = [0, 0]
+    point3f[] positions = [(-2.5, 0, 1.6), (2.5, 0, 1.6)]
+    def Mesh "prototype" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </mat/mt>
+        uniform token subdivisionScheme = "none"
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(-.35, -.5, 0), (.35, -.5, 0), (.35, .5, 0), (-.35, .5, 0)]
+        texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] ( interpolation = "vertex" )
+    }
+}

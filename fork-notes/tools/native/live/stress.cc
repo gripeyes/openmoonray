@@ -73,6 +73,45 @@ int main(){
    auto t=steady_clock::now(); v->e->SetRendererSetting(k,VtValue(7)); while(ms(t)<1500){v->draw();std::this_thread::sleep_for(milliseconds(10));} check(true,"invalid mode does not end the program"); check(dist(g(0),ref)<.003,"works again after the error"); }
  if(on("switch")){ std::string own=getenv("PLUG"); const char* P[]={"HdMoonrayRendererPlugin","HdMoonrayRendererDebugPlugin"}; double m0=0; bool same=true; for(int i=0;i<6;i++){ v.reset(); setenv("PLUG",P[i%2],1); v.reset(new View(s,384,96)); if(i==3){v->draw();continue;} auto t=steady_clock::now(); auto b=v->finish(14000); double d=dist(b,ref); same&=d<.004; printf("grain switch %d to %s: %.0f ms, difference %.4f, %.0f MB\n",i,P[i%2],ms(t),d,mb()); fflush(stdout); if(i==2)m0=mb(); }
    check(same,"switching between both renderers"); check(mb()<m0+80,"memory after switching"); v.reset(); setenv("PLUG",own.c_str(),1); v.reset(new View(s,384,96)); }
+ if(on("instances")){
+   const TfToken id("instanceId");
+   auto readIds=[&] {
+     if (!v->e->SetRendererAov(id)) return false;
+     v->finish(20000);
+     auto r=v->e->GetAovRenderBuffer(id);
+     if (!r || r->GetFormat()!=HdFormatInt32 || !v->done()) return false;
+     r->Resolve();
+     const int* ids=static_cast<const int*>(r->Map());
+     if (!ids) return false;
+     int zero=0,one=0,wrong=0;
+     for (int j=0;j<r->GetWidth()*r->GetHeight();++j) {
+       int x=j%r->GetWidth();
+       if(ids[j]==1) { ++one; if(x<r->GetWidth()/2) ++wrong; }
+       if(ids[j]==0 && x<r->GetWidth()/2) ++zero;
+     }
+     r->Unmap();
+     printf("instance IDs left zero %d right one %d misplaced %d\n",zero,one,wrong);
+     return zero>0 && one>0 && wrong==0;
+   };
+   check(readIds(),"instance picking IDs");
+   v->e->SetRendererAov(col);
+   check(dist(v->finish(),ref)<.003,"back to beauty after picking");
+   auto blend=s->GetAttributeAtPath(SdfPath("/mat/mt/blend.inputs:blend_amount"));
+   blend.Set(.9f);
+   auto changed=v->finish();
+   check(dist(changed,ref)>.001,"textured blend edit");
+   blend.Clear();
+   check(dist(v->finish(),ref)<.003,"textured blend reset");
+   auto copies=s->GetPrimAtPath(SdfPath("/copies"));
+   copies.SetActive(false);
+   auto removed=v->finish();
+   auto fresh=std::make_unique<View>(s,384,96);
+   check(dist(removed,ref)>.001 && dist(removed,fresh->finish())<.003,"deleted instances match fresh view");
+   fresh.reset();
+   copies.SetActive(true);
+   check(dist(v->finish(),ref)<.003 && readIds(),"restore instances and picking IDs");
+   v->e->SetRendererAov(col);
+ }
  if(on("geo")){ auto b0=UsdGeomSphere(s->GetPrimAtPath(SdfPath("/b0"))); for(int i=0;i<25;i++){ b0.GetRadiusAttr().Set(1.+.3*(i%2)); v->draw(); } b0.GetRadiusAttr().Set(1.); check(dist(v->finish(),ref)<.003,"25 geometry edits");
    s->GetPrimAtPath(SdfPath("/b3")).SetActive(false); auto b=v->finish(); check(b[3]<.02,"delete object"); s->GetPrimAtPath(SdfPath("/b3")).SetActive(true); check(dist(v->finish(),ref)<.003,"undo delete"); }
  if(on("look")){ auto P=[&](const char*p){return s->GetAttributeAtPath(SdfPath(p));}; show("start",ref,0);

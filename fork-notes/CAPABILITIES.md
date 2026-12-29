@@ -1,6 +1,6 @@
 # What exists, and how far it is proven
 
-State of batch 48, 29 December 2026. **Installed is batch 46.** Batches 47 and 48 are merged, compiled and staged only.
+State of batch 49, 29 December 2026. **Installed is batch 46.** Batches 47–49 are locally merged and staged. [Batch 49 qualification](batch-49/README.md) remains partial.
 
 ## Words used here
 
@@ -76,7 +76,8 @@ The CPU column is the vectorized renderer.
 | --- | --- | --- |
 | ImageMap, ImageNormalMap, UDIM, mip levels, color spaces | Runtime | Runtime |
 | Saturation, contrast and temperature of an ImageMap, turned normal maps, other coordinates than st | Runtime | Missing |
-| About 50 DWA maps in `moonray/moonshine/dso/map` (noise, ramp, triplanar, color correction, layer, primvar) | Runtime, not all compared | Missing |
+| ConstantColorMap, ConstantScalarMap, nested BlendMap | Runtime | Runtime with constant thresholds and image masks, within program limits |
+| Remaining DWA maps in `moonray/moonshine/dso/map` (noise, ramp, triplanar, color correction, layer, primvar) | Runtime, not all compared | Missing |
 | Displacement | Runtime | Runtime, it is done by the CPU in preparation |
 | Autobump | Runtime | Missing |
 
@@ -85,7 +86,7 @@ The CPU column is the vectorized renderer.
 | | CPU | Native Metal |
 | --- | --- | --- |
 | Meshes, subdivision, primvars, single sided, visibility flags, light linking | Runtime | Runtime. Shadow sets not compared |
-| Instances | Runtime | Runtime only without values of their own. **From Solaris they always fall back**, see `ARCHITECTURE.md` 5 |
+| Instances | Runtime | Runtime for nested reference offsets and Direct USD PointInstancer picking. Other per-instance values fall back |
 | Curves, hair, points, spheres | Runtime | Missing |
 | Volumes | not tested by this fork since batch 38 | Missing |
 | Motion blur | Runtime upstream, not tested by this fork | Missing |
@@ -111,13 +112,15 @@ The CPU column is the vectorized renderer.
 | Deep | Runtime, Direct only | Missing, drawn by GPU + CPU |
 | Material and visibility layers, unoccluded paths, material labels, motion, wires, heat map | Runtime | Missing |
 | Adaptive sampling | Runtime | Runtime |
-| Denoising in Direct | Runtime, without guides | same |
+| Denoising in Direct | Runtime with tagged D.albedo and N, OIDN 2.5.1 | Runtime beauty only. D.albedo still requests XPU |
 | Denoising in Arras | Runtime | same |
-| A product with only helper layers | **can crash** | same |
+| Auxiliary-only uniform products | Runtime, vectorized Direct husk, 20 each. No odd samples, zero output | Unqualified |
 | Checkpoint and resume from Houdini | Missing | Missing |
-| Nuke opening the Cryptomatte and deep files | Missing test | Missing test |
+| Nuke 18 beta terminal | DeepRead and flatten passed on CPU deep | Named Cryptomatte selection passed on native flat |
 
 ## 7. Performance on the M2, Veiled Face
+
+**Historical batch 48 estimates below.** Use the [batch 49 total-time comparison](batch-49/README.md) for current decisions.
 
 640 x 640, 16 samples, 4 threads, moonray command, Runtime.
 

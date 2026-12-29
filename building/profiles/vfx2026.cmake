@@ -31,7 +31,7 @@ set(JPEG_VERSION          3.1.2)        # override: Rez has 2.0.90 (libjpeg_turb
 set(JSONCPP_VERSION       1.9.7)
 set(LIBPNG_VERSION        1.6.59)       # override: Rez has 1.6.57; superbuild builds its own, newer
 set(LIBTIFF_VERSION       4.7.1)        # override: Rez has 4.0.7; built separately because OIIO's bundled copy failed when tried
-set(OIDN_VERSION          2.3.3)
+set(OIDN_VERSION          2.5.1)
 set(ONETBB_VERSION        2022.3.0)
 set(OPENCOLORIO_VERSION   2.5.2)
 set(OPENEXR_VERSION       3.4.15)
@@ -76,6 +76,6 @@ set(ISPC_VERSION          1.20.0)       # required by MoonRay's generated header
 set(ISPC_SHA256_LINUX     e6412b88aa312fcd10c46f92df0149ccc4d99e53552c4ce127aa6c634fe9b308)
 set(ISPC_SHA256_MACOS     2667fa119761d793c63b6c7ee44e104dcccdaccca8212802b340edb8f8e3027d)
 
-set(ISPC_OIDN_VERSION     1.27.0)       # OIDN needs ISPC >= 1.21
-set(ISPC_OIDN_SHA256_LINUX e9c3c653ff3241fce8e2f5c2f26fc1d8e80b8dd73a135bc59627221c00f4d30a)
-set(ISPC_OIDN_SHA256_MACOS 3803b91a787f5520e7296ad96d7905ce75396dfd1f0f870e1adb039795797b2d)
+set(ISPC_OIDN_VERSION     1.30.0)       # OIDN 2.5.1 requires ISPC >= 1.30
+set(ISPC_OIDN_SHA256_LINUX 63e7d61037849fa1ed644f0398d21740ee9f880b9bf81f017c65eebe1d42c02b)
+set(ISPC_OIDN_SHA256_MACOS 4a45b95d9cd590acbdcd158d287f9398d4a1961461e9456bda09181e7b34912e)

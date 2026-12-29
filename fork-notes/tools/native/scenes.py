@@ -25,9 +25,10 @@ FLOOR='RdlMeshGeometry("/floor"){["vertex_list_0"]={Vec3(-6,0,-6),Vec3(-6,0,6),V
 OFF='["casts_caustics"]=true'
 U=lambda **k:('UsdPreviewSurface',','.join('["%s"]=%s'%i for i in k.items()))
 D=lambda **k:('DwaBaseMaterial',','.join([OFF]+['["%s"]=%s'%i for i in k.items()]))
-def scene(name,mats,lights,extra='',floor=D(albedo='Rgb(.5,.5,.5)',specular=0)):
+def scene(name,mats,lights,extra='',floor=D(albedo='Rgb(.5,.5,.5)',specular=0),maps=''):
     s='SceneVariables{["image_width"]=320,["image_height"]=160,["pixel_samples"]=8,["bsdf_samples"]=1,["light_samples"]=1,["max_depth"]=5,["max_diffuse_depth"]=5,["max_glossy_depth"]=5,["max_mirror_depth"]=5,["sampling_mode"]=0,["sample_clamping_value"]=0%s}\n'%extra
     s+='PerspectiveCamera("/cam"){["node_xform"]=rotate(-14,1,0,0)*translate(0,1.4,4.2),["focal"]=26}\n'
+    s+=maps
     ls=''
     for i,(t,a) in enumerate(lights): s+=f'{t}("/l{i}"){{{a}}}\n'; ls+=f'{t}("/l{i}"),'
     s+='LightSet("/ls"){%s}\n'%ls.rstrip(',')
@@ -148,7 +149,7 @@ scene('lyF',[Y(w,clear),Y(w,cloud),Y(w,cloud,clear),D(albedo='Rgb(1,1,1)',specul
 
 # instances, turned and stretched, of two shapes with two levels
 # With use_reference_attributes, the default, every instance has a value of its own and native Metal refuses.
-def instanced(name,nested,own='false'):
+def instanced(name,nested,own='false',epsilon=None):
     scene(name,[D(albedo=g,roughness=.3),D(metallic=1,metallic_color='Rgb(.9,.6,.3)',roughness=.3,anisotropy=.6)],[key,env])
     s=open(name+'.rdla').read(); refs='{RdlMeshGeometry("/g0"),RdlMeshGeometry("/g1")}'
     inst='RdlInstancerGeometry("/many"){["use_reference_attributes"]='+own+',["references"]=%s,["ref_indices"]={0,1,0,1},["positions"]={Vec3(-1.4,0,0),Vec3(-.4,.1,.3),Vec3(.8,0,-.6),Vec3(1.2,.2,.5)},["orientations"]={Vec4(0,0,0,1),Vec4(.2588,0,0,.9659),Vec4(0,.3827,0,.9239),Vec4(0,0,.3827,.9239)},["scales"]={Vec3(1,1,1),Vec3(.7,1.3,.6),Vec3(1.4,.6,1),Vec3(.8,.8,.8)}}\n'%refs
@@ -156,11 +157,18 @@ def instanced(name,nested,own='false'):
     if nested:
         inst+='RdlInstancerGeometry("/group"){["use_reference_attributes"]='+own+',["instance_level"]=1,["references"]={RdlInstancerGeometry("/many")},["positions"]={Vec3(-.8,0,-.8),Vec3(.8,.3,.4)},["orientations"]={Vec4(0,.3827,0,.9239),Vec4(0,-.2588,0,.9659)},["scales"]={Vec3(.8,.8,.8),Vec3(.5,.7,.5)}}\n'
         more.append('RdlInstancerGeometry("/group")')
+    if epsilon is not None:
+        # Distinguish an explicit inner override from the outer instancer's zero.
+        for i,value in enumerate(epsilon):
+            start='RdlMeshGeometry("/g%d"){' % i
+            s=s.replace(start,start+'["shadow_ray_epsilon"]=%g,' % value)
     i=s.index('GeometrySet("/geo")'); s=s[:i]+inst+s[i:]
     s=s.replace('GeometrySet("/geo"){','GeometrySet("/geo"){%s,'%','.join(more))
     s=s.replace('Layer("/layer"){','Layer("/layer"){'+''.join('{%s,"",DwaBaseMaterial("/m0"),LightSet("/ls"),undef(),undef()},'%q for q in more))
     open(name+'.rdla','w').write(s)
 instanced('i-one',False); instanced('i-two',True); instanced('i-default',False,'true')
+instanced('i-nested',True,'true')
+instanced('i-offset',True,'true',(1.1,0.0))
 
 # filters inside a combined one
 top='["node_xform"]=rotate(-70,1,0,0)*translate(0,2.6,.9)'
@@ -176,3 +184,52 @@ for _i,_a in enumerate(('["visible_shadow"]=false','["visible_in_camera"]=false'
     s=s.replace('RdlMeshGeometry("/g%d"){'%_i,'RdlMeshGeometry("/g%d"){%s,'%(_i,_a))
 s=s.replace('GeometrySet("/geo")','LightSet("/one"){EnvLight("/l1")}\nGeometrySet("/geo")',1).replace('DwaBaseMaterial("/m4"),LightSet("/ls")','DwaBaseMaterial("/m4"),LightSet("/one")')
 open('flags.rdla','w').write(s)
+
+# Native material map slots: constant folding, image bindings and nested blends.
+picture('tx/blend-mask.exr',64,64,'--fill:top=.8,.1,.15:bottom=.2,.9,1','64x64')
+image_map = 'ImageMap("/image"){["texture"]="tx/blend-mask.exr",["source_color_space"]="raw"}\n'
+constant_maps = (
+    'ConstantScalarMap("/scalar"){["scalar_value"]=.5}\n'
+    'ConstantColorMap("/color"){["color_value"]=Rgb(.25,.5,.75)}\n'
+)
+scene('map-constants',[
+    D(albedo='bind(ConstantColorMap("/color"),Rgb(.8,.5,.4))',
+      roughness='bind(ConstantScalarMap("/scalar"),.8)'),
+    D(albedo='bind(ConstantScalarMap("/scalar"),Rgb(.8,.6,.4))',specular=0),
+],[key,env],maps=constant_maps)
+scene('map-constants-ref',[
+    D(albedo='Rgb(.2,.25,.3)',roughness=.4),
+    D(albedo='Rgb(.4,.3,.2)',specular=0),
+],[key,env])
+scene('map-image',[D(albedo='bind(ImageMap("/image"),Rgb(.8,.9,1))',specular=0)],[key,env],maps=image_map)
+
+blend_maps = image_map + constant_maps + (
+    'BlendMap("/inner"){["color_A"]=bind(ImageMap("/image"),Rgb(.8,.3,.2)),'
+    '["color_B"]=bind(ConstantColorMap("/color"),Rgb(1,.7,.5)),'
+    '["blend_amount"]=bind(ImageMap("/image"),.9),'
+    '["threshold_min"]=.35,["threshold_max"]=.57,["blend_type"]=1}\n'
+    'BlendMap("/outer"){["color_A"]=bind(BlendMap("/inner"),Rgb(.8,.9,1)),'
+    '["color_B"]=bind(ConstantScalarMap("/scalar"),Rgb(.15,.55,.3)),["blend_amount"]=.35}\n'
+    'BlendMap("/step"){["color_A"]=Rgb(.8,.2,.1),["color_B"]=Rgb(.1,.2,.8),'
+    '["blend_amount"]=bind(ImageMap("/image"),.9),["threshold_min"]=.46,["threshold_max"]=.46}\n'
+)
+scene('map-blend',[
+    D(albedo='bind(BlendMap("/outer"),Rgb(.9,.7,1))',specular=0),
+    D(albedo='bind(BlendMap("/step"),Rgb(1,1,1))',specular=0),
+    D(albedo='Rgb(.5,.45,.4)',roughness='bind(BlendMap("/inner"),.8)'),
+],[key,env],maps=blend_maps)
+
+bound_threshold = constant_maps + (
+    'BlendMap("/threshold"){["color_A"]=Rgb(.6,.2,.1),["color_B"]=Rgb(.1,.4,.8),'
+    '["threshold_min"]=bind(ConstantScalarMap("/scalar"),.4)}\n'
+)
+scene('map-blend-fallback',[D(albedo='bind(BlendMap("/threshold"),Rgb(1,1,1))',specular=0)],
+      [key,env],maps=bound_threshold)
+deep_blend = 'BlendMap("/blend0"){["color_A"]=Rgb(.8,.1,.2),["color_B"]=Rgb(.1,.4,.8)}\n'
+for i in range(1,10):
+    deep_blend += (
+        f'BlendMap("/blend{i}"){{["color_A"]=bind(BlendMap("/blend{i-1}"),Rgb(.9,.8,1)),'
+        '["color_B"]=Rgb(.4,.3,.2)}\n'
+    )
+scene('map-blend-deep',[D(albedo='bind(BlendMap("/blend9"),Rgb(1,1,1))',specular=0)],
+      [key,env],maps=deep_blend)

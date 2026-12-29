@@ -96,3 +96,16 @@ folder on the same volume, `cp -cR` the staged install there as `candidate`, rep
 scripts with the final one, add a small `normal-smoke.usda` of the owner's scene, then `VERIFY_MODES="vectorized xpu metal"
 bash promote.sh`. The metal check has not been run yet.
 Six such backups exist. Deleting any of them needs its own yes.
+
+## Batch 49 staging
+
+The VFX 2026 profile pins OIDN 2.5.1 and its separate ISPC 1.30.0. The dependency recipe was not rebuilt.
+The Houdini SDK adapter still links 2.3.3 at compile time. For the incremental candidate use the
+[official arm64 macOS archive](https://github.com/RenderKit/oidn/releases/tag/v2.5.1), SHA-256
+`98e0aca8e7ab69e9f4f0191582a500fd8b0d9085d68662f18ab6469e934a6efd`. Set `OIDN_SDK` to its
+extracted directory for `tools/native/build.sh`. The stage helper binds only libdenoiser to the exact
+versioned library and keeps the core and device modules together. It preserves the host TBB. Subsequent
+builds reuse that staged directory. Set the Houdini Libraries rpath on standalone test programs or the CPU
+device may be unavailable. Verify both modules via `batch-49/denoise.cc` and check OIDN verbose output
+in husk. Avoid installing this experimental binding into the host. The helper also syncs MaterialX and
+mcrt_denoise and includes their build targets by default.

@@ -94,3 +94,9 @@ is part of this fork's own work. DwaBase has our glitter and flakes, and ColorCo
 - Plain labels, units in the label, metres.
 - A new setting must reach the renderer. Render it, do not only read the USD.
 - Look at the panel in a real window. hython does not evaluate hide rules.
+
+## Batch 49 window evidence
+
+An isolated Houdini 22 window selected Moonray (Direct) on a sculpture copy. Gain and tint changed visibly.
+Occluded captures and missing execution-mode evidence invalidate the remaining visual assertions.
+[Batch 49](batch-49/README.md) separates these results from headless Hydra and Nuke terminal checks.

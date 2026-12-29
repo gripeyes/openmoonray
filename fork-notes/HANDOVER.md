@@ -1,4 +1,17 @@
-# Handover after batch 48
+# Handover after batch 49
+
+[Batch 49 evidence, failures and remaining work](batch-49/README.md) supersedes overlapping batch 48 notes.
+The candidate stays staged. Do not switch the main installation. Native PointInstancer picking, bounded blend
+programs, OIDN 2.5.1, tagged Direct guides and the missing odd-buffer fix are now present. Nuke terminal read
+checks passed for one native flat file and one CPU deep file. A visible Direct window opened and closed
+cleanly but some captures were obscured and its execution mode was unproven.
+
+**Next qualification.** In a free Mac session, isolate the window capture, confirm the renderer mode from
+the live delegate, and exercise the unverified controls in TESTING §6. Resolve the vectorized gloss difference.
+Then extend the graph table for coordinate derivatives and remaining map nodes. Keep material transport,
+motion, volumes and general production outputs gated until the CPU comparisons pass.
+
+## Batch 48 baseline and outstanding research
 
 For the next developer, Codex or a person. 29 December 2026. **Read in this order:** `../AGENTS.md`, this page,
 [CAPABILITIES.md](CAPABILITIES.md) (what exists and how far it is proven), [ARCHITECTURE.md](ARCHITECTURE.md) (how it
@@ -11,7 +24,7 @@ that were read and decided. Do not repeat research that is written down there.
   locally. GitHub has batch 43. Nothing after it was pushed, and nothing may be.
 - **Staged:** `~/coding/moonray-build/install` is built from exactly this source, batches 47 and 48 included.
 - **Installed:** `/Applications/MoonRay/installs/openmoonray` is batch 46. Switching needs the owner's yes.
-- **Never tried in a Houdini window:** batches 47 and 48.
+- **Window evidence:** see the partial batch 49 Direct run above.
 
 ### Batch 48 branches, all named `feature/metal-native`
 
@@ -70,7 +83,7 @@ Prefixes: R = `moonray/moonray/lib/rendering`, S = `moonray/moonshine`. The GPU 
 
 ### 3.2 Procedural textures and MaterialX
 
-Today a `Slot` is a constant or one image. That is the largest reason for falling back after instances.
+Batch 49 implements the first constant, image and BlendMap programs. Continue in the same table.
 
 - Recommended: a small program per slot. `NativeScene::addTexture` walks the map graph and writes instructions (image, constant,
   coordinate, primvar, math, mix, ramp, noise) into a table. `evaluate` in `NativeSurface.h` runs them. No new GPU program per
@@ -86,7 +99,7 @@ Today a `Slot` is a constant or one image. That is the largest reason for fallin
 
 | Goal | Existing code | What to do | Size |
 | --- | --- | --- | --- |
-| **Instances from Solaris** | `R/geom/InstanceProceduralLeaf.cc` adds `shadow_ray_epsilon` to each. `MetalGPUAccelerator::findNativeObstacle` refuses any value | accept the standard ones: read the epsilon per instance. Then constant primvars per instance beside `InstanceTransform` | **small, do first** |
+| **Instances from Solaris, historical obstacle** | `R/geom/InstanceProceduralLeaf.cc` adds `shadow_ray_epsilon` to each. `MetalGPUAccelerator::findNativeObstacle` refuses any value | accept the standard ones: read the epsilon per instance. Then constant primvars per instance beside `InstanceTransform` | **small, do first** |
 | Curves and hair | GPU intersection exists for XPU: `MetalGPUPrimitiveGroup.mm`, `MetalGPUPrograms.metal`. Lobes: `R/shading/bsdf/hair/` | hit attributes for curves, then the hair lobes. Round cubic curves are not on the GPU in XPU either | large |
 | Points, spheres | same | hit attributes | small |
 | Volumes | `R/pbr/integrator/PathIntegratorVolume.cc`, `Volume*Sampler.h`, `R/geom/prim/VdbVolume.cc` | grids as 3D textures, majorant grid, tracking in its own wave like the walk | very large |
@@ -138,8 +151,8 @@ Profile first. Known numbers are in `CAPABILITIES.md` 7 and `batch-48/README.md`
 
 ## 6. OIDN
 
-- In use: 2.3.3, from `building/profiles/vfx2026.cmake`, called in `moonray/mcrt_denoise/lib/denoiser/OIDNDenoiserImpl.cc`.
-- **First go to 2.5.1.** It keeps the interface. 2.5.0 fixes a crash after several Metal devices were made and destroyed,
+- In the batch 48 build: 2.3.3, from `building/profiles/vfx2026.cmake`, called in `moonray/mcrt_denoise/lib/denoiser/OIDNDenoiserImpl.cc`.
+- **Staged in batch 49 at 2.5.1.** It keeps the interface. 2.5.0 fixes a crash after several Metal devices were made and destroyed,
   which is what viewports do, and wrong pictures on M5 Pro and Max. [Releases](https://github.com/RenderKit/oidn/releases)
 - **OIDN 3 cannot be used on a Mac yet.** At the end of December 2026 there is an alpha for Intel GPUs with XMX only, by press
   reports. Apple GPUs are announced for later. Read the official notes again before any work.
@@ -149,7 +162,7 @@ Profile first. Known numbers are in `CAPABILITIES.md` 7 and `batch-48/README.md`
 
 ## 7. Recommended order
 
-1. Owner's yes, switch the install, then the window list in `TESTING.md` 6. Fix what it shows before anything new.
+1. Use isolated preferences and the staged candidate for the window list in `TESTING.md` 6. Keep the main installation unchanged.
 2. Instances (3.3), the denoiser version and guides, the helper layer crash. Small, and every scene gains.
 3. Microfacet normals, directional filtering, polished pigment, layer bump, internal coat reflections: the headers wait.
 4. Noise per sample (5.1).

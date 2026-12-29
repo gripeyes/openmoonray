@@ -1,6 +1,6 @@
 # B001: see building/MAINTAINERS.md#b001.
 # Two prebuilt ISPC compilers: MoonRay's generated headers need ISPC_VERSION, while OIDN
-# needs >= 1.21 and gets its own copy under tools/ispc-oidn.
+# uses the version from the selected profile and gets its own copy under tools/ispc-oidn.
 
 if(APPLE)
     set(_ispc_os macOS.universal)

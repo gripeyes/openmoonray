@@ -118,3 +118,9 @@ Next test a resident chain that keeps state across plain Dwa and texture reads, 
 - `NativeScene` names every obstacle and the frame goes to XPU. A new feature needs its obstacle removed there, a bit in
   `native::Features` if few scenes use it, and a comparison with the CPU.
 - Programs are saved in `~/Library/Caches/MoonRay`, one per set of features. Deleting them only costs time.
+
+## 9. Batch 49
+
+[Runtime evidence and failures](batch-49/README.md) cover instance offsets and picking, bounded blend
+programs, native flat Cryptomatte and total-time comparisons. The historical 2.2× estimate above is
+superseded for this build. The mixed live feature suite deliberately reports XPU fallback as a failure.

@@ -83,7 +83,7 @@ four rows are the cheapest to port: add a Metal branch to the header and call it
 
 ## 4. Programs made for a scene
 
-- `native::Features` in `NativeTypes.h` has nine bits: layers, glass, coat, fuzz, walk, translucency, surface extras, light
+- `native::Features` in `NativeTypes.h` has ten bits including map programs: layers, glass, coat, fuzz, walk, translucency, surface extras, light
   extras, light paths. `NativeScene::features()` sets them. `kFeatures` is a Metal function constant and the constants
   below it in `NativeSurface.h` guard the branches, so unused code is left out. The sculpture went from 9.6 to 6.6 s.
 - `preparePipelines` takes the exact saved program. If there is none it draws with a more general one and makes the exact
@@ -99,10 +99,18 @@ The code is the list: every call of `refuse` in `rndr/native/NativeScene.cc`, th
 for the whole frame. [CAPABILITIES.md](CAPABILITIES.md) sorts them by topic. Never remove a `refuse` before the
 comparison with the CPU passes.
 
-**Instances nearly always fall back.** `RdlInstancerGeometry` gives every instance a `shadow_ray_epsilon`, because
-`use_reference_attributes` is on by default (`geom/InstanceProceduralLeaf.cc`), and hdMoonray does not turn it off. The
-GPU refuses instances with values of their own. With the setting off, turned and stretched instances in one and two
-levels match the CPU.
+**Instance overrides.** From batch 49, `getInstanceRows` copies the reference shadow offset and four float
+picking IDs beside the transform. A mask distinguishes a real zero from a missing ID. The innermost supplied
+shadow offset raises the shadow ray minimum only. Ordinary picking attributes use the outermost override,
+following `geom/prim/Util.cc`. Each closest attribute layer reads its own level. Hydra combines the levels.
+Other instance attributes still refuse the frame. The tested USD PointInstancer requests IDs even in beauty.
+
+**Slot programs.** In `NativeScene::mapSlot`, constants fold into the multiplier, nonnegative indices sample
+one image and indices below -1 encode an offset into a shared instruction table. `addMapInstruction` emits
+children before parents, with at most 16 operations and eight levels. `evaluateMap` uses the incoming st
+footprint, RGB average for scalar masks and the CPU threshold order. Both branches can be sampled even at
+an endpoint. Bound thresholds, excessive depth and unknown nodes refuse the frame. The function constant
+removes this interpreter from specialized shaders for ordinary scenes. No per-graph shader compilation.
 
 ## 6. Direct Solaris renderer
 

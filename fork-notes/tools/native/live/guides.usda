@@ -1,0 +1,40 @@
+#usda 1.0
+(
+    subLayers = [@./crypto.usda@]
+    renderSettingsPrimPath = "/Render/rs"
+)
+over "Render"
+{
+    over "p"
+    {
+        token productName = "guides.exr"
+        rel orderedVars = [</Render/Vars/beauty>, </Render/Vars/albedoGuide>, </Render/Vars/normalGuide>]
+    }
+    over "Vars"
+    {
+        def RenderVar "albedoGuide"
+        {
+            uniform token dataType = "color3f"
+            uniform string sourceName = "denoise_albedo"
+            uniform token sourceType = "raw"
+            custom token parameters:moonray:denoiser_input = "as albedo"
+            custom token parameters:moonray:result = "material aov"
+            custom string parameters:moonray:material_aov = "D.albedo"
+            custom string parameters:moonray:channel_name = "albedoGuide"
+            custom string driver:parameters:aov:name = "albedoGuide"
+            custom token driver:parameters:aov:format = "color3f"
+        }
+        def RenderVar "normalGuide"
+        {
+            uniform token dataType = "normal3f"
+            uniform string sourceName = "denoise_normal"
+            uniform token sourceType = "raw"
+            custom token parameters:moonray:denoiser_input = "as normal"
+            custom token parameters:moonray:result = "state variable"
+            custom token parameters:moonray:state_variable = "N"
+            custom string parameters:moonray:channel_name = "normalGuide"
+            custom string driver:parameters:aov:name = "normalGuide"
+            custom token driver:parameters:aov:format = "normal3f"
+        }
+    }
+}

@@ -35,7 +35,9 @@ fault: 8 x 8 samples of a small bright light can be 0.5 percent off by chance.
 | `l-* s-*` | light types, spread, shaping, spots |
 | `f-*` | light filters, `f-combine-*` the five modes |
 | `i-one i-two flags` | instances in one and two levels, visibility and light linking |
-| `i-default` | must say "cannot draw", until instances with own values are done |
+| `i-default i-nested i-offset` | reference attributes on, one and two levels and a nonzero inner offset |
+| `map-constants map-constants-ref map-image map-blend` | folded constants, image control and nested blends |
+| `map-blend-fallback map-blend-deep` | expected rejection for bound thresholds and excessive depth |
 
 A line "cannot draw this scene exactly" means the picture is GPU + CPU and proves nothing about native Metal.
 
@@ -109,12 +111,17 @@ Speed counts only at equal quality. Make a long reference, `-scene_var pixel_sam
 python3 equal_quality.py ref.exr name-vectorized name-metal
 ```
 
-It wants the pictures and logs side by side. Noise goes down with the square root of time, so speed = time x noise².
+Batch 49 requires `.exr`, `.log` and `.provenance.json` for every input, including the reference.
+Use `picture.sh` for all of them. Set `NATIVE_INPUTS` to a newline-separated list of the assets for binary
+scenes, procedural paths or indirect dependencies. `compare.sh` validates the current request before reusing A.
+Analysis compares recorded input identities, current image/log hashes and MoonRay Total time. It does not
+rediscover undeclared dependencies. Only use `--allow-different-runtime` for deliberate comparisons of builds.
+`python3 test_equal_quality.py` runs the mocked regression tests. Noise goes down with the square root of time, so speed = time x noise².
 Compare total time with total time. Memory is the peak footprint that `picture.sh` prints.
 
 ## 6. In a visible Houdini window
 
-**Never done for batches 47 and 48.** Only with the owner's yes, when nobody uses the Mac: the test needs its window in
+**Partially exercised with batch 49.** Only with the owner's yes, when nobody uses the Mac: the test needs its window in
 front and takes pictures of it. Source: `fork-notes/batch-36/window-test`. A run ends its own Houdini only.
 
 By hand, with the staged build and preferences of its own. The installed MoonRay stays untouched.
@@ -145,6 +152,29 @@ Write down the build, the mode and each failure in `fork-notes/batch-NN/README.m
 
 ## 7. Files for production
 
-From the MoonRay node, to disk: beauty with layers, Cryptomatte, deep. Then in Nuke, **not run yet**, the Cryptomatte node picks an
+From the MoonRay node, to disk: beauty with layers, Cryptomatte, deep. Then in Nuke, the Cryptomatte node picks an
 object by name, DeepRead shows depth, layers add up to the beauty, colors match the linear EXR without a second view
-transform. Nothing of this was tried in Nuke.
+transform. The batch 49 terminal test reads layers, flattens CPU deep and picks /b0 by name. GUI colour and reconstruction checks remain.
+
+
+## Batch 49 additions
+
+Run one command at a time from the native tools directory with the environment above.
+
+```bash
+S="$WORK/instances.usda" bash live/run.sh direct vectorized instances
+S="$WORK/instances.usda" bash live/run.sh direct metal instances
+bash auxiliary.sh
+bash guides.sh
+bash cryptomatte.sh
+```
+
+`instances` checks picking, blend edit/reset, deletion against a fresh view and restoration. Use `geo`
+with the original scene because its deletion check assumes an empty right quarter. Mixed stress tests
+can pass interaction checks yet fail native parity. Inspect fallback lines and the final exit code.
+A uniform auxiliary-only product must be zero and finite. `guides.sh` checks the OIDN input signatures and
+alpha. Run `batch-49/read_outputs.py` under Nuke terminal mode in the product directory.
+
+On an idle Mac only, `bash live/window.sh /path/to/exported.usdc metal` reuses the batch 36 edits on a
+private copy. Inspect every capture for occlusion and confirm the native log marker. A successful process
+exit or an environment mode setting alone does not qualify the viewport.
