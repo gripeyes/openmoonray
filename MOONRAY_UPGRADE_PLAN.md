@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 44 build and install | hdMoonray `fix/materialx-colour-test-link` | Batches 38 to 43 built and installed. [Report](fork-notes/batch-44/README.md) | Installed 29 December 2026. Measured on CPU. XPU stopped for memory, as in the previous install |
 | Batch 43 native implicit sidedness | hdMoonray `fix/implicit-shape-sidedness` | `e9d142a`, merged `aafb2ef` | SDK-tested with and without the adapter. Five shapes, versioned variants, control meshes and lifecycle checks passed with the adapter. Full-stage reset anomaly reproduces upstream with either version. Full build and live viewport pending. [Report](fork-notes/batch-43/README.md) |
 | Batch 43 Volume Amount | MoonRay and scene_rdl2 `feature/volume-light-amount` | `3f30e92`, `833eb30` | Published for review and held from main. Existing layout offsets and exported schema verified. Guarded scratch render reached preparation and timed out before EXR output. [Report](fork-notes/batch-43/README.md) |
 | Batch 42 unmerged branch check | [Closeout and fixtures](fork-notes/batch-42/README.md) | 255 local topic heads | Two active production topics. Volume light passed standalone C++ and ISPC layout checks. Implicit sidedness passed retained input and still fails native USD before the delegate. Diagnostics and rejected trials remain separate. |

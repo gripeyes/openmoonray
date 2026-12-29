@@ -1,16 +1,15 @@
 # State, bugs, colour and next work
 
-Updated after the Batch 40 renderer checks, 28 December 2026. Read this first. Commits per topic are in `../MOONRAY_UPGRADE_PLAN.md`, panels in `UI.md`.
+Updated 29 December 2026 after the batch 44 install. Read this first. Commits per topic are in `../MOONRAY_UPGRADE_PLAN.md`, panels in `UI.md`.
 
 ## What is where
 
 | Place | Content |
 | --- | --- |
-| `mac-houdini22` in all 20 submodules | Batch 39 camera and MaterialX fixes plus Batch 40 reference positions and Layer Walk exit sectors, clean, local only |
-| Main install | batch 37. **Batch 38 is not installed**: the owner stopped the install and the previous version was put back |
-| Staged build | batch 38 complete, one hdMoonray file and the Houdini files newer than the main install |
-| Batch 39 | [Code and SDK checks](batch-39/README.md). Needs a matched build. Implicit shape and volume light topics are held. |
-| Batch 40 | [Scratch runtime tests](batch-40/README.md). Layer Walk was profiled on Veiled Face, and reference glitter and colour paths were rendered. |
+| `mac-houdini22` in all 20 submodules | everything merged up to batch 44, clean. GitHub has it up to batch 43 |
+| Main install | batches 38 to 43, installed 29 December 2026. [Checks and faults](batch-44/README.md) |
+| Not merged | Volume Amount on `feature/volume-light-amount` in moonray and scene_rdl2. Its test render timed out |
+| Not in git | weathering prototype in the batch 35 scratch folder |
 
 "Merged, not built" in older plan rows is out of date for topics that are part of the installed build.
 
@@ -39,8 +38,9 @@ Batch 35's special 64 × 64 fixture reached 100% in about 151 seconds and timed 
 | Color space authored on MaterialX `file` could be masked by another Hydra context | hdMoonray now matches the shader and file. SDK metadata edits and dirty notices passed. | matched build, two-format chart and hex roughness render pending |
 | Cryptomatte has no usable data through Hydra. Auxiliary-only AOVs can crash | hdMoonray render buffers, RenderVars node | medium |
 | No deep images, checkpoint or resume from Houdini | engine has them, hdMoonray has no path | large |
-| husk repeats an error forever without an active camera | hdMoonray terminal error path merged. The MoonRay node already refuses. | verify real husk exit after a matched build |
-| `doubleSided` authored on USD sphere, cube, cone, cylinder and capsule does not arrive | Houdini SDK's native USD scene index omits it before conversion. Held topic preserves opinions supplied by a client. | source bridge needed, both sides still show by default |
+| husk repeats an error forever without an active camera | fix installed. The MoonRay node already refuses. | check a real husk exit |
+| XPU takes most of a 16 GB Mac during render preparation, 73 to 9 percent free with three balls | same in the previous install. Metal pipelines and acceleration structures | unknown, important |
+| Back faces show in every scene since batch 38 | Side Type in Render Geometry Settings hides them for one object | none |
 | MoonRay cannot read PNG | textures must be tx, exr or tif. The layer tool says so | known limit |
 | Shadow Falloff and Gamma of USD lights do nothing | ignored on purpose | none |
 | Unused RenderMan material with 24 nodes causes load warnings in the sculpture scene | scene, not code. Keep RenderMan nodes | none |
@@ -59,9 +59,9 @@ Batch 35's special 64 × 64 fixture reached 100% in about 151 seconds and timed 
 
 ## Next work, in this order
 
-1. When the owner authorizes a build, qualify the staged panels and Batch 39 fixes, including camera errors, reference-space glitter, and the MaterialX colour chart. Bring the held volume topic into that build only on approval.
-2. Resolve native USD delivery of implicit-shape `doubleSided`. Keep Side Type as the working override.
-3. Qualify scalar, vector and XPU consistency, old-scene compatibility and output routing before promoting a new install.
+1. The owner works on the sculpture with the new install. Fix what that shows, starting with the panels.
+2. Find why XPU needs so much memory, then check GPU against CPU.
+3. Put the weathering prototype into git.
 4. Painter plugin: export named masks with UDIMs, then rebuild the layers in Houdini with `moonray_layers.build`.
 5. Cost of layered materials. Profile the sculpture first, then make the walk cheaper at equal noise.
 6. Layer interaction, then pigment layers. Papers and decisions are in `papers.tsv`, the ranking in `PROGRAMME.md`.

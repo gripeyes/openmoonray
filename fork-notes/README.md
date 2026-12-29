@@ -48,3 +48,5 @@ Batch 41 records the [programme audit, reciprocal smooth-layer reference and exa
 Batch 42 records the [branch closeout, light layouts and native USD sidedness probes](batch-42/README.md).
 
 Batch 43 records the [native sidedness fix, Volume Amount checks and fork publication](batch-43/README.md).
+
+Batch 44 is the [build and install of batches 38 to 43](batch-44/README.md).
