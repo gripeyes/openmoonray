@@ -1,0 +1,3 @@
+V=/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/Current; H=$V/Libraries; T=$V/Resources/toolkit/include; P=/Applications/Houdini/Houdini22.0.508/Frameworks/Python.framework/Versions/3.13/Python
+L=(-L$H -lpxr_python -Wl,-undefined,dynamic_lookup); for l in usdImagingGL usd sdf gf tf vt hd hdx ar cameraUtil glf hgi js plug trace work arch usdImaging usdGeom usdShade; do [ -e $H/libpxr_$l.dylib ] && L+=(-lpxr_$l); done
+clang++ -std=c++20 -O1 -w -isystem $T -isystem $T/python3.13 ${1:-live}.cc "${L[@]}" $H/libhboost_python313.dylib $H/libtbb.dylib $P -Wl,-rpath,$H -o ${1:-live} && install_name_tool -change @rpath/Python $P ${1:-live} 2>/dev/null; codesign -f -s - ${1:-live} 2>/dev/null

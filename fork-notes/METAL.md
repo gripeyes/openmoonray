@@ -98,3 +98,12 @@ Next test a resident chain that keeps state across plain Dwa and texture reads, 
 ## 6. Resident path verdict
 
 [Three sculpture scenes](batch-32/resident/README.md) passed paired mean checks and ran 1.99–2.34× faster at matched noise on the M2 queue than the four-worker C++ bench. Stay on GPU through film. First take EON and GGX to real geometry with direct lights. Keep the CPU default. Full-frame white furnace still differs by 6.81 paired SE at sub-float-spacing magnitude. No renderer speed claim.
+
+## 7. Batch 47 on the sculpture
+
+- GPU + CPU against CPU vectorized: about 14 percent less time, 25 percent less CPU time, about 250 MB more memory.
+- `MOONRAY_METAL_OVERLAP` gives nothing measurable. `MOONRAY_METAL_UPDATE` is correct, a little smoother while geometry
+  moves, but needs 1851 against 1179 MB on a dense mesh. Both stay off.
+- The all-GPU path on the real mesh, 335,000 and 1,342,000 triangles: 2.3 to 2.7 times faster than four CPU cores with
+  Embree, mean colors within 0.0012 percent. Still a separate test. [Report](batch-47/README.md),
+  [source](batch-47/resident-mesh). Next: smooth normals and textures, then MoonRay's lights and scene.

@@ -8,6 +8,13 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 47 direct Solaris renderer | moonray `feature/embedded-render-driver`, hdMoonray `feature/direct-solaris-renderer` | merged `b6d6428`, `2b2c973` | Built and staged, not installed. Measured without a Houdini window. Opt-in, Arras stays the default. Also fixes two viewports restarting each other. [Report](fork-notes/batch-47/README.md) |
+| Batch 47 denoising and panel of the direct renderer | hdMoonray `feature/direct-denoise` | merged `ecb2262` | Built and staged, not installed. Measured. Off by default. [Report](fork-notes/batch-47/README.md) |
+| Batch 47 picture rate while dragging | hdMoonray `perf/viewport-picture-rate` | merged `8cbaee6` | Built and staged, not installed. Measured. [Report](fork-notes/batch-47/README.md) |
+| Batch 47 subdivision preparation | moonray `perf/subdivision-prep` | merged `49716d0` | Built and staged, not installed. Measured, pictures bit identical. [Report](fork-notes/batch-47/README.md) |
+| Batch 47 layer reflectance | moonshine `perf/layer-reflectance` | merged `308a943` | Built and staged, not installed. Measured, CPU. [Report](fork-notes/batch-47/README.md) |
+| Batch 47 sampling overhead | moonray `perf/sampling-overhead` | merged `55379e0` | Built and staged, not installed. Measured, CPU. [Report](fork-notes/batch-47/README.md) |
+| Batch 47 invalid sampling mode | moonray `fix/sampling-mode-exit` | merged `fd808c5` | Built and staged, not installed. Source only. [Report](fork-notes/batch-47/README.md) |
 | Batch 46 accurate layers and particles | moonray, moonshine `feature/layered-transport` | merged `eb26139`, `767b7d6` | Installed 29 December 2026. Measured, CPU and XPU. Off by default. [Report](fork-notes/batch-46/README.md) |
 | Batch 46 fibers in random walk | moonray, moonshine `feature/fibrous-interior` | merged `7c881fd`, `83f6442` | Installed 29 December 2026. Measured, CPU and XPU. Off by default. [Report](fork-notes/batch-46/README.md) |
 | Batch 46 close lights | moonray `feature/close-light-sampling` | merged `a8f7aec` | Installed 29 December 2026. Measured, CPU and XPU. [Report](fork-notes/batch-46/README.md) |

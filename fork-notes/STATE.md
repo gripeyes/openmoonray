@@ -29,10 +29,20 @@ Updated 29 December 2026 after the batch 46 install. Read this first. Commits pe
 On XPU the 12 materials of the batch 45 test scene match the CPU. The others are not compared yet. No material was slow on its own: 8 to 10 seconds for one ball.
 Batch 35's special 64 × 64 fixture reached 100% in about 151 seconds and timed out before its EXR. Batch 40 is the first verified walk on the sculpture, with a different material fixture, resolution and sample count. Its exit-sector optimization is 6.5% faster in an isolated solver benchmark. The frame timings overlap stock variation.
 
+## Renderers in Solaris
+
+- **Moonray** runs in helper processes (Arras). Default. A crash does not reach Houdini.
+- **Moonray (Direct)** runs inside Houdini since batch 47. Faster start, half the memory, but Houdini waits while geometry
+  is prepared. Its id is still `HdMoonrayRendererDebugPlugin`. Code in `hdMoonray/plugin/hd_moonray_debug`.
+
 ## Bugs and gaps
 
 | Item | Where to look | Size |
 | --- | --- | --- |
+| Batch 47 is built and staged, not installed | [report](batch-47/README.md) | needs the owner's OK |
+| Direct renderer was not tried in a real Houdini window | [checks so far](batch-47/README.md) | small |
+| Direct renderer blocks Houdini 0.2 to 1 s when geometry changes | cannot stop MoonRay's preparation safely | large |
+| Direct renderer denoises without guides | `RndrRenderer::denoise` | small |
 | Lights have no amount for volumes | Held source topic scales a light's contribution to volume scattering. See the [Batch 39 report](batch-39/README.md). | scene_rdl2 rebuild, generated panel and render checks pending |
 | Color space authored on MaterialX `file` could be masked by another Hydra context | hdMoonray now matches the shader and file. SDK metadata edits and dirty notices passed. | matched build, two-format chart and hex roughness render pending |
 | Cryptomatte has no usable data through Hydra. Auxiliary-only AOVs can crash | hdMoonray render buffers, RenderVars node | medium |
