@@ -1,6 +1,6 @@
 # What exists, and how far it is proven
 
-State of batch 49, 29 December 2026. **Installed is batch 46.** Batches 47–49 are locally merged and staged. [Batch 49 qualification](batch-49/README.md) remains partial.
+State after [batch 50](batch-50/README.md). **Installed is batch 46.** Batches 47–50 are locally merged and staged. Production qualification remains partial.
 
 ## Words used here
 
@@ -39,8 +39,8 @@ The CPU column is the vectorized renderer.
 | Lambert, EON, porous diffuse | Runtime | Runtime | diffuse roughness without EON or porous |
 | GGX, Beckmann, second specular, metal | Runtime | Runtime | |
 | Anisotropic metal and gloss | Runtime | Runtime | map on the direction, brushed glass |
-| Measured metal, film on measured metal | Runtime | Runtime | maps on film |
-| Film on anything else | Runtime | Missing | `film_target`, `addMaterial` |
+| Measured, RGB optical and constant artist conductor films | Runtime | Runtime, including thickness maps | Varying artist optical colors, unresolved atlas intervals |
+| Base dielectric and clearcoat films | Runtime | Runtime including thickness maps | Layer film, mapped IOR, coat on glass |
 | Clearcoat with bending and absorption | Runtime | Runtime | on glass |
 | Clearcoat darkening, roughening, internal reflections | Runtime | Missing | three `requireOff` in `addMaterial` |
 | Fuzz, absorbing fuzz, LTC sheen | Runtime | Runtime | |
@@ -49,15 +49,15 @@ The CPU column is the vectorized renderer.
 | Translucency | Runtime | Runtime | live switching not tested |
 | Physical layers, accurate, up to three, with grains, flakes, threads | Numeric and Runtime | Runtime | dense or varying particles, base other than plain pigment or metal |
 | Physical layers, fast | Runtime | Missing | too bright by about 15 percent on the CPU, see `LAYERS.md` |
-| Bump per layer | Runtime | Missing | any `layer_N_normal`, constant or map |
+| Independent accurate layer normals | Runtime | Runtime for constants and supported map slots | Unsupported map graphs and bases |
 | Polished pigment | Numeric and Runtime | Missing | `polished_pigment` |
 | Glitter | Runtime | Missing | `show_glitter` |
 | Microfacet normals | Numeric and Runtime | Missing | `microfacet_normals` |
 | Toksvig normal filtering | Runtime | Runtime | |
-| Directional normal filtering | Numeric and Runtime | Missing | `normal_AA_strategy` 2 with a variance map |
+| Directional normal filtering | Numeric and Runtime | Runtime for standalone full metal, covariance or slope moments | Mixed bases, coat, fuzz and layers. Without a normal map ISPC ignores covariance, scalar and Metal apply it |
 | Iridescence | Runtime | Missing | `iridescence` |
 | Skin: physical random walk, forward scattering, exit index | Runtime | Runtime | |
-| Skin: varying inside, fibers | Runtime | Missing | `walk_interior_*`, `walk_fibers` |
+| DwaBase walk interior and fibers | Runtime | Runtime with constants and supported UV maps, shared SGGX sampling | Spatial maps evaluated at collision P need a volume evaluation context |
 | Skin: diffusion, legacy walk, trace sets, crease attenuation | Runtime | Missing | bounces start at the entry point on the CPU |
 | Presence, opacity, own normals for coat and fuzz | Runtime | Runtime | |
 | Light sets per lobe | Runtime | Missing | |
@@ -68,7 +68,7 @@ The CPU column is the vectorized renderer.
 | Metal, Fabric, Velvet, Skin, Refractive, Toon, Emissive, Solid Dielectric | Runtime | Missing |
 | Layer, Mix, Switch, TwoSided, Adjust, ColorCorrect | Runtime | Missing |
 | Hair family | Runtime on balls, not on curves | Missing |
-| MaterialX graphs | Runtime for the nodes in `moonray/materialx_shaders/ShaderStatus.md` | Missing |
+| MaterialX graphs | Runtime for nodes in `moonray/materialx_shaders/ShaderStatus.md` | Runtime for selected float and RGB math programs. Other nodes remain gated |
 
 ## 3. Textures
 
@@ -77,7 +77,8 @@ The CPU column is the vectorized renderer.
 | ImageMap, ImageNormalMap, UDIM, mip levels, color spaces | Runtime | Runtime |
 | Saturation, contrast and temperature of an ImageMap, turned normal maps, other coordinates than st | Runtime | Missing |
 | ConstantColorMap, ConstantScalarMap, nested BlendMap | Runtime | Runtime with constant thresholds and image masks, within program limits |
-| Remaining DWA maps in `moonray/moonshine/dso/map` (noise, ramp, triplanar, color correction, layer, primvar) | Runtime, not all compared | Missing |
+| Bounded OpMap arithmetic, ClampMap and color corrections | Runtime | Runtime on selected graphs, 16 instructions and eight levels |
+| Noise, ramp, triplanar, hex, layer and primvar maps | Runtime, not all compared | Missing |
 | Displacement | Runtime | Runtime, it is done by the CPU in preparation |
 | Autobump | Runtime | Missing |
 
@@ -86,7 +87,7 @@ The CPU column is the vectorized renderer.
 | | CPU | Native Metal |
 | --- | --- | --- |
 | Meshes, subdivision, primvars, single sided, visibility flags, light linking | Runtime | Runtime. Shadow sets not compared |
-| Instances | Runtime | Runtime for nested reference offsets and Direct USD PointInstancer picking. Other per-instance values fall back |
+| Instances | Runtime | Runtime for reference offsets, picking and nested float and RGB output overrides. Vec2f and Vec3f compiled. Unconsumed custom keys remain gated |
 | Curves, hair, points, spheres | Runtime | Missing |
 | Volumes | not tested by this fork since batch 38 | Missing |
 | Motion blur | Runtime upstream, not tested by this fork | Missing |
@@ -96,11 +97,13 @@ The CPU column is the vectorized renderer.
 | | CPU | Native Metal |
 | --- | --- | --- |
 | Rect, disk, sphere, cylinder, distant, dome, spot, pictures on rect and dome, spread, shaping, shadow distance | Runtime | Runtime |
-| Pictures or shaping on distant, inward sphere and cylinder, curved shadow falloff, ray terminators | Runtime | Missing |
+| Curved clear-radius falloff | Runtime | Runtime for exponential up, exponential down and smooth |
+| Pictures or shaping on distant, inward sphere and cylinder, ray terminators | Runtime | Missing |
 | IES | Runtime | Missing |
 | Mesh and portal lights | Runtime | Missing |
 | Decay, intensity, rod, barn doors, color ramp, combine in five modes | Runtime | Runtime |
-| Cookie, VDB, combine inside combine, filters for some paths only | Runtime | Missing |
+| Combine inside combine | Runtime | Runtime, eight group levels maximum |
+| Cookie, VDB, filters for some paths only | Runtime | Missing |
 | Volume Amount | Source, held on a branch | Missing |
 
 ## 6. Pictures
@@ -110,9 +113,10 @@ The CPU column is the vectorized renderer.
 | Beauty, alpha, depth, normals, position, albedo, light path layers, light groups | Runtime | Runtime |
 | Cryptomatte with names, from husk and the MoonRay node | Runtime, Direct only | Runtime, Direct only |
 | Deep | Runtime, Direct only | Missing, drawn by GPU + CPU |
-| Material and visibility layers, unoccluded paths, material labels, motion, wires, heat map | Runtime | Missing |
+| Primary D, RD and TD albedo and color | Runtime | Runtime for average or sum |
+| Other material and visibility layers, unoccluded paths, material labels, motion, wires, heat map | Runtime | Missing |
 | Adaptive sampling | Runtime | Runtime |
-| Denoising in Direct | Runtime with tagged D.albedo and N, OIDN 2.5.1 | Runtime beauty only. D.albedo still requests XPU |
+| Denoising in Direct | Runtime with tagged D.albedo and N, OIDN 2.5.1 | Native Metal husk runtime with beauty, albedo and both guides. Visible IPR unqualified |
 | Denoising in Arras | Runtime | same |
 | Auxiliary-only uniform products | Runtime, vectorized Direct husk, 20 each. No odd samples, zero output | Unqualified |
 | Checkpoint and resume from Houdini | Missing | Missing |
@@ -120,7 +124,7 @@ The CPU column is the vectorized renderer.
 
 ## 7. Performance on the M2, Veiled Face
 
-**Historical batch 48 estimates below.** Use the [batch 49 total-time comparison](batch-49/README.md) for current decisions.
+**Historical batch 48 estimates below.** Use the [batch 50 total-time comparison](batch-50/README.md) for current decisions. Warm native Metal at 64 spp took 27.54 s with 10.03% error. The estimated equal-quality ratio was 1.36× over vectorized CPU.
 
 640 x 640, 16 samples, 4 threads, moonray command, Runtime.
 

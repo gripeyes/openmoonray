@@ -1,4 +1,11 @@
-# Handover after batch 49
+# Handover after batch 50
+
+[Batch 50 results and remaining gates](batch-50/README.md) supersede earlier status. The MoonRay merge is `de0ebe8`. The staged build is an incremental candidate. Keep the installation unchanged. Primary diffuse albedo and color outputs, Direct guided husk, nested combine filters, typed output overrides, independent layer normals, selected arithmetic and color maps, films, directional metal variance and UV-controlled fiber walks now have native runs. See the [matrix](CAPABILITIES.md) for exact boundaries.
+
+**Implementation priorities.** Add a graph evaluation context for position and derivatives before extending walk interiors to 3D fields. Preserve the CPU switch to LayerFlux for high optical depth. Implement its six returned flux values and underlying transmission before permitting dense media and legacy layers. Keep the existing accurate layer walk separate. Compare the CPU scalar and ISPC normal variance guards before changing the unbound-normal behavior. Carry light sets through direct evaluation and path-hit MIS together. Recheck the individual [remaining gates](batch-50/README.md#remaining-gates) against the current code.
+
+## Batch 49 baseline
+
 
 [Batch 49 evidence, failures and remaining work](batch-49/README.md) supersedes overlapping batch 48 notes.
 The candidate stays staged. Do not switch the main installation. Native PointInstancer picking, bounded blend

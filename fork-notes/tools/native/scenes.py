@@ -233,3 +233,220 @@ for i in range(1,10):
     )
 scene('map-blend-deep',[D(albedo='bind(BlendMap("/blend9"),Rgb(1,1,1))',specular=0)],
       [key,env],maps=deep_blend)
+"""Append native map regressions in the namespace created by scenes.py."""
+
+
+def map_node(kind, path, **attrs):
+    fields = ','.join(f'["{name}"]={value}' for name, value in attrs.items())
+    return f'{kind}("/{path}"){{{fields}}}\n'
+
+
+def map_bind(kind, path, value='Rgb(1,1,1)'):
+    return f'bind({kind}("/{path}"),{value})'
+
+
+def map_ball(albedo):
+    return D(albedo=albedo, specular=0)
+
+
+corrections = (
+    map_node('ColorCorrectGainOffsetMap', 'gain', input='Rgb(.2,.3,.4)',
+             use_per_channel_gain_offset='true', gain_r=2, gain_g=.5, gain_b=1,
+             offset_r=.1, offset_g=.04, offset_b=.06, mix=.5)
+    + map_node('ColorCorrectGammaMap', 'gamma', input='Rgb(.04,.16,.36)', gamma=2)
+    + map_node('ColorCorrectMap', 'correction', input='Rgb(.2,.5,.8)', saturation=0,
+               contrast=-.5, gain=2, offset=-.25, clamp_max=.65)
+    + map_node('ColorCorrectMap', 'zero', input='Rgb(.25,.5,.75)', mix=0, clamp_max=.1)
+)
+scene('map-color-correction', [map_ball(map_bind(kind, path)) for kind, path in (
+    ('ColorCorrectGainOffsetMap', 'gain'), ('ColorCorrectGammaMap', 'gamma'),
+    ('ColorCorrectMap', 'correction'), ('ColorCorrectMap', 'zero'),
+)], [key, env], maps=corrections)
+scene('map-color-correction-ref', [map_ball(rgb) for rgb in (
+    'Rgb(.35,.245,.43)', 'Rgb(.2,.4,.6)', 'Rgb(.65,.65,.65)', 'Rgb(.25,.5,.75)',
+)], [key, env])
+
+arith = (
+    map_node('OpMap', 'add', operation=0, op1='Rgb(.2,.3,.4)', op1_factor=2,
+             op2='Rgb(.3,.4,.5)', op2_factor=.5)
+    + map_node('OpMap', 'power', operation=6, op1=map_bind('OpMap', 'add'),
+               op2='Rgb(2,1,.5)', clamp='true')
+    + map_node('OpMap', 'divide', operation=3, op1='Rgb(.2,.3,.4)', op2='Rgb(.5,.6,.8)')
+    + map_node('ClampMap', 'range', input=map_bind('OpMap', 'divide'), clamp_min=.42, clamp_max=.49)
+)
+scene('map-arithmetic', [map_ball(map_bind(kind, path)) for kind, path in (
+    ('OpMap', 'add'), ('OpMap', 'power'), ('OpMap', 'divide'), ('ClampMap', 'range'),
+)], [key, env], maps=arith)
+scene('map-arithmetic-ref', [map_ball(rgb) for rgb in (
+    'Rgb(.55,.8,1.05)', 'Rgb(.3025,.8,1)', 'Rgb(.4,.5,.5)', 'Rgb(.42,.49,.49)',
+)], [key, env])
+
+texture_graph = image_map + constant_maps + (
+    map_node('ColorCorrectGainOffsetMap', 'textured', input=map_bind('ImageMap', 'image'),
+             gain=map_bind('ConstantScalarMap', 'scalar', '1.5'), mix=map_bind('ImageMap', 'image', '.9'))
+    + map_node('ColorCorrectHueShiftMap', 'hue', input=map_bind('ColorCorrectGainOffsetMap', 'textured'),
+               hue_shift=-.33333333)
+    + map_node('OpMap', 'textured-multiply', operation=2, op1=map_bind('ColorCorrectHueShiftMap', 'hue'),
+               op2='Rgb(.9,.6,1)', op2_factor=map_bind('ConstantColorMap', 'color', '1.5'))
+)
+scene('map-graph-texture', [
+    map_ball(map_bind('ColorCorrectGainOffsetMap', 'textured')),
+    map_ball(map_bind('ColorCorrectHueShiftMap', 'hue')),
+    map_ball(map_bind('OpMap', 'textured-multiply', 'Rgb(.8,.7,1)')),
+    D(albedo='Rgb(.65,.55,.45)', roughness=map_bind('OpMap', 'textured-multiply', '.8')),
+], [key, env], maps=texture_graph)
+
+materialx = (
+    map_node('ND_multiply_color3FA', 'mx-product', in1='Rgb(.2,.4,.6)', in2=2)
+    + map_node('ND_add_float', 'mx-sum', in1=.2, in2=.3)
+    + map_node('ND_invert_color3FA', 'mx-invert', **{'in': map_bind('ND_multiply_color3FA', 'mx-product'),
+               'amount': map_bind('ND_add_float', 'mx-sum', '2')})
+    + map_node('ND_clamp_color3FA', 'mx-clamp', **{'in': map_bind('ND_invert_color3FA', 'mx-invert'),
+               'low': .1, 'high': .5})
+)
+scene('map-materialx-arithmetic', [
+    map_ball(map_bind('ND_multiply_color3FA', 'mx-product')),
+    map_ball(map_bind('ND_add_float', 'mx-sum')),
+    map_ball(map_bind('ND_invert_color3FA', 'mx-invert')),
+    map_ball(map_bind('ND_clamp_color3FA', 'mx-clamp')),
+], [key, env], maps=materialx)
+scene('map-materialx-arithmetic-ref', [map_ball(rgb) for rgb in (
+    'Rgb(.4,.8,1.2)', 'Rgb(.5,.5,.5)', 'Rgb(.6,.2,-.2)', 'Rgb(.5,.2,.1)',
+)], [key, env])
+
+unsupported = map_node('OpMap', 'cross', operation=7, op1='Rgb(1,0,0)', op2='Rgb(0,1,0)')
+scene('map-arithmetic-fallback', [map_ball(map_bind('OpMap', 'cross'))], [key, env], maps=unsupported)
+"""Append to the native scenes.py fixture generator."""
+
+picture('tx/film-thickness.exr', 64, 64,
+        '--fill:top=0,0,0:bottom=1,1,1', '64x64')
+film_map = 'ImageMap("/filmMap"){["texture"]="tx/film-thickness.exr",["source_color_space"]="raw"}\n'
+film_bound = 'bind(ImageMap("/filmMap"),1000)'
+film_metals = [
+    dict(metallic=1, metal_optics=2, roughness=.25),
+    dict(metallic=1, metal_optics=1, roughness=.28),
+    dict(metallic=1, metallic_color='Rgb(.8,.45,.2)', metallic_edge_color='Rgb(.9,.7,.5)', roughness=.32),
+    dict(metallic=.55, metal_optics=4, albedo='Rgb(.4,.6,.8)', roughness=.35),
+]
+scene('film-metals', [
+    D(film_target=1, film_thickness_nm=thickness, film_ior=ior, **metal)
+    for metal, thickness, ior in zip(film_metals, [320, film_bound, 590, film_bound], [1.4, 1.65, 1.4, 2.2])
+], [key, env], maps=film_map)
+
+film_dielectrics = [
+    dict(albedo='Rgb(.45,.35,.3)', roughness=.2, refractive_index=1.65),
+    dict(albedo='Rgb(.45,.35,.3)', roughness=.35, refractive_index=1.5),
+    dict(albedo='Rgb(.45,.35,.3)', specular=0, show_clearcoat='true', clearcoat=1,
+         clearcoat_bending='false', clearcoat_roughness=.15, clearcoat_refractive_index=1.6),
+    dict(albedo='Rgb(0,0,0)', show_transmission='true', transmission=1, roughness=.13),
+]
+scene('film-dielectrics', [
+    D(film_target=target, film_thickness_nm=thickness, film_ior=ior, **dielectric)
+    for dielectric, target, thickness, ior in zip(
+        film_dielectrics, [1, 1, 2, 1], [320, film_bound, film_bound, 485], [1.8, 2.1, 1.9, 1.6])
+], [key, env], maps=film_map)
+
+film_zero_materials = [film_metals[0], film_metals[2], *film_dielectrics[:1], film_dielectrics[2]]
+scene('film-off', [D(**m) for m in film_zero_materials], [key, env])
+scene('film-zero', [
+    D(film_target=target, film_thickness_nm=0, **m)
+    for m, target in zip(film_zero_materials, [1, 1, 1, 2])
+], [key, env])
+# Render-space layer normals, including a zero default replaced by a map.
+scene('lyNormals', [
+    Y(o,dict(lac,normal='Vec3(.2,.3,1)')),
+    Y(o,dict(lac,normal='Vec3(0,0,-1)'),dict(milk,normal='Vec3(.6,0,1)')),
+    Y(met,dict(lac,anisotropy=.65,normal='Vec3(-.25,.4,1)')),
+    Y(o,dict(lac,normal='bind(ConstantColorMap("/layerNormal"),Vec3(0,0,0))'))
+], [key,env], maps='ConstantColorMap("/layerNormal"){["color_value"]=Rgb(.2,.3,1)}\n')
+inner = 'CombineLightFilter("/inner"){["mode"]=3,["light_filters"]={DecayLightFilter("/d"),ColorRampLightFilter("/c")}}\n'
+outer = 'CombineLightFilter("/outer"){["mode"]=4,["light_filters"]={CombineLightFilter("/inner"),DecayLightFilter("/d")}}\n'
+filtered('combine-nested',_in+inner+outer,['CombineLightFilter("/outer")'])
+
+for curve in (1, 2, 3):
+    light('shadow-curve-%d'%curve,'RectLight',
+          '["width"]=1,["height"]=.6,["intensity"]=10,["clear_radius"]=1.5,'
+          '["clear_radius_falloff_distance"]=2.5,["clear_radius_interpolation_type"]=%d'%curve)
+
+# Directional normal AA with prescribed covariance and with filtered slope moments.
+variance_metal = dict(metallic=1, metallic_color='Rgb(.8,.65,.45)', roughness=.24)
+variance_controls = dict(normal_AA_strategy=2, normal_variance='Vec3(.17,.05,-.06)')
+scene('normal-variance-constant', [
+    D(**variance_metal, **variance_controls),
+    D(**variance_metal, normal_AA_strategy=2, normal_variance='Vec3(.05,.17,.06)'),
+    D(**variance_metal, **variance_controls, anisotropy=.55,
+      secondary_specular=.4, secondary_roughness=.55, specular_model=0),
+], [key, env])
+scene('normal-variance-zero', [
+    D(**variance_metal, normal_AA_strategy=2),
+    D(**variance_metal, **variance_controls, normal_AA_dial=0),
+], [key, env])
+scene('normal-variance-zero-ref', [D(**variance_metal)] * 2, [key, env])
+scene('normal-variance-mixed-fallback', [
+    D(**(variance_metal | dict(metallic=.6)), **variance_controls),
+], [key, env])
+
+subprocess.run(['oiiotool', '--pattern',
+                'checker:width=2:height=512:color1=.2,.4,.9:color2=.8,.6,.9',
+                '512x512', '3', '-d', 'half', '-otex', 'tx/variance-normal.tx'], check=True)
+subprocess.run(['oiiotool', 'tx/variance-normal.tx', '--mulc', '2', '--subc', '1',
+                '-d', 'half', '-o', 'tx/variance-signed.exr'], check=True)
+subprocess.run(['maketx', '--bumpslopes', '--bumpformat', 'normal', 'tx/variance-signed.exr',
+                '-o', 'tx/variance-moments.tx'], check=True)
+os.remove('tx/variance-signed.exr')
+variance_maps = (
+    'ImageNormalMap("/varianceNormal"){["tangent_space_normal_texture"]="tx/variance-normal.tx"}\n'
+    'NormalVarianceMap("/moments"){["texture"]="tx/variance-moments.tx"}\n'
+)
+for variant, filtering in [('texture', 2), ('texture-ref', 0)]:
+    scene('normal-variance-' + variant, [
+        D(**variance_metal, input_normal='ImageNormalMap("/varianceNormal")',
+          normal_AA_strategy=filtering, normal_variance='bind(NormalVarianceMap("/moments"))'),
+    ], [key, env], maps=variance_maps)
+
+# Scalar binding averages RGB even when a constant map folds at export.
+for label, value in [('folded', 'bind(ConstantColorMap("/rgbThickness"),300)'), ('reference', 200)]:
+    scene('film-'+label, [D(film_target=1, film_thickness_nm=value, film_ior=1.6,
+                            metallic=1, metal_optics=2, roughness=.35)], [key, env],
+          maps='ConstantColorMap("/rgbThickness"){["color_value"]=Rgb(0,1,1)}\n')
+
+# Compare explicit covariance with an input normal in both CPU modes.
+picture('tx/flat.tx',32,32,'--fill:color=.5,.5,1','32x32')
+flat = 'ImageNormalMap("/flat"){["tangent_space_normal_texture"]="tx/flat.tx"}\n'
+scene('variance-bound', [D(**variance_metal, input_normal='ImageNormalMap("/flat")',
+                            **variance_controls)], [key,env], maps=flat)
+
+# WalkInterior keeps entry st and changes P at collisions.
+def interior(**params):
+    return D(albedo='Rgb(.8,.5,.35)',bssrdf=2,specular=0,walk_input=1,
+             walk_distance_mm='Rgb(60,30,15)', **params)
+walkmap='ImageMap("/inside"){["texture"]="tx/film-thickness.exr",["source_color_space"]="raw"}\n'
+scene('walk-interior', [
+    interior(walk_interior_density=.35),
+    interior(walk_interior_color='Rgb(.35,.8,.65)'),
+    interior(walk_interior_density='bind(ImageMap("/inside"),.75)'),
+    interior(walk_interior_color='bind(ImageMap("/inside"),Rgb(.8,.9,.7))')
+], [key,env], maps=walkmap)
+scene('walk-fibers', [
+    interior(walk_fibers=.85),
+    interior(walk_fibers=.85,walk_fiber_direction='Vec3(1,0,0)'),
+    interior(walk_fibers=.6,walk_interior_density=.6,walk_interior_color='Rgb(.6,.9,.7)'),
+    interior(walk_fibers=.7,walk_fiber_direction='bind(ConstantColorMap("/axis"),Vec3(0,0,0))')
+], [key,env], maps='ConstantColorMap("/axis"){["color_value"]=Rgb(.7,.3,.2)}\n')
+
+# A raw-moment cache entry cannot satisfy a color-map request, in either order.
+shared_moments = [
+    D(**variance_metal, input_normal='ImageNormalMap("/varianceNormal")',
+      normal_AA_strategy=2, normal_variance='bind(NormalVarianceMap("/moments"))'),
+    interior(walk_interior_color='bind(NormalVarianceMap("/moments"),Rgb(1,1,1))')
+]
+for order in [1,-1]:
+    scene('moments-order-%d'%order, shared_moments[::order], [key,env], maps=variance_maps)
+
+# Lossless interior and aligned media in a uniform environment.
+def walk_white(**params):
+    return D(albedo='Rgb(1,1,1)', specular=0, bssrdf=2, walk_input=2,
+             walk_distance_mm='Rgb(60,60,60)', **params)
+scene('walk-furnace', [walk_white(), walk_white(walk_interior_density=.25),
+                        walk_white(walk_fibers=.8), walk_white(walk_fibers=.8,walk_interior_density=.3)],
+      [('EnvLight','["intensity"]=1')],floor=D(albedo='Rgb(1,1,1)',specular=0))

@@ -163,3 +163,13 @@ deforming a lot does not and rebuilds it. Edited structures are not compacted.
 `HDMOONRAY_EXEC_MODE`, `HDMOONRAY_THREADS`, `HDMOONRAY_LOCAL_RESERVED_CORES`, `HDMOONRAY_MAX_FPS`, `HDMOONRAY_INFO` (log),
 `HDMOONRAY_RDLA_OUTPUT` (write the scene). `MOONRAY_METAL4`, `MOONRAY_METAL_OVERLAP` and `MOONRAY_METAL_UPDATE` steer the ray structures
 and the XPU queue. The last two were measured in batch 47 and stay off.
+
+## Batch 50 changes
+
+The scene compiler lowers supported Moonshine and MaterialX operations to a bounded list of instructions. Map inputs keep their own constants and bindings. An averaged scalar input differs from a replacement vector such as a layer normal. UV-only programs use the hit footprint. Programs depending on changing interior P need a distinct evaluation context.
+
+Specular film tables come from FilmOptics. With mapped thickness, the CPU integrates endpoints and adaptively inserts knots in 5 nm intervals. Quarter, midpoint and three-quarter probes control refinement. The Metal lookup interpolates thickness and angle. The cache key includes the optical medium and working-space transform. The renderer rejects unresolved intervals. NormalVarianceMap reads raw slope moments into two Float32 textures and reconstructs covariance after filtering. DirectionalRoughness supplies the common principal axes, widths, distribution, masking and sampling.
+
+Instance overrides append to the mesh attribute buffer. A one-based row offset distinguishes absent rows. Each field reserves twice its float width for presence and data. A parent wins over a child for ordinary outputs. Shadow epsilon keeps the innermost override. Filter groups are a preorder stream with direct child counts and bounded per-hit reduction. Primary diffuse guides use a separate sample stream, conditional lobe PDFs and the evaluated surface.
+
+Random walks keep the entry intersection's UV and derivatives. Only programs independent of collision position are evaluated once at entry. WalkInterior supplies the fiber extinction scale and Microflake supplies projected area and directional samples. The path samples a majorant flight, applies the spectral density-to-PDF ratio and tests the local collision probability. Null events leave direction unchanged. Real collisions multiply by single-scattering albedo computed with interior color. The fiber transform is stored per assignment.

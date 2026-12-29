@@ -65,3 +65,5 @@ Batch 47 measures [speed, the direct Solaris renderer and every execution mode](
 Batch 49 adds [native instance picking and map programs, Direct guides and production checks](batch-49/README.md).
 
 Batch 48 adds [rendering completely on the GPU, Cryptomatte and faster edits](batch-48/README.md).
+
+Batch 50 extends [native shading, light filters, instance outputs and guided rendering](batch-50/README.md).

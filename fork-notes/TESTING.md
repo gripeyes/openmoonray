@@ -178,3 +178,16 @@ alpha. Run `batch-49/read_outputs.py` under Nuke terminal mode in the product di
 On an idle Mac only, `bash live/window.sh /path/to/exported.usdc metal` reuses the batch 36 edits on a
 private copy. Inspect every capture for occlusion and confirm the native log marker. A successful process
 exit or an environment mode setting alone does not qualify the viewport.
+
+## Batch 50 native checks
+
+Generate fixtures with scenes.py, then run in an isolated batch directory with WORK and NATIVE_TOOLS set as above.
+
+```bash
+bash "$NATIVE_TOOLS/material_outputs.sh" attributes translucent coat map-graph-texture
+MODE=metal bash "$NATIVE_TOOLS/guides.sh"
+ARGS='-scene_var pixel_samples 4' bash "$NATIVE_TOOLS/compare.sh" vectorized metal lyNormals f-combine-nested film-dielectrics film-metals normal-variance-texture
+python3 "$NATIVE_TOOLS/test_sobol.py"
+```
+
+Check constant covariance without an input normal against scalar. Use variance-bound to compare with ISPC. Require identical native images for film-folded versus film-reference, film-zero versus film-off and normal-variance-zero versus its reference. The mixed variance and unsupported OpMap fixtures must fail native provenance. See the [batch report](batch-50/README.md) for tolerances and failures.
