@@ -29,7 +29,8 @@ Render to Disk, MPlay, Background and Controls are at the top, then the frame ra
 | Image Planes | alpha, depth, normal, position, albedo, five light passes, more render vars, pixel filter |
 | Advanced | USD paths, texture cache, scene scale, skip existing frames, wait |
 
-Render On: Auto (CPU), GPU + CPU (XPU), CPU (Vectorized), CPU (Scalar). Auto leaves the choice to the viewport
+Render On: Auto (CPU), GPU (Metal), GPU + CPU (XPU), CPU (Vectorized), CPU (Scalar). GPU (Metal) falls back to
+GPU + CPU for scenes it cannot draw. With Cryptomatte in Extra Render Vars the node uses the direct renderer. Auto leaves the choice to the viewport
 display option. Pixel filters: Box, Cubic and Quadratic B-Spline, Triangle, Gaussian, Blackman-Harris.
 
 How it avoids conflicts with USD and Hydra:

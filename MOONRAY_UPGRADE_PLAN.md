@@ -8,6 +8,9 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 48 GPU (Metal) renderer | moonray, moonshine, hdMoonray `feature/metal-native` | merged `749016b`, `29d541b`, `0c576e6` | Built and staged, not installed. Measured without a Houdini window. Opt-in, Auto stays the CPU. [Report](fork-notes/batch-48/README.md) |
+| Batch 48 Cryptomatte, light path layers, deep, deleted materials, Arras denoise | hdMoonray `feature/metal-native` | merged `0c576e6` | Built and staged, not installed. Measured. [Report](fork-notes/batch-48/README.md) |
+| Batch 48 mode menu and nodes | moonray_dcc_plugins `feature/metal-native` | merged `ed06445` | Staged, not installed. Checked in Houdini's Python, not in a window. [Report](fork-notes/batch-48/README.md) |
 | Batch 47 direct Solaris renderer | moonray `feature/embedded-render-driver`, hdMoonray `feature/direct-solaris-renderer` | merged `b6d6428`, `2b2c973` | Built and staged, not installed. Measured without a Houdini window. Opt-in, Arras stays the default. Also fixes two viewports restarting each other. [Report](fork-notes/batch-47/README.md) |
 | Batch 47 denoising and panel of the direct renderer | hdMoonray `feature/direct-denoise` | merged `ecb2262` | Built and staged, not installed. Measured. Off by default. [Report](fork-notes/batch-47/README.md) |
 | Batch 47 picture rate while dragging | hdMoonray `perf/viewport-picture-rate` | merged `8cbaee6` | Built and staged, not installed. Measured. [Report](fork-notes/batch-47/README.md) |

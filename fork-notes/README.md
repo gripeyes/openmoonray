@@ -55,3 +55,5 @@ Batch 45 fixes [GPU memory, a glitter crash and the filter tool, and adds the we
 Batch 46 adds [accurate layers, fibers, growth over time, less memory for displacement and better close lights](batch-46/README.md).
 
 Batch 47 measures [speed, the direct Solaris renderer and every execution mode](batch-47/README.md).
+
+Batch 48 adds [rendering completely on the GPU, Cryptomatte and faster edits](batch-48/README.md).

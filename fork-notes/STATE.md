@@ -1,12 +1,12 @@
 # State, bugs, colour and next work
 
-Updated 29 December 2026 after the batch 46 install. Read this first. Commits per topic are in `../MOONRAY_UPGRADE_PLAN.md`, panels in `UI.md`.
+Updated 29 December 2026 after batch 48. Installed is batch 46. Read this first. Commits per topic are in `../MOONRAY_UPGRADE_PLAN.md`, panels in `UI.md`.
 
 ## What is where
 
 | Place | Content |
 | --- | --- |
-| `mac-houdini22` in all 20 submodules | everything merged up to batch 46, clean. GitHub has it up to batch 43 |
+| `mac-houdini22` in all 20 submodules | everything merged up to batch 48, clean. GitHub has it up to batch 43 |
 | Main install | everything up to batch 46, installed 29 December 2026. [Checks and faults](batch-46/README.md) |
 | Not merged | Volume Amount on `feature/volume-light-amount` in moonray and scene_rdl2. Its test render timed out |
 
@@ -32,21 +32,22 @@ Batch 35's special 64 × 64 fixture reached 100% in about 151 seconds and timed 
 ## Renderers in Solaris
 
 - **Moonray** runs in helper processes (Arras). Default. A crash does not reach Houdini.
-- **Moonray (Direct)** runs inside Houdini since batch 47. Faster start, half the memory, but Houdini waits while geometry
-  is prepared. Its id is still `HdMoonrayRendererDebugPlugin`. Code in `hdMoonray/plugin/hd_moonray_debug`.
+- **Moonray (Direct)** runs inside Houdini since batch 47. Faster start, half the memory. Geometry
+  is prepared in the background since batch 48. Its id is still `HdMoonrayRendererDebugPlugin`. Code in `hdMoonray/plugin/hd_moonray_debug`.
 
 ## Bugs and gaps
 
 | Item | Where to look | Size |
 | --- | --- | --- |
-| Batch 47 is built and staged, not installed | [report](batch-47/README.md) | needs the owner's OK |
+| Batches 47 and 48 are built and staged, not installed | [47](batch-47/README.md), [48](batch-48/README.md) | needs the owner's OK |
+| GPU (Metal) sends many scenes to GPU + CPU: hair, volumes, glitter, MaterialX, fast layers | [list](batch-48/README.md) | large |
+| Strongly brushed metal is 0.9 to 1.5 percent too dark on the CPU under two lights | found in batch 48, cause unknown | small |
 | Direct renderer was not tried in a real Houdini window | [checks so far](batch-47/README.md) | small |
-| Direct renderer blocks Houdini 0.2 to 1 s when geometry changes | cannot stop MoonRay's preparation safely | large |
 | Direct renderer denoises without guides | `RndrRenderer::denoise` | small |
 | Lights have no amount for volumes | Held source topic scales a light's contribution to volume scattering. See the [Batch 39 report](batch-39/README.md). | scene_rdl2 rebuild, generated panel and render checks pending |
 | Color space authored on MaterialX `file` could be masked by another Hydra context | hdMoonray now matches the shader and file. SDK metadata edits and dirty notices passed. | matched build, two-format chart and hex roughness render pending |
-| Cryptomatte has no usable data through Hydra. Auxiliary-only AOVs can crash | hdMoonray render buffers, RenderVars node | medium |
-| No deep images, checkpoint or resume from Houdini | engine has them, hdMoonray has no path | large |
+| Auxiliary-only AOVs can crash. Cryptomatte works since batch 48, with the direct renderer | hdMoonray render buffers | medium |
+| No checkpoint or resume from Houdini. Deep works since batch 48, with the direct renderer | hdMoonray has no path | medium |
 | husk repeats an error forever without an active camera | fix installed. The MoonRay node already refuses. | check a real husk exit |
 | Iridescence rules name a moisture setting that DwaBase does not have | upstream, only matters with specular off | none |
 | Back faces show in every scene since batch 38 | Side Type in Render Geometry Settings hides them for one object | none |
@@ -76,5 +77,5 @@ Batch 35's special 64 × 64 fixture reached 100% in about 151 seconds and timed 
 6. Pigment layers. Papers and decisions are in `papers.tsv`, the ranking in `PROGRAMME.md`.
 7. Dust direction for weathering, if the masks prove useful.
 8. Window lighting with HDRI and portals.
-9. Cryptomatte, deep and checkpoint.
+9. Checkpoint.
 10. Atmosphere, spectral. The old path guiding was tested in batch 46 and is not worth reviving. Caustics and lens simulation were dropped by the owner.

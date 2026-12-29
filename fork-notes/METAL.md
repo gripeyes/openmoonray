@@ -107,3 +107,12 @@ Next test a resident chain that keeps state across plain Dwa and texture reads, 
 - The all-GPU path on the real mesh, 335,000 and 1,342,000 triangles: 2.3 to 2.7 times faster than four CPU cores with
   Embree, mean colors within 0.0012 percent. Still a separate test. [Report](batch-47/README.md),
   [source](batch-47/resident-mesh). Next: smooth normals and textures, then MoonRay's lights and scene.
+
+## 8. Batch 48: the native renderer
+
+- Render On, GPU (Metal), `-exec_mode metal`. Code: `lib/rendering/rndr/native` prepares the scene and drives the GPU,
+  `lib/rendering/rt/gpu/metal/native` is the GPU program. C++ and GPU share `NativeTypes.h` and the lobe headers.
+- About 2.2 times faster than the CPU at equal noise on the sculpture. [Numbers, limits and tests](batch-48/README.md)
+- `NativeScene` names every obstacle and the frame goes to XPU. A new feature needs its obstacle removed there, a bit in
+  `native::Features` if few scenes use it, and a comparison with the CPU.
+- Programs are saved in `~/Library/Caches/MoonRay`, one per set of features. Deleting them only costs time.
