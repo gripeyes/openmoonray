@@ -53,9 +53,9 @@ The CPU column is the vectorized renderer.
 | Independent accurate layer normals | Runtime | Runtime for constants and supported map slots | Unsupported map graphs and bases |
 | Polished pigment | Numeric and Runtime | Runtime including furnace and switch | Smooth interface only |
 | Glitter | Runtime | Missing | `show_glitter` |
-| Microfacet normals | Numeric and Runtime | Missing | `microfacet_normals` |
+| Microfacet normals | Numeric and Runtime | Runtime on uncoated glossy bases | Clearcoat and physical layers |
 | Toksvig normal filtering | Runtime | Runtime | |
-| Directional normal filtering | Numeric and Runtime | Runtime for standalone full metal, covariance or slope moments | Mixed bases, coat, fuzz and layers. Without a normal map ISPC ignores covariance, scalar and Metal apply it |
+| Directional normal filtering | Numeric and Runtime | Runtime on metal, mixed dielectric, glass and underlying bases below coat or fuzz | Physical layers |
 | Iridescence | Runtime | Missing | `iridescence` |
 | Skin: physical random walk, forward scattering, exit index | Runtime | Runtime | |
 | DwaBase walk interior and fibers | Runtime | Runtime with UV maps and spatial fields sampled at collisions | Mixed surface and interior dependencies |
@@ -69,7 +69,8 @@ The CPU column is the vectorized renderer.
 | --- | --- | --- |
 | USD Preview Surface | Runtime | Runtime, independent black, clamp, repeat and mirror. Constant normals refused |
 | Metal, Refractive, Emissive, Solid Dielectric | Runtime | Runtime for covered DWA controls |
-| Fabric, Velvet, Skin, Toon | Runtime | Missing |
+| Skin and Velvet v2 | Runtime | Runtime for moisture, artist-distance walk, fibers and velvet coverage |
+| Fabric and Toon | Runtime | Missing |
 | Switch, TwoSided | Runtime | Runtime for fixed switch and sided hits |
 | Layer, Mix, Adjust, ColorCorrect | Runtime | Missing |
 | Hair family | Runtime on balls, not on curves | Missing |

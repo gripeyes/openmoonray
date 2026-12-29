@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 51 • directional and facet normals, Skin, Velvet | moonray from 06b511a, moonshine from 29d541b | 3cfa793, a32f358, 2848d6f, moonshine ec0b72f | Staged rendering and material targets. Ten native pairs and a scalar check. ISPC now respects explicit directional covariance without a normal texture. |
 | Batch 51 • brushed transmission | moonray feature/metal-brushed-transmission from dacaab0 | 5ac35e1, 06b511a | Staged, three native pairs, four PDF checks, guide regression and Veiled Face warm 26.39 s. Outliers remain. |
 | Batch 51 • native graph and transport | moonray feature/metal-graph-transport from de0ebe8 and dependent topics | e3179ed, c48a100, dacaab0 | Incrementally built and staged, 75 paired beauty fixtures plus state, guide, husk and Nuke terminal checks across builds. [Limits and results](fork-notes/batch-51/README.md). |
 | Batch 50 • native shading and outputs | moonray `feature/metal-material-parity` from `ed78b24` | eight commits through `cc0b676`, merged `de0ebe8` | [Staged, native runtime and limitations](fork-notes/batch-50/README.md). Films, independent normals, directional variance, fiber walks, graph operations, instance outputs, filters and diffuse guides. Veiled Face warm 64 spp 27.54 s, 1.36× estimated equal quality. Full parity and visible production qualification remain open. |

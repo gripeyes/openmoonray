@@ -925,3 +925,37 @@ for name,controls in [('shared',{}),('independent',dict(use_independent_transmis
                             for a in (-.75,-.3,.3,.75)], [key,env])
 scene('brushed-furnace', [D(specular=1,transmission=1,roughness=r,anisotropy=.65)
                           for r in (.1,.4,.7)], [('EnvLight','["intensity"]=1')],floor=D(albedo='Rgb(1,1,1)',specular=0))
+
+def wide_scene(name,variants):
+    options=dict(normal_AA_strategy=2,normal_variance='Vec3(.17,.05,-.06)',roughness=.24,specular=1)
+    scene('wide-'+name,[D(**(options | item)) for item in variants],[key,env])
+wide_scene('base',[dict(metallic=.6),dict(specular=.4),dict(roughness=0),dict(anisotropy=-.45)])
+wide_scene('over',[dict(show_clearcoat='true'),dict(show_fuzz='true'),dict(secondary_specular=.4,secondary_roughness=.6)])
+wide_scene('through',[dict(transmission=1),dict(transmission=.7,anisotropy=.55),
+                      dict(transmission=1,roughness=0,use_independent_transmission_roughness='true',
+                           independent_transmission_roughness=.4)])
+
+def velvet_family(**attrs):
+    return 'DwaVelvetMaterial_v2', dwa_family('Velvet',**attrs)[1]
+scene('special-default',[velvet_family(),dwa_family('Skin')],[key,env])
+scene('special-velvet',[velvet_family(fuzz_coverage=r,fuzz_albedo='Rgb(.7,.19,.09)',albedo='Rgb(.2,.07,.12)',
+                                     use_ltc_sheen=ltc,use_absorbing_fuzz_fibers=absorb)
+                        for r,ltc,absorb in ((.1,'false','true'),(.5,'true','false'),(.8,'false','false'))],[key,env])
+scene('special-moisture',[dwa_family('Skin',show_moisture='true',moisture_mask=.8,moisture_roughness=r,
+                                     moisture_model=model,albedo='Rgb(.45,.2,.13)')
+                          for r,model in ((.2,0),(.4,1),(.65,1))],[key,env])
+scene('special-walk',[dwa_family('Skin',bssrdf=2,walk_input=1,walk_distance_mm='Rgb(12,6,3)',
+                                 albedo='Rgb(.8,.4,.25)',show_moisture='true',moisture_mask=.3,
+                                 walk_fibers=f,walk_interior_density=.7) for f in (0,.5)],[key,env])
+
+def facet_scene(name, normal, controls, lights):
+    attrs = 'ImageNormalMap("/relief"){["tangent_space_normal_texture"]="tx/'+normal+'.tx"}\n'
+    scene('facets-'+name,[D(input_normal='ImageNormalMap("/relief")',microfacet_normals='true',**params)
+                          for params in controls], lights, maps=attrs)
+subprocess.run(['oiiotool','--threads','4','--create','32x32','3','--fill:color=.9,.5,.8','32x32',
+                '-d','half','-otex','tx/relief.tx'],check=True)
+facet_materials = [dict(roughness=.32,metallic=1),dict(roughness=.28,metallic=1,specular_model=0),
+                   dict(roughness=.4,albedo='Rgb(.2,.3,.4)'),dict(roughness=.51,anisotropy=.6,metallic=1)]
+facet_scene('strong','relief',facet_materials,[key,env])
+facet_scene('flat','flat',facet_materials,[key,env])
+facet_scene('furnace','relief',facet_materials[:2],[('EnvLight','["intensity"]=1')])

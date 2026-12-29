@@ -23,7 +23,7 @@ while kill -0 $p 2>/dev/null; do
     sleep 3
 done
 wait $p; r=$?; echo "make exit $r"; grep -iE 'error[: ]|\*\*\*' "$L" | head -12; [ $r = 0 ] || exit $r
-cd "$O"; for d in moonray/materialx_shaders moonray/mcrt_denoise moonray/moonray/lib/rendering moonray/moonray/lib/application moonray/moonray/cmd moonray/hydra moonray/moonray_arras moonray/moonshine/dso/material; do
+cd "$O"; for d in moonray/materialx_shaders moonray/mcrt_denoise moonray/moonray/lib/rendering moonray/moonray/lib/application moonray/moonray/cmd moonray/hydra moonray/moonray_arras moonray/moonshine/lib/material/dwabase moonray/moonshine/dso/material; do
     cmake --install $d --prefix "$INST" > "$WORK/install.log" 2>&1 || { echo "staging failed in $d"; tail -3 "$WORK/install.log"; exit 1; }
 done
 # The Houdini nodes are generated files, nothing to compile
