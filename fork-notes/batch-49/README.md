@@ -52,7 +52,7 @@ candidate lives in the build tree. No installation switch, full dependency build
 | moonray | feature/metal-instance-shadow from 749016b | 4a79e34, 4d40032 → 04b48b0. InstanceAttributes, MetalGPUAccelerator, NativeRenderer, NativeScene, NativeTypes and Native.metal |
 | moonray | fix/clear-unavailable-odd-buffer from 749016b | 55e8e3e → e3bd6c7. RenderDriver::snapshotRenderBufferSub |
 | moonray | feature/metal-blend-program from 749016b | 8ceb13d → ed78b24. NativeScene::mapSlot, addMapInstruction, native::MapInstruction, NativeSurface::evaluateMap, NativeRenderer buffers |
-| mcrt_denoise | fix/oidn-partial-initialization from 398e612 | 9afead8 → 8b5f766. OIDNDenoiserImpl ownership and invalid dimensions |
+| mcrt_denoise | fix/oidn-partial-initialization from 398e612 | 9afead8 → 8b5f766. Corrective sign-off f2ac9cc covers both empty-email trailers without a source change. OIDNDenoiserImpl ownership and invalid dimensions |
 | hdMoonray | feature/direct-oidn-guides from 0c576e6 | 9bb8ff4, 1841a73 → ae1a073. DirectEngine::withPicture frame identity, RndrRenderer::resolveDenoised and resolveBeauty |
 | super-repository | mac-houdini22 from cde741e | Native tools, VFX 2026 dependency pins, notes and submodule pins |
 
