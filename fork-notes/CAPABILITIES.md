@@ -66,7 +66,8 @@ The CPU column is the vectorized renderer.
 
 | Motion vectors, dPds and dPdt | Runtime | Runtime for camera and mesh tests, outer instance motion |
 | Primary G, RG, TG, M, RM and TM albedo | Runtime | Runtime for average or sum |
-| Other material and visibility layers, unoccluded paths, material labels, wires, heat map | Runtime | Missing |
+| Unoccluded light paths | Runtime | Runtime on rect, total and diffuse |
+| Other material and visibility layers, material labels, wires, heat map | Runtime | Missing |
 | --- | --- | --- |
 | USD Preview Surface | Runtime | Runtime, independent black, clamp, repeat and mirror. Constant normals refused |
 | Metal, Refractive, Emissive, Solid Dielectric | Runtime | Runtime for covered DWA controls |
@@ -99,7 +100,7 @@ The CPU column is the vectorized renderer.
 | Analytic spheres, boxes and points | Runtime | Runtime including moving points. Explicit point frames and presence shadows remain gated |
 | Curves, hair | Runtime | Missing |
 | Volumes | not tested by this fork since batch 38 | Missing |
-| Motion blur | Runtime | Runtime for perspective camera with fixed intrinsics, meshes and instances. Lights unsupported |
+| Motion blur | Runtime | Runtime for perspective camera with fixed intrinsics, meshes and instances. Rigid motion on rect, dome, distant and associated filters tested |
 
 ## 5. Lights and filters
 
@@ -108,7 +109,8 @@ The CPU column is the vectorized renderer.
 | Rect, disk, sphere, cylinder, distant, dome, spot, pictures on rect and dome, spread, shaping, shadow distance | Runtime | Runtime |
 | Curved clear-radius falloff | Runtime | Runtime for exponential up, exponential down and smooth |
 | Inward spheres and cylinders | Runtime | Runtime from inside and outside |
-| Pictures or shaping on distant, ray terminators | Runtime | Missing |
+| Textured distant caps and animated rods and barn doors | Runtime | Runtime, large glossy residuals |
+| Distant shaping, ray terminators | Runtime | Missing |
 | IES | Runtime | Runtime on rect, disk, spot and sphere with geometric light sampling |
 | Mesh and portal lights | Runtime | Missing |
 | Decay, intensity, rod, barn doors, color ramp, combine in five modes | Runtime | Runtime |
@@ -126,7 +128,8 @@ The CPU column is the vectorized renderer.
 | Deep | Runtime, Direct only | Missing, drawn by GPU + CPU |
 | Primary D, RD and TD albedo and color | Runtime | Runtime for average or sum |
 | Primary G, RG, TG, M, RM and TM albedo | Runtime | Runtime for average or sum |
-| Other material and visibility layers, unoccluded paths, material labels, motion, wires, heat map | Runtime | Missing |
+| Unoccluded light paths | Runtime | Runtime on rect, total and diffuse |
+| Other material and visibility layers, material labels, motion, wires, heat map | Runtime | Missing |
 | Adaptive sampling | Runtime | Runtime |
 | Denoising in Direct | Runtime with tagged D.albedo and N, OIDN 2.5.1 | Native Metal husk runtime with beauty, albedo and both guides. Visible IPR unqualified |
 | Denoising in Arras | Runtime | same |

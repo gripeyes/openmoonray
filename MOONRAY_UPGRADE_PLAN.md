@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 51 • lighting and LPEs | moonray feature/metal-light-motion from 852788b | 6041f07 | Staged and rendered natively. 14 pairs and a paired unoccluded LPE product. Glossy moving sun remains noisy. |
 | Batch 51 • legacy walk and diffusion | moonray from 2848d6f | e05aedb, 852788b | Staged and rendered natively. Seven pairs plus kernel checks. Trace sets and creases remain open. |
 | Batch 51 • directional and facet normals, Skin, Velvet | moonray from 06b511a, moonshine from 29d541b | 3cfa793, a32f358, 2848d6f, moonshine ec0b72f | Staged rendering and material targets. Ten native pairs and a scalar check. ISPC now respects explicit directional covariance without a normal texture. |
 | Batch 51 • brushed transmission | moonray feature/metal-brushed-transmission from dacaab0 | 5ac35e1, 06b511a | Staged, three native pairs, four PDF checks, guide regression and Veiled Face warm 26.39 s. Outliers remain. |

@@ -9,7 +9,8 @@ n=0
 def lab(k):
     global n; n+=1; return k.group(0)+'["label"]="light%d",'%(n-1)
 t=re.sub(r'^\w*Light\("/l\d"\)\{',lab,t,flags=re.M)
-L=dict(diffuse='C<RD>[<L.>O]',glossy='C<RG>[<L.>O]',mirror='C<RS>[<L.>O]',below='C<T.>.*[<L.>O]',indirect='C[DSG][DSG]+[<L.>O]',l0="C.*<L.'light0'>",l1="C.*<L.'light1'>",emit='CO',direct='C<L.>',all='C.*[<L.>O]')
+L=dict(pre='unoccluded;C.*[<L.>O]',preDiffuse='unoccluded;C<RD>[<L.>O]',diffuse='C<RD>[<L.>O]',glossy='C<RG>[<L.>O]',mirror='C<RS>[<L.>O]',below='C<T.>.*[<L.>O]',indirect='C[DSG][DSG]+[<L.>O]',l0="C.*<L.'light0'>",l1="C.*<L.'light1'>",emit='CO',direct='C<L.>',all='C.*[<L.>O]')
+if n < 2: del L["l1"]
 for k,v in L.items(): t+='\nRenderOutput("/o_%s"){["result"]="light aov",["lpe"]="%s",["channel_name"]="%s",["file_name"]="lpe-%s-%s.exr"}'%(k,v,k,s,m)
 open('lpe-tmp-%s.rdla'%m,'w').write(t)
 P

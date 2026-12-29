@@ -976,3 +976,39 @@ for mode in (0,1):
     scene('diffusion-'+str(mode),[legacy_medium(r,bssrdf=mode) for r in (.005,.05,.22,.85)],[key,env])
     scene('diffusion-white-'+str(mode),[legacy_medium(r,bssrdf=mode,albedo='Rgb(.9,.9,.9)',
           scattering_color='Rgb(1,1,1)') for r in (.01,.15,.6)],[('EnvLight','["intensity"]=1')])
+
+motion_mats=[D(specular=0),D(roughness=.3),D(metallic=1,roughness=.12)]
+light_motion=',["enable_motion_blur"]=true,["motion_steps"]={-.25,.25}'
+scene('moving-rect',motion_mats,[('RectLight','["node_xform"]=blur(rotate(-65,1,0,0)*translate(-1,3,2),rotate(-35,1,0,0)*translate(1,3,2)),["width"]=1,["height"]=1.5,["intensity"]=8')],light_motion)
+scene('moving-dome',motion_mats,[('EnvLight','["node_xform"]=blur(rotate(10,0,1,0),rotate(85,0,1,0)),["texture"]="env.exr"')],light_motion)
+scene('moving-sun',motion_mats,[('DistantLight','["node_xform"]=blur(rotate(-50,1,0,0)*rotate(-30,0,1,0),rotate(-50,1,0,0)*rotate(30,0,1,0)),["angular_extent"]=12,["intensity"]=2')],light_motion)
+scene('moving-cap-map',motion_mats,[('DistantLight','["node_xform"]=rotate(-50,1,0,0)*rotate(30,0,1,0),["angular_extent"]=35,["intensity"]=2,["texture"]="tx/corners.tx"')])
+
+def moving_filter(name,decl,follow=False):
+    light='rotate(-60,1,0,0)*translate(0,3,1.8)'
+    if follow: light='blur('+light+',rotate(-50,1,0,0)*translate(1,3,2))'
+    target=decl.split('{')[0]
+    scene(name,[D(specular=0),D(roughness=.3),D(metallic=1,roughness=.25)],
+          [('RectLight','["node_xform"]='+light+',["width"]=1,["height"]=.6,["intensity"]=12,["light_filters"]={'+target+'}')],
+          ',["enable_motion_blur"]=true,["motion_steps"]={-.25,.25}')
+    file=name+'.rdla'
+    text=open(file).read().replace('RectLight("/l0"){',decl+'\nRectLight("/l0"){',1)
+    open(file,'w').write(text)
+moving_filter('moving-rod','RodLightFilter("/r"){["node_xform"]=blur(translate(-.6,.6,.2),scale(1.7,1,.8)*rotate(45,0,1,0)*translate(.6,.5,.1)),["width"]=.7,["height"]=.8,["depth"]=.6,["radius"]=.1,["edge"]=.45,["color"]=Rgb(.1,.2,.8)}')
+barn_opts=',["projector_focal_distance"]=2,["projector_width"]=.55,["projector_height"]=.5,["edge"]=.3,["radius"]=.2}'
+moving_filter('moving-follow','BarnDoorLightFilter("/b"){["use_light_xform"]=true'+barn_opts,True)
+moving_filter('moving-barn','BarnDoorLightFilter("/b"){["use_light_xform"]=false,["node_xform"]=blur(rotate(-60,1,0,0)*translate(-.5,3,1.8),rotate(-50,1,0,0)*translate(.4,3,2))'+barn_opts)
+
+# RDL also requires the light's own mb switch. Keep the off cases as static controls.
+for variant in ('rect','dome','sun','follow'):
+    source='moving-'+variant+'.rdla'
+    text=open(source).read()
+    assert text.count('["node_xform"]=blur(')==1
+    open('moving-active-'+variant+'.rdla','w').write(text.replace('["node_xform"]=blur(','["mb"]=true,["node_xform"]=blur('))
+
+scene('moving-sun-matte',[D(specular=0)]*3,[('DistantLight','["mb"]=true,["node_xform"]=blur(rotate(-50,1,0,0)*rotate(-30,0,1,0),rotate(-50,1,0,0)*rotate(30,0,1,0)),["angular_extent"]=12,["intensity"]=2')],',["enable_motion_blur"]=true,["motion_steps"]={-.25,.25}')
+for name,kind,transform in [('dome','EnvLight','rotate(60,1,0,0)'),('sun','DistantLight','rotate(-50,1,0,0)')]:
+    scene('moving-door-'+name,[D(specular=0)]*3,[(kind,'["node_xform"]='+transform+',["light_filters"]={BarnDoorLightFilter("/b")}')])
+    file='moving-door-'+name+'.rdla'
+    text=open(file).read().replace(kind+'("/l0"){','BarnDoorLightFilter("/b"){["use_light_xform"]=true,["projector_focal_distance"]=2,["projector_width"]=.55,["projector_height"]=.5,["edge"]=.3,["radius"]=.2}\n'+kind+'("/l0"){',1)
+    open(file,'w').write(text)
