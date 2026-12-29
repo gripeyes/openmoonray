@@ -50,3 +50,4 @@ Batch 42 records the [branch closeout, light layouts and native USD sidedness pr
 Batch 43 records the [native sidedness fix, Volume Amount checks and fork publication](batch-43/README.md).
 
 Batch 44 is the [build and install of batches 38 to 43](batch-44/README.md).
+Batch 45 fixes [GPU memory, a glitter crash and the filter tool, and adds the weathering node](batch-45/README.md).

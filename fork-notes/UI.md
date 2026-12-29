@@ -7,6 +7,7 @@ Sources are in `moonray/moonray_dcc_plugins`. Generated files must match their s
 | **MoonRay** render node | `scripts/build_moonray_render.py` | `otls/Lop::DW_MOONRAY::moonray::1.hda` |
 | MoonRay RenderVars | `scripts/build_moonray_rendervars.py` | HDA |
 | MoonRay Light Filter, one menu entry per filter | `scripts/build_moonray_lightfilter.py`, `moonray_light_filter_state.py` | HDA with viewport handles |
+| MoonRay Weathering | `scripts/build_moonray_weathering.py` | SOP. Writes `weather_runoff`, `weather_pool`, `weather_deposit` and `weather_wear`, optional relief |
 | MoonRay tabs on Render Settings, lights, Render Geometry Settings, cameras | `scripts/update_hdas.py`, `solaris_panel_layout.py` | `soho/parameters/HdMoonrayRendererPlugin_*.ds` |
 | Material nodes | `update_hdas.py`, `solaris_panel_layout.py` | `otls/Vop::DW_MOONRAY::*.hda` |
 | Tab menu tools | `python3.13libs/moonray_tools.py`, `toolbar/MoonRayTools.shelf` | |

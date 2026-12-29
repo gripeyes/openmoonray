@@ -8,6 +8,11 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 45 subdivision budget | hdMoonray `fix/subdivision-budget` | merged `4e61bb6` | Installed 29 December 2026. Measured, CPU and XPU. [Report](fork-notes/batch-45/README.md) |
+| Batch 45 primvar readers | hdMoonray `feature/materialx-primvar-reader` | merged `f11f24c` | Installed 29 December 2026. Measured, CPU and XPU. [Report](fork-notes/batch-45/README.md) |
+| Batch 45 Metal memory budget | moonray `fix/metal-memory-budget` | merged `4dd0a35` | Installed 29 December 2026. The limit itself is source only. [Report](fork-notes/batch-45/README.md) |
+| Batch 45 thread stacks | moonray `fix/macos-render-thread-stack`, arras4_core `fix/macos-thread-stack` | merged `7b42cbc`, `a603814` | Installed 29 December 2026. Measured in a live process. [Report](fork-notes/batch-45/README.md) |
+| Batch 45 Houdini tools | moonray_dcc_plugins `fix/render-node-labels`, `fix/light-filter-tool-without-node`, `feature/weathering-node`, `fix/material-builder-start-values` | merged `16806b6` | Installed 29 December 2026. Tested in Houdini. [Report](fork-notes/batch-45/README.md) |
 | Batch 44 build and install | hdMoonray `fix/materialx-colour-test-link` | Batches 38 to 43 built and installed. [Report](fork-notes/batch-44/README.md) | Installed 29 December 2026. Measured on CPU. XPU stopped for memory, as in the previous install |
 | Batch 43 native implicit sidedness | hdMoonray `fix/implicit-shape-sidedness` | `e9d142a`, merged `aafb2ef` | SDK-tested with and without the adapter. Five shapes, versioned variants, control meshes and lifecycle checks passed with the adapter. Full-stage reset anomaly reproduces upstream with either version. Full build and live viewport pending. [Report](fork-notes/batch-43/README.md) |
 | Batch 43 Volume Amount | MoonRay and scene_rdl2 `feature/volume-light-amount` | `3f30e92`, `833eb30` | Published for review and held from main. Existing layout offsets and exported schema verified. Guarded scratch render reached preparation and timed out before EXR output. [Report](fork-notes/batch-43/README.md) |
