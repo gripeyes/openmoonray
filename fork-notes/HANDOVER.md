@@ -1,6 +1,6 @@
 # Handover for batch 51
 
-[Batch 51 runtime results, source map and outstanding conditions](batch-51/README.md) supersede earlier limits. MoonRay is pinned at dacaab0. The staged build matches the merged source. Keep the installation on batch 46. Native execution was verified per fixture across incremental builds. The benchmark predates the last geometry, filter, map and guide changes.
+[Batch 51 runtime results, source map and outstanding conditions](batch-51/README.md) supersede earlier limits. MoonRay is pinned at 06b511a. The staged build matches the merged source. Keep the installation on batch 46. Native execution was verified per fixture across incremental builds. The last cold and warm Veiled Face timings include the brushed glass sampling change. Rough transmission outliers remain.
 
 The bounded context and LayerFlux paths are in place. Extend the existing evaluators and retain explicit fallback for unsupported inputs. High residuals in split light sets, filtering of fine normals, layer energy bias and moving-instance outliers need targeted checks. Native deep and interactive production qualification are open.
 

@@ -4,7 +4,7 @@ Based on superproject 1e7189f and MoonRay de0ebe8. Local MoonRay merge e3179ed i
 
 ## Evidence and failures
 
-[Paired comparisons](results.tsv) cover 75 CPU vectorized and native Metal scene pairs across incremental candidates. Each pair has identical scene hashes, matching sample settings, verified log and image digests and an explicit native completion record. Fixed rows use the corrected GPU image with the original CPU reference. Pixel samples are per axis. The residual includes noise from both renders. A zero reference mean uses absolute units. Channel averages can hide local errors.
+[Paired comparisons](results.tsv) cover 78 CPU vectorized and native Metal scene pairs across incremental candidates. Each pair has identical scene hashes, matching sample settings, verified log and image digests and an explicit native completion record. Fixed and tilt rows use the corrected GPU image with the original CPU reference. Pixel samples are per axis. The residual includes noise from both renders. A zero reference mean uses absolute units. Channel averages can hide local errors.
 
 - The first clearcoat return furnace was 43.96% bright in red. Using the CPU Fresnel scale separately from sampling weight reduced the mean difference to 0.38%. CPU and Metal peaks were 1.127 and 1.116. Return and control scenes differed by at most 0.42%. The legacy layer furnace still inherits CPU energy bias. These comparisons do not establish conservation, reciprocal transport or agreement of every sampling PDF.
 - Independent source review found insufficient layer lobe capacity, an incorrect legacy isotropic distribution and precision loss on distant spheres. The fixes allow 13 lobes, use Beckmann and stabilize the spherical cap computation. Layered base, dense and fast comparisons differ by up to 0.60%. Structured fuzz and polished pigment tests included white surroundings.
@@ -14,16 +14,18 @@ Based on superproject 1e7189f and MoonRay de0ebe8. Local MoonRay merge e3179ed i
 
 ## Veiled Face
 
-640 × 640 crop, original ten texture inputs, four threads and a 100 spp CPU reference. The earlier CPU reference and timings were explicitly reused across runtimes. Estimates use total elapsed time and inverse square error scaling. The GPU measurement is at 4ac0e77 before analytic geometry, selected filters and extended OpMap. Fine noise persists on the veil.
+640 × 640 crop, original ten texture inputs, four threads and a 100 spp CPU reference. The earlier CPU reference and timings were explicitly reused across runtimes. Estimates use total elapsed time and inverse square error scaling. Early GPU timings at 4ac0e77 precede analytic geometry, selected filters and extended OpMap. The last two measurements include all changes at 06b511a. Fine noise persists on the veil.
 
 | Renderer | spp | Total seconds | Relative error | Estimated equal-quality speed |
 |---|---:|---:|---:|---:|
 | Vectorized CPU | 16 | 32.62 | 10.76% | 1.00× |
 | Batch 50 warm Metal | 64 | 27.54 | 10.03% | 1.36× |
-| Batch 51 cold Metal | 64 | 28.38 | 10.03% | 1.32× |
-| Batch 51 warm Metal | 64 | 27.07 | 10.03% | 1.39× |
+| Batch 51 early cold Metal | 64 | 28.38 | 10.03% | 1.32× |
+| Batch 51 early warm Metal | 64 | 27.07 | 10.03% | 1.39× |
+| Batch 51 cold Metal | 64 | 28.25 | 10.03% | 1.33× |
+| Batch 51 warm Metal | 64 | 26.39 | 10.03% | 1.42× |
 
-Cold and warm images matched. Cold program preparation took 1.527 seconds. Peak memory was 1169 MB. Image residency accounted for 430 MB. A single warm timing cannot establish a convergence or throughput improvement.
+Cold and warm images matched. Cold and warm program preparation took 1566 and 8 ms at 06b511a. Peak memory was 1166 and 1165 MB. Image residency accounted for 430 MB. A single warm timing cannot establish a convergence or throughput improvement.
 
 ## Implementation map
 
@@ -35,11 +37,19 @@ The specular albedo topic b02287e merged as c48a100. The specular-guides scene c
 
 The USD wrap topic 282e527 merged as dacaab0. All 16 S/T combinations ran on two fixtures. The asymmetric corner image agreed within 0.66% on channel means. The high-frequency clamp fixture differed by 2.23% in red. Mip selection and seam filtering remain approximate.
 
-Weekly usage rose from 36% to 39% at this checkpoint. Sol medium covered map and material lowering and light sets. Astra high worked on LayerFlux and a separate Astra high reviewed integration before the final analytic, filter, OpMap, AOV and wrap additions. Free disk went from 11 to 10 GiB. Scratch used 175 MiB.
+Weekly usage rose from 36% to 40% at this checkpoint. Sol medium covered map and material lowering and light sets. Astra high worked on LayerFlux and a separate Astra high reviewed integration before the final analytic, filter, OpMap, AOV, wrap and glass additions. Free disk went from 11 to 9.6 GiB. Scratch used 185 MiB.
+
+## Brushed glass and sampling
+
+MoonRay feature/metal-brushed-transmission from dacaab0 landed as 5ac35e1 and merge 06b511a. DWA uses two Beckmann widths for reflection and their arithmetic mean for transmission. Each direction is clamped separately. The independent transmission setting applies the same construction to its own roughness. Keep thin and unit-relative-index cases gated pending the CPU builder issue MOONSHINE-1035.
+
+The original 64 spp furnace peak was 344.37 versus CPU 1.15. A cosine proposal for the broad transmission term with the same mixture PDF for MIS reduced that to 16.92. Including tilted facets when estimating transmission selection under total internal reflection reduced it to 3.87. The RGB residual fell from 212.03% through 19.63% to 9.53%. Outliers remain. The lit shared and independent roughness cases have higher residuals than the first trial (79.35% and 103.78% versus 69.69% and 100.81%). No overall glass speedup is established. The 21-channel specular guide comparison after resampling had maximum absolute mean difference 0.000343.
+
+Numerical quadrature in glass_pdf.py compares integrated directional mass and first moment against forward sampling over the accepted hemisphere. At alpha 0.36, ratios 2/3 and 1.5, view cosines 0.55 and 0.91, maximum absolute discrepancy was 0.000090. This independent mathematical check does not exercise Metal arithmetic directly.
 
 ## Outstanding conditions
 
-- Layer films and measured optical layers need matching interface tables. Varying artist conductor colors need additional film dimensions. Film IOR is uniform in the current schema. Coat on glass, brushed transmission, dispersion, nested dielectric priorities and iridescence need coupled interface or spectral state. Microfacet normals and glitter need their own sampled lobes. Directional variance remains limited to standalone metal. Mapped anisotropy direction and unsupported diffuse roughness remain gated.
+- Layer films and measured optical layers need matching interface tables. Varying artist conductor colors need additional film dimensions. Film IOR is uniform in the current schema. Coat on glass, thin and unit-index brushed transmission, dispersion, nested dielectric priorities and iridescence need coupled interface or spectral state. Microfacet normals and glitter need their own sampled lobes. Directional variance remains limited to standalone metal. Mapped anisotropy direction and unsupported diffuse roughness remain gated.
 - Legacy walk coefficients, diffusion exit sampling, trace sets and crease attenuation are missing. Mixed surface and volume fields require separate coordinates and derivatives. Dedicated Skin, Fabric, Velvet, Toon and hair closures and Layer, Mix, Adjust and ColorCorrect material composition remain open. Switch needs a fixed choice. Selectors reject layered or filmed children, subsurface and nonopaque presence.
 - Programs remain bounded to 16 instructions and eight levels. Triplanar, hex, other noise families, larger ramps, alternate coordinate transforms, full derivative propagation, turned UDIM normals and remaining MaterialX nodes need graph lowering and filtering. Singular arithmetic and out-of-range integer inputs remain unqualified.
 - Untested integer primvars and unsupported instance keys, autobump, curves, hair, explicit point frames, presence on analytic shapes, full nested motion vectors, time-varying primvars, light and filter motion, heterogeneous volumes and VDB remain open. Perspective camera motion assumes fixed intrinsics.

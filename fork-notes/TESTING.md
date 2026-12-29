@@ -194,4 +194,6 @@ Check constant covariance without an input normal against scalar. Use variance-b
 
 ## Batch 51 additions
 
-After generating fixtures, use material_outputs.sh with specular-guides, camera-pan, camera-turn, motion-mesh, motion-instance or motion-both. The script checks exact channel names, finite values and maximum absolute channel mean difference at 0.002. These are aggregate tests. Use compare.sh vectorized metal with the scene names in [results.tsv](batch-51/results.tsv), removing the historical -fixed suffix. Set ARGS to -scene_var pixel_samples followed by the table value. Preserve provenance for each render. Photometric fixtures require the IES file. The residual tool reports absolute values for channels whose CPU mean is zero.
+After generating fixtures, use material_outputs.sh with specular-guides, camera-pan, camera-turn, motion-mesh, motion-instance or motion-both. The script checks exact channel names, finite values and maximum absolute channel mean difference at 0.002. These are aggregate tests. Use compare.sh vectorized metal with the scene names in [results.tsv](batch-51/results.tsv), removing the historical -fixed or -tilt suffix. Set ARGS to -scene_var pixel_samples followed by the table value. Preserve provenance for each render. Photometric fixtures require the IES file. The residual tool reports absolute values for channels whose CPU mean is zero.
+
+Run python3 glass_pdf.py for the independent transmission PDF quadrature. Compare peak and residual as well as mean on brushed-furnace.

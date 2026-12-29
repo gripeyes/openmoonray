@@ -918,3 +918,10 @@ from pathlib import Path
 for smode in range(4):
     data = Path(f'usd-wrap-{smode}.rdla').read_text()
     Path(f'usd-corners-{smode}.rdla').write_text(data.replace('variance-normal.tx','corners.tx'))
+
+for name,controls in [('shared',{}),('independent',dict(use_independent_transmission_roughness='true',
+                                independent_transmission_roughness=.32,shading_tangent='Vec2(.8,.6)'))]:
+    scene('brushed-'+name, [D(specular=1,transmission=1,roughness=.5,anisotropy=a,**controls)
+                            for a in (-.75,-.3,.3,.75)], [key,env])
+scene('brushed-furnace', [D(specular=1,transmission=1,roughness=r,anisotropy=.65)
+                          for r in (.1,.4,.7)], [('EnvLight','["intensity"]=1')],floor=D(albedo='Rgb(1,1,1)',specular=0))

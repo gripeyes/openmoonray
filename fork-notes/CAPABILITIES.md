@@ -38,13 +38,14 @@ The CPU column is the vectorized renderer.
 | --- | --- | --- | --- |
 | Lambert, EON, porous diffuse | Runtime | Runtime | diffuse roughness without EON or porous |
 | GGX, Beckmann, second specular, metal | Runtime | Runtime | |
-| Anisotropic metal and gloss | Runtime | Runtime | map on the direction, brushed glass |
+| Anisotropic metal and gloss | Runtime | Runtime | map on the direction |
 | Measured, RGB optical and constant artist conductor films | Runtime | Runtime, including thickness maps | Varying artist optical colors, unresolved atlas intervals |
 | Base dielectric and clearcoat films | Runtime | Runtime including thickness maps | Layer film, mapped IOR, coat on glass |
 | Clearcoat with bending and absorption | Runtime | Runtime | on glass |
 | Clearcoat darkening, roughening, internal reflections | Runtime | Runtime including return furnace | Coat on glass |
 | Fuzz, absorbing fuzz, LTC sheen | Runtime | Runtime | |
 | Fuzz made of flakes or threads | Runtime | Runtime including mapped structure | |
+| Brushed glass | Runtime | Runtime with shared or independent widths, noisy grazing transmission | Thin geometry or unit relative index |
 | Glass, thin glass, own roughness and index | Runtime | Runtime | dispersion, nested priority |
 | Translucency | Runtime | Runtime | live switching not tested |
 | Physical layers, accurate, up to three | Numeric and Runtime | Runtime, including dense and mapped LayerFlux paths | Layer film and unsupported substrate lobes |
@@ -133,7 +134,7 @@ The CPU column is the vectorized renderer.
 
 ## 7. Performance on the M2, Veiled Face
 
-**Historical batch 48 estimates below.** Use the [batch 51 total-time comparison](batch-51/README.md) for current decisions. Warm native Metal at 64 spp took 27.07 s with 10.03% error. The estimated equal-quality ratio was 1.39× over vectorized CPU.
+**Historical batch 48 estimates below.** Use the [batch 51 total-time comparison](batch-51/README.md) for current decisions. Warm native Metal at 64 spp took 26.39 s with 10.03% error. The estimated equal-quality ratio was 1.42× over vectorized CPU.
 
 640 x 640, 16 samples, 4 threads, moonray command, Runtime.
 
