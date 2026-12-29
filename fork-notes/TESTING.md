@@ -37,7 +37,9 @@ fault: 8 x 8 samples of a small bright light can be 0.5 percent off by chance.
 | `i-one i-two flags` | instances in one and two levels, visibility and light linking |
 | `i-default i-nested i-offset` | reference attributes on, one and two levels and a nonzero inner offset |
 | `map-constants map-constants-ref map-image map-blend` | folded constants, image control and nested blends |
-| `map-blend-fallback map-blend-deep` | expected rejection for bound thresholds and excessive depth |
+| `map-blend-fallback map-blend-deep` | native bound thresholds and deep blends |
+| `register-chain register-depth register-pressure register-subtract` | native temporary reuse and operand order |
+| `register-limit` | must fail native execution for excessive depth |
 
 A line "cannot draw this scene exactly" means the picture is GPU + CPU and proves nothing about native Metal.
 

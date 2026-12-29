@@ -1,6 +1,6 @@
 # Handover for batch 51
 
-[Batch 51 runtime results, source map and outstanding conditions](batch-51/README.md) supersede earlier limits. MoonRay is pinned at 25119d0 and Moonshine at ec0b72f. The staged build matches the merged source. Keep the installation on batch 46. Native execution was verified per fixture across incremental builds. The last cold and warm Veiled Face timings include the brushed glass sampling change at 06b511a, before directional filtering, family and facet changes. Rough transmission outliers remain.
+[Batch 51 runtime results, source map and outstanding conditions](batch-51/README.md) supersede earlier limits. MoonRay is pinned at 802250b and Moonshine at ec0b72f. The staged build matches the merged source. Keep the installation on batch 46. Native execution was verified per fixture across incremental builds. The last cold and warm Veiled Face timings at 802250b were 28.25 and 26.74 seconds, with matching pixels. Rough transmission outliers remain.
 
 The bounded context and LayerFlux paths are in place. Extend the existing evaluators and retain explicit fallback for unsupported inputs. High residuals in split light sets, filtering of fine normals, layer energy bias and moving-instance outliers need targeted checks. Native deep and interactive production qualification are open.
 

@@ -1025,3 +1025,36 @@ for amount in (0,3):
 scene('subsurface-properties',[legacy_medium(.22,bssrdf=b,specular=.5,roughness=.3) for b in (0,1,2)] +
       [D(bssrdf=2,walk_input=1,walk_distance_mm='Rgb(3,2,1)',albedo='Rgb(.45,.3,.2)',
          show_emission='true',emission='Rgb(.12,.06,.02)')],[key,env])
+
+def iris_material(**kw):
+    return D(**(dict(metallic=1,roughness=.38,iridescence=1,iridescence_thickness=2.4) | kw))
+scene('iris-hue',[iris_material(),iris_material(iridescence_secondary_color='Rgb(.1,.8,.2)'),
+    iris_material(iridescence_secondary_color='Rgb(.1,.8,.2)',iridescence_flip_hue_direction='true'),
+    iris_material(iridescence_primary_color='Rgb(.2,.6,.1)',iridescence_at_0_incidence=.2,iridescence_exponent=.45)],[key,env])
+scene('iris-ramp',[iris_material(iridescence_color_control=1,iridescence_ramp_interpolation_mode=mode)
+    for mode in (0,1)],[key,env])
+scene('iris-coat',[iris_material(metallic=0,albedo='Rgb(.03,.03,.03)',show_clearcoat='true',clearcoat=1,
+    clearcoat_roughness=.28,iridescence_apply_to=target) for target in (0,1)],[key,env])
+scene('iris-mapped',[iris_material(iridescence_thickness='bind(CheckerboardMap("/r"),3.2)',roughness=r)
+    for r in (0,.25,.5)],[key,env],maps='CheckerboardMap("/r"){["color_A"]=Rgb(.1,.1,.1),["color_B"]=Rgb(.9,.9,.9)}\n')
+
+def register_chain(name,count,right=False):
+    arr=map_node('CheckerboardMap','head',color_A='Rgb(.3,.1,.9)',color_B='Rgb(.6,.5,.1)')
+    arg=map_bind('CheckerboardMap','head')
+    for i in range(count):
+        a,b=arg,'Rgb(.007,.009,.002)'
+        if right:a,b=b,a
+        arr+=map_node('OpMap','step'+str(i),operation=0,op1=a,op2=b)
+        arg=map_bind('OpMap','step'+str(i))
+    scene(name,[map_ball(arg)],[key,env],maps=arr)
+register_chain('register-chain',27)
+register_chain('register-pressure',20,True)
+register_chain('register-depth',35)
+
+register_chain('register-limit',66)
+right_maps=map_node('CheckerboardMap','head',color_A='Rgb(.3,.1,.9)',color_B='Rgb(.6,.5,.1)')
+right_arg=map_bind('CheckerboardMap','head')
+for j in range(19):
+    right_maps+=map_node('OpMap','right'+str(j),operation=1,op1='Rgb(.95,.94,.93)',op2=right_arg)
+    right_arg=map_bind('OpMap','right'+str(j))
+scene('register-subtract',[map_ball(right_arg)],[key,env],maps=right_maps)

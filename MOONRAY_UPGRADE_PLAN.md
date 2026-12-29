@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 51 • iridescence and map scheduling | moonray from 25119d0 | b640cb4, 802250b | Staged and verified native hue, ramp, coat and mapped responses plus seven graph pairs. Excess depth correctly failed. |
 | Batch 51 • visibility, texture footprints and lobe properties | moonray from 6041f07 | 6c7117c, 33fc620, 25119d0 | Staged and rendered natively. Visibility, signed and tiled normals, texture blur and 69 material channels tested. |
 | Batch 51 • lighting and LPEs | moonray feature/metal-light-motion from 852788b | 6041f07 | Staged and rendered natively. 14 pairs and a paired unoccluded LPE product. Glossy moving sun remains noisy. |
 | Batch 51 • legacy walk and diffusion | moonray from 2848d6f | e05aedb, 852788b | Staged and rendered natively. Seven pairs plus kernel checks. Trace sets and creases remain open. |

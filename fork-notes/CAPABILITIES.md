@@ -56,7 +56,7 @@ The CPU column is the vectorized renderer.
 | Microfacet normals | Numeric and Runtime | Runtime on uncoated glossy bases | Clearcoat and physical layers |
 | Toksvig normal filtering | Runtime | Runtime | |
 | Directional normal filtering | Numeric and Runtime | Runtime on metal, mixed dielectric, glass and underlying bases below coat or fuzz | Physical layers |
-| Iridescence | Runtime | Missing | `iridescence` |
+| Iridescence | Runtime | Runtime | DWA hue, RGB and HSV ramp, mapped thickness and base or coat targets |
 | Skin: physical random walk, forward scattering, exit index | Runtime | Runtime | |
 | DwaBase walk interior and fibers | Runtime | Runtime with UV maps and spatial fields sampled at collisions | Mixed surface and interior dependencies |
 | Skin diffusion and legacy walk | Runtime | Runtime | Up to 64 primary attempts, bounded crossings. Indirect paths continue from entry. |
@@ -87,7 +87,7 @@ The CPU column is the vectorized renderer.
 | ImageMap, ImageNormalMap, UDIM, mip levels, color spaces | Runtime | Runtime including signed normals, tile orientation and global texture blur |
 | ImageMap grade, oriented normals and explicit image coordinates | Runtime | Runtime for selected programs, mip differences remain |
 | ConstantColorMap, ConstantScalarMap, nested BlendMap | Runtime | Runtime including mapped thresholds |
-| Bounded OpMap arithmetic, ClampMap and color corrections | Runtime | Runtime including remaining OpMap selectors, 16 instructions and eight levels |
+| Bounded OpMap arithmetic, ClampMap and color corrections | Runtime | Runtime including remaining OpMap selectors, 128 instructions, 64 levels and 16 live values |
 | Classic 3D Perlin, RGB RampMap, checker, typed attributes | Runtime | Runtime, ten ramp points. Authored integer primvars untested |
 | Triplanar, hex, general layer maps | Runtime | Missing |
 | Displacement | Runtime | Runtime, it is done by the CPU in preparation |
@@ -143,7 +143,7 @@ The CPU column is the vectorized renderer.
 
 ## 7. Performance on the M2, Veiled Face
 
-**Historical batch 48 estimates below.** Use the [batch 51 total-time comparison](batch-51/README.md) for current decisions. Warm native Metal at 64 spp took 26.39 s with 10.03% error. The estimated equal-quality ratio was 1.42× over vectorized CPU.
+**Historical batch 48 estimates below.** Use the [batch 51 total-time comparison](batch-51/README.md) for current decisions. Warm native Metal at 64 spp took 26.74 s with 10.03% error. The estimated equal-quality ratio was 1.40× over vectorized CPU.
 
 640 x 640, 16 samples, 4 threads, moonray command, Runtime.
 

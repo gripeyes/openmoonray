@@ -107,9 +107,10 @@ Other instance attributes still refuse the frame. The tested USD PointInstancer 
 
 **Slot programs.** In `NativeScene::mapSlot`, constants fold into the multiplier, nonnegative indices sample
 one image and indices below -1 encode an offset into a shared instruction table. `addMapInstruction` emits
-children before parents, with at most 16 operations and eight levels. `evaluateMap` uses the incoming st
+children before parents, with at most 128 operations and 64 levels. The host reuses 16 registers at last use.
+If allocation fails it tries deeper branches first, preserving original argument order. `evaluateMap` uses the incoming st
 footprint, RGB average for scalar masks and the CPU threshold order. Both branches can be sampled even at
-an endpoint. Bound thresholds, excessive depth and unknown nodes refuse the frame. The function constant
+an endpoint. Excessive register pressure, excessive depth and unknown nodes refuse the frame. The function constant
 removes this interpreter from specialized shaders for ordinary scenes. No per-graph shader compilation.
 
 ## 6. Direct Solaris renderer
