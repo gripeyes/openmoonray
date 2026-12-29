@@ -181,3 +181,5 @@ The [implementation map](batch-51/README.md#implementation-map) supersedes the e
 Light links are evaluated at lobe selection, direct evaluation and emitter-hit MIS. For intensity filters an emitter hit removes the just-sampled segment from the bounce counts. Primary material albedo uses an independent random stream and the selected lobe PDF.
 
 NativeWalk.h samples the legacy RGB fit with joint Dwivedi direction and distance proposals and keeps the first accepted trial. NativeDiffusion.h combines five projection directions with area correction and a forward cap. Weighted reservoirs select a single continuation to bound wavefront storage. Legacy indirect paths start at entry.
+
+Rigid emitter motion transforms both MIS proposals into shutter-open space and rotates the sampled direction back. Moving rods and projectors use decomposed endpoints stored in the curve buffer. A separate light-motion flag enables shutter sampling even with stationary meshes and camera. Visibility shares the LPE transition table and stores numerator and denominator separately. Unoccluded LPEs extend the emitter query beyond the first blocker without extending the beauty segment.

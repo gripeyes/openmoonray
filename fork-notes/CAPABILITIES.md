@@ -65,9 +65,11 @@ The CPU column is the vectorized renderer.
 | Light sets per lobe | Runtime | Runtime | Bounded to eight, noisy split-light tests |
 
 | Motion vectors, dPds and dPdt | Runtime | Runtime for camera and mesh tests, outer instance motion |
-| Primary G, RG, TG, M, RM and TM albedo | Runtime | Runtime for average or sum |
+| Primary G, RG, TG, M, RM and TM albedo, color, normal, roughness and matte | Runtime | Runtime on glass and metal. Zero channels inconclusive |
+| Primary emission, D normal and matte, SS radius, normal, color and matte | Runtime | Runtime including both diffusion profiles and walks |
 | Unoccluded light paths | Runtime | Runtime on rect, total and diffuse |
-| Other material and visibility layers, material labels, wires, heat map | Runtime | Missing |
+| Primary visibility ratios | Runtime | Runtime for default and labeled paths. Partial coverage for mixed lobes |
+| Other material layers, material labels, wires, heat map | Runtime | Missing |
 | --- | --- | --- |
 | USD Preview Surface | Runtime | Runtime, independent black, clamp, repeat and mirror. Constant normals refused |
 | Metal, Refractive, Emissive, Solid Dielectric | Runtime | Runtime for covered DWA controls |
@@ -82,7 +84,7 @@ The CPU column is the vectorized renderer.
 
 | | CPU | Native Metal |
 | --- | --- | --- |
-| ImageMap, ImageNormalMap, UDIM, mip levels, color spaces | Runtime | Runtime |
+| ImageMap, ImageNormalMap, UDIM, mip levels, color spaces | Runtime | Runtime including signed normals, tile orientation and global texture blur |
 | ImageMap grade, oriented normals and explicit image coordinates | Runtime | Runtime for selected programs, mip differences remain |
 | ConstantColorMap, ConstantScalarMap, nested BlendMap | Runtime | Runtime including mapped thresholds |
 | Bounded OpMap arithmetic, ClampMap and color corrections | Runtime | Runtime including remaining OpMap selectors, 16 instructions and eight levels |
@@ -127,9 +129,11 @@ The CPU column is the vectorized renderer.
 | Cryptomatte with names, from husk and the MoonRay node | Runtime, Direct only | Runtime, Direct only |
 | Deep | Runtime, Direct only | Missing, drawn by GPU + CPU |
 | Primary D, RD and TD albedo and color | Runtime | Runtime for average or sum |
-| Primary G, RG, TG, M, RM and TM albedo | Runtime | Runtime for average or sum |
+| Primary G, RG, TG, M, RM and TM albedo, color, normal, roughness and matte | Runtime | Runtime on glass and metal. Zero channels inconclusive |
+| Primary emission, D normal and matte, SS radius, normal, color and matte | Runtime | Runtime including both diffusion profiles and walks |
 | Unoccluded light paths | Runtime | Runtime on rect, total and diffuse |
-| Other material and visibility layers, material labels, motion, wires, heat map | Runtime | Missing |
+| Primary visibility ratios | Runtime | Runtime for default and labeled paths. Partial coverage for mixed lobes |
+| Other material layers, material labels, motion, wires, heat map | Runtime | Missing |
 | Adaptive sampling | Runtime | Runtime |
 | Denoising in Direct | Runtime with tagged D.albedo and N, OIDN 2.5.1 | Native Metal husk runtime with beauty, albedo and both guides. Visible IPR unqualified |
 | Denoising in Arras | Runtime | same |

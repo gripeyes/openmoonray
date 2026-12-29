@@ -28,6 +28,15 @@ if kind in ('camera-pan','camera-turn'):
 elif kind.startswith('motion-'):
     text = Path(kind + '.rdla').read_text()
     text += output('motionvec', '["result"]="state variable",["state_variable"]="motionvec",["channel_format"]="float"')
+elif kind == 'subsurface-properties':
+    text = Path(kind+'.rdla').read_text()
+    for expr in ('SS.radius','SS.color','SS.normal','SS.matte','G.matte','D.matte','emission'):
+        text += output(expr.replace('.',''), f'["result"]="material aov",["material_aov"]="{expr}"')
+elif kind == 'lobe-properties':
+    text = Path('specular-guides.rdla').read_text()
+    for prefix in ('G','RG','TG','M','RM','TM','D'):
+        for prop in (('normal','color','roughness') if prefix!='D' else ('normal','color')):
+            text += output(prefix+prop, f'["result"]="material aov",["material_aov"]="{prefix}.{prop}"')
 elif kind == 'specular-guides':
     text = Path(kind + '.rdla').read_text()
     for prefix in ('G','RG','TG','M','RM','TM','D'):
@@ -66,6 +75,13 @@ def means(mode):
     channels = re.search(r'channel list: (.*)', text)[1].split(', ')
     expected = (['amount', 'tint.R', 'tint.G', 'tint.B'] if kind == 'attributes' else
                 [prefix+prop+'.'+c for prefix in ('D','RD','TD') for prop in ('albedo','color') for c in 'RGB'])
+    if kind == 'subsurface-properties':
+        expected = ['SSmatte','Gmatte','Dmatte'] + [n+'.'+c for n in ('SSradius','SScolor','SSnormal','emission')
+                    for c in ('XYZ' if n=='SSnormal' else 'RGB')]
+    if kind == 'lobe-properties':
+        expected = [n+prop+'.'+c for n in ('G','RG','TG','M','RM','TM','D')
+                    for prop in ('color','normal','roughness') if not (n=='D' and prop=='roughness')
+                    for c in dict(color='RGB',normal='XYZ',roughness='XY')[prop]]
     if kind == 'specular-guides':
         expected = [n+'albedo.'+c for n in ('G','RG','TG','M','RM','TM','D') for c in 'RGB']
     if kind.startswith('camera-'):

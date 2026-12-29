@@ -201,3 +201,5 @@ Run python3 glass_pdf.py for the independent transmission PDF quadrature. Compar
 For wide-base compare scalar, vectorized and Metal. The -new rows include the corrected no-texture ISPC branch. The shared DWA library must be staged alongside the material DSOs. Batch 51 scratch preserves some generated scene inputs as lossless .rdla.gz copies. Restore those inputs in scratch before running provenance checks.
 
 Run python3 fork-notes/tools/native/subsurface_numeric.py for 20 probability checks and continuous normalized and dipole integrals before footprint clamping. The analytic checks passed within 1e-8. Use the paired scenes for GPU behavior.
+
+Use fork-notes/tools/native/visibility.sh with moving-active-rect, moving-rod, moving-sun-matte and map-image. Inspect both key.vis and total.vis. The moving-active fixtures set the per-light mb switch. The moving fixtures without it exercise the static control. The lpe.sh output includes pre and preDiffuse alongside beauty.

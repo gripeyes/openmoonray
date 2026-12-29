@@ -1012,3 +1012,16 @@ for name,kind,transform in [('dome','EnvLight','rotate(60,1,0,0)'),('sun','Dista
     file='moving-door-'+name+'.rdla'
     text=open(file).read().replace(kind+'("/l0"){','BarnDoorLightFilter("/b"){["use_light_xform"]=true,["projector_focal_distance"]=2,["projector_width"]=.55,["projector_height"]=.5,["edge"]=.3,["radius"]=.2}\n'+kind+'("/l0"){',1)
     open(file,'w').write(text)
+
+for tile,c in [(1001,'.75,.3,.9'),(1002,'.25,.7,.9')]:
+    picture('tx/slope.%d.exr'%tile,64,64,'--fill:color='+c,'64x64')
+normal_orientation_scene('foot-tile',[{},dict(scale='Vec2(-1,1)',offset='Vec2(.25,0)',rotation_angle=37)],'tx/slope.<UDIM>.exr')
+picture('tx/signed-slope.exr',64,64,'--fill:color=.5,-.4,.8','64x64')
+normal_orientation_scene('foot-signed',[dict(normal_encoding=1),dict(normal_encoding=1,rotation_angle=75)],'tx/signed-slope.exr')
+for amount in (0,3):
+    scene('foot-blur-'+str(amount),[D(albedo='bind(ImageMap("/bl"),Rgb(1,1,1))',specular=0)],[key,env],
+          extra=',["texture_blur"]='+str(amount),maps='ImageMap("/bl"){["texture"]="tx/corners.tx",["source_color_space"]="raw",["scale"]=Vec2(3,3)}\n')
+
+scene('subsurface-properties',[legacy_medium(.22,bssrdf=b,specular=.5,roughness=.3) for b in (0,1,2)] +
+      [D(bssrdf=2,walk_input=1,walk_distance_mm='Rgb(3,2,1)',albedo='Rgb(.45,.3,.2)',
+         show_emission='true',emission='Rgb(.12,.06,.02)')],[key,env])
