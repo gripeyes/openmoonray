@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 51 • animated paint | moonray from 7c5ebe0 | 7d5fcd2 | Static meshes sample continuous shutter attributes. Fixed invalid normal reads. Four native pairs within 0.16% mean. |
 | Batch 51 • surface fields | moonray from 4cdf50c | 7c5ebe0 | Ten native pairs including integer and velocity data, derivatives and surface UV images. Closest-hit moving shadows corrected 56% loss to 0.12%. |
 | Batch 51 • derivatives and wireframe | moonray from 4c16bc9 | 4cdf50c | All four primary UV derivatives and polygon wire output. Three native tests within 0.000010 absolute channel means. |
 | Batch 51 • crease attenuation | moonray from 3c24660 | 4c16bc9 | Shared stable principal frame fixed CPU black triangles. Numeric residual 3.55e-6 and three native comparisons. |

@@ -1538,3 +1538,27 @@ for field,attr,source in [(14,'surface_st',1),(15,'closest_surface_uv',3)]:
     uv_scene=uv_scene.replace(old,new).replace('bind(AttributeMap("/'+attr+'")','bind(ImageMap("/'+attr+'")')
 with open('fields51-images.rdla','w') as stream:
     stream.write(uv_scene)
+
+for variant in ('animated','fixed','vertex'):
+    name='stillpaint51-'+variant
+    data=attribute_decl('dye',3)
+    for i in range(2):
+        a,b='Rgb(.95,.05,.1)','Rgb(.1,.05,.95)'
+        if i: a,b=b,a
+        if variant=='vertex':
+            a,b=','.join([a,a,b,b]),','.join([b,b,a,a])
+        data+='UserData("/dye%d"){["color_key"]="dye",["color_values_0"]={%s},["color_values_1"]={%s}}\n'%(i,a,b)
+    sided_scene(name,[attr_ball('dye')]*2,data)
+    with open(name+'.rdla') as stream:
+        text=stream.read()
+    text=text.replace('SceneVariables{','SceneVariables{["enable_motion_blur"]='+('false' if variant=='fixed' else 'true')+',["motion_steps"]={-.25,.25},')
+    for i in range(2):
+        token='RdlMeshGeometry("/g%d"){'%i
+        text=text.replace(token,token+'["primitive_attributes"]={UserData("/dye%d")},'%i)
+    with open(name+'.rdla','w') as stream:
+        stream.write(text)
+
+with open('stillpaint51-animated.rdla') as stream:
+    asymmetric=stream.read().replace('["focal"]=26','["mb_shutter_bias"]=-2,["focal"]=26')
+with open('stillpaint51-early.rdla','w') as stream:
+    stream.write(asymmetric.replace('["image_width"]=320,["image_height"]=160','["image_width"]=160,["image_height"]=80'))

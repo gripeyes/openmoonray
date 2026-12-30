@@ -106,7 +106,7 @@ The CPU column is the vectorized renderer.
 | Analytic spheres, boxes and points | Runtime | Runtime including presence shadows and motion vectors on moving points and instanced spheres and boxes. Explicit point frames remain gated |
 | Curves, hair | Runtime | Missing |
 | Volumes | not tested by this fork since batch 38 | Missing |
-| Motion blur | Runtime | Runtime for perspective zoom, stereo, orthographic, filter types 3–5, disk, polygon and image lenses, meshes and instances. Deforming mesh primvar RGB tested, varying integer and ID keys excluded. Rigid motion on rect, dome, distant and associated filters tested |
+| Motion blur | Runtime | Runtime for perspective zoom, stereo, orthographic, filter types 3–5, disk, polygon and image lenses, meshes and instances. Stationary and deforming mesh primvar RGB tested, including a biased shutter, varying integer and ID keys excluded. Rigid motion on rect, dome, distant and associated filters tested |
 
 ## 5. Lights and filters
 
