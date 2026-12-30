@@ -170,6 +170,13 @@ def filter_scenes(samples, grid):
         "box": ('"box"', "", False),
         "quadratic": ('"quadratic"', "", False),
         "nested": ('"box"', "", True),
+        "correlated": ('"box"', """
+    ["blur_type"] = "gaussian",
+    ["blur_value"] = 0.32,
+    ["density_remap_inputs"] = {0, 0.2, 0.65, 1},
+    ["density_remap_outputs"] = {0.01, 0.31, 0.92, 0.98},
+    ["density_remap_interpolation_types"] = {5, 6, 4, 1},
+""", False),
         "blur-ramp": ('"quadratic"', """
     ["blur_type"] = "circular",
     ["blur_value"] = 0.26,
@@ -189,6 +196,14 @@ def filter_scenes(samples, grid):
 }}
 """
         reference = filter_ref
+        if name == "correlated":
+            reference = 'CombineLightFilter("/correlated")'
+            definition += definition.replace('"/vdb"', '"/copy"')
+            definition += f"""{reference} {{
+    ["mode"] = "multiply",
+    ["light_filters"] = {{{filter_ref}, VdbLightFilter("/copy")}},
+}}
+"""
         if nested:
             reference = 'CombineLightFilter("/outer")'
             definition += f"""IntensityLightFilter("/gain") {{
