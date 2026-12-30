@@ -1,0 +1,44 @@
+SceneVariables {
+    ["image_width"] = 96,
+    ["image_height"] = 72,
+    ["sampling_mode"] = 0,
+    ["pixel_samples"] = 32,
+    ["scene_scale"] = 1,
+    ["bsdf_samples"] = 1,
+    ["light_samples"] = 1,
+    ["max_diffuse_depth"] = 1,
+    ["lights_visible_in_camera"] = false,
+}
+PerspectiveCamera("/camera") {
+    ["node_xform"] = translate(0, 0, 5),
+    ["focal"] = 30,
+}
+local key = SphereLight("/key") {
+    ["node_xform"] = translate(-2.2, 1.3, 2.8),
+    ["radius"] = 0.16,
+    ["intensity"] = 18,
+    ["normalized"] = true,
+}
+local lights = LightSet("/lights") {key}
+local backdrop = RdlMeshGeometry("/backdrop") {
+    ["vertex_list_0"] = {Vec3(-0.970,-1.100,-0.040), Vec3(-0.790,-0.670,0.000), Vec3(-0.490,-0.230,0.060), Vec3(-0.310,0.240,0.080), Vec3(-0.630,0.670,0.150), Vec3(-0.830,1.050,0.240), Vec3(0.080,-1.200,-0.050), Vec3(0.260,-0.450,0.020), Vec3(0.770,0.370,0.190), Vec3(1.210,1.130,0.330)},
+    ["face_vertex_count"] = {4},
+    ["vertices_by_index"] = {0, 1, 2, 3},
+    ["is_subd"] = false,
+}
+local strands = RdlCurveGeometry("/round") {
+    ["curve_type"] = 2,
+    ["tessellation_rate"] = 7,
+    ["curves_subtype"] = 1,
+    ["curves_vertex_count"] = {6, 4},
+    ["vertex_list_0"] = {Vec3(-0.970,-1.100,-0.040), Vec3(-0.790,-0.670,0.000), Vec3(-0.490,-0.230,0.060), Vec3(-0.310,0.240,0.080), Vec3(-0.630,0.670,0.150), Vec3(-0.830,1.050,0.240), Vec3(0.080,-1.200,-0.050), Vec3(0.260,-0.450,0.020), Vec3(0.770,0.370,0.190), Vec3(1.210,1.130,0.330)},
+    ["radius_list"] = {0.15, 0.14, 0.116, 0.085, 0.055, 0.04, 0.055, 0.07, 0.14, 0.16},
+}
+local neutral = DwaBaseMaterial("/neutral") {
+    ["albedo"] = Rgb(0.56, 0.56, 0.56), ["specular"] = 0,
+}
+local ochre = DwaBaseMaterial("/ochre") {
+    ["albedo"] = Rgb(0.56, 0.19, 0.06), ["specular"] = 0,
+}
+GeometrySet("/geometry") {backdrop, strands}
+Layer("/layer") {{backdrop, "", neutral, lights}, {strands, "", ochre, lights}}

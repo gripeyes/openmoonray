@@ -1,0 +1,163 @@
+SceneVariables {
+    scene_scale=1, image_width=96, image_height=96, sampling_mode=0,
+    pixel_samples=64, lock_frame_noise=true, light_samples=2, bsdf_samples=2, max_depth=3
+}
+PerspectiveCamera("camera"){node_xform=translate(0,.35,6),focal=36,film_width_aperture=24,near=.001}
+local floor=RdlMeshGeometry("floor"){
+    vertex_list_0={Vec3(-5,-1,5),Vec3(5,-1,5),Vec3(5,-1,-5),Vec3(-5,-1,-5)},
+    face_vertex_count={4},vertices_by_index={0,1,2,3},is_subd=false
+}
+local ball=SphereGeometry("ball"){node_xform=scale(.7,.7,.7)*translate(0,-.3,0)}
+GeometrySet("geo"){floor,ball}
+local matte=DwaBaseMaterial("matte"){albedo=Rgb(.45,.48,.5),show_specular=false}
+local warm=DwaBaseMaterial("warm"){albedo=Rgb(.54,.28,.14),roughness=.29}
+
+local leaf=IntensityLightFilter("leaf"){intensity=.3}
+local increment=IntensityLightFilter("increment"){intensity=.02}
+local subtract=IntensityLightFilter("subtract"){intensity=.12}
+leaf=CombineLightFilter("depth_0"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_1"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_2"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_3"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_4"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_5"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_6"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_7"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_8"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_9"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_10"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_11"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_12"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_13"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_14"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_15"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_16"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_17"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_18"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_19"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_20"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_21"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_22"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_23"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_24"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_25"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_26"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_27"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_28"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_29"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_30"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_31"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_32"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_33"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_34"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_35"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_36"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_37"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_38"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_39"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_40"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_41"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_42"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_43"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_44"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_45"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_46"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_47"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_48"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_49"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_50"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_51"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_52"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_53"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_54"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_55"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_56"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_57"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_58"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_59"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_60"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_61"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_62"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_63"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_64"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_65"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_66"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_67"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_68"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_69"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_70"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_71"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_72"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_73"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_74"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_75"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_76"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_77"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_78"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_79"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_80"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_81"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_82"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_83"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_84"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_85"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_86"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_87"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_88"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_89"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_90"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_91"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_92"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_93"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_94"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_95"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_96"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_97"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_98"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_99"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_100"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_101"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_102"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_103"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_104"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_105"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_106"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_107"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_108"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_109"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_110"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_111"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_112"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_113"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_114"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_115"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_116"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_117"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_118"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_119"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_120"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_121"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_122"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_123"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_124"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_125"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_126"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_127"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_128"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_129"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_130"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_131"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_132"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_133"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_134"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_135"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_136"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_137"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_138"){mode=3,light_filters={leaf}}
+leaf=CombineLightFilter("depth_139"){mode=3,light_filters={leaf}}
+
+local root=CombineLightFilter("root"){mode=4,light_filters={leaf,subtract}}
+local key=RectLight("key"){intensity=7,width=2,height=1.6,node_xform=rotate(-72,1,0,0)*translate(-.6,2.7,.3),light_filters={root}}
+
+local lights=LightSet("lights"){key}
+Layer("layer"){{floor,"",matte,lights},{ball,"",warm,lights}}

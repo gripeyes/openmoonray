@@ -1,0 +1,39 @@
+SceneVariables {
+    ["image_width"] = 96,
+    ["image_height"] = 72,
+    ["pixel_samples"] = 64,
+    ["sampling_mode"] = 0,
+    ["sample_clamping_value"] = 0,
+    ["scene_scale"] = 1,
+    ["max_diffuse_depth"] = 1,
+    ["lights_visible_in_camera"] = false,
+}
+PerspectiveCamera("/camera") {
+    ["node_xform"] = translate(0, 0, 5),
+    ["focal"] = 30,
+}
+local key = SphereLight("/key") {
+    ["node_xform"] = translate(-1.3, 0.8, 1.65),
+    ["radius"] = 0.20,
+    ["intensity"] = 3,
+}
+local lights = LightSet("/lights") {key}
+local card = RdlMeshGeometry("/card") {
+    ["vertex_list_0"] = {Vec3(-2, -1.5, 0), Vec3(2, -1.5, 0), Vec3(2, 1.5, 0), Vec3(-2, 1.5, 0)},
+    ["face_vertex_count"] = {4},
+    ["vertices_by_index"] = {0, 1, 2, 3},
+    ["is_subd"] = false,
+}
+local material = DwaBaseMaterial("/material") {
+    ["show_specular"] = false,
+    ["show_glitter"] = true,
+    ["glitter_space"] = 4,
+    ["glitter_density"] = 25,
+    ["glitter_size_A"] = 0.032,
+    ["glitter_style_B_frequency"] = 0.35,
+    ["glitter_size_B"] = 0.015,
+    ["glitter_color_B"] = Rgb(0.8, 0.3, 0.1),
+    ["albedo"] = Rgb(0.06, 0.1, 0.14),
+}
+GeometrySet("/geometry") {card}
+Layer("/layer") {{card, "", material, lights}}

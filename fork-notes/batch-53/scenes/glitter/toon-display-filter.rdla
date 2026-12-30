@@ -1,0 +1,96 @@
+SceneVariables {
+    ["image_width"] = 96,
+    ["image_height"] = 72,
+    ["pixel_samples"] = 64,
+    ["sampling_mode"] = 0,
+    ["sample_clamping_value"] = 0,
+    ["scene_scale"] = 1,
+    ["max_diffuse_depth"] = 1,
+    ["lights_visible_in_camera"] = false,
+}
+PerspectiveCamera("/camera") {
+    ["node_xform"] = translate(0, 0, 5),
+    ["focal"] = 30,
+}
+local key = SphereLight("/key") {
+    ["node_xform"] = translate(-1.3, 0.8, 1.65),
+    ["radius"] = 0.20,
+    ["intensity"] = 3,
+}
+local lights = LightSet("/lights") {key}
+local card = RdlMeshGeometry("/card") {
+    ["vertex_list_0"] = {Vec3(-2, -1.5, 0), Vec3(2, -1.5, 0), Vec3(2, 1.5, 0), Vec3(-2, 1.5, 0)},
+    ["face_vertex_count"] = {4},
+    ["vertices_by_index"] = {0, 1, 2, 3},
+    ["is_subd"] = false,
+}
+local sphere = SphereGeometry("/sphere") {
+    ["node_xform"] = translate(0, 0, 0.75),
+    ["radius"] = 0.60,
+}
+local surface = DwaBaseMaterial("/surface") {
+    ["albedo"] = Rgb(0.7, 0.25, 0.16),
+    ["roughness"] = 0.28,
+}
+local backing = DwaBaseMaterial("/backing") {
+    ["albedo"] = Rgb(0.15, 0.35, 0.55),
+    ["show_specular"] = false,
+}
+GeometrySet("/geometry") {card, sphere}
+Layer("/layer") {{card, "", backing, lights}, {sphere, "", surface, lights}}
+
+depthRO = RenderOutput("/output/depth") {
+    ["channel_name"] = "depth",
+    ["file_name"] = "toon-input.exr",
+    ["result"] = "depth",
+    ["math_filter"] = "min",
+}
+
+normalRO = RenderOutput("/output/normal") {
+    ["channel_name"] = "normal",
+    ["file_name"] = "toon-input.exr",
+    ["result"] = "material aov",
+    ["material_aov"] = "DSS.normal"
+}
+
+albedoRO = RenderOutput("/output/albedo") {
+    ["channel_name"] = "albedo",
+    ["file_name"] = "toon-input.exr",
+    ["result"] = "material aov",
+    ["material_aov"] = "DSS.color"
+}
+
+glossyRO = RenderOutput("/output/glossy") {
+    ["channel_name"] = "glossy",
+    ["file_name"] = "toon-input.exr",
+    ["result"] = "light aov",
+    ["light_aov"] = "glossy"
+}
+
+diffuseRO = RenderOutput("/output/diffuse") {
+    ["channel_name"] = "diffuse",
+    ["file_name"] = "toon-input.exr",
+    ["result"] = "light aov",
+    ["light_aov"] = "diffuse"
+}
+
+local toonDF = ToonDisplayFilter("/display/toon") {
+    ["input_glossy"] = glossyRO,
+    ["input_diffuse"] = diffuseRO,
+    ["input_albedo"] = albedoRO,
+    ["input_depth"] = depthRO,
+    ["input_normal"] = normalRO,
+    ["num_cels"] = 2,
+    ["ambient"] = Rgb(0.1, 0.05, 0.2),
+    ["ink_depth_threshold"] = 0.01,
+    ["ink_normal_threshold"] = 0.0,
+    ["ink_normal_scale"] = 1.0,
+    ["edge_detector"] = "Sobel",
+}
+
+RenderOutput("/output/toon") {
+    ["file_name"] = "toon.exr",
+    ["result"] = "display filter",
+    ["display_filter"] = toonDF,
+    ["channel_name"] = "toon"
+}

@@ -1,0 +1,46 @@
+-- 162 downward-facing triangles. The second sample bends and displaces one side.
+SceneVariables {
+    ["image_width"] = 128, ["image_height"] = 72, ["pixel_samples"] = 8,
+    ["sampling_mode"] = 0, ["enable_motion_blur"] = false
+}
+PerspectiveCamera("/cam"){
+    ["node_xform"] = rotate(-48,1,0,0)*translate(0,2.1,1.9), ["focal"] = 26,
+    ["mb_shutter_open"] = -0.25, ["mb_shutter_close"] = 0.25
+}
+local start,finish,uv,indices,counts = {},{},{},{},{}
+for row=0,9 do
+    for col=0,9 do
+        local u,v = col/9,row/9
+        local x,z = (u-0.5)*1.8,(v-0.5)*1.3
+        table.insert(start,Vec3(x,0.65,z))
+        table.insert(finish,Vec3(x+0.3*u*u,0.65+0.55*u*v,z))
+        table.insert(uv,Vec2(u,v))
+    end
+end
+for row=0,8 do
+    for col=0,8 do
+        local a = row*10+col
+        for _,vertex in ipairs({a,a+1,a+11,a,a+11,a+10}) do
+            table.insert(indices,vertex)
+        end
+        table.insert(counts,3)
+        table.insert(counts,3)
+    end
+end
+local emitter = RdlMeshGeometry("/emitter"){
+    ["is_subd"] = false, ["vertex_list_0"] = start, 
+    ["vertices_by_index"] = indices, ["face_vertex_count"] = counts, ["uv_list"] = uv
+}
+local checker = CheckerboardMap("/checker"){["num_u_tiles"] = 4, ["num_v_tiles"] = 3}
+local key = MeshLight("/key"){
+    ["geometry"] = emitter, ["map_shader"] = checker, ["normalized"] = true,
+    ["intensity"] = 2, ["visible_in_camera"] = 0
+}
+local lights = LightSet("/lights"){key}
+local floor = RdlMeshGeometry("/floor"){
+    ["is_subd"] = false, ["vertex_list_0"] = {Vec3(-6,0,-6),Vec3(-6,0,6),Vec3(6,0,6),Vec3(6,0,-6)},
+    ["vertices_by_index"] = {0,1,2,3}, ["face_vertex_count"] = {4}
+}
+local matte = DwaBaseMaterial("/matte"){["albedo"] = Rgb(0.7,0.7,0.7), ["specular"] = 0}
+GeometrySet("/geo"){floor}
+Layer("/layer"){{floor,"",matte,lights,undef(),undef()}}

@@ -1,0 +1,20 @@
+SceneVariables {
+    scene_scale=1, image_width=96, image_height=96, sampling_mode=0,
+    pixel_samples=64, lock_frame_noise=true, light_samples=2, bsdf_samples=2, max_depth=3
+}
+PerspectiveCamera("camera"){node_xform=translate(0,.35,6),focal=36,film_width_aperture=24,near=.001}
+local floor=RdlMeshGeometry("floor"){
+    vertex_list_0={Vec3(-5,-1,5),Vec3(5,-1,5),Vec3(5,-1,-5),Vec3(-5,-1,-5)},
+    face_vertex_count={4},vertices_by_index={0,1,2,3},is_subd=false
+}
+local ball=SphereGeometry("ball"){node_xform=scale(.7,.7,.7)*translate(0,-.3,0)}
+GeometrySet("geo"){floor,ball}
+local matte=DwaBaseMaterial("matte"){albedo=Rgb(.45,.48,.5),show_specular=false}
+local warm=DwaBaseMaterial("warm"){albedo=Rgb(.54,.28,.14),roughness=.29}
+
+local ref=DistantLight("source"){angular_extent=32,color=Rgb(.8,.92,1),intensity=2,visible_in_camera=0,node_xform=rotate(-72,1,0,0)*translate(-.6,2.7,.3)}
+local key=PortalLight("portal"){color=Rgb(1,.7,.4),intensity=2,width=2,height=1.6,light=ref,
+    node_xform=rotate(-72,1,0,0)*translate(-.6,2.7,.3),visible_in_camera=0}
+
+local lights=LightSet("lights"){key,ref}
+Layer("layer"){{floor,"",matte,lights},{ball,"",warm,lights}}

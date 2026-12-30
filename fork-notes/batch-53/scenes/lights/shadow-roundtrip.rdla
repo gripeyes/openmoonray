@@ -1,0 +1,60 @@
+SceneVariables {
+    ["image_width"] = 96,
+    ["image_height"] = 96,
+    ["scene_scale"] = 1,
+    ["pixel_samples"] = 64,
+    ["max_depth"] = 3,
+    ["lock_frame_noise"] = true,
+}
+
+SphereGeometry("ball") {
+    ["node_xform"] = Mat4(0.69999999999999996, 0, 0, 0, 0, 0.69999999999999996, 0, 0, 0, 0, 0.69999999999999996, 0, 0, -0.29999999999999999, 0, 1),
+}
+
+RdlMeshGeometry("floor") {
+    ["face_vertex_count"] = { 4},
+    ["vertices_by_index"] = { 0, 1, 2, 3},
+    ["vertex_list_0"] = { Vec3(-5, -1, 5), Vec3(5, -1, 5), Vec3(5, -1, -5), Vec3(-5, -1, -5)},
+    ["is_subd"] = false,
+}
+
+GeometrySet("geo") {
+    SphereGeometry("ball"),
+    RdlMeshGeometry("floor"),
+}
+
+Layer("layer") {
+    {SphereGeometry("ball"), "", DwaBaseMaterial("warm"), LightSet("lights"), undef(), undef(), undef(), undef(), undef()},
+    {RdlMeshGeometry("floor"), "", DwaBaseMaterial("matte"), LightSet("lights"), undef(), undef(), undef(), undef(), undef()},
+}
+
+DwaBaseMaterial("matte") {
+    ["show_specular"] = false,
+    ["albedo"] = Rgb(0.449999988, 0.479999989, 0.5),
+}
+
+DwaBaseMaterial("warm") {
+    ["roughness"] = 0.289999992,
+    ["albedo"] = Rgb(0.540000021, 0.280000001, 0.140000001),
+}
+
+RectLight("key") {
+    ["node_xform"] = Mat4(1, 0, 0, 0, 0, 0.30901699437494745, -0.95105651629515353, 0, 0, 0.95105651629515353, 0.30901699437494745, 0, -0.59999999999999998, 2.7000000000000002, 0.29999999999999999, 1),
+    ["intensity"] = 7,
+    ["shadow_color"] = Rgb(0.100000001, 0.300000012, 0.600000024),
+    ["width"] = 2,
+    ["height"] = 1.60000002,
+    ["clear_radius"] = 3.0999999,
+    ["clear_radius_falloff_distance"] = 3,
+    ["clear_radius_interpolation_type"] = 9,
+}
+
+LightSet("lights") {
+    RectLight("key"),
+}
+
+PerspectiveCamera("camera") {
+    ["node_xform"] = Mat4(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0.34999999999999998, 6, 1),
+    ["near"] = 0.00100000005,
+    ["focal"] = 36,
+}

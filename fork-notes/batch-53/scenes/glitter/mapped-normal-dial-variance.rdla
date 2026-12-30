@@ -1,0 +1,41 @@
+SceneVariables {
+    ["image_width"] = 96,
+    ["image_height"] = 72,
+    ["pixel_samples"] = 64,
+    ["sampling_mode"] = 0,
+    ["sample_clamping_value"] = 0,
+    ["scene_scale"] = 1,
+    ["max_diffuse_depth"] = 1,
+    ["lights_visible_in_camera"] = false,
+}
+PerspectiveCamera("/camera") {
+    ["node_xform"] = translate(0, 0, 5),
+    ["focal"] = 30,
+}
+local key = SphereLight("/key") {
+    ["node_xform"] = translate(-1.3, 0.8, 1.65),
+    ["radius"] = 0.20,
+    ["intensity"] = 3,
+}
+local lights = LightSet("/lights") {key}
+local card = RdlMeshGeometry("/card") {
+    ["vertex_list_0"] = {Vec3(-2, -1.5, 0), Vec3(2, -1.5, 0), Vec3(2, 1.5, 0), Vec3(-2, 1.5, 0)},
+    ["face_vertex_count"] = {4},
+    ["vertices_by_index"] = {0, 1, 2, 3},
+    ["is_subd"] = false,
+    ["uv_list"] = {Vec2(0,0), Vec2(1,0), Vec2(1,1), Vec2(0,1)},
+}
+local dial = ImageMap("/dial") {
+    ["texture"] = "mapped-normal-dials-mask.ppm",
+    ["gamma"] = "off",
+}
+local material = DwaBaseMaterial("/material") {
+    ["albedo"] = Rgb(0.45, 0.3, 0.2),
+    ["input_normal_dial"] = bind(dial, 1.0),
+    ["normal_AA_strategy"] = "directional",
+    ["normal_AA_dial"] = 0.8,
+    ["normal_variance"] = Vec3(0.13, 0.015, 0.015),
+    ["roughness"] = 0.16,
+}
+GeometrySet("/geometry") {card}
+Layer("/layer") {{card, "", material, lights}}
