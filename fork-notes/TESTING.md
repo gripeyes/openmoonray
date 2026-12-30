@@ -213,3 +213,5 @@ The spectral-* scenes use pixel_samples 8, the cookie-* scenes use 5. Check nati
 For substrate-conductor use SECONDS_EACH=360 and pixel_samples 4. Use 6 for substrate-variance and substrate-dielectric, 8 for control51-bare and control51-filtered. Compare the 80×90 crop starting at (240,25) on the variance fixture.
 
 Run interface51-*, wrapper51-* and adjust51-* with pixel_samples 4. Exclude wrapper51-presence-reject from positive comparisons and require a nonzero harness exit identifying fractional presence. The adjustments use a mesh with fields, a mesh missing those fields and the unwrapped base.
+
+For analytic motion use material_outputs.sh with motion-points51-small motion-points51 motion-analytic51 motion-swept51. Check native completion even when the image exists. An XPU retry can produce a valid file.

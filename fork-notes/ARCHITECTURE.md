@@ -194,3 +194,5 @@ LayerFlux uses the substrate table at both the original and refracted cosine. Ac
 For a film on a physical layer, NativeScene compiles one response for air and one per possible preceding medium. NativeSurface retains original indices through mask compaction and selects the buried response for each coverage column. NativeLayerFlux uses RGB front reflection in both the direct quadrature and the adding calculation.
 
 The ColorCorrect chain is linked in outer-to-inner order. The per-hit evaluator resolves mapped controls once and preserves HDR emission. Adjust uses the shared attribute offsets after AOV packing. Its presence evaluation runs for shadow tests as well as camera hits. Treat the two wrapper feature bits separately when specializing a pipeline.
+
+MetalGPUPoints uses static swept bounds and passes shutter time through the intersection payload in both execution modes. Native motion outputs use the point key delta and instance motion. Closest shadow traversal resets analytic hit data per cutout segment and retains linking.

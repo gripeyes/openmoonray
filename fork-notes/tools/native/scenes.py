@@ -1252,3 +1252,61 @@ adjust51('spec',dict(specular_set=.18,specular_set_blend=.84),child=D(show_clear
 
 adjust51('plain-spec',dict(specular_set=.7,specular_set_blend=.5))
 adjust51('off',dict(specular_mult=0,color_gain=.2,presence_mult=.2),',["on"]=false')
+
+def cutout51(label,kind,attrs):
+    name='cutout51-'+label
+    maps='CheckerboardMap("/cutmask"){["num_u_tiles"]=7,["num_v_tiles"]=5}\n'
+    scene(name,[D(specular=0,presence='bind(CheckerboardMap("/cutmask"),1)',albedo='Rgb(.65,.12,.07)'),
+                D(specular=0,presence=.35,albedo='Rgb(.16,.3,.8)')],
+          [(key[0],key[1]+',["presence_shadows"]=1'),env],maps=maps)
+    file=Path(name+'.rdla')
+    data=file.read_text().replace('["image_width"]=320','["image_width"]=160').replace('["image_height"]=160','["image_height"]=80')
+    for i,attr in enumerate(attrs):
+        obj=f'RdlMeshGeometry("/g{i}")'
+        start=data.index(obj)
+        end=data.index('\n',start)
+        data=(data[:start]+obj+'{'+attr+'}'+data[end:]).replace(obj,f'{kind}("/g{i}")')
+    file.write_text(data)
+cutout51('mesh','',[])
+cutout51('spheres','SphereGeometry',['["radius"]=.64,["node_xform"]=translate(-.75,.65,0)',
+    '["radius"]=.68,["node_xform"]=translate(.8,.7,0)'])
+cutout51('boxes','BoxGeometry',['["size"]=Vec3(.95,.9,.65),["node_xform"]=rotate(28,0,1,0)*translate(-.8,.46,0)',
+    '["size"]=Vec3(1,.8,1),["node_xform"]=translate(.8,.4,0)'])
+cutout51('points','RdlPointGeometry',['["vertex_list_0"]={Vec3(-.7,.45,0)},["radius_list"]={.45}',
+    '["vertex_list_0"]={Vec3(.7,.5,0),Vec3(.1,.2,.3)},["radius_list"]={.5,.2}'])
+
+def analytic_motion51():
+    name='motion-analytic51'
+    instanced(name,False)
+    file=Path(name+'.rdla')
+    data=file.read_text().replace('["image_width"]=320','["image_width"]=160').replace('["image_height"]=160','["image_height"]=80')
+    for i,(kind,attr) in enumerate([('SphereGeometry','["radius"]=.5,["node_xform"]=translate(0,.5,0)'),
+                                    ('BoxGeometry','["size"]=Vec3(.72,.86,.54),["node_xform"]=translate(0,.45,0)')]):
+        token=f'RdlMeshGeometry("/g{i}")'
+        start=data.index(token)
+        end=data.index('\n',start)
+        data=(data[:start]+token+'{'+attr+'}'+data[end:]).replace(token,f'{kind}("/g{i}")')
+    token='RdlInstancerGeometry("/many"){'
+    data=data.replace(token,token+'["velocities"]={Vec3(24,0,0),Vec3(0,22,0),Vec3(-16,0,0),Vec3(0,12,10)},')
+    file.write_text(data.replace('SceneVariables{','SceneVariables{["enable_motion_blur"]=true,["motion_steps"]={-.25,.25},'))
+analytic_motion51()
+analytic_scene('motion-points51','RdlPointGeometry',[
+    '["vertex_list_0"]={Vec3(-.7,.45,0),Vec3(-1.3,.15,.4)},["radius_list"]={.45,.15},["velocity_list_0"]={Vec3(14,0,0),Vec3(0,22,0)}',
+    '["vertex_list_0"]={Vec3(.7,.5,0),Vec3(.1,.2,.3)},["radius_list"]={.5,.2},["velocity_list_0"]={Vec3(14,0,0),Vec3(0,22,0)}'],
+    ',["enable_motion_blur"]=true,["motion_steps"]={-.25,.25}')
+
+Path('motion-points51-small.rdla').write_text(Path('motion-points51.rdla').read_text().replace('["image_width"]=320','["image_width"]=96').replace('["image_height"]=160','["image_height"]=48'))
+
+def mixed_motion51():
+    import re
+    scene('motion-swept51',[D(specular=0),D(roughness=.35)],[key,env],
+          extra=',["enable_motion_blur"]=true,["motion_steps"]={-.25,.25}')
+    file=Path('motion-swept51.rdla')
+    data=file.read_text().replace('["image_width"]=320','["image_width"]=160').replace('["image_height"]=160','["image_height"]=80')
+    token='RdlMeshGeometry("/g0")'
+    i=data.index(token)
+    data=(data[:i]+token+'{["vertex_list_0"]={Vec3(-.75,.52,0)},["radius_list"]={.5},["velocity_list_0"]={Vec3(14,0,0)}}'+data[data.index('\n',i):]).replace(token,'RdlPointGeometry("/g0")')
+    data,n=re.subn(r'(RdlMeshGeometry\("/g1"\)\{\["vertex_list_0"\]=)(\{[^}]+\})',deform,data)
+    assert n==1
+    file.write_text(data)
+mixed_motion51()
