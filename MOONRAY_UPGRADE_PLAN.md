@@ -6,6 +6,8 @@ Written 2026-12-26. Updated as each topic lands.
 
 ## Progress
 
+Batch 52 release hold. The incremental candidate matches MoonRay 4625c52. Keep Batch 46 installed. One Direct Metal run exited 139 in Qt. Later Direct and Arras tests had genuine native passes but incomplete visible checks. The cold default material pipeline took 72.337 s. See the [report](fork-notes/batch-52/README.md) and [remaining capability limits](fork-notes/CAPABILITIES.md). No merged renderer source is awaiting incremental compilation.
+
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
 | Batch 52 • hosted rendering | moonray from 1849d1f | 4625c52 | Direct CPU and XPU recovered from visible scene-switch and pause stalls. 20 scheduler tests. See [production limits](fork-notes/batch-52/README.md) before promotion. |

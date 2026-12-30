@@ -83,14 +83,10 @@ four rows are the cheapest to port: add a Metal branch to the header and call it
 
 ## 4. Programs made for a scene
 
-- `native::Features` in `NativeTypes.h` has ten bits including map programs: layers, glass, coat, fuzz, walk, translucency, surface extras, light
-  extras, light paths. `NativeScene::features()` sets them. `kFeatures` is a Metal function constant and the constants
-  below it in `NativeSurface.h` guard the branches, so unused code is left out. The sculpture went from 9.6 to 6.6 s.
-- `preparePipelines` takes the exact saved program. If there is none it draws with a more general one and makes the exact
-  one on a thread in the background. `takeMade` swaps at the start of a pass. Both give the same picture.
-- With no program at all the frame waits. It takes 8 to 19 s, once per build. Houdini is not blocked by it.
-- Saved in `~/Library/Caches/MoonRay/native-<bits>.metalarchive`. A changed library makes them anew. Deleting is safe.
-- A new feature needs: its case in `NativeScene`, the code behind a constant, and a bit only if it costs time when unused.
+- NativeScene::features() selects the Metal function constants in NativeTypes.h. The renderer uses the scene's material, map, light and output requirements and separates the four motion signatures.
+- preparePipelines first tries the exact saved program. During an edit, an existing compatible superset or saved general program can draw while the exact specialization is built in the background. takeMade swaps it at a pass boundary.
+- Without a compatible program the first frame waits for compilation. This can recur for a new feature set in the same build. The default unbound preview shader needed 72.337 seconds of program preparation in a Direct test, versus 86 ms on a later archive hit.
+- Archives in the user MoonRay cache use native-<kernel>-<bits>.metalarchive. A changed Metal library can invalidate them. Preserve them across ordinary edits.
 
 ## 5. When a frame falls back
 
@@ -204,3 +200,17 @@ When autobump is enabled Mesh exposes read-only pre-displacement vertices. Nativ
 Mesh shutter sampling separates geometry keys, corner normals and continuous primitive attributes. NativeScene inspects requested attribute sample counts independently of vertex motion. NativeRenderer caches whether a shutter sample is needed and avoids copying a two-key attribute block as a single key. Static meshes retain their acceleration structures. NativeSurface shares the typed attribute lookup with ImageMap surface and closest-surface point footprints. Moving traversal uses closest-hit shadow queries to avoid false occlusions observed with any-hit.
 
 Rough brushed transmission follows the outside ratio on both faces of a thin sheet. Exact index matching bypasses the degenerate refraction half-vector. The ISPC lobe type is uniform, so mixed incident media still need separate lane handling. Full unbound DWA transmission and metal omit diffuse even when caustics are suppressed.
+
+## Batch 52
+
+NativeScene lowers compatible DwaLayerMaterial and DwaMixMaterial children into the existing map program. The program blends parameters before constructing lobes. Unsupported changes of shading model, normals, IOR and per-child links refuse the graph. The selected transport model still determines legacy versus accurate evaluation. Warp and weft on standalone Fabric use dedicated directional proposals. See the [normalization note](batch-52/README.md).
+
+Map instructions now support up to six inputs, including the gamma operand for MaterialX range. Typed conversions reuse the pass instruction with scalar broadcast and Vec2 lane masking. MultiChannelToFloatMap compares squared distances to seven color axes. Triplanar transforms and per-face texture keys are stored in the curves buffer. Instanced autobump evaluates displacement on the prototype before transforming the resulting normal.
+
+The rectangle and disk helpers share the forward and reverse solid-angle decision. Small mesh lights choose a triangle by area and sample its spherical image when eligible. Reverse evaluation includes the selection probability. The reverse search is linear, so mapped, deforming and large emitters stay gated.
+
+Primary output labels use the CPU parser's schema entry and an assignment bitset in the light-list buffer. The output specialization bit includes Cryptomatte even with no other layers. MOONRAY_NATIVE_PROFILE records successful command-buffer durations on stderr for each completed pass. GPU seconds do not include all scene prep, readback or host time. The SIMD width and threadgroup limit describe the pipeline and cannot measure actual occupancy.
+
+The pipeline key is 64 bits on the host. Its low 32 bits are Metal function constants. Bits 32 and 33 identify the intersection signature, including instance and primitive motion. The archive name contains the kernel and constants. Depth and picking need output processing but skip material sampling. Film-owned beauty and alpha use the pixel sum, with depth retained for closest filtering.
+
+On Apple oneTBB, RenderFramePasses.cc checks whether the renderer owns TBB global control. A host that owns scheduling needs TBB workers free to deliver Hydra edits and cancellation. The hosted bundled pass uses the existing render thread and up to N − 1 joinable pthreads with 8 MiB stacks. Logical lane assignment, texturing setup and queue drains are unchanged. A shared gate holds every new worker until all have started. Partial launch releases and joins the parked workers and returns ERROR_OR_CANCEL. Resubmitting a partial launch to a constrained task arena risks deadlock at the all-lanes barrier. Standalone and Arras retain their task group. The native Metal command path is separate.

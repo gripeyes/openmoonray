@@ -1,6 +1,6 @@
 # What exists, and how far it is proven
 
-State after [batch 51](batch-51/README.md). **Installed is batch 46.** Batches 47–51 are locally merged and staged. Production qualification remains partial.
+State after [batch 52](batch-52/README.md). **Installed is batch 46.** Batches 47–52 are locally merged and staged. Production qualification remains partial. One Direct Metal session crashed during Qt event delivery. Later visible Direct and Arras sessions exited normally but retained blocked image checks. See [all visible attempts](batch-52/visible.tsv).
 
 ## Words used here
 
@@ -20,12 +20,12 @@ Each level contains the ones before it, except that Runtime does not need Numeri
 
 | | Level | Notes |
 | --- | --- | --- |
-| Arras, CPU and GPU + CPU, live edits, crash recovery | Window | build of 28 December. Later batches Runtime only |
-| Direct renderer, CPU and GPU + CPU | Runtime | batches 47, 48 |
-| Native Metal, moonray command, Direct and Arras | Runtime | batch 48 |
+| Arras, CPU and GPU + CPU, live edits, crash recovery | Window | Batch 52 short CPU, XPU and Metal sessions with worker shutdown. Crash recovery on earlier build only |
+| Direct renderer, CPU and GPU + CPU | Window | Hosted workers tested on copied sculpture, short sessions only |
+| Native Metal, moonray command, Direct and Arras | Window | CLI completion and visible Direct and Arras progressive passes checked separately |
 | Geometry prepared without blocking Houdini, Direct | Runtime | longest call while dragging 6 ms |
 | Two viewports, mode and renderer switch, pause, resize, open and close | Runtime | switches only from Direct |
-| Undo and redo, filter handles, panels in batch 47 and 48 builds | Compiled | never seen in a window |
+| Undo and redo, filter handles, panels | Partial | Diagnostic veil undo and redo confirmed in both delegates. Filter creation and edits by LOP, no handle or panel qualification |
 | Sessions of hours | Missing test | longest is 90 seconds with 700 edits, batch 47 |
 | Max-class Macs | Missing test | |
 | Cancel the preparation of one large mesh | Missing | |
@@ -54,7 +54,7 @@ The CPU column is the vectorized renderer.
 | Independent accurate layer normals | Runtime | Runtime for constants and supported map slots | Unsupported map graphs and bases |
 | Polished pigment | Numeric and Runtime | Runtime including furnace and switch | Smooth interface only |
 | Glitter | Runtime | Missing | `show_glitter` |
-| Microfacet normals | Numeric and Runtime | Runtime on uncoated glossy bases | Clearcoat and physical layers |
+| Microfacet normals | Numeric and Runtime | Runtime on glossy bases, beneath clearcoat and surviving physical layers | Four new comparisons including a furnace |
 | Toksvig normal filtering | Runtime | Runtime | |
 | Directional normal filtering | Numeric and Runtime | Runtime on metal, mixed dielectric, glass and underlying bases below coat, fuzz or physical layers | Individual interfaces use authored roughness |
 | Iridescence | Runtime | Runtime | DWA hue, RGB and HSV ramp, mapped thickness and base or coat targets |
@@ -66,36 +66,30 @@ The CPU column is the vectorized renderer.
 | Presence, opacity, own normals for coat and fuzz | Runtime | Runtime | |
 | Light sets per lobe | Runtime | Runtime | Bounded to eight, noisy split-light tests |
 
-| dSdx, dSdy, dTdx, dTdy and wireframe | Runtime | Runtime on perspective and orthographic quads including skew UVs |
-| Motion vectors, dPds and dPdt | Runtime | Runtime for camera and mesh tests, outer instance motion |
-| Primary G, RG, TG, M, RM and TM albedo, color, normal, roughness and matte | Runtime | Runtime on glass and metal. Zero channels inconclusive |
-| Primary emission, D normal and matte, SS radius, normal, color and matte | Runtime | Runtime including both diffusion profiles and walks |
-| Unoccluded light paths | Runtime | Runtime on rect, total and diffuse |
-| Primary visibility ratios | Runtime | Runtime for default and labeled paths. Partial coverage for mixed lobes |
-| Other material layers, material labels, heat map | Runtime | Missing |
-| --- | --- | --- |
+| Material family | CPU | Native Metal | Limits |
+| --- | --- | --- | --- |
 | USD Preview Surface | Runtime | Runtime, independent black, clamp, repeat and mirror. Constant normals refused |
 | Metal, Refractive, Emissive, Solid Dielectric | Runtime | Runtime for covered DWA controls |
 | Skin and Velvet v2 | Runtime | Runtime for moisture, artist-distance walk, fibers and velvet coverage |
-| Fabric and Toon | Runtime | Missing |
+| Fabric and Toon | Runtime | Fabric runtime with directional warp and weft. Toon missing | Fabric in blends and adjustment or correction wrappers refused |
 | Switch, TwoSided | Runtime | Runtime for fixed switch, sided hits, fractional cutouts, walks and matching diffusion profiles |
-| Layer and Mix | Runtime | Missing |
+| Layer and Mix | Runtime | Runtime, 11 bounded parameter programs | Requires matching indices, normals, tangents and uniform models; child specific shading and light links refused |
 | Adjust and ColorCorrect | Runtime | Runtime on mesh adjustment fields and mapped or nested correction, HDR emission | Fractional ColorCorrect runtime tested. Nested adjustments, SSS, layered and filmed inputs |
 | Hair family | Runtime on balls, not on curves | Missing |
-| MaterialX graphs | Runtime for nodes in `moonray/materialx_shaders/ShaderStatus.md` | Runtime for selected float, RGB and vector math, compositing, checker, split, ramp and texture coordinate programs. Other nodes remain gated |
+| MaterialX graphs | Runtime for nodes in `moonray/materialx_shaders/ShaderStatus.md` | Runtime for selected float, RGB and vector math, compositing, checker, split, ramp, range/remap, float conditionals, nine conversions and texture coordinates. Other nodes remain gated |
 
 ## 3. Textures
 
-| | CPU | Native Metal |
-| --- | --- | --- |
+| | CPU | Native Metal | Limits |
+| --- | --- | --- | --- |
 | ImageMap, ImageNormalMap, UDIM, mip levels, color spaces | Runtime | Runtime including signed normals, tile orientation and global texture blur |
 | ImageMap grade, oriented normals and explicit image coordinates | Runtime | Runtime for selected programs, mip differences remain |
-| ConstantColorMap, ConstantScalarMap, nested BlendMap | Runtime | Runtime including mapped thresholds |
+| ConstantColorMap, ConstantScalarMap, MultiChannelToFloatMap, nested BlendMap | Runtime | Runtime including mapped thresholds |
 | Bounded OpMap arithmetic, ClampMap and color corrections | Runtime | Runtime including remaining OpMap selectors, 128 instructions, 64 levels and 16 live values |
 | Classic 3D Perlin, RGB RampMap, checker, typed attributes | Runtime | Runtime, ten ramp points. Authored integer, ID, surface attributes, velocity and acceleration, normal derivatives and both ImageMap surface UV modes tested |
-| Triplanar, hex, general layer maps | Runtime | Missing |
+| Triplanar, hex, general layer maps | Runtime | Runtime for projected one, three and six face textures and hex tiling | Plain texture files only; general layer maps missing |
 | Displacement | Runtime | Runtime, it is done by the CPU in preparation |
-| Autobump | Runtime | Runtime on non-instanced Normal, Vector, Combine and Switch displacement. Two position keys compiled, static tested. Native footprint approximation |
+| Autobump | Runtime | Runtime for instances of Normal, Vector, Combine and Switch displacement; static non-instance runtime previously tested | Prototype space evaluation and transformed normals; native footprint approximation |
 
 ## 4. Geometry
 
@@ -110,16 +104,16 @@ The CPU column is the vectorized renderer.
 
 ## 5. Lights and filters
 
-| | CPU | Native Metal |
-| --- | --- | --- |
-| Rect, disk, sphere, cylinder, distant, dome, spot, pictures on rect and dome, spread, shaping, shadow distance | Runtime | Runtime |
+| | CPU | Native Metal | Limits |
+| --- | --- | --- | --- |
+| Rect, disk, sphere, cylinder, distant, dome, spot, pictures on rect and dome, spread, shaping, shadow distance | Runtime | Runtime; close rectangle and disk solid angle sampling and reverse MIS tested | Static and moving studio tests |
 | Curved clear-radius falloff | Runtime | Runtime for exponential up, exponential down and smooth |
 | Inward spheres and cylinders | Runtime | Runtime from inside and outside |
 | Textured distant caps and animated rods and barn doors | Runtime | Runtime, large glossy residuals |
-| Distant shaping | Runtime | Missing |
+| Distant area shaping | No such attribute on DistantLight | Same. Angular extent and textured spherical caps are separate |
 | Ray terminators | Scalar and vectorized differ | Runtime following scalar transmission-only semantics |
 | IES | Runtime | Runtime on rect, disk, spot and sphere with geometric light sampling |
-| Mesh and portal lights | Runtime | Missing |
+| Mesh and portal lights | Runtime | Mesh runtime with spherical triangle sampling and reverse PDF | Up to 128 fixed untextured triangles with rigid emitter motion. Portal missing |
 | Decay, intensity, rod, barn doors, color ramp, combine in five modes | Runtime | Runtime |
 | Combine inside combine | Runtime | Runtime, 36 left and 13 right nested groups tested. Limits of 128 groups deep and 16 live partial results |
 | Path selection for intensity filters | Runtime | Runtime for all six indirect modes |
@@ -133,12 +127,15 @@ The CPU column is the vectorized renderer.
 | Beauty, alpha, depth, normals, position, albedo, light path layers, light groups | Runtime | Runtime |
 | Cryptomatte with names, from husk and the MoonRay node | Runtime, Direct only | Runtime, Direct only |
 | Deep | Runtime, Direct only | Missing, drawn by GPU + CPU |
+| dSdx, dSdy, dTdx, dTdy and wireframe | Runtime | Runtime on perspective and orthographic quads including skew UVs |
+| Motion vectors, dPds and dPdt | Runtime | Runtime for camera and mesh tests, outer instance motion |
 | Primary D, RD and TD albedo and color | Runtime | Runtime for average or sum |
 | Primary G, RG, TG, M, RM and TM albedo, color, normal, roughness and matte | Runtime | Runtime on glass and metal. Zero channels inconclusive |
 | Primary emission, D normal and matte, SS radius, normal, color and matte | Runtime | Runtime including both diffusion profiles and walks |
 | Unoccluded light paths | Runtime | Runtime on rect, total and diffuse |
 | Primary visibility ratios | Runtime | Runtime for default and labeled paths. Partial coverage for mixed lobes |
-| Other material layers, material labels, heat map | Runtime | Missing |
+| Primary material and geometry labels | Runtime | Runtime including combined selectors, missing labels and partitions |
+| Secondary material, material LPE and lobe labels, heat map | Runtime | Missing |
 | Adaptive sampling | Runtime | Runtime |
 | Denoising in Direct | Runtime with tagged D.albedo and N, OIDN 2.5.1 | Native Metal husk runtime with beauty, albedo and both guides. Visible IPR unqualified |
 | Denoising in Arras | Runtime | same |
@@ -148,7 +145,9 @@ The CPU column is the vectorized renderer.
 
 ## 7. Performance on the M2, Veiled Face
 
-**Historical batch 48 estimates below.** Use the [batch 51 total-time comparison](batch-51/README.md) for current decisions. Warm native Metal at 64 spp took 26.74 s with 10.03% error. The estimated equal-quality ratio was 1.40× over vectorized CPU.
+See [Batch 52 measurements](batch-52/times.tsv). The state-output specialization at 6a905fd took 31.79 s first and 29.72 s warm, 64 spp. Its residual was 9.48%. Estimated equal-quality speed was 1.42× warm over the saved 16 spp vectorized run. The first run paid 1.95 s for programs. These are elapsed-time estimates on the saved benchmark crop, separate from visible HIP performance.
+
+The following Batch 48 measurements are historical.
 
 640 x 640, 16 samples, 4 threads, moonray command, Runtime.
 

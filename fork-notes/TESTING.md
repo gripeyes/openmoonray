@@ -223,3 +223,24 @@ Use pixel_samples 4 for fields51-* and stillpaint51-*. Check both moving cards a
 Use pixel_samples 4 for brushsheet51 caustic cases and 12 for the -direct and -metal cases. Compare scalar, vectorized and Metal for thin and matched-index inputs. The direct cases turn off caustics to isolate surface transport. Keep the high-variance caustic results separate.
 
 Some retained references, logs, provenance and scenes are stored in lossless tar.xz archives. Restore only the required members in scratch and verify the original digests before comparison.
+
+## Batch 52
+
+Run the existing scenes.py generator in scratch. Native comparisons are listed in [the results](batch-52/results.tsv). Use the stated pixel_samples per axis with compare.sh vectorized metal. The duplicate motion regression called mesh52-moving uses a copy of mesh52-motion at pixel_samples 4. The two glitter52 fixtures ending in reject and blend52-incompatible must fail a strict Metal request. Check the fallback reason as well as the process result. For outputs use material_outputs.sh material-labels material-lobe-label lobe-properties specular-guides. The lobe-label case requires an explicit refusal. Adjacent quoted selectors have no intervening space.
+
+For the private sculpture test, set WORK to batch scratch and pass the staged prefix and the working Indie project explicitly. Reserve the visible Mac first. From tools/native run the following command with those shell variables set.
+
+```bash
+bash live/visible/run.sh direct metal "$INST" "$PROJECT"
+```
+
+The launcher makes a copy of the HIP, links the read-only asset inputs, generates a tiled checker and isolates preferences. The driver requires the authored stage and named terminals. It does not save edits. Keep the viewport exposed. VIS52_SMOKE=1 selects a shorter material, undo, pause and switching sequence. Use direct or arras and vectorized, xpu or metal. Count native pass markers separately from full-frame completions. A complete IPR pass confirms GPU work even if editing interrupts the frame. The portable launcher additionally requires a finished native frame before reporting full success. The original qualification used a scratch launcher and tracked IPR passes separately.
+
+Run live/visible/ui_table.py on the resulting run directories for a compact summary. Compare the pictures manually. Noise after a restart can exceed the numeric change threshold. The visible checks are distinct from the existing offscreen stress driver. Never equate parameter changes, shader compilation, IPR pass completion or an isolated headless comparison with full production approval.
+
+Source tools/native/env.sh with WORK set to scratch, then run python3 fork-notes/batch-52/worker-test.py from the superproject. The script compiles the scheduler against Houdini oneTBB, sets a one-slot host limit and checks each launch failure position under a timeout. It exercises no renderer or viewport. Distinguish the low-contrast first visible material trial from the later diagnostic veil binding used to separate a true redraw from a grain change.
+
+
+The offscreen stress driver now requires convergence for settled comparisons. Compile it with LIVE_TARGETS=stress using live/build.sh. STRESS_FINISH_MS sets the per-frame timeout, default 40000 ms. LIM limits the entire process in seconds. A timeout invalidates the corresponding comparison. For native regression runs keep the cumulative feature sequence separate because it adds transmission to a coated material, which the renderer deliberately rejects. An internal ALL PASS records edit behavior only. Always check the wrapper exit status and completion and fallback logs.
+
+For the cold default shader case, run STRESS_FINISH_MS=120000 LIM=230 bash live/run.sh direct metal unbind from tools/native after building stress and generating the scene textures. The test removes the binding on the textured quad, compares it with a fresh view and restores it. Keep the 60 s cold failure in the record. A subsequent archive hit measures warm behavior only.

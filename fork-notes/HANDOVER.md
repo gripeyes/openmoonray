@@ -1,4 +1,12 @@
-# Handover for batch 51
+# Handover after batch 52
+
+The staged renderer is MoonRay 4625c52, pinned by eb98b00. Moonshine stays at ec0b72f. Batch 46 remains installed. **Hold promotion.** The [report and source map](batch-52/README.md), [54 paired comparisons](batch-52/results.tsv), [visible trials](batch-52/visible.tsv) and [capability matrix](CAPABILITIES.md) supersede earlier results. Changes started at superproject 255974a and renderer 2453710. All 16 renderer topics have separate local merges.
+
+The warm Veiled Face estimate recovered to 1.42× over the cached CPU baseline. Studio rectangle and disk variance improved. Reuse the current graph programs, Fabric lobe, interface normals, instanced autobump, spherical light sampling, label parser and output specialization. See the matrix for matching-model restrictions, filtering and mesh limits. Keep the glitter, coated transmission, volume, hair, deep and other specialist gates.
+
+Direct CPU and XPU now leave the host scheduling pool free for scene edits. Preserve the partial-launch cancellation path. Investigate the recorded visible Qt signal 11 before deployment. Capture the full crash thread and event sequence if it recurs. Keep Arras available. A requested mode, an XPU-completed edit or a noisy redraw cannot establish native parity. Validate the remaining filter handles, multiple UI viewports, long-session retention and visible product delivery on the isolated sculpture copy.
+
+## Historical batch 51 handover
 
 [Batch 51 runtime results, source map and outstanding conditions](batch-51/README.md) supersede earlier limits. MoonRay is pinned at 2453710 and Moonshine at ec0b72f. The staged build matches the merged source. Keep the installation on batch 46. Native execution was verified per fixture across incremental builds. The last cold and warm Veiled Face timings at 802250b were 28.25 and 26.74 seconds, with matching pixels. Rough transmission outliers remain.
 

@@ -69,3 +69,5 @@ Batch 48 adds [rendering completely on the GPU, Cryptomatte and faster edits](ba
 Batch 50 extends [native shading, light filters, instance outputs and guided rendering](batch-50/README.md).
 
 Batch 51 covers [native graph evaluation, layer transport, motion and rendering comparisons](batch-51/README.md).
+
+Batch 52 covers [native material composition, studio sampling, output routing and visible Houdini testing](batch-52/README.md).

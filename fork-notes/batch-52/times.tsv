@@ -1,0 +1,9 @@
+candidate	label	GPU command seconds	shader features	prep ms	peak MB	total elapsed s	noise %	equal quality vs CPU
+solid	cold	-	-	346	1169	30.67	9.48	1.37
+solid	warm	-	-	354	1166	30.30	9.48	1.39
+final	cold	27.923	1024	467	1168	29.85	9.48	1.41
+final	warm	27.893	1024	370	1170	29.50	9.48	1.43
+film	cold	28.277	1024	337	1173	30.50	9.48	1.38
+film	warm	28.695	1024	361	1171	30.41	9.48	1.38
+state	cold	28.144	1024	2307	1173	31.79	9.48	1.32
+state	warm	28.063	1024	365	1167	29.72	9.48	1.42
