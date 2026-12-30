@@ -1361,3 +1361,31 @@ for order, levels in [('left',36),('right',13)]:
         decl+=ref+'{["mode"]=%d,["light_filters"]={%s}}\n'%(mode,','.join(operands))
     scene('fold51-'+order,[gray,D(specular=1,roughness=.3)],
           [('RectLight',key[1]+',["light_filters"]={'+ref+',IntensityLightFilter("/gain")}')],maps=decl)
+
+# Motion-correlated primvars. Reverse the keys to distinguish shutter
+# interpolation from evaluating a constant midpoint.
+import re
+for variant in ('open','reverse','vertex'):
+    name='prim-motion51-'+variant
+    scene(name,[attr_ball('dye')],[key,env],
+          extra=',["enable_motion_blur"]=true,["motion_steps"]={-.25,.25}',
+          maps=attribute_decl('dye',3))
+    with open(name+'.rdla') as stream:
+        text=stream.read()
+    points=re.search(r'RdlMeshGeometry\("/g0"\)\{\["vertex_list_0"\]=(\{[^}]+\})',text).group(1)
+    def shift_vertex(p):
+        x,y,z=map(float,p.group(1).split(','))
+        return 'Vec3(%g,%g,%g)'%(x+.7,y*1.25,z)
+    end=re.sub(r'Vec3\(([^)]*)\)',shift_vertex,points)
+    red,blue='Rgb(.92,.08,.04)','Rgb(.04,.08,.92)'
+    a,b=[red],[blue]
+    if variant=='vertex':
+        a=[red if i%48<24 else blue for i in range(points.count('Vec3('))]
+        b=a[::-1]
+    if variant=='reverse':
+        a,b=b,a
+    decl='UserData("/dyeData"){["color_key"]="dye",["color_values_0"]={%s},["color_values_1"]={%s}}\n'%(','.join(a),','.join(b))
+    token='RdlMeshGeometry("/g0"){'
+    text=text.replace(token,decl+token+'["primitive_attributes"]={UserData("/dyeData")},["vertex_list_1"]='+end+',')
+    with open(name+'.rdla','w') as stream:
+        stream.write(text)
