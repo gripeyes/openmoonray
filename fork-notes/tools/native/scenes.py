@@ -1492,3 +1492,49 @@ with open('derivatives51-perspective.rdla') as source:
 assert 'Vec2(.8,1.4)' in uvskew
 with open('derivatives51-skew.rdla','w') as stream:
     stream.write(uvskew)
+
+for label, props in [
+        ('surface',[(12,'surface_P','vec3f','Vec3(.2,.6,.35)'),(13,'surface_N','vec3f','Vec3(.7,.3,.2)')]),
+        ('uv',[(14,'surface_st','vec2f','Vec2(.2,.8)'),(15,'closest_surface_uv','vec2f','Vec2(.8,.3)')]),
+        ('id',[(16,'id','int','1'),(0,'artist_id','int','1')]),
+        ('speed',[(17,'velocity','vec3f','Vec3(.8,.4,.2)'),(18,'acceleration','vec3f','Vec3(.2,.4,.8)')]),
+        ('motion',[(19,'motionvec','vec3f','Vec3(.1,.4,.6)'),(16,'unused','int','1')])]:
+    name='fields51-'+label
+    decl=''
+    for i,(field,attr,typ,val) in enumerate(props):
+        decl+=attribute_decl(attr,4) if not field else map_node('AttributeMap',attr,map_type=field,default_value='Rgb(.1,.1,.1)')
+        decl+='UserData("/data%d"){["%s_key"]="%s",["%s_values%s"]={%s}}\n'%(i,typ,attr,typ,'' if typ=='int' else '_0',val)
+    sided_scene(name,[attr_ball(p[1]) for p in props],decl)
+    with open(name+'.rdla') as stream:
+        text=stream.read()
+    for i in range(2):
+        token='RdlMeshGeometry("/g%d"){'%i
+        text=text.replace(token,token+'["primitive_attributes"]={UserData("/data%d")},'%i)
+    with open(name+'.rdla','w') as stream:
+        stream.write(text.replace('["image_width"]=320,["image_height"]=160','["image_width"]=160,["image_height"]=80'))
+scene('fields51-derivatives',[attr_ball('dnds'),attr_ball('dndt')],[key,env],
+      maps=map_node('AttributeMap','dnds',map_type=7)+map_node('AttributeMap','dndt',map_type=8))
+
+import re
+with open('fields51-speed.rdla') as stream:
+    speed51=stream.read()
+with open('fields51-static.rdla','w') as stream:
+    stream.write(speed51.replace('SceneVariables{','SceneVariables{["enable_motion_blur"]=false,'))
+with open('fields51-vertex.rdla','w') as stream:
+    stream.write(re.sub(r'("vec3f_values_0"\]=\{)(Vec3\([^)]+\))',lambda m:m.group(1)+','.join([m.group(2)]*4),speed51))
+
+for label,field,kind in [('velocity','acceleration',18),('acceleration','velocity',17)]:
+    with open('fields51-vertex.rdla') as stream:
+        text=stream.read().replace('["map_type"]=%d'%kind,'["map_type"]=12').replace('["vec3f_key"]="'+field+'"','["vec3f_key"]="surface_P"')
+    with open('fields51-'+label+'.rdla','w') as stream:
+        stream.write(text)
+
+with open('fields51-uv.rdla') as stream:
+    uv_scene=stream.read()
+for field,attr,source in [(14,'surface_st',1),(15,'closest_surface_uv',3)]:
+    old=map_node('AttributeMap',attr,map_type=field,default_value='Rgb(.1,.1,.1)')
+    new=map_node('ImageMap',attr,texture='"tx/corners.tx"',source_color_space='"raw"',texture_coordinates=source)
+    assert old in uv_scene
+    uv_scene=uv_scene.replace(old,new).replace('bind(AttributeMap("/'+attr+'")','bind(ImageMap("/'+attr+'")')
+with open('fields51-images.rdla','w') as stream:
+    stream.write(uv_scene)

@@ -92,7 +92,7 @@ The CPU column is the vectorized renderer.
 | ImageMap grade, oriented normals and explicit image coordinates | Runtime | Runtime for selected programs, mip differences remain |
 | ConstantColorMap, ConstantScalarMap, nested BlendMap | Runtime | Runtime including mapped thresholds |
 | Bounded OpMap arithmetic, ClampMap and color corrections | Runtime | Runtime including remaining OpMap selectors, 128 instructions, 64 levels and 16 live values |
-| Classic 3D Perlin, RGB RampMap, checker, typed attributes | Runtime | Runtime, ten ramp points. Authored integer primvars untested |
+| Classic 3D Perlin, RGB RampMap, checker, typed attributes | Runtime | Runtime, ten ramp points. Authored integer, ID, surface attributes, velocity and acceleration, normal derivatives and both ImageMap surface UV modes tested |
 | Triplanar, hex, general layer maps | Runtime | Missing |
 | Displacement | Runtime | Runtime, it is done by the CPU in preparation |
 | Autobump | Runtime | Runtime on non-instanced Normal, Vector, Combine and Switch displacement. Two position keys compiled, static tested. Native footprint approximation |
