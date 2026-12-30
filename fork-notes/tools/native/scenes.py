@@ -1321,3 +1321,9 @@ for depth in (0, 1, 4):
         text = source.read().replace('["max_depth"]=5','["max_depth"]=%d' % depth,1)
     with open(name+'.rdla','w') as dest:
         dest.write(text)
+
+for label, lights in [('area',[key]), ('white',[env]), ('mixed',[env,key])]:
+    scene('oren51-'+label,
+          [D(albedo='Rgb(.6,.5,.4)',specular=int(label=='mixed'),use_eon='false',
+             diffuse_roughness=r) for r in (.15,.9,'bind(CheckerboardMap("/width"))')],
+          lights, maps='CheckerboardMap("/width"){["num_u_tiles"]=7,["num_v_tiles"]=5}\n')

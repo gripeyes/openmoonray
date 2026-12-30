@@ -36,7 +36,7 @@ The CPU column is the vectorized renderer.
 
 | DwaBase feature | CPU | Native Metal | What refuses it |
 | --- | --- | --- | --- |
-| Lambert, EON, porous diffuse | Runtime | Runtime | diffuse roughness without EON or porous |
+| Lambert, EON, porous and legacy rough diffuse | Runtime | Runtime | Legacy rough diffuse reports the CPU intensity as PDF despite cosine sampling |
 | GGX, Beckmann, second specular, metal | Runtime | Runtime | |
 | Anisotropic metal and gloss | Runtime | Runtime | map on the direction |
 | Measured, RGB optical and constant artist conductor films | Runtime | Runtime, including thickness maps | Varying artist optical colors, unresolved atlas intervals |
