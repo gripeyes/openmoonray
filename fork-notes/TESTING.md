@@ -234,6 +234,8 @@ For the private sculpture test, set WORK to batch scratch and pass the staged pr
 bash live/visible/run.sh direct metal "$INST" "$PROJECT"
 ```
 
+Before a run set HOUDINI_TEMP_DIR to a scratch folder, so that a crash log is kept. Houdini's log of the Batch 52 crash was lost from /tmp. Quit Houdini from a script only with hou.ui.postEventCallback, never from a Qt timer. The [crash report](batch-52/quit-crash/README.md) explains why and has a short quit test without MoonRay.
+
 The launcher makes a copy of the HIP, links the read-only asset inputs, generates a tiled checker and isolates preferences. The driver requires the authored stage and named terminals. It does not save edits. Keep the viewport exposed. VIS52_SMOKE=1 selects a shorter material, undo, pause and switching sequence. Use direct or arras and vectorized, xpu or metal. Count native pass markers separately from full-frame completions. A complete IPR pass confirms GPU work even if editing interrupts the frame. The portable launcher additionally requires a finished native frame before reporting full success. The original qualification used a scratch launcher and tracked IPR passes separately.
 
 Run live/visible/ui_table.py on the resulting run directories for a compact summary. Compare the pictures manually. Noise after a restart can exceed the numeric change threshold. The visible checks are distinct from the existing offscreen stress driver. Never equate parameter changes, shader compilation, IPR pass completion or an isolated headless comparison with full production approval.

@@ -4,7 +4,7 @@
 
 The renderer switches are compile-time constants, off in the repository. The scratch tools `cycle.sh` and `trial-build.py` build one copy with them off and one with them on. Do not switch a feature on before its queue entry has passed.
 
-Next steps, each needing the owner's decision: find the Batch 52 Qt crash before installing anything newer than Batch 46, then test the remaining queue in groups. The sections below are older and superseded where they disagree.
+Next steps, each needing the owner's decision: settle the Batch 52 crash before installing anything newer than Batch 46, then test the remaining queue in groups. The crash happened while Houdini was quitting. The likely cause is the old test script, not MoonRay, but it is **not reproduced**, and the owner parked it on 30 December. Evidence, a small test and the exact next steps are in the [crash report](batch-52/quit-crash/README.md). The sections below are older and superseded where they disagree.
 
 # Batch 53 integration freeze
 
@@ -30,7 +30,7 @@ The staged renderer is MoonRay 4625c52, pinned by eb98b00. Moonshine stays at ec
 
 The warm Veiled Face estimate recovered to 1.42× over the cached CPU baseline. Studio rectangle and disk variance improved. Reuse the current graph programs, Fabric lobe, interface normals, instanced autobump, spherical light sampling, label parser and output specialization. See the matrix for matching-model restrictions, filtering and mesh limits. Keep the glitter, coated transmission, volume, hair, deep and other specialist gates.
 
-Direct CPU and XPU now leave the host scheduling pool free for scene edits. Preserve the partial-launch cancellation path. Investigate the recorded visible Qt signal 11 before deployment. Capture the full crash thread and event sequence if it recurs. Keep Arras available. A requested mode, an XPU-completed edit or a noisy redraw cannot establish native parity. Validate the remaining filter handles, multiple UI viewports, long-session retention and visible product delivery on the isolated sculpture copy.
+Direct CPU and XPU now leave the host scheduling pool free for scene edits. Preserve the partial-launch cancellation path. The visible Qt signal 11 is analysed in the [crash report](batch-52/quit-crash/README.md) and still open. If it recurs, keep the full crash log. Keep Arras available. A requested mode, an XPU-completed edit or a noisy redraw cannot establish native parity. Validate the remaining filter handles, multiple UI viewports, long-session retention and visible product delivery on the isolated sculpture copy.
 
 ## Historical batch 51 handover
 

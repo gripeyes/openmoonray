@@ -1,0 +1,20 @@
+Crash report from b4d1127e; Houdini Version 22.0.508 [macosx15-arm64-clang17.0-targetosx10.15]
+Uptime 134 seconds
+Wed Dec 30 12:39:47 2026
+Caught signal 11
+
+2   libHoudiniUI.dylib                  0x0000000107cfceec AP_Interface::coreDumpChaser(UTsignalHandlerArg) + 568
+3   libHoudiniUI.dylib                  0x0000000107cfef34 AP_Interface::si_CrashHandler::chaser(UTsignalHandlerArg) + 64
+4   libHoudiniUT.dylib                  0x000000010ddf6cf0 signalCallback(UTsignalHandlerArg) + 624
+5   libHoudiniUT.dylib                  0x000000010e658004 UT_Signal::processSignal(int, __siginfo*, void*) + 172
+6   libsystem_platform.dylib            0x000000018dae6744 _sigtramp + 56
+7   QtCore                              0x000000010c681f34 QCoreApplication::notifyInternal2(QObject*, QEvent*) + 124
+8   libHoudiniUI.dylib                  0x00000001078c88ac UI_QtGeneratorThread::processEvents_(QFlags<QEventLoop::ProcessEventsFlag>) + 88
+9   libHoudiniUI.dylib                  0x00000001078cc9ec UI_QtGeneratorThread::rawEventsWaiting() + 64
+10  libHoudiniUI.dylib                  0x000000010798d2a0 UI_GeneratorThread::eventsPending() + 68
+11  libHoudiniUI.dylib                  0x00000001078c346c UI_QtEventGenerator::eventsWaiting() + 48
+12  libHoudiniUI.dylib                  0x0000000107ac4230 UI_Queue::generateEvents(bool, bool) + 176
+13  libHoudiniUI.dylib                  0x0000000107ac40cc UI_Queue::eventLoop() + 256
+14  libHoudiniUI.dylib                  0x0000000107d08bb0 main_part2(UT_Array<std::__1::unique_ptr<AP_Interface, std::__1::default_delete<AP_Interface>>>&, int, char const* const*) + 2168
+15  libHoudiniUI.dylib                  0x0000000107d078b0 main + 5448
+16  dyld                                0x000000018d7114e4 start + 6992

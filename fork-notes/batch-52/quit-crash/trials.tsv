@@ -1,0 +1,5 @@
+trials	renderer	quit path	runs that quit	crashed at quit	notes
+visible 1-7, 9-16 except watchdog runs	Direct and Arras, all modes	hscript quit -f inside a Qt timer	14	1	trial 16. Trials 3 and 8 ended on the watchdog and never reached quit. Four of the 14 quit early after a driver failure
+visible 17-20	Direct Metal and Arras Metal	posted to the Houdini event loop	4	0	trials 17 and 18 quit before activation
+windowless timer	none	Qt timer	0	0	crashed at startup in REmbsdCreateGLContext, quit never reached
+windowless posted	none	posted	0	0	same startup crash, quit never reached

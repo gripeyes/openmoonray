@@ -72,4 +72,6 @@ Batch 51 covers [native graph evaluation, layer transport, motion and rendering 
 
 Batch 52 covers [native material composition, studio sampling, output routing and visible Houdini testing](batch-52/README.md).
 
+The [report on the crash at quit](batch-52/quit-crash/README.md) holds the evidence, the likely cause and the next steps. It is still open.
+
 Batch 53 tracks [native Metal parity, source checks and pending CPU comparisons](batch-53/README.md).
