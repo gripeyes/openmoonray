@@ -6,11 +6,12 @@ Written 2026-12-26. Updated as each topic lands.
 
 ## Progress
 
-Batch 52 release hold. The incremental candidate matches MoonRay 4625c52. Keep Batch 46 installed. One Direct Metal run exited 139 in Qt. Later Direct and Arras tests had genuine native passes but incomplete visible checks. The cold default material pipeline took 72.337 s. See the [report](fork-notes/batch-52/README.md) and [remaining capability limits](fork-notes/CAPABILITIES.md). No merged renderer source is awaiting incremental compilation.
+Batch 52 release hold. The incremental candidate matches MoonRay 4625c52. Keep Batch 46 installed. One Direct Metal run exited 139 in Qt. Later Direct and Arras tests had genuine native passes but incomplete visible checks. The cold default material pipeline took 72.337 s. See the [report](fork-notes/batch-52/README.md) and [remaining capability limits](fork-notes/CAPABILITIES.md). Batch 53 merge ff7be28 was compiled in scratch but not staged. A real build must also cover mcrt_computation, moonray_gui, hdMoonray debug and the test targets, whose headers changed.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
-| Batch 53 • Phase 1 | six renderer topics based on 989fc3f | [Feature commits](fork-notes/batch-53/to-test.tsv) | Feature work frozen. Combined branch `batch-53-together` at `af29a06` compiled through Metal and host objects. Five libraries linked against cached dependencies. PBR and the executable await scratch capacity. Retained cutoffs and exclusions are in the [handover](fork-notes/HANDOVER.md). |
+| Batch 53 • volumes, hair, deep images | moonray from 989fc3f | ff7be28 | Merged, built in scratch only. New Metal features stay switched off. Volume, curve, hair, frustum filter and deep fixtures measured in a running renderer. Veiled Face matches Batch 52 pixel for pixel at equal speed. Includes untested maps, lights, cameras, glitter, Toon and checkpoint candidates. See the [report](fork-notes/batch-53/README.md). |
+| Batch 53 • Phase 1 | six renderer topics based on 989fc3f | [Feature commits](fork-notes/batch-53/to-test.tsv) | Feature work frozen. Combined branch `batch-53-together` at `af29a06` compiled through Metal and host objects. Superseded by the merge above. Retained cutoffs and exclusions are in the [handover](fork-notes/HANDOVER.md). |
 | Batch 53 • feature constants | moonray from 30c4eec | 989fc3f | Vector VDB tiles on second word and plain control, native. |
 | Batch 53 • VDB light filters | moonray from 4625c52 | 30c4eec | Seven CPU/native Metal pairs including nested remaps and correlated blur. [Results](fork-notes/batch-53/results.tsv) |
 | Batch 52 • hosted rendering | moonray from 1849d1f | 4625c52 | Direct CPU and XPU recovered from visible scene-switch and pause stalls. 20 scheduler tests. See [production limits](fork-notes/batch-52/README.md) before promotion. |

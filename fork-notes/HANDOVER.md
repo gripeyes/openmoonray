@@ -1,10 +1,10 @@
 # Handover on 30 December 2026
 
-Work continues on `batch-53-together` at `fdc5576` in the Batch 53 `together` worktree. It links and renders in a scratch build. Read the [Batch 53 report](batch-53/README.md) first. The local branches were backed up to the GitHub forks this week, except moonray_gui `h21-platform-alignment` and four `backup/pre-dco` branches.
+`batch-53-together` at `fdc5576` is merged into local renderer main as `ff7be28`, with identical source. Start new topics from there. It links and renders in a scratch build. Read the [Batch 53 report](batch-53/README.md) first. The local branches were backed up to the GitHub forks this week, except moonray_gui `h21-platform-alignment` and four `backup/pre-dco` branches.
 
 The renderer switches are compile-time constants, off in the repository. The scratch tools `cycle.sh` and `trial-build.py` build one copy with them off and one with them on. Do not switch a feature on before its queue entry has passed.
 
-Next steps, each needing the owner's decision: merge the tested topics locally, find the Batch 52 Qt crash before installing anything newer than Batch 46, then test the remaining queue in groups. The sections below are older and superseded where they disagree.
+Next steps, each needing the owner's decision: find the Batch 52 Qt crash before installing anything newer than Batch 46, then test the remaining queue in groups. The sections below are older and superseded where they disagree.
 
 # Batch 53 integration freeze
 

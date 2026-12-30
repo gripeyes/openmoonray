@@ -1,6 +1,6 @@
 # Batch 53 native Metal parity
 
-Status on 30 December 2026. All libraries of `batch-53-together` link, and the scratch build at `fdc5576` renders. It is not merged, not installed and not opened in Houdini. Every new Metal feature stays behind a switch that is off in the repository.
+Status on 30 December 2026. All libraries of `batch-53-together` link, and the scratch build at `fdc5576` renders. It is merged locally as `ff7be28`, not installed and not opened in Houdini. Every new Metal feature stays behind a switch that is off in the repository.
 
 **Still wrong or missing.** Metal cannot light objects from glowing volumes and falls back instead. Overlapping scattering volumes are up to 0.74% too dark in red, unexplained. The multiple-scattering hair fixture is too dark to test anything. Two upstream faults concern the vectorized CPU, not Metal: combined glints and deep volumes. Use scalar as the reference there.
 
