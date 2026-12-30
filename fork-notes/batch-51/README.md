@@ -58,7 +58,7 @@ Weekly usage rose from 36% to 42% at this checkpoint. Sol medium covered map and
 
 ## Brushed glass and sampling
 
-MoonRay feature/metal-brushed-transmission from dacaab0 landed as 5ac35e1 and merge 06b511a. DWA uses two Beckmann widths for reflection and their arithmetic mean for transmission. Each direction is clamped separately. The independent transmission setting applies the same construction to its own roughness. Keep thin and unit-relative-index cases gated pending the CPU builder issue MOONSHINE-1035.
+MoonRay feature/metal-brushed-transmission from dacaab0 landed as 5ac35e1 and merge 06b511a. DWA uses two Beckmann widths for reflection and their arithmetic mean for transmission. Each direction is clamped separately. The independent transmission setting applies the same construction to its own roughness. The initial thin and unit-index gates were superseded by the [brushed sheet changes](#brushed-thin-transmission).
 
 The original 64 spp furnace peak was 344.37 versus CPU 1.15. A cosine proposal for the broad transmission term with the same mixture PDF for MIS reduced that to 16.92. Including tilted facets when estimating transmission selection under total internal reflection reduced it to 3.87. The RGB residual fell from 212.03% through 19.63% to 9.53%. Outliers remain. The lit shared and independent roughness cases have higher residuals than the first trial (79.35% and 103.78% versus 69.69% and 100.81%). No overall glass speedup is established. The 21-channel specular guide comparison after resampling had maximum absolute mean difference 0.000343.
 

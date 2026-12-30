@@ -212,8 +212,14 @@ The spectral-* scenes use pixel_samples 8, the cookie-* scenes use 5. Check nati
 
 For substrate-conductor use SECONDS_EACH=360 and pixel_samples 4. Use 6 for substrate-variance and substrate-dielectric, 8 for control51-bare and control51-filtered. Compare the 80×90 crop starting at (240,25) on the variance fixture.
 
-Run interface51-*, wrapper51-* and adjust51-* with pixel_samples 4. Exclude wrapper51-presence-reject from positive comparisons and require a nonzero harness exit identifying fractional presence. The adjustments use a mesh with fields, a mesh missing those fields and the unwrapped base.
+Run interface51-*, wrapper51-* and adjust51-* with pixel_samples 4. The historical wrapper51-presence-reject filename predates support for fractional coverage. Use the trace51 coverage cases for the current positive test. The adjustments use a mesh with fields, a mesh missing those fields and the unwrapped base.
 
 For analytic motion use material_outputs.sh with motion-points51-small motion-points51 motion-analytic51 motion-swept51. Check native completion even when the image exists. An XPU retry can produce a valid file.
 
 Run material_outputs.sh derivatives51-perspective derivatives51-ortho derivatives51-skew for polygon wire and UV derivatives. The skewed case requires nonzero dTdx. Compare channel means and inspect edges separately.
+
+Use pixel_samples 4 for fields51-* and stillpaint51-*. Check both moving cards against one another and the CPU. Constant and repeated velocity keys should produce identical pixels. For stillpaint51-early, compare the 23 × 22 left card crop at (48,13). Red should exceed blue. At zero bias both cards should average purple with no black patches.
+
+Use pixel_samples 4 for brushsheet51 caustic cases and 12 for the -direct and -metal cases. Compare scalar, vectorized and Metal for thin and matched-index inputs. The direct cases turn off caustics to isolate surface transport. Keep the high-variance caustic results separate.
+
+Some retained references, logs, provenance and scenes are stored in lossless tar.xz archives. Restore only the required members in scratch and verify the original digests before comparison.
