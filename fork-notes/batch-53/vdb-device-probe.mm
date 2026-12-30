@@ -32,12 +32,17 @@ int main(int argc, char** argv)
                                  @"inline float3 rowsTimes(", @"inline float3 curveAt(");
         NSString* sampler = excerpt([dir stringByAppendingPathComponent:@"NativeGrid.metal.h"],
                                     @"inline float sparseVoxel(", @"inline float densityRamp(");
-        if (!rows || !sampler) return 2;
+        NSString* frustumFile = [dir stringByAppendingPathComponent:@"NativeFrustumGrid.h"];
+        NSString* inverse = [NSString stringWithContentsOfFile:frustumFile
+            encoding:NSUTF8StringEncoding error:nil];
+        if (!rows || !sampler || !inverse) return 2;
+        sampler = [sampler stringByReplacingOccurrencesOfString:@"#include \"NativeFrustumGrid.h\""
+                                                     withString:inverse];
         NSString* source = [NSString stringWithFormat:
             @"#include <metal_stdlib>\nusing namespace metal;\n%@\n%@\n"
              "kernel void sampleGrid(const device float* grid [[buffer(0)]],"
              " const device float4* q [[buffer(1)]], device float* out [[buffer(2)]],"
-             " uint i [[thread_position_in_grid]]) {out[i]=sparseSample(grid,q[i].xyz,uint(q[i].w));}",
+             " uint i [[thread_position_in_grid]]) {out[i]=grid[12]<0.f?sparseFrustumSample(grid,q[i].xyz,uint(q[i].w)):sparseSample(grid,q[i].xyz,uint(q[i].w));}",
              rows, sampler];
         auto device = MTLCreateSystemDefaultDevice();
         NSError* error = nil;
@@ -66,7 +71,8 @@ int main(int argc, char** argv)
                 }
         std::vector<float> packed, refs;
         std::vector<Query> queries;
-        if (!moonray::rndr::sparse::pack(*grid, packed)) return 1;
+        if (!moonray::rndr::sparse::pack(*grid, packed, [](float value) { return value; }, true)) return 1;
+        if (frustum != (packed[12] < 0.f)) return 3;
         for (int x=-17; x<=34; ++x)
             for (int y=-12; y<=19; ++y)
                 for (int z=-8; z<=18; ++z) {
