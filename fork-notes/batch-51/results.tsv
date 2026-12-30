@@ -230,3 +230,11 @@ stillpaint51-animated-normal	4	4	7.56% 2.59% 7.61%	+0.13% +0.04% +0.16%
 stillpaint51-early	4	4	7.19% 3.00% 7.32%	+0.06% -0.02% +0.10%
 stillpaint51-fixed-normal	4	4	5.19% 2.59% 5.19%	+0.14% +0.04% +0.14%
 stillpaint51-vertex-normal	4	4	6.13% 2.59% 6.17%	+0.16% +0.04% +0.13%
+brushsheet51-matched-direct-fixed	12	12	1.08% 1.11% 1.15%	+0.00% +0.00% +0.00%
+brushsheet51-matched	4	4	50.27% 62.33% 75.40%	+0.69% +0.87% +1.06%
+brushsheet51-ordinary-direct-fixed	12	12	1.34% 1.37% 1.39%	+0.01% +0.01% +0.01%
+brushsheet51-ordinary	4	4	47.64% 58.94% 71.19%	+0.64% +0.79% +0.93%
+brushsheet51-sheet-direct-fixed	12	12	1.33% 1.38% 1.44%	+0.02% +0.02% +0.02%
+brushsheet51-sheet-matched	4	4	50.27% 62.33% 75.40%	+0.69% +0.87% +1.06%
+brushsheet51-sheet	4	4	50.94% 59.59% 68.10%	-0.32% -0.36% -0.41%
+brushsheet51-metal	12	12	1.66% 1.84% 2.01%	+0.02% +0.03% +0.03%

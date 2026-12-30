@@ -45,7 +45,7 @@ The CPU column is the vectorized renderer.
 | Clearcoat darkening, roughening, internal reflections | Runtime | Runtime including return furnace | Coat on glass |
 | Fuzz, absorbing fuzz, LTC sheen | Runtime | Runtime | |
 | Fuzz made of flakes or threads | Runtime | Runtime including mapped structure | |
-| Brushed glass | Runtime | Runtime with mapped brushing and shared or independent widths, noisy grazing transmission | Thin geometry or unit relative index |
+| Brushed glass | Runtime | Runtime with mapped brushing and shared or independent widths, noisy grazing transmission | Thin and equal-index cards tested. Mixed-index ISPC lanes and high caustic variance remain open |
 | Glass, thin glass, own roughness and index | Runtime | Runtime including primary Abbe dispersion | nested priority, spectral noise |
 | Translucency | Runtime | Runtime | live switching not tested |
 | Physical layers, accurate, up to three | Numeric and Runtime | Runtime, including dense and mapped LayerFlux paths, measured conductors and filmed substrates | Varying incident or substrate index at filmed interfaces and unsupported substrate lobes |

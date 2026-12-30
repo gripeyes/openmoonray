@@ -1562,3 +1562,26 @@ with open('stillpaint51-animated.rdla') as stream:
     asymmetric=stream.read().replace('["focal"]=26','["mb_shutter_bias"]=-2,["focal"]=26')
 with open('stillpaint51-early.rdla','w') as stream:
     stream.write(asymmetric.replace('["image_width"]=320,["image_height"]=160','["image_width"]=160,["image_height"]=80'))
+
+for label,thin,eta,a in [('sheet','true',1.5,.7),('matched','false',1.,.7),('sheet-matched','true',1.,.7),('ordinary','true',1.5,0.)]:
+    name='brushsheet51-'+label
+    sided_scene(name,[D(thin_geometry=thin,transmission=1,specular=1,refractive_index=eta,
+                        roughness=.35,anisotropy=sign*a,transmission_color='Rgb(.72,.86,1)') for sign in (1,-1)])
+    with open(name+'.rdla') as stream:
+        text=stream.read()
+    with open(name+'.rdla','w') as stream:
+        stream.write(text.replace('["image_width"]=320,["image_height"]=160','["image_width"]=128,["image_height"]=64'))
+
+for label in ('sheet','matched','ordinary'):
+    name='brushsheet51-'+label
+    with open(name+'.rdla') as stream:
+        text=stream.read().replace('["casts_caustics"]=true','["casts_caustics"]=false')
+    with open(name+'-direct.rdla','w') as stream:
+        stream.write(text)
+
+name='brushsheet51-metal'
+sided_scene(name,[D(metallic=1,roughness=.38,anisotropy=a,metallic_color='Rgb(.72,.86,1)') for a in (0,.5)])
+with open(name+'.rdla') as stream:
+    text=stream.read().replace('["casts_caustics"]=true','["casts_caustics"]=false')
+with open(name+'.rdla','w') as stream:
+    stream.write(text.replace('["image_width"]=320,["image_height"]=160','["image_width"]=128,["image_height"]=64'))

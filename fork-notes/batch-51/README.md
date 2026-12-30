@@ -4,7 +4,7 @@ Based on superproject 1e7189f and MoonRay de0ebe8. Local MoonRay merge e3179ed i
 
 ## Evidence and failures
 
-[Paired comparisons](results.tsv) cover 231 CPU vectorized and native Metal scene pairs across incremental candidates. Each pair has identical scene hashes, matching sample settings, verified log and image digests and an explicit native completion record. Fixed and tilt rows use the corrected GPU image with the original CPU reference. Pixel samples are per axis. The residual includes noise from both renders. A zero reference mean uses absolute units. Channel averages can hide local errors.
+[Paired comparisons](results.tsv) cover 239 CPU vectorized and native Metal scene pairs across incremental candidates. Each pair has identical scene hashes, matching sample settings, verified log and image digests and an explicit native completion record. Fixed and tilt rows use the corrected GPU image with the original CPU reference. Pixel samples are per axis. The residual includes noise from both renders. A zero reference mean uses absolute units. Channel averages can hide local errors.
 
 - The first clearcoat return furnace was 43.96% bright in red. Using the CPU Fresnel scale separately from sampling weight reduced the mean difference to 0.38%. CPU and Metal peaks were 1.127 and 1.116. Return and control scenes differed by at most 0.42%. The legacy layer furnace still inherits CPU energy bias. These comparisons do not establish conservation, reciprocal transport or agreement of every sampling PDF.
 - Independent source review found insufficient layer lobe capacity, an incorrect legacy isotropic distribution and precision loss on distant spheres. The fixes allow 13 lobes, use Beckmann and stabilize the spherical cap computation. Layered base, dense and fast comparisons differ by up to 0.60%. Structured fuzz and polished pigment tests included white surroundings.
@@ -29,6 +29,14 @@ Based on superproject 1e7189f and MoonRay de0ebe8. Local MoonRay merge e3179ed i
 | Batch 51 warm Metal at 5023be2 | 64 | 26.90 | 10.03% | 1.40× |
 | Batch 51 first cached run at 6ef7ec3 | 64 | 27.37 | 10.03% | 1.37× |
 | Batch 51 repeat at 6ef7ec3 | 64 | 27.18 | 10.03% | 1.38× |
+| Batch 51 cold Metal at 7d5fcd2 | 64 | 33.15 | 10.03% | 1.13× |
+| Batch 51 warm Metal at 7d5fcd2 | 64 | 30.36 | 10.03% | 1.24× |
+| Batch 51 cold Metal at 2453710 | 64 | 32.02 | 10.03% | 1.17× |
+| Batch 51 warm Metal at 2453710 | 64 | 29.84 | 10.03% | 1.26× |
+
+At 2453710 the cold and warm float images matched. The sRGB preview matched 7d5fcd2. Preparation took 2327 and 360 ms, including 1935 and 8 ms of program work, with 430 MB of images. Peak process memory was 1159 and 1157 MB. The warm run took 2.30 seconds longer than Batch 50. Weekly usage reached 50% from 36%. Free space was 9.9 GiB, with about 199.3 MB of batch scratch including compressed evidence.
+
+At 7d5fcd2 cold and warm pixels matched. The comparison with 6ef7ec3 failed the strict 1e-6 threshold on 1.4% of pixels, with RMS 0.00002188 and peak absolute difference 0.00648. Warm GPU time rose from 26.49 to 29.49 seconds. The cause was not isolated.
 
 At 6ef7ec3 program preparation took 9 and 2 ms. Both runs used cached pipelines and peaked at 1168 and 1166 MB. The repeat matched 5023be2 in oiiotool. Weekly usage reached 43% and available disk was 8.8 GiB.
 
@@ -150,9 +158,15 @@ Constant velocity previously read beyond the vector in Primitive.h. Constant and
 
 Merge 7d5fcd2 checks requested attribute key counts separately from mesh motion and retains animated attribute sampling on geometry reuse. In PolyMesh both normal calculation paths used the maximum key count of any attribute. Paint animation could read and write a missing second normal, causing black patches in CPU and GPU images. Both paths now use the normal count. Four stillpaint51 pairs at 16 spp covered constant, per-vertex, disabled and biased shutter cases. The normal suffix denotes the corrected candidate. Mean shifts were at most 0.16%. At shutter bias −2 the left card interior averaged 420.55 red and 178.07 blue on CPU, 422.27 and 178.71 on Metal. Live edits remain unverified.
 
+## Brushed thin transmission
+
+Merge 2453710 follows the anisotropic DWA builder on both faces of thin rough sheets. It preserves the outside refraction ratio. Smooth and isotropic thin glass continue to transmit straight through. Exact unity uses delta transmission in scalar and in ISPC when all transmitting lanes match. Mixed matched and unmatched indices in one SIMD packet still need separate lobes. Near-unity rough refraction has no new numerical guarantee.
+
+At 16 spp brushed sheet and matched-index scenes with caustics had RGB residuals up to 75.40%. Scalar versus vectorized reached 89.60%. Disabling caustics in dedicated 144 spp tests exposed an independent 7.13% excess. NativeScene now honors the DWA diffuse hints for full unbound metal and transmission, instead of reintroducing diffuse when specular paths are disabled. After correction the worst mean shifts were 0.02% for glass, 0.03% for metal. The direct suffix indicates caustics off, not a change of renderer.
+
 ## Outstanding conditions
 
-- Varying substrate and incident indices at a filmed layer need additional response dimensions. Varying artist conductor colors need additional film dimensions. Film IOR is uniform in the current schema. Coat on glass, thin and unit-index brushed transmission and nested dielectric priorities need coupled interface or spectral state. Microfacet normals under coats and physical layers need coupled escape handling. Glitter needs sampled flake state.
+- Varying substrate and incident indices at a filmed layer need additional response dimensions. Varying artist conductor colors need additional film dimensions. Film IOR is uniform in the current schema. Coat on glass, mixed-index SIMD transmission and nested dielectric priorities need coupled interface or spectral state. Microfacet normals under coats and physical layers need coupled escape handling. Glitter needs sampled flake state.
 - Dedicated Fabric, Toon and hair closures and Layer and Mix material blending remain open. Both new wrappers reject sided, layered, filmed, SSS and darkened coat inputs. ColorCorrect also excludes iridescent ramps. Adjust cannot nest another Adjust. Switch needs a fixed choice. Selectors reject layered or filmed children and mismatched two-sided subsurface models.
 - Programs remain bounded to 128 instructions, 64 levels and 16 live results. Triplanar, hex, other noise families, larger ramps, alternate coordinate transforms, full derivative propagation, and remaining MaterialX nodes need graph lowering and filtering. Singular arithmetic and out-of-range integer inputs remain unqualified.
 - Unsupported instance keys, instanced and multi-segment autobump, curves, hair, explicit point frames, full nested motion vectors, time-varying integer and ID primvars, non-rigid light motion, heterogeneous volumes and VDB remain open. Animated orthographic scale remains unqualified.
