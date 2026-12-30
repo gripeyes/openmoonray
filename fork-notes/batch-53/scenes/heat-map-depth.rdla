@@ -1,0 +1,27 @@
+-- Center-right pixels cross several air-separated panes. Left background rays miss.
+SceneVariables {
+    ["image_width"] = 96, ["image_height"] = 64, ["pixel_samples"] = 6,
+    ["sampling_mode"] = 0, ["max_depth"] = 14, ["max_glossy_depth"] = 12,
+    ["max_mirror_depth"] = 12
+}
+PerspectiveCamera("/camera"){["node_xform"] = translate(0,0,6), ["focal"] = 38}
+local sky = EnvLight("/sky"){["intensity"] = 1}
+local lights = LightSet("/lights"){sky}
+local glass = DwaBaseMaterial("/glass"){
+    ["transmission"] = 1, ["roughness"] = 0, ["refractive_index"] = 1.45
+}
+local objs, assignments = {}, {}
+for i=0,3 do
+    local obj = SphereGeometry("/pane" .. i){
+        ["radius"] = 1, ["node_xform"] = scale(.78,.88,.06)*translate(.92,0,.8-.35*i)
+    }
+    table.insert(objs, obj)
+    table.insert(assignments,{obj,"",glass,lights,undef(),undef()})
+end
+GeometrySet("/geo")(objs)
+Layer("/layer")(assignments)
+RenderOutput("/time"){["result"] = 5, ["channel_name"] = "time",
+                       ["channel_format"] = 0, ["file_name"] = "heat-map.exr"}
+RenderOutput("/weight"){["result"] = 11, ["channel_name"] = "weight",
+                         ["channel_format"] = 0, ["file_name"] = "heat-map.exr"}
+RenderOutput("/beauty"){["result"] = 0, ["channel_format"] = 0, ["file_name"] = "heat-beauty.exr"}
