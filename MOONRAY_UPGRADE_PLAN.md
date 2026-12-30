@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 52 • MaterialX operators | moonray from e1c0877 | 9e34f8d | Range, remap and three float comparison branches. |
 | Batch 52 • output labels | moonray from 4fb486c | 38ece2c | Primary geometry and material selectors. Keep specialized lobe selectors guarded. |
 | Batch 52 • beauty specialization | moonray from f3074ff | a68b8c5 | Omit output work on beauty passes. Optional command buffer GPU timings. |
 | Batch 52 • projected textures | moonray from 6491624 | 472252d | Seven native comparisons for triplanar projections including hex tiling. |
