@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 52 • specialized state outputs | moonray from 4e46a25 | 1849d1f | 29.72 s warm on Veiled Face at 64 spp, 9.48% residual and estimated 1.42x at equal quality. |
 | Batch 52 • film-owned outputs | moonray from 6ca66fb | b1260ac | Leave ordinary beauty and alpha to the film. Preserve closest hit depth. |
 | Batch 52 • MaterialX conversions | moonray from d4f24fe | 754c1a1 | Nine typed conversions including clamped atlas UVs. |
 | Batch 52 • host pass timing | moonray from 101ec86 | 441fc6c | Profile completed command buffers independently of host info logging. |
