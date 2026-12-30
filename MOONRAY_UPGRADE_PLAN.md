@@ -10,7 +10,7 @@ Batch 52 release hold. The incremental candidate matches MoonRay 4625c52. Keep B
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
-| Batch 53 • Phase 1 | six renderer topics based on 989fc3f | [Feature commits](fork-notes/batch-53/to-test.tsv) | Code and numeric checks in progress. CPU picture comparison and group timing await Phase 2. |
+| Batch 53 • Phase 1 | six renderer topics based on 989fc3f | [Feature commits](fork-notes/batch-53/to-test.tsv) | Feature work frozen. Combined branch `batch-53-together` at `311bae1` awaits its incremental build. Retained cutoffs and exclusions are in the [handover](fork-notes/HANDOVER.md). |
 | Batch 53 • feature constants | moonray from 30c4eec | 989fc3f | Vector VDB tiles on second word and plain control, native. |
 | Batch 53 • VDB light filters | moonray from 4625c52 | 30c4eec | Seven CPU/native Metal pairs including nested remaps and correlated blur. [Results](fork-notes/batch-53/results.tsv) |
 | Batch 52 • hosted rendering | moonray from 1849d1f | 4625c52 | Direct CPU and XPU recovered from visible scene-switch and pause stalls. 20 scheduler tests. See [production limits](fork-notes/batch-52/README.md) before promotion. |
