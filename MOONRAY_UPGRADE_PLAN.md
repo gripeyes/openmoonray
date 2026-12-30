@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 52 • MaterialX conversions | moonray from d4f24fe | 754c1a1 | Nine typed conversions including clamped atlas UVs. |
 | Batch 52 • host pass timing | moonray from 101ec86 | 441fc6c | Profile completed command buffers independently of host info logging. |
 | Batch 52 • seven-axis masks | moonray from 54a0cf7 | 7167c3c | Three native tests including tied and thresholded colors. |
 | Batch 52 • MaterialX operators | moonray from e1c0877 | 9e34f8d | Range, remap and three float comparison branches. |
