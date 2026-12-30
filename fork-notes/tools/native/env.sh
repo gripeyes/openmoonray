@@ -10,7 +10,7 @@ mkdir -p "$WORK"
 
 # One heavy job at a time on this Mac
 free_or_stop() {
-    if pgrep -x 'husk|execComp|houdinifx|hython|moonray|swift-frontend|make' >/dev/null; then echo "REFUSED: another job runs"; exit 9; fi
+    if pgrep -x 'husk|execComp|hindie|houdinifx|hython|moonray|swift-frontend|make' >/dev/null; then echo "REFUSED: another job runs"; exit 9; fi
     [ "$(df -g "$WORK" | awk 'NR==2{print $4}')" -ge "$MIN_FREE_GIB" ] || { echo "REFUSED: disk is nearly full"; exit 9; }
 }
 limit() { local s=$1; shift; perl -e 'alarm shift; exec @ARGV' "$s" "$@"; }

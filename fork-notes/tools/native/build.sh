@@ -8,7 +8,7 @@ free_or_stop
 for m in materialx_shaders mcrt_denoise moonray hydra/hdMoonray moonray_arras/mcrt_computation moonshine scene_rdl2 moonray_dcc_plugins; do rsync -rcl --exclude .git --exclude .DS_Store "$R/$m/" "$S/$m/" || exit 1; done
 export MOONRAY_WORK_ROOT=$MOONRAY_BUILD ISPC=${ISPC:-/Applications/MoonRay/installs/bin/ispc} SDKROOT=$(xcrun --show-sdk-path)
 [ $# -gt 0 ] || set -- moonray/materialx_shaders/all moonray/mcrt_denoise/all moonray/moonray/lib/rendering/all moonray/moonray/lib/application/all moonray/moonray/cmd/all moonray/moonray_arras/all moonray/hydra/hdMoonray/all moonray/moonshine/dso/material/all
-busy() { pgrep -x 'swift-frontend|husk|execComp|houdinifx' >/dev/null; }
+busy() { pgrep -x 'swift-frontend|husk|execComp|hindie|houdinifx' >/dev/null; }
 while busy; do sleep 5; done
 # Invoking Makefile2 directly bypasses CMake's normal dependency check.
 # Refresh changed source build rules before requesting the incremental targets.

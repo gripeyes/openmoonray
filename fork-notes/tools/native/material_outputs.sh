@@ -6,7 +6,9 @@ free_or_stop
 use_moonray "$INST"
 cd "$WORK/scenes"
 for kind in "${@:-attributes}"; do
-    for mode in vectorized metal; do
+    modes=(vectorized metal)
+    if [[ "$kind" == material-lobe-label ]]; then modes=(metal); fi
+    for mode in "${modes[@]}"; do
         free_or_stop
         stem="out-$kind-$mode"
         python3 - "$kind" "$stem" <<'PY'
@@ -33,6 +35,29 @@ elif kind in ('camera-pan','camera-turn'):
 elif kind.startswith(('motion-', 'proj-')):
     text = Path(kind + '.rdla').read_text()
     text += output('motionvec', '["result"]="state variable",["state_variable"]="motionvec",["channel_format"]="float"')
+elif kind in ('material-labels', 'material-lobe-label'):
+    text = Path('diffuse.rdla').read_text()
+    for i, (geo, mat) in enumerate(zip(('left', 'right', 'left', 'right'),
+                                       ('paint', 'paint', 'trim', 'trim'))):
+        for target, label in ((f'RdlMeshGeometry("/g{i}"){{', geo),
+                              (f'DwaBaseMaterial("/m{i}"){{', mat)):
+            assert target in text
+            text = text.replace(target, target + f'["label"]="{label}",', 1)
+    if kind == 'material-labels':
+        routes = {
+            'all': 'D.color',
+            'paint': "'paint'..D.color",
+            'selected': "'paint''trim'..D.color",
+            'left': "'left'...D.color",
+            'right': "'right'...D.color",
+            'leftPaint': "'left'.'paint'..D.color",
+            'rightPaint': "'right'.'paint'..D.color",
+            'wrong': "'absent'.'paint'..D.color",
+        }
+    else:
+        routes = {'diffuseLabel': "'diffuse'.D.color"}
+    for name, expr in routes.items():
+        text += output(name, f'["result"]="material aov",["material_aov"]="{expr}",["channel_format"]="float"')
 elif kind == 'subsurface-properties':
     text = Path(kind+'.rdla').read_text()
     for expr in ('SS.radius','SS.color','SS.normal','SS.matte','G.matte','D.matte','emission'):
@@ -65,11 +90,21 @@ else:
 Path(stem + '.rdla').write_text(text)
 PY
         rm -f "$stem-layers.exr"
+        if [[ "$kind" == material-lobe-label ]]; then
+            if python3 "$NATIVE_TOOLS/provenance.py" run --timeout 120 "$stem" "$stem.rdla" "$mode" "$INST/bin/moonray" -scene_var pixel_samples 4; then
+                echo "unsupported lobe-label output unexpectedly rendered natively" >&2
+                exit 1
+            fi
+            grep -E 'Native Metal cannot draw .*material outputs of lobe labels' "$stem.log"
+            test -s "$stem-layers.exr"
+            continue
+        fi
         python3 "$NATIVE_TOOLS/provenance.py" run --timeout 120 "$stem" "$stem.rdla" "$mode" "$INST/bin/moonray" -scene_var pixel_samples 4
         test -s "$stem-layers.exr"
         oiiotool --threads 4 -v --info --stats "$stem-layers.exr" > "$stem.stats"
         grep -E 'channel list|Stats Avg|NanCount|InfCount' "$stem.stats"
     done
+    if [[ "$kind" == material-lobe-label ]]; then continue; fi
     python3 - "$kind" <<'PYTHON'
 import math, re, sys
 from pathlib import Path
@@ -80,6 +115,9 @@ def means(mode):
     channels = re.search(r'channel list: (.*)', text)[1].split(', ')
     expected = (['amount', 'tint.R', 'tint.G', 'tint.B'] if kind == 'attributes' else
                 [prefix+prop+'.'+c for prefix in ('D','RD','TD') for prop in ('albedo','color') for c in 'RGB'])
+    if kind == 'material-labels':
+        expected = [n+'.'+c for n in ('all','paint','selected','left','right','leftPaint','rightPaint','wrong')
+                    for c in 'RGB']
     if kind == 'subsurface-properties':
         expected = ['SSmatte','Gmatte','Dmatte'] + [n+'.'+c for n in ('SSradius','SScolor','SSnormal','emission')
                     for c in ('XYZ' if n=='SSnormal' else 'RGB')]
@@ -107,6 +145,19 @@ def means(mode):
     return dict(zip(channels, values))
 
 cpu, gpu = means('vectorized'), means('metal')
+if kind == 'material-labels':
+    for name, channel in [('leftPaint', 'R'), ('rightPaint', 'R'), ('left', 'R'), ('right', 'R')]:
+        if min(cpu[name+'.'+channel], gpu[name+'.'+channel]) <= .0001:
+            raise SystemExit(f'empty label output {name}')
+    for values in (cpu, gpu):
+        for c in 'RGB':
+            if values['wrong.'+c] != 0:
+                raise SystemExit(f'nonzero unmatched label output {c}')
+            for total, a, b in [('paint','leftPaint','rightPaint'), ('selected','left','right')]:
+                if abs(values[total+'.'+c] - values[a+'.'+c] - values[b+'.'+c]) > .00001:
+                    raise SystemExit(f'incomplete label partition {total}.{c}')
+            if values['all.'+c] <= values['selected.'+c]:
+                raise SystemExit(f'unlabeled floor missing from control {c}')
 if kind.startswith('derivatives51-'):
     active = ['dSdx','dSdy','dTdy','wire']
     if kind.endswith('-skew'): active.append('dTdx')

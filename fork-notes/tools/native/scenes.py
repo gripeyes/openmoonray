@@ -1585,3 +1585,300 @@ with open(name+'.rdla') as stream:
     text=stream.read().replace('["casts_caustics"]=true','["casts_caustics"]=false')
 with open(name+'.rdla','w') as stream:
     stream.write(text.replace('["image_width"]=320,["image_height"]=160','["image_width"]=128,["image_height"]=64'))
+
+# Material parameter blending, including a mapped control reused by a nested mix.
+def blend52_scene(label, material, extra='', color='Rgb(.8,.09,.03)', spec=.8, third=''):
+    source=map_node('AttributeMap','uv52',map_type=2)
+    source+=map_node('CheckerboardMap','check52',num_u_tiles=5,num_v_tiles=4)
+    source+=selector_decl('red52',D(albedo=color,specular=spec,roughness=.24))
+    source+=selector_decl('blue52',D(albedo='Rgb(.03,.13,.8)',specular=.22,roughness=.7))
+    source+=selector_decl('leaf52',D(albedo='Rgb(.08,.72,.16)',specular=.45,roughness=.48))
+    source+=third+extra
+    scene('blend52-'+label,[material],[key,env],maps=source)
+
+def layer52(mask,space=0,front='DwaBaseMaterial("/red52")'):
+    return ('DwaLayerMaterial',f'["material_A"]={front},["material_B"]=DwaBaseMaterial("/blue52"),["mask"]={mask},["blend_color_space"]={space}')
+
+def mix52(amount,mode,first='DwaBaseMaterial("/red52")'):
+    return ('DwaMixMaterial',f'["material0"]={first},["material1"]=DwaBaseMaterial("/leaf52"),["material2"]=DwaBaseMaterial("/blue52"),["mix"]={amount},["mix_interpolation"]={mode}')
+
+weight52='bind(AttributeMap("/uv52"),1.5)'
+for mode in range(4):
+    blend52_scene('mix'+str(mode),mix52(weight52, mode))
+for space in range(3):
+    blend52_scene('layer'+str(space),layer52(.35,space))
+blend52_scene('paint',layer52(weight52),color='bind(CheckerboardMap("/check52"),Rgb(.8,.4,.15))',spec=0)
+blend52_scene('nested',mix52(.27,0,'DwaLayerMaterial("/inner52")'),selector_decl('inner52',layer52(weight52)))
+blend52_scene('metal',layer52(.62,0,'DwaBaseMaterial("/metal52")'),third=selector_decl('metal52',D(metallic=1,metallic_color='Rgb(.7,.32,.04)',roughness=.3)))
+blend52_scene('glass',layer52(.38,0,'DwaBaseMaterial("/glass52")'),third=selector_decl('glass52',D(transmission=1,transmission_color='Rgb(.7,.83,1)',roughness=.38)))
+blend52_scene('incompatible',layer52(.7,0,'DwaBaseMaterial("/other52")'),third=selector_decl('other52',D(refractive_index=1.28)))
+
+# Compare prototype-space displacement followed by native instance placement.
+def instanced_autobump52(label, nested=False, mirrored=False, moving=False,
+                         enabled=True, tangent=False):
+    name = 'bump52-' + label
+    instanced(name, nested)
+    path = Path(name + '.rdla')
+    text = path.read_text()
+    if tangent:
+        maps = map_node('NoiseMap_v2', 'relief', space=6, seed=7,
+                        frequency_multiplier=48, max_level=1, color='true')
+        shader = 'VectorDisplacement("/instDisp")'
+        options = '["vector"]=bind(NoiseMap_v2("/relief")),["source_space"]=0,["tangent_space_style"]=1,["factor"]=.008'
+    else:
+        maps = map_node('NoiseMap_v2', 'relief', space=0, seed=3,
+                        frequency_multiplier=55, max_level=1)
+        shader = 'NormalDisplacement("/instDisp")'
+        options = '["height"]=bind(NoiseMap_v2("/relief"),.008),["zero_value"]=.5,["height_multiplier"]=.8'
+    maps += shader + '{' + options + ',["bound_padding"]=.02,["autobump"]=' + str(enabled).lower() + '}\n'
+    token = 'RdlMeshGeometry("/g0"){'
+    assert text.count(token) == 1
+    text = text.replace(token, maps + token)
+    for i in range(2):
+        slot = '{RdlMeshGeometry("/g%d"),"",DwaBaseMaterial("/m%d"),LightSet("/ls"),' % (i, i)
+        assert text.count(slot + 'undef(),undef()}') == 1
+        text = text.replace(slot + 'undef(),undef()}', slot + shader + ',undef()}')
+    if mirrored:
+        text = text.replace('Vec3(.7,1.3,.6)', 'Vec3(-.7,1.3,.6)')
+    if moving:
+        text = text.replace('SceneVariables{', 'SceneVariables{["enable_motion_blur"]=true,["motion_steps"]={-.25,.25},')
+        token = 'RdlInstancerGeometry("/many"){'
+        text = text.replace(token, token +
+                            '["velocities"]={Vec3(24,0,0),Vec3(0,22,0),Vec3(-16,0,0),Vec3(0,12,10)},')
+    path.write_text(text)
+
+
+instanced_autobump52('relief')
+instanced_autobump52('control', enabled=False)
+instanced_autobump52('mirror', nested=True, mirrored=True)
+instanced_autobump52('moving', nested=True, moving=True)
+instanced_autobump52('tangent', tangent=True)
+
+# Keep direct and BSDF proposals live. Close lights subtend a large angle at the receiver.
+for shape,kind,size in [('rect','RectLight','["width"]=2.2,["height"]=1.7'),('disk','DiskLight','["radius"]=1.1')]:
+    for moving in (False,True):
+        location='rotate(-90,1,0,0)*translate(.12,.48,.12)'
+        if moving:
+            location='blur('+location+',rotate(-76,1,0,0)*translate(.5,.7,.25))'
+        source=(kind,'["node_xform"]='+location+','+size+',["intensity"]=1,["visible_in_camera"]=0')
+        name='studio52-'+shape+('-moving' if moving else '')
+        scene(name,[],[source],floor=D(albedo='Rgb(.72,.72,.72)',specular=.18,roughness=.38))
+        with open(name+'.rdla') as stream:
+            text=stream.read().replace('rotate(-14,1,0,0)*translate(0,1.4,4.2)','rotate(-48,1,0,0)*translate(0,2.1,1.9)')
+        with open(name+'.rdla','w') as stream:
+            stream.write(text.replace('["image_width"]=320,["image_height"]=160','["image_width"]=192,["image_height"]=96'))
+
+for label in ('relief','control','mirror','moving','tangent'):
+    path=Path('bump52-'+label+'.rdla')
+    data=path.read_text().replace('["roughness"]=0.3','["roughness"]=0.3,["specular"]=0').replace('["metallic"]=1','["metallic"]=0')
+    Path('bump52-'+label+'-matte.rdla').write_text(data)
+
+def mesh_emitter52(label, faces, height=.48, transform='', normalized='true'):
+    points=[(-.98,-.73),(1.22,-.73),(1.22,.97),(-.98,.97),(.12,.12)]
+    vertices=','.join('Vec3(%g,%g,%g)'%(x,height,z) for x,z in points)
+    indices=','.join(str(index) for face in faces for index in face)
+    counts=','.join(str(len(face)) for face in faces)
+    geo='RdlMeshGeometry("/emitter52")'
+    declaration=geo+'{["is_subd"]=false,["vertex_list_0"]={'+vertices+'},["vertices_by_index"]={'+indices+'},["face_vertex_count"]={'+counts+'}}\n'
+    light=('MeshLight','["geometry"]='+geo+',["normalized"]='+normalized+',["intensity"]=1,["visible_in_camera"]=0'+transform)
+    name='mesh52-'+label
+    scene(name,[],[light],maps=declaration,floor=D(albedo='Rgb(.72,.72,.72)',specular=.18,roughness=.38))
+    path=Path(name+'.rdla')
+    data=path.read_text().replace('rotate(-14,1,0,0)*translate(0,1.4,4.2)','rotate(-48,1,0,0)*translate(0,2.1,1.9)')
+    path.write_text(data.replace('["image_width"]=320,["image_height"]=160','["image_width"]=192,["image_height"]=96'))
+
+mesh_emitter52('quad',[(0,1,2,3)])
+mesh_emitter52('tri',[(0,1,2)])
+mesh_emitter52('split',[(0,1,4),(1,2,4),(2,3,4),(3,0,4)])
+mesh_emitter52('far',[(0,1,2,3)],height=12)
+mesh_emitter52('reverse',[(0,3,2,1)])
+mesh_emitter52('motion',[(0,1,2,3)],transform=',["node_xform"]=blur(translate(0,0,0),translate(.4,.1,.2))')
+mesh_emitter52('raw',[(0,1,2,3)],normalized='false')
+
+
+# Coated base facets and the coat's independent bump, with and without refraction.
+facet_coat = dict(show_clearcoat='true', clearcoat=.85, clearcoat_roughness=.32,
+                  clearcoat_refractive_index=1.5, roughness=.42, metallic=1,
+                  metallic_color='Rgb(.92,.9,.85)')
+facet_coat_normal = dict(use_independent_clearcoat_normal='true',
+                         independent_clearcoat_normal='ImageNormalMap("/relief")')
+facet_scene('coat', 'relief', [
+    facet_coat | dict(clearcoat_bending='false'),
+    facet_coat | dict(clearcoat_bending='true', clearcoat_thickness=.5,
+                      clearcoat_attenuation_color='Rgb(.85,.65,.45)'),
+    facet_coat | facet_coat_normal | dict(clearcoat_bending='true', clearcoat_internal_reflections='true'),
+    facet_coat | facet_coat_normal | dict(clearcoat_bending='false', clearcoat_model=0),
+], [key, env])
+facet_scene('coat-furnace', 'relief', [
+    facet_coat | dict(clearcoat_bending='true', clearcoat_internal_reflections='true',
+                      roughness=r, metallic_color='Rgb(.99,.99,.99)')
+    for r in (.24, .65)
+], [('EnvLight', '["intensity"]=1')])
+
+# A strong base map keeps the original glossy lobe under the physical stack.
+# The same stack with a flat map can instead use the layer walk.
+facet_stack = dict(physical_layers='true', layer_walk='true',
+                   layer_1_mask=.45, layer_1_ior=1.5, layer_1_roughness=.29,
+                   layer_1_thickness_mm=.2, layer_1_absorption='Rgb(.8,.9,.95)',
+                   layer_2_mask=.55, layer_2_ior=1.35, layer_2_roughness=.48,
+                   layer_2_normal='Vec3(.2,.1,.97)', layer_2_thickness_mm=.12,
+                   layer_2_scattering='Rgb(3,3,3)')
+facet_substrates = [facet_stack | dict(metallic=1, roughness=.39),
+                   facet_stack | dict(roughness=.32, albedo='Rgb(.4,.25,.1)')]
+facet_scene('layers', 'relief', facet_substrates, [key, env])
+facet_scene('layers-flat', 'flat', facet_substrates, [key, env])
+
+
+def fabric52(**controls):
+    return 'DwaFabricMaterial', ','.join(f'["{name}"]={value}' for name, value in controls.items())
+
+
+fabric52_warp = dict(warp_color='Rgb(.8,.19,.08)', warp_roughness=.38, warp_thread_coverage=1)
+fabric52_dual = dict(use_independent_weft_attributes='true', warp_color='Rgb(.8,.19,.08)', warp_roughness=.38,
+                     weft_color='Rgb(.07,.34,.8)', weft_roughness=.7, warp_thread_coverage=.5)
+fabric52_sun = ('DistantLight', '["node_xform"]=rotate(-48,1,0,0)*translate(.6,2,1.8),["intensity"]=4')
+scene('fabric52-weave', [fabric52(**fabric52_warp),
+                        fabric52(**fabric52_dual, warp_thread_elevation=28),
+                        fabric52(**fabric52_dual, use_UVs_for_thread_direction='false')],
+      [fabric52_sun])
+scene('fabric52-sampling', [fabric52(**fabric52_dual, warp_thread_elevation=28, casts_caustics='true'),
+                           fabric52(show_diffuse='false', **fabric52_warp)],
+      [key, env])
+scene('fabric52-diffuse', [fabric52(show_specular='false'),
+                          fabric52(fabric_diffuse_scattering=1),
+                          fabric52(fabric_diffuse_scattering=0, warp_color='Rgb(0,0,0)',
+                                   diffuse_transmission_color='Rgb(.2,.6,.35)')],
+      [key, env])
+fabric52_map = 'ConstantColorMap("/thread52"){["color_value"]=Rgb(.26,.65,.41)}\n'
+scene('fabric52-mapped', [fabric52(warp_thread_direction='bind(ConstantColorMap("/thread52"),Vec3(1,0,0))',
+                                  warp_color='bind(ConstantColorMap("/thread52"),Rgb(.9,.6,.7))',
+                                  warp_thread_elevation=32, warp_thread_coverage=1),
+                         fabric52(warp_thread_direction='Vec3(.26,.65,.41)', warp_color='Rgb(.234,.39,.287)',
+                                  warp_thread_elevation=32, warp_thread_coverage=1)],
+      [fabric52_sun], maps=fabric52_map)
+
+
+# Projected textures use different colors and oriented edges on the cube faces.
+def triplanar52(label, extra='', wrap='true', source_space='"raw"', file='"tx/corners.tx"', **params):
+    name = 'triplanar52-' + label
+    kind = 'ProjectTriplanarMap_v2'
+    controls = dict(projection_mode=1, number_of_textures=1, source_color_space=source_space,
+                    positive_x_texture=file, positive_x_wrap_around=wrap)
+    controls.update(params)
+    maps = extra + map_node(kind, 'tri52', **controls)
+    material = D(albedo=map_bind(kind, 'tri52'), specular=0)
+    scene(name, [material], [key, env], maps=maps)
+    path = Path(name + '.rdla')
+    path.write_text(path.read_text().replace('["image_width"]=320,["image_height"]=160',
+                                             '["image_width"]=160,["image_height"]=80'))
+
+
+triplanar52('single')
+triplanar52('projector', projection_mode=0, projector='PerspectiveCamera("/triProjector52")',
+            extra='PerspectiveCamera("/triProjector52"){["node_xform"]=rotate(34,0,1,0)*translate(.12,.22,.07)}\n',
+            wrap='false', positive_x_scale='Vec2(.43,.64)', positive_x_offset='Vec2(.09,.04)',
+            positive_x_rotation=27, positive_x_rotation_center='Vec2(.13,-.08)')
+triplanar52('trs', projection_mode=2, number_of_textures=3, TRS_order=4, rotation_order=2,
+            translate='Vec3(.05,.1,.2)', rotate='Vec3(27,-14,19)', scale='Vec3(.65,1.3,1.1)',
+            positive_y_texture='"tx/corners.tx"', positive_z_texture='"tx/corners.tx"',
+            positive_y_active='false', positive_z_swap_st='true', positive_z_invert_s='true',
+            positive_y_rotation=32, randomize_flip='true', randomize_rotation='true',
+            randomize_offset='true', random_seed=925, transition_width=.8)
+triplanar52('six', number_of_textures=6,
+            projection_matrix='rotate(146,0,1,0)', transition_width=1,
+            positive_y_texture='"tx/corners.tx"', positive_z_texture='"tx/A.1001.exr"',
+            negative_x_texture='"tx/B.1001.exr"', negative_y_texture='"tx/B.1002.exr"',
+            negative_z_texture='"tx/corners.tx"', negative_z_invert_t='true')
+triplanar52('explicit', input_position_source=2,
+            input_position='bind(AttributeMap("/triUV52"),Vec3(3,3,3))',
+            input_normal='Vec3(0,0,1)', positive_x_scale='Vec2(.7,.5)',
+            extra=map_node('AttributeMap', 'triUV52', map_type=2))
+triplanar52('hex', hex_tiling='true', wrap='false', hex_rotation=.83,
+            hex_offset=.61, hex_falloff=.37, random_seed=-41, transition_width=.9,
+            positive_x_rotation=13, positive_x_scale='Vec2(.37,.54)')
+triplanar52('minified', projection_mode=2, scale='Vec3(.19,1.1,.19)',
+            positive_x_rotation=32, positive_x_scale='Vec2(.23,.44)')
+
+# Typed MaterialX remapping and conditional selection.
+mx52_range = [
+    ('ND_range_color3', {'in': 'Rgb(.9,.6,.35)', 'inlow': 'Rgb(.8,.3,.2)',
+        'inhigh': 'Rgb(.2,.3,.8)', 'outlow': 'Rgb(.35,.25,.3)',
+        'outhigh': 'Rgb(.8,.8,.9)', 'gamma': 'Rgb(.5,1.3,2)'}),
+    ('ND_remap_color3FA', {'in': map_bind('ND_range_color3', 'mx52_0'),
+        'inlow': .2, 'inhigh': .45, 'outlow': .16, 'outhigh': .65,
+        'gamma': 1.8, 'doclamp': 'true'}),
+    ('ND_range_vector2FA', {'in': 'Vec2(.25,.68)', 'inlow': .1, 'inhigh': .7,
+        'outlow': .15, 'outhigh': .75, 'disable': 'true'}),
+    ('ND_remap_float', {'in': map_bind('ND_range_color3', 'mx52_0', '.85'),
+        'inlow': .3, 'inhigh': .6, 'outlow': .22, 'outhigh': .88, 'gamma': .75}),
+]
+scene('mx52-remap', [map_ball(map_bind(kind, f'mx52_{i}')) for i, (kind, _) in enumerate(mx52_range)],
+      [key, env], maps=''.join(map_node(kind, f'mx52_{i}', **attrs)
+                               for i, (kind, attrs) in enumerate(mx52_range)))
+
+mx52_compare = [
+    ('ND_ifequal_color3', dict(in1='Rgb(.45,.1,.7)', in2='Rgb(.2,.6,.25)',
+        value1=map_bind('CheckerboardMap', 'mx52_check', '1'), value2=.75)),
+    ('ND_ifgreater_color3', dict(in1='Rgb(.6,.5,.1)', in2='Rgb(.12,.25,.8)',
+        value1=.35, value2=.35)),
+    ('ND_ifgreatereq_color3', dict(in1='Rgb(.6,.5,.1)', in2='Rgb(.12,.25,.8)',
+        value1=.35, value2=.35)),
+    ('ND_ifgreater_vector2', dict(in1='Vec2(.4,.6)', in2='Vec2(.7,.12)',
+        value1=.35, value2=.65, disable='true')),
+]
+scene('mx52-conditional', [map_ball(map_bind(kind, f'mx52_{i}')) for i, (kind, _) in enumerate(mx52_compare)],
+      [key, env], maps=map_node('CheckerboardMap', 'mx52_check', color_A='Rgb(.25,.25,.25)',
+                               color_B='Rgb(.75,.75,.75)') +
+      ''.join(map_node(kind, f'mx52_{i}', **attrs) for i, (kind, attrs) in enumerate(mx52_compare)))
+
+
+
+# Glitter off stays native. Strict Metal rejects both active coordinate modes.
+glitter52_base = dict(albedo='Rgb(.08,.095,.13)', specular=0, glitter_density=48,
+                      glitter_size_A=.013, glitter_roughness_A=.14, glitter_seed=73)
+scene('glitter52-off', [D(show_glitter='false', **glitter52_base)], [key, env])
+scene('glitter52-object-reject', [D(show_glitter='true', glitter_space=4, **glitter52_base)], [key, env])
+scene('glitter52-reference-reject', [D(show_glitter='true', glitter_space=5, **glitter52_base)], [key, env])
+
+# Copy the sphere's positions and normals into authored reference primvars.
+with open('glitter52-reference-reject.rdla') as glitter52_file:
+    glitter52_text = glitter52_file.read()
+glitter52_mesh = 'RdlMeshGeometry("/g0"){'
+glitter52_head, glitter52_geometry = glitter52_text.split(glitter52_mesh, 1)
+glitter52_decl = ''
+glitter52_refs = [('ref_P', 'vertex_list_0'), ('ref_N', 'normal_list')]
+for glitter52_key, glitter52_attr in glitter52_refs:
+    glitter52_values = glitter52_geometry.split(f'["{glitter52_attr}"]={{', 1)[1].split('}', 1)[0]
+    glitter52_decl += (f'UserData("/{glitter52_key}"){{["vec3f_key"]="{glitter52_key}",'
+                       f'["vec3f_values_0"]={{{glitter52_values}}}}}\n')
+with open('glitter52-reference-reject.rdla', 'w') as glitter52_file:
+    glitter52_file.write(glitter52_head + glitter52_decl + glitter52_mesh +
+                         '["primitive_attributes"]={UserData("/ref_P"),UserData("/ref_N")},' +
+                         glitter52_geometry)
+
+# MultiChannelToFloatMap is a nearest-axis mask, not a component extractor.
+for suffix, entries in [
+    ('rgb', [(0,'.94,.08,.04',.2),(1,'.1,.8,.06',.5),(2,'.08,.04,.86',.3),(1,'.8,0,0',1)]),
+    ('cmyw', [(3,'0,.84,.9',.4),(4,'.9,0,.81',.4),(5,'.88,.86,0',.4),(6,'.7,.7,.7',.4)]),
+    ('cut', [(6,'.45,.45,.45',.2),(0,'0,0,0',1),(3,'.1,.9,.95',.5),(4,'.95,0,.95',.01)])]:
+    multi_kind = 'MultiChannelToFloatMap'
+    scene('channels52-'+suffix, [map_ball(map_bind(multi_kind, f'channel{i}')) for i in range(4)],
+          [key, env], maps=''.join(map_node(multi_kind, f'channel{i}', mode=mode,
+          input=f'Rgb({color})', tolerance=tolerance) for i,(mode,color,tolerance) in enumerate(entries)))
+
+# Height-atlas node sequence used on the working sculpture.
+uv52 = map_node('ND_texcoord_vector2','uv52',index=0)
+uv52 += map_node('ND_clamp_vector2','bounds52',**{'in':map_bind('ND_texcoord_vector2','uv52','Vec2(1,1)'),
+                'low':'Vec2(0,0)', 'high':'Vec2(1.999999,.999999)'})
+uv52 += map_node('ND_convert_vector2_vector3','height52',
+                 **{'in':map_bind('ND_clamp_vector2','bounds52','Vec2(1,1)')})
+convert52 = [('float_color3','.47'),('float_vector2','.81'),('float_vector3','.33'),
+             ('color3_vector3','Rgb(.3,.2,.77)'),('color3_vector2','Rgb(.38,.57,.99)'),
+             ('vector2_color3','Vec2(.3,.75)'),('vector3_color3','Vec3(.2,.6,.8)'),
+             ('vector3_vector2','Vec3(.7,.4,.6)')]
+for k in (0,4):
+    group52 = [('ND_convert_'+variant, val) for variant,val in convert52[k:k+4]]
+    scene('convert52-'+str(k), [map_ball(map_bind(kind,'cvt'+str(i))) for i,(kind,_) in enumerate(group52)],
+          [key,env], maps=''.join(map_node(kind,'cvt'+str(i),**{'in':val}) for i,(kind,val) in enumerate(group52)))
+scene('convert52-atlas',[map_ball(map_bind('ND_convert_vector2_vector3','height52'))],
+      [key,env], maps=uv52)
