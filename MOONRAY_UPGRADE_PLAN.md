@@ -2,12 +2,13 @@
 
 Written 2026-12-26. Updated as each topic lands.
 
-**Batches 1 to 46 are built and installed. Batches 47 through 51 are merged, built and staged, not installed. "Not built" in older rows is out of date. Where to continue: [handover](fork-notes/HANDOVER.md). Batch 43 published the source to the owner's fork, nothing after it was pushed.**
+**Batches 1 to 46 are built and installed. Batches 47 through 52 are merged, built and staged, not installed. "Not built" in older rows is out of date. Where to continue: [handover](fork-notes/HANDOVER.md). Batch 43 published the source to the owner's fork, nothing after it was pushed.**
 
 ## Progress
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 52 • hosted rendering | moonray from 1849d1f | 4625c52 | Direct CPU and XPU recovered from visible scene-switch and pause stalls. 20 scheduler tests. See [production limits](fork-notes/batch-52/README.md) before promotion. |
 | Batch 52 • specialized state outputs | moonray from 4e46a25 | 1849d1f | 29.72 s warm on Veiled Face at 64 spp, 9.48% residual and estimated 1.42x at equal quality. |
 | Batch 52 • film-owned outputs | moonray from 6ca66fb | b1260ac | Leave ordinary beauty and alpha to the film. Preserve closest hit depth. |
 | Batch 52 • MaterialX conversions | moonray from d4f24fe | 754c1a1 | Nine typed conversions including clamped atlas UVs. |
