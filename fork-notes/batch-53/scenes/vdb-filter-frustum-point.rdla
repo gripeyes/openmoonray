@@ -19,7 +19,7 @@ PerspectiveCamera("/camera") {
 VdbLightFilter("/vdb") {
     ["vdb_map"] = "frustum-density.vdb",
     ["density_grid_name"] = "density",
-    ["node_xform"] = translate(0.17, -0.12, -1.5),
+    ["node_xform"] = scale(28, 28, 28) * translate(0.84, 0.84, 2),
     ["vdb_interpolation_type"] = "point",
 }
 local key = SphereLight("/key") {

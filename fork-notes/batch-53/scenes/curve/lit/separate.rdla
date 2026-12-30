@@ -1,0 +1,70 @@
+SceneVariables {
+    ["image_width"] = 96,
+    ["image_height"] = 72,
+    ["sampling_mode"] = 0,
+    ["pixel_samples"] = 32,
+    ["scene_scale"] = 1,
+    ["bsdf_samples"] = 1,
+    ["light_samples"] = 1,
+    ["max_diffuse_depth"] = 2,
+    ["max_hair_depth"] = 2,
+    ["lights_visible_in_camera"] = false,
+}
+PerspectiveCamera("/camera") {
+    ["node_xform"] = translate(0, 0, 5),
+    ["focal"] = 30,
+}
+local key = SphereLight("/key") {
+    ["node_xform"] = translate(-2.2, 1.3, 2.8),
+    ["radius"] = 0.16,
+    ["intensity"] = 18,
+    ["normalized"] = true,
+}
+local rim = SphereLight("/rim") {
+    ["node_xform"] = translate(1.7, 0.9, -0.6),
+    ["radius"] = 0.13, ["intensity"] = 12, ["normalized"] = true,
+}
+local env = EnvLight("/env") {
+    ["color"] = Rgb(1, 0.9, 0.8), ["intensity"] = 1,
+}
+local lights = LightSet("/lights") {env}
+local backdrop = RdlMeshGeometry("/backdrop") {
+    ["vertex_list_0"] = {Vec3(-3,-2,-1), Vec3(3,-2,-1), Vec3(3,2,-1), Vec3(-3,2,-1)},
+    ["face_vertex_count"] = {4},
+    ["vertices_by_index"] = {0, 1, 2, 3},
+    ["is_subd"] = false,
+}
+local strands = RdlCurveGeometry("/round") {
+    ["curve_type"] = 0,
+    ["curves_subtype"] = 1,
+    ["curves_vertex_count"] = {3, 2},
+    ["vertex_list_0"] = {Vec3(-0.88,-0.75,0), Vec3(-0.31,0.12,0.08), Vec3(-0.69,0.76,0.22),
+                         Vec3(0.25,-0.65,0.02), Vec3(0.84,0.6,0.27)},
+    ["radius_list"] = {0.15, 0.085, 0.045, 0.07, 0.14},
+}
+local neutral = DwaBaseMaterial("/neutral") {
+    ["albedo"] = Rgb(0, 0, 0), ["specular"] = 0,
+}
+local ochre = HairMaterial_v3("/fiber") {
+    ["use_optimized_sampling"] = false,
+    ["hair_color"] = Rgb(0.7, 0.18, 0.07),
+    ["show_primary_specular"] = true,
+    ["show_secondary_specular"] = true,
+    ["show_transmission"] = true,
+    ["show_multiple_scattering"] = true,
+    ["primary_specular_roughness"] = 0.38,
+    ["primary_specular_offset"] = -5.0,
+    ["primary_specular_tint"] = Rgb(0.91, 0.66, 0.23),
+    ["use_independent_secondary_specular_roughness"] = true,
+    ["independent_secondary_specular_roughness"] = 0.32,
+    ["secondary_specular_tint"] = Rgb(0.61, 0.93, 0.42),
+    ["use_independent_transmission_roughness"] = true,
+    ["independent_transmission_roughness"] = 0.29,
+    ["transmission_azimuthal_roughness"] = 0.44,
+    ["transmission_tint"] = Rgb(0.71, 0.6, 0.89),
+    ["direct_transmission_saturation"] = 0.68,
+    ["fresnel_type"] = 1,
+}
+
+GeometrySet("/geometry") {backdrop, strands}
+Layer("/layer") {{backdrop, "", neutral, lights}, {strands, "", ochre, lights}}

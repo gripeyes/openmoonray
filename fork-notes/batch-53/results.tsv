@@ -39,3 +39,17 @@ addMaterial.dwaswitchmaterial-choice-outside-0-to-63.2718b07105	SOURCE-COVERED	D
 -	INVENTORY	Group 5 gate count	-	OPEN 89; queued 32; source-covered 2; source-inventory 0; partial 0; untouched 55; historical closed 0; new closed 0. Distinct gate IDs, source only unless historical closure evidence.
 -	INVENTORY	Group 6 gate count	-	OPEN 33; queued 11; source-covered 0; source-inventory 0; partial 0; untouched 22; historical closed 0; new closed 0. Distinct gate IDs, source only unless historical closure evidence.
 -	PARTIAL BUILD	Frozen combined renderer	af29a06	Heavy gate: Metal and 112 host translation units compiled. Five libraries linked against cached dependencies. PBR and final coherent executable link blocked by scratch cap. No renderer source repair or render.
+-	FAILED	Metal lighting from emissive volumes	7de70ef	Not implemented. Receivers were 13 to 21% too dark, so Metal now refuses these scenes and falls back. Mixed box and mesh scenes confirmed falling back. Camera-only emission still runs natively.
+-	FAILED	Fixture coverage	fdc5576	hair-v3-multiple-scattering stays almost black on both sides, with or without environment light, and tests nothing. The original v3 reflection scenes contain almost no reflected light. Use scenes/curve/lit. The frustum filter scenes were black until the filter was scaled to the grid.
+-	OPEN	Overlap scattering red channel	fdc5576	Red shift -0.33% sum, -0.74% MAX, -0.69% RND. Unchanged at 30 pixel_samples for sum and MAX. Unexplained.
+-	UPSTREAM	Vectorized CPU combined hair sampler with glints	-	Mean red +19% and blue +46% over scalar CPU at 48 pixel_samples. Metal is within 0.7% of scalar. Separate lobes agree on all three.
+-	UPSTREAM	Vectorized CPU deep volumes	-	Writes no volume samples. Scalar CPU does and is the reference.
+-	MEASURED	Emissive box and sphere bounds	fbf454c	Before: empty per-step bounds, 2 of 12 runs aborted and others exhausted memory. After: numerical bounds test passes, 30 of 30 renders finish.
+-	MEASURED	Box, mesh and overlapping volumes	fdc5576	Mean shifts 0 to 0.26% apart from the red channel above. Box absorption equals the analytic value on scalar, vectorized and Metal.
+-	MEASURED	VDB volumes	b0cf5e5	All within 0.3%. Before the bounds fix scattering was up to 8.6% too bright at the edges and shadow 3.9% off. Intersecting and rotating-motion scenes refuse as intended.
+-	MEASURED	VDB frustum filters	eba31a1	Point, box and quadratic +0.37%, the same as the ordinary-grid control at +0.36%.
+-	MEASURED	Curves	5678be4	Linear, Bezier and B-spline, flat and round, static and moving. Mean shifts up to 1.4%, highest in the noisy moving B-spline scenes.
+-	MEASURED	Hair v3 under environment light	fdc5576	Transmission was 31 to 38% too bright, all orders 13 to 23%. Now within 0.7% for every combined-sampler lobe and 1.0% for separate lobes. Causes: indirect ray start on round strands and saturation applied after glossy bounces.
+-	MEASURED	Hair maps, layer, color correction, diffuse and SSS	91543ec	Mean shifts up to 0.37%. Hair maps had never reached the native map graph.
+-	MEASURED	Deep images	eba31a1	Three probe pixels and all-pixel volume opacity against scalar CPU. Interior opacity 0.440918 on both, image mean 0.0505 and 0.0506. Largest interior pixel difference 0.0066. Deep IDs, presence and Nuke import not tested.
+-	MEASURED	Veiled Face, switches off	fdc5576	Interleaved with Batch 52, 64 spp. Warm 29.08 s against 29.28 s, cold 33.19 s against 33.08 s. All four images match pixel for pixel. Below the 31.206 s ceiling.

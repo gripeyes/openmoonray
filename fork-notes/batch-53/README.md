@@ -1,9 +1,13 @@
 # Batch 53 native Metal parity
 
-The analytic box failed the earlier six-sample absorption comparison at (48,36). The CPU vectorized pixel was white and the native Metal pixel was (0.742, 0.483, 0.255). Compare scalar, vectorized and the closed mesh control on 989fc3f before testing the candidate CPU boundary correction. See the [handover](../HANDOVER.md).
+Status on 30 December 2026. All libraries of `batch-53-together` link, and the scratch build at `fdc5576` renders. It is not merged, not installed and not opened in Houdini. Every new Metal feature stays behind a switch that is off in the repository.
 
-The [checklist](checklist.tsv) covers the renderer's native scene, filter and accelerator gates. The [results](results.tsv) preserve failures and historical picture evidence. The [qualification queue](to-test.tsv) lists feature commits awaiting picture qualification, test inputs, expected CPU behavior and prerequisites. Test prerequisites first, reading the queue from the bottom.
+**Still wrong or missing.** Metal cannot light objects from glowing volumes and falls back instead. Overlapping scattering volumes are up to 0.74% too dark in red, unexplained. The multiple-scattering hair fixture is too dark to test anything. Two upstream faults concern the vectorized CPU, not Metal: combined glints and deep volumes. Use scalar as the reference there.
 
-Phase 1 permits source checks, small compiles and numeric programs. CPU and native Metal pictures, combined-feature comparisons and performance measurements await the owner's testing signal. Each group uses the Batch 52 warm Veiled Face baseline of 29.72 s at 64 spp, with a 5% ceiling of 31.206 s.
+**Fixed and measured in a running renderer.** Glowing boxes and spheres no longer crash. The box absorption failure was a CPU fault, corrected in `233733d`. VDB edges, round hair strands, hair transmission color and hair maps now match the CPU. With the switches off, Veiled Face matches Batch 52 pixel for pixel at the same speed.
 
-Feature work stopped at the owner’s request. Seven topic cutoffs are combined on `batch-53-together` at `af29a06`. The PBR and executable links are pending. See the [integration handover](../HANDOVER.md).
+**Not tested.** Maps, lights, cameras, glitter, Toon, material and checkpoint candidates still in the [queue](to-test.tsv). Houdini, Arras, deep IDs and the unexplained Qt crash of Batch 52. The mcrt_computation, moonray_gui, hdMoonray debug and test targets were not rebuilt against the changed headers.
+
+The [results](results.tsv) hold every measurement, failures included. The [checklist](checklist.tsv) covers the native scene, filter and accelerator gates. Lit hair scenes are in [scenes/curve/lit](scenes/curve/lit). [volume-bounds-test.cc](volume-bounds-test.cc) checks the box and sphere bounds.
+
+Feature work stopped at the owner’s request. Seven topic cutoffs are combined on `batch-53-together` at `af29a06`. See the [integration handover](../HANDOVER.md).
