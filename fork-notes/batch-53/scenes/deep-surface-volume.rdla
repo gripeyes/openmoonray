@@ -1,0 +1,52 @@
+SceneVariables {
+    ["image_width"] = 96,
+    ["image_height"] = 72,
+    ["pixel_samples"] = 6,
+    ["sampling_mode"] = 0,
+    ["sample_clamping_value"] = 0,
+    ["scene_scale"] = 1,
+    ["bsdf_samples"] = 1,
+    ["light_samples"] = 1,
+    ["volume_illumination_samples"] = 4,
+    ["max_volume_depth"] = 1,
+    ["max_diffuse_depth"] = 1,
+    ["lights_visible_in_camera"] = false,
+}
+PerspectiveCamera("/camera") {
+    ["node_xform"] = translate(0, 0, 5),
+    ["focal"] = 30,
+}
+local lights = LightSet("/lights") {}
+local card = RdlMeshGeometry("/card") {
+    ["vertex_list_0"] = {Vec3(-2.35, -1.72, -1.5), Vec3(2.35, -1.72, -1.5), Vec3(2.35, 1.72, -1.5), Vec3(-2.35, 1.72, -1.5)},
+    ["face_vertex_count"] = {4},
+    ["vertices_by_index"] = {0, 1, 2, 3},
+    ["is_subd"] = false,
+}
+local cardMaterial = DwaEmissiveMaterial("/cardMaterial") {
+    ["emission"] = Rgb(1, 1, 1),
+}
+local medium = RdlMeshGeometry("/medium") {
+    ["vertex_list_0"] = {Vec3(-0.65, -0.65, -0.6), Vec3(0.65, -0.65, -0.6), Vec3(0.65, 0.65, -0.6), Vec3(-0.65, 0.65, -0.6), Vec3(-0.65, -0.65, 0.6), Vec3(0.65, -0.65, 0.6), Vec3(0.65, 0.65, 0.6), Vec3(-0.65, 0.65, 0.6)},
+    ["face_vertex_count"] = {4, 4, 4, 4, 4, 4},
+    ["vertices_by_index"] = {3, 2, 1, 0, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7},
+    ["is_subd"] = false,
+    ["node_xform"] = translate(0, 0, 0),
+}
+local volume = BaseVolume("/volume") {
+    ["attenuation_color"] = Rgb(0.23, 0.56, 1.05),
+    ["diffuse_color"] = Rgb(0, 0, 0),
+    ["emission_color"] = Rgb(0.85, 0.31, 0.09),
+    ["anisotropy"] = 0,
+}
+local occluder = RdlMeshGeometry("/occluder") {
+    ["vertex_list_0"] = {Vec3(-2, -1.5, 0.9), Vec3(-0.3, -1.5, 0.9), Vec3(-0.3, 1.5, 0.9), Vec3(-2, 1.5, 0.9)},
+    ["face_vertex_count"] = {4},
+    ["vertices_by_index"] = {0, 1, 2, 3},
+    ["is_subd"] = false,
+}
+local front = DwaEmissiveMaterial("/front"){["emission"] = Rgb(0.2,0.6,0.8)}
+SceneVariables{["deep_format"] = 0}
+RenderOutput("/deep"){["output_type"] = "deep", ["result"] = 0, ["file_name"] = "surface-volume-deep.exr", ["channel_format"] = 0}
+GeometrySet("/geometry") {card, medium, occluder}
+Layer("/layer") {{card, "", cardMaterial, lights}, {medium, "", lights, volume}, {occluder, "", front, lights}}

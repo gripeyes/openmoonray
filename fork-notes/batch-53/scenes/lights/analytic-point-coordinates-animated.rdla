@@ -1,0 +1,24 @@
+SceneVariables {
+    enable_motion_blur=true, motion_steps={-.25,.25}, scene_scale=1, image_width=96, image_height=64, sampling_mode=0,
+    pixel_samples=64, lock_frame_noise=true, light_samples=2, bsdf_samples=2, max_depth=3
+}
+PerspectiveCamera("camera"){node_xform=translate(0,0,6),focal=36,film_width_aperture=24,near=.001}
+local st=UserData("st-values"){vec2f_key="st",vec2f_values_0={Vec2(.17,.18),Vec2(.78,.18),Vec2(.78,.76)},vec2f_values_1={Vec2(.79,.18),Vec2(.17,.18),Vec2(.18,.76)}}
+local inConflict=UserData("conflicting-uv"){vec2f_key="uv",vec2f_values_0={Vec2(.76,.19)}}
+local uv=UserData("uv-values"){vec2f_key="uv",vec2f_values_0={Vec2(.24,.26),Vec2(.23,.82),Vec2(.78,.81)}}
+local top=RdlPointGeometry("authored-st"){
+    vertex_list_0={Vec3(-1.3,.55,0),Vec3(0,.55,0),Vec3(1.3,.55,0)},
+    radius_list={.42},primitive_attributes={st,inConflict},
+    use_local_motion_blur=true, vertex_list_1={Vec3(-1.3,.65,0),Vec3(0,.65,0),Vec3(1.3,.65,0)}
+}
+local bottom=RdlPointGeometry("authored-uv"){
+    vertex_list_0={Vec3(-1.3,-.55,0),Vec3(0,-.55,0),Vec3(1.3,-.55,0)},
+    radius_list={.42},primitive_attributes={uv}
+}
+GeometrySet("geo"){top,bottom}
+local checker=CheckerboardMap("checker"){num_u_tiles=2,num_v_tiles=2,color_A=Rgb(.9,.06,.025),color_B=Rgb(.025,.15,.9)}
+local matte=DwaBaseMaterial("matte"){albedo=bind(checker,Rgb(1,1,1)),show_specular=false}
+local key=RectLight("key"){intensity=5,width=2,height=1.6,node_xform=rotate(-45,1,0,0)*translate(-.6,2.7,2)}
+local sky=EnvLight("sky"){intensity=.35}
+local lights=LightSet("lights"){key,sky}
+Layer("layer"){{top,"",matte,lights},{bottom,"",matte,lights}}

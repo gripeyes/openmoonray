@@ -1,0 +1,39 @@
+SceneVariables {
+    ["image_width"] = 96,
+    ["image_height"] = 72,
+    ["pixel_samples"] = 6,
+    ["sampling_mode"] = 0,
+    ["sample_clamping_value"] = 0,
+    ["scene_scale"] = 1,
+    ["bsdf_samples"] = 1,
+    ["light_samples"] = 1,
+    ["volume_illumination_samples"] = 4,
+    ["max_volume_depth"] = 1,
+    ["max_diffuse_depth"] = 1,
+    ["lights_visible_in_camera"] = false,
+}
+PerspectiveCamera("/camera") {
+    ["node_xform"] = translate(0, 0, 5),
+    ["focal"] = 30,
+}
+local lights = LightSet("/lights") {}
+local card = RdlMeshGeometry("/card") {
+    ["vertex_list_0"] = {Vec3(-2.35, -1.72, -1.5), Vec3(2.35, -1.72, -1.5), Vec3(2.35, 1.72, -1.5), Vec3(-2.35, 1.72, -1.5)},
+    ["face_vertex_count"] = {4},
+    ["vertices_by_index"] = {0, 1, 2, 3},
+    ["is_subd"] = false,
+}
+local cardMaterial = DwaEmissiveMaterial("/cardMaterial") {
+    ["emission"] = Rgb(1, 1, 1),
+}
+local occluder = RdlMeshGeometry("/occluder") {
+    ["vertex_list_0"] = {Vec3(-2, -1.5, 0.9), Vec3(-0.3, -1.5, 0.9), Vec3(-0.3, 1.5, 0.9), Vec3(-2, 1.5, 0.9)},
+    ["face_vertex_count"] = {4},
+    ["vertices_by_index"] = {0, 1, 2, 3},
+    ["is_subd"] = false,
+}
+local front = DwaEmissiveMaterial("/front"){["emission"] = Rgb(0.2,0.6,0.8)}
+SceneVariables{["deep_format"] = 0}
+RenderOutput("/deep"){["output_type"] = "deep", ["result"] = 0, ["file_name"] = "surface-volume-deep.exr", ["channel_format"] = 0}
+GeometrySet("/geometry") {card, occluder}
+Layer("/layer") {{card, "", cardMaterial, lights}, {occluder, "", front, lights}}

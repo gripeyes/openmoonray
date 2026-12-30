@@ -1,0 +1,25 @@
+SceneVariables {
+    enable_motion_blur=true, motion_steps={-.25,.25}, scene_scale=1, image_width=96, image_height=64, sampling_mode=0,
+    pixel_samples=64, lock_frame_noise=true, light_samples=2, bsdf_samples=2, max_depth=3
+}
+PerspectiveCamera("camera"){node_xform=translate(0,0,6),focal=36,film_width_aperture=24,near=.001}
+local stripe=UserData("point-tint"){color_key="pointTint",color_values_0={Rgb(.9,.08,.05),Rgb(.05,.8,.2),Rgb(.04,.18,.9)},color_values_1={Rgb(.04,.18,.9),Rgb(.9,.08,.05),Rgb(.05,.8,.2)}}
+local constant=UserData("constant-tint"){color_key="pointTint",color_values_0={Rgb(.09,.8,.8)}}
+local dots=RdlPointGeometry("dots"){
+    vertex_list_0={Vec3(-1.3,-.55,0),Vec3(0,-.55,0),Vec3(1.3,-.55,0)},
+    radius_list={.42},primitive_attributes={stripe},
+    use_local_motion_blur=true, vertex_list_1={Vec3(-1.3,-.35,0),Vec3(0,-.35,0),Vec3(1.3,-.35,0)}
+}
+local dot=RdlPointGeometry("dot"){
+    vertex_list_0={Vec3(-.75,.65,0)},radius_list={.42},primitive_attributes={constant}
+}
+local ball=SphereGeometry("ball"){node_xform=scale(.44,.44,.44)*translate(.6,.65,0)}
+GeometrySet("geo"){dots,dot,ball}
+local tint=AttributeMap("tint"){
+    map_type=0,primitive_attribute_name="pointTint",primitive_attribute_type=3,default_value=Rgb(.9,.65,.1)
+}
+local matte=DwaBaseMaterial("matte"){albedo=bind(tint,Rgb(1,1,1)),show_specular=false}
+local key=RectLight("key"){intensity=5,width=2,height=1.6,node_xform=rotate(-45,1,0,0)*translate(-.6,2.7,2)}
+local sky=EnvLight("sky"){intensity=.35}
+local lights=LightSet("lights"){key,sky}
+Layer("layer"){{dots,"",matte,lights},{dot,"",matte,lights},{ball,"",matte,lights}}
