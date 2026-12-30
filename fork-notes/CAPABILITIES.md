@@ -61,7 +61,8 @@ The CPU column is the vectorized renderer.
 | Skin: physical random walk, forward scattering, exit index | Runtime | Runtime | |
 | DwaBase walk interior and fibers | Runtime | Runtime with collision P, entry UVs, shading normals, fibers and authored RGB | Mixed instance overrides untested |
 | Skin diffusion and legacy walk | Runtime | Runtime | Up to 64 primary attempts, bounded crossings. Indirect paths continue from entry. |
-| Skin trace sets and crease attenuation | Runtime | Missing | Need exit eligibility and attenuation data |
+| Subsurface trace sets | Runtime | Runtime on DwaBase walk and diffusion | Skin-specific tests pending |
+| Crease attenuation | Runtime | Missing |
 | Presence, opacity, own normals for coat and fuzz | Runtime | Runtime | |
 | Light sets per lobe | Runtime | Runtime | Bounded to eight, noisy split-light tests |
 
@@ -76,9 +77,9 @@ The CPU column is the vectorized renderer.
 | Metal, Refractive, Emissive, Solid Dielectric | Runtime | Runtime for covered DWA controls |
 | Skin and Velvet v2 | Runtime | Runtime for moisture, artist-distance walk, fibers and velvet coverage |
 | Fabric and Toon | Runtime | Missing |
-| Switch, TwoSided | Runtime | Runtime for fixed switch and sided hits |
+| Switch, TwoSided | Runtime | Runtime for fixed switch, sided hits, fractional cutouts, walks and matching diffusion profiles |
 | Layer and Mix | Runtime | Missing |
-| Adjust and ColorCorrect | Runtime | Runtime on mesh adjustment fields and mapped or nested correction, HDR emission | Nested adjustments, corrected fractional presence, SSS, layered and filmed inputs |
+| Adjust and ColorCorrect | Runtime | Runtime on mesh adjustment fields and mapped or nested correction, HDR emission | Fractional ColorCorrect runtime tested. Nested adjustments, SSS, layered and filmed inputs |
 | Hair family | Runtime on balls, not on curves | Missing |
 | MaterialX graphs | Runtime for nodes in `moonray/materialx_shaders/ShaderStatus.md` | Runtime for selected float, RGB and vector math, compositing, checker, split, ramp and texture coordinate programs. Other nodes remain gated |
 

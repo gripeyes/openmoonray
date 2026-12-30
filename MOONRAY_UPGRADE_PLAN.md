@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 51 • subsurface membership | moonray from ca772e6 | 3c24660 | Six native cases covering trace sets, selected walks, diffusion and fractional cutouts. |
 | Batch 51 • native autobump | moonray from 4593c0e | ca772e6 | Eight native cases including vector and normal sums, magnitude selection and switches. Maximum channel mean shift 0.28%. |
 | Batch 51 • time-varying primvars | moonray from 3aa9f40 | 4593c0e | Authored shutter RGB forward, reversed and per vertex. Native means up to 2% high. |
 | Batch 51 • nested lighting | moonray from e7191d4 | 3aa9f40 | Tested 36 and 13 levels natively. CPU comparisons within 0.05% in means. |

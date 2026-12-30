@@ -1433,3 +1433,26 @@ for label, choice in [('cycle','65'),('mapped','bind(CheckerboardMap("/pick"),1)
                                   'DwaBaseMaterial("/m0"),LightSet("/ls"),SwitchDisplacement("/disp"),undef()')
     with open(name+'.rdla','w') as stream:
         stream.write(text)
+
+for label,member in [('inside','g0'),('outside','floor')]:
+    name='trace51-'+label
+    mask='TraceSet("/mask")'
+    scene(name,[interior(sss_trace_set=mask),legacy_medium(.15,bssrdf=1,sss_trace_set=mask)],
+          [key,env])
+    with open(name+'.rdla') as stream:
+        text=stream.read()
+    parts=['g0','g1'] if member=='g0' else [member]
+    with open(name+'.rdla','w') as stream:
+        stream.write(text+mask+'{'+','.join('{RdlMeshGeometry("/'+field+'"),""}' for field in parts)+'}\n')
+front51='DwaBaseMaterial("/front51")'
+back51='DwaBaseMaterial("/back51")'
+pair51=dwa_family('TwoSided',front_material=front51,back_material=back51)
+choice51=switch_material(0,material0=front51)
+scene('trace51-children',[choice51,pair51],[key,env],
+      maps=selector_decl('front51',interior())+selector_decl('back51',interior(walk_interior_density=.7)))
+scene('trace51-diffusion',[choice51,pair51],[key,env],
+      maps=selector_decl('front51',legacy_medium(.12,bssrdf=1))+selector_decl('back51',legacy_medium(.08,bssrdf=1)))
+sided_scene('trace51-cards',[pair51,pair51],selector_decl('front51',D(presence=.75,specular=0))+
+            selector_decl('back51',D(presence=.25,specular=0)))
+scene('trace51-cutouts',[choice51,dwa_family('ColorCorrect',input_material=front51)],[key,env],
+      maps=selector_decl('front51',D(presence=.35,specular=0)))
