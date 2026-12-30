@@ -1,0 +1,24 @@
+SceneVariables {
+    scene_scale=1, image_width=96, image_height=64, sampling_mode=0,
+    pixel_samples=64, lock_frame_noise=true, light_samples=2, bsdf_samples=2, max_depth=3
+}
+local islands=RdlMeshGeometry("islands"){
+    vertex_list_0={Vec3(-2,-1,0),Vec3(0,-1,0),Vec3(-1,1,0),
+                   Vec3(.1,-1,.1),Vec3(2,-1,.5),Vec3(1,1,.4)},
+    face_vertex_count={3,3},vertices_by_index={0,1,2,3,4,5},is_subd=false,
+    uv_list={Vec2(.06,.12),Vec2(.43,.11),Vec2(.19,.8),Vec2(.56,.2),Vec2(.94,.15),Vec2(.8,.92)},
+    node_xform=rotate(10,0,1,0)*translate(.12,-.2,0)
+}
+BakeCamera("camera"){geometry=islands,node_xform=translate(.3,.4,6),mode=3,bias=.006,
+                     map_factor=1.5,near=.001,far=60}
+local back=RdlMeshGeometry("back"){
+    vertex_list_0={Vec3(-3,-2,-.6),Vec3(3,-2,-.6),Vec3(3,3,-.6),Vec3(-3,3,-.6)},
+    face_vertex_count={4},vertices_by_index={0,1,2,3},is_subd=false
+}
+GeometrySet("geo"){islands,back}
+local shade=DwaBaseMaterial("shade"){albedo=Rgb(.56,.32,.19),show_specular=false}
+local backdrop=DwaBaseMaterial("backdrop"){albedo=Rgb(.14,.46,.34),show_specular=false}
+local key=RectLight("key"){intensity=7,width=2,height=1.6,node_xform=translate(-.6,2.1,3.8)}
+local sky=EnvLight("sky"){color=Rgb(.3,.32,.42),intensity=.5}
+local lights=LightSet("lights"){key,sky}
+Layer("layer"){{islands,"",shade,lights},{back,"",backdrop,lights}}

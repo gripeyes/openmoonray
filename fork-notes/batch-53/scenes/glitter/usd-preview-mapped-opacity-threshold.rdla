@@ -1,0 +1,48 @@
+SceneVariables {
+    ["image_width"] = 96,
+    ["image_height"] = 72,
+    ["pixel_samples"] = 64,
+    ["sampling_mode"] = 0,
+    ["sample_clamping_value"] = 0,
+    ["scene_scale"] = 1,
+    ["max_diffuse_depth"] = 1,
+    ["lights_visible_in_camera"] = false,
+}
+PerspectiveCamera("/camera") {
+    ["node_xform"] = translate(0, 0, 5),
+    ["focal"] = 30,
+}
+local key = SphereLight("/key") {
+    ["node_xform"] = translate(-1.3, 0.8, 1.65),
+    ["radius"] = 0.20,
+    ["intensity"] = 3,
+}
+local lights = LightSet("/lights") {key}
+local card = RdlMeshGeometry("/card") {
+    ["vertex_list_0"] = {Vec3(-2, -1.5, 0), Vec3(2, -1.5, 0), Vec3(2, 1.5, 0), Vec3(-2, 1.5, 0)},
+    ["face_vertex_count"] = {4},
+    ["vertices_by_index"] = {0, 1, 2, 3},
+    ["is_subd"] = false,
+    ["uv_list"] = {Vec2(1,0), Vec2(0,0), Vec2(0,1), Vec2(1,1)},
+}
+local threshold = ImageMap("/threshold") {
+    ["texture"] = "usd-preview-opacity-threshold.ppm",
+    ["gamma"] = "off",
+}
+local material = UsdPreviewSurface("/material") {
+    ["diffuseColor"] = Rgb(0.4, 0.3, 0.23),
+    ["roughness"] = 0.22,
+    ["opacityThreshold"] = bind(threshold, 0.75),
+    ["opacity"] = 0.45,
+    ["normal"] = Vec3(0.0, 0.0, 1.0),
+}
+local backing = RdlMeshGeometry("/backing") {
+    ["vertex_list_0"] = {Vec3(-3,-2,-1), Vec3(3,-2,-1), Vec3(3,2,-1), Vec3(-3,2,-1)},
+    ["face_vertex_count"] = {4},
+    ["vertices_by_index"] = {0, 1, 2, 3},
+    ["is_subd"] = false,
+}
+local stripe = CheckerboardMap("/stripe") { ["color_A"] = Rgb(0.65, 0.23, 0.06), ["color_B"] = Rgb(0.07, 0.25, 0.65) }
+local target = DwaBaseMaterial("/target") { ["show_specular"] = false, ["albedo"] = bind(stripe, Rgb(1,1,1)) }
+GeometrySet("/geometry") {card, backing}
+Layer("/layer") {{card, "", material, lights}, {backing, "", target, lights}}
