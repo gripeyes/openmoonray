@@ -23,7 +23,8 @@ static NSString* excerpt(NSString* path, NSString* start, NSString* end)
 int main(int argc, char** argv)
 {
     if (argc != 2 && argc != 3) return 2;
-    const bool frustum = argc == 3 && std::string(argv[2]) == "frustum";
+    const bool oblique = argc == 3 && std::string(argv[2]) == "oblique";
+    const bool frustum = oblique || (argc == 3 && std::string(argv[2]) == "frustum");
     if (argc == 3 && !frustum) return 2;
     @autoreleasepool {
         NSString* dir = [NSString stringWithUTF8String:argv[1]];
@@ -47,9 +48,11 @@ int main(int argc, char** argv)
         openvdb::initialize();
         auto grid = openvdb::FloatGrid::create(-.4f);
         auto xf = frustum ? openvdb::math::Transform::createFrustumTransform(
-            openvdb::BBoxd(openvdb::Vec3d(-12),openvdb::Vec3d(20)),.65,5.,.25)
+            openvdb::BBoxd(openvdb::Vec3d(-12),openvdb::Vec3d(20)),
+            oblique ? .7245 : .65, oblique ? 3.83 : 5., oblique ? .237 : .25)
             : openvdb::math::Transform::createLinearTransform(.25);
-        xf->postTranslate(openvdb::Vec3d(2,-1,.5));
+        if (oblique) xf->postRotate(.382,openvdb::math::Y_AXIS);
+        xf->postTranslate(oblique ? openvdb::Vec3d(12.137,-53.98,.517) : openvdb::Vec3d(2,-1,.5));
         grid->setTransform(xf);
         auto& tree = grid->tree();
         tree.addTile(1, openvdb::Coord(8,0,0), .675f, true);
