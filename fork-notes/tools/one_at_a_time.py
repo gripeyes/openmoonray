@@ -2,6 +2,7 @@
 """One gate for everybody who compiles, so that many helpers cannot overload the 16 GB Mac.
   one_at_a_time.py small CMD...   a single-file or shader compile, at most two at once
   one_at_a_time.py heavy CMD...   a build, link or render, alone: waits for both small places, and new small jobs wait for it
+While SpektraSynthetic runs, a heavy job does not start and a small one lets it go first for up to five minutes.
 Waits for its turn and for 25% free memory, up to MOONRAY_GATE_WAIT seconds (default 1800).
 Returns the exit code of CMD, 97 if the turn never came. The locks end with the process, nothing is left to clean up."""
 import fcntl, os, subprocess, sys, time
@@ -31,8 +32,19 @@ def memory():
     except (IndexError, ValueError):
         return 100
 
+def spektra():
+    return subprocess.run(["pgrep", "-f", "[S]pektraSynthetic.app/Contents/MacOS/Spektra"],
+                          stdout=subprocess.DEVNULL).returncode == 0
+
+polite = time.time() + float(os.environ.get("MOONRAY_GATE_POLITE", 300))
 held = set()
 while time.time() < end:
+    if spektra() and (kind == "heavy" or time.time() < polite):
+        for name in list(held):
+            give(name)
+            held.discard(name)
+        time.sleep(2)
+        continue
     if kind == "heavy":
         # Keep what is held already, so that small jobs cannot overtake for ever.
         for name in ("heavy", "small1", "small2"):

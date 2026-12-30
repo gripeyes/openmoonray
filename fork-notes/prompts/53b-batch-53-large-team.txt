@@ -32,6 +32,12 @@ A couple more points:
 - Keep explicit safety fallback for hardware limits, memory exhaustion and GPU failures.
 - Require representative CPU–Metal comparisons for complex feature combinations, not just individual features in isolation.
 
+TWO PHASES. Where they differ from the rules above, the phases win.
+Phase 1, now: CODE ONLY. SpektraSynthetic needs the Mac for its tests today. Write the code of every open item, commit it on the topic branches, and check it with small compiles and small numeric programs that put the shader function beside the CPU function on the same inputs. No renderer build, no render, no merge into mac-houdini22. Every refuse stays in place: a feature counts as "written, not tested" until its picture matches the CPU. Where a later item stands on an earlier one that was never rendered, say so in the list, so that a fault is searched at the bottom first.
+   For each finished feature add one row to fork-notes/batch-53/to-test.tsv: feature, branch and commit, test scene, what the CPU must show, what it stands on.
+   Phase 1 ends when no item is left whose code can be written without a render. Then commit, write HANDOVER.md, report and stop.
+Phase 2, only when I write "start testing": the tester goes through to-test.tsv from the bottom up, several independent features in one build. You merge what matches.
+
 THE TEAM, start all of them in the first minutes, with their roles
 The six worktrees exist in ~/coding/moonray-dev/batch-53, clean, on a shared base. HANDOVER.md names their commits and the reserved bits: 0-4 volumes, 5-9 curves, 10-15 glitter and Toon, 16-20 maps, 21-25 lights, 26-29 outputs. They stand on 6d7973e, while mac-houdini22 of the renderer is at 989fc3f: each builder merges it into its topic branch first.
 1. builder, volumes53: volumes and VDB.
@@ -40,13 +46,13 @@ The six worktrees exist in ~/coding/moonray-dev/batch-53, clean, on a shared bas
 4. builder, maps53: maps, MaterialX and instance attributes.
 5. builder, lights53: mesh lights, portals, light shaping and filters.
 6. builder, outputs53: deep, render layers, Cryptomatte, checkpoint and resume.
-7. tester: the only one who builds the staged version and renders. Begins with the box absorption: scalar, vectorized and the mesh control at the pixel named in HANDOVER.md.
+7. tester, phase 2 only: the only one who builds the staged version and renders. Begins with the box absorption: scalar, vectorized and the mesh control at the pixel named in HANDOVER.md.
 8. scout: for each builder the CPU places of the next two checklist items, later the checklist and results.tsv.
 9. recovery first: the box boundary in the CPU code, box-integration.patch, boxhost.patch and the failed snapshot, for builder 1. Then paper_reader when a method is missing, witness when sheets are ready, challenger only when a builder is stuck or a comparison failed twice, and once at the end.
 When a builder has closed its group, it takes the next open item of another group in its own worktree. The combinations have 51 open items and the maps, geometry and lights 89: split those two among whoever is free.
 
 SHARED FILES
-All topics touch NativeScene.cc, NativeTypes.h, NativeSurface.h and Native.metal.h. Each feature lives in its own new file, and only a few lines go into the shared ones. You merge one topic at a time after its CPU comparison passed, and tell the others which lines moved.
+All topics touch NativeScene.cc, NativeTypes.h, NativeSurface.h and Native.metal.h. Each feature lives in its own new file, and only a few lines go into the shared ones. In phase 2 you merge one topic at a time after its CPU comparison passed, and tell the others which lines moved.
 
 THE MAC
 Every compile goes through fork-notes/tools/one_at_a_time.py. SpektraSynthetic is developed at the same time by another Codex task: while it builds or tests, write code and use small compiles only. Never touch its folders or stop its programs.
@@ -54,4 +60,4 @@ Every compile goes through fork-notes/tools/one_at_a_time.py. SpektraSynthetic i
 USAGE
 Tell me at 50% weekly usage, then keep going. At 80% commit, write the next open item into HANDOVER.md and stop. The other task spends the same allowance.
 
-REPORT, short: checklist items closed and open in each group, failures first, Veiled Face against the Batch 52 baseline, minutes, helpers by model, mean number of active helpers, failed builds, weekly usage before and after.
+REPORT, short: checklist items written, closed and open in each group, failures first, Veiled Face against the Batch 52 baseline, minutes, helpers by model, mean number of active helpers, failed builds, weekly usage before and after.
