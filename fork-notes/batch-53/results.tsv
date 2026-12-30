@@ -1,2 +1,3 @@
 gate_id	verdict	feature	merge	evidence
 add.vdblightfilter.2f9f37528f	CLOSED	VdbLightFilter	30c4eec	7 vectorized/native Metal pairs across incremental builds incl point, box, quadratic, nested, blur, correlated spline and control. Max RGB mean shift 0.44%, residual 3.09%, no fallback. Float grid tested.
+-	VERIFIED	Extended feature key	989fc3f	Native transformed VDB tiles mean shift 0.37%, residual 2.51%, feature mask 8589934720. Clear control residual 0.41%, mask 0.

@@ -169,6 +169,7 @@ def filter_scenes(samples, grid):
         "point": ('"point"', "", False),
         "box": ('"box"', "", False),
         "quadratic": ('"quadratic"', "", False),
+        "tiles": ('"quadratic"', "", False),
         "nested": ('"box"', "", True),
         "correlated": ('"box"', """
     ["blur_type"] = "gaussian",
@@ -195,6 +196,8 @@ def filter_scenes(samples, grid):
     ["vdb_interpolation_type"] = {interpolation},{attributes}
 }}
 """
+        if name == "tiles":
+            definition = definition.replace('"density"', '"color"')
         reference = filter_ref
         if name == "correlated":
             reference = 'CombineLightFilter("/correlated")'

@@ -10,6 +10,7 @@ Batch 52 release hold. The incremental candidate matches MoonRay 4625c52. Keep B
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 53 • feature constants | moonray from 30c4eec | 989fc3f | Vector VDB tiles on second word and plain control, native. |
 | Batch 53 • VDB light filters | moonray from 4625c52 | 30c4eec | Seven CPU/native Metal pairs including nested remaps and correlated blur. [Results](fork-notes/batch-53/results.tsv) |
 | Batch 52 • hosted rendering | moonray from 1849d1f | 4625c52 | Direct CPU and XPU recovered from visible scene-switch and pause stalls. 20 scheduler tests. See [production limits](fork-notes/batch-52/README.md) before promotion. |
 | Batch 52 • specialized state outputs | moonray from 4e46a25 | 1849d1f | 29.72 s warm on Veiled Face at 64 spp, 9.48% residual and estimated 1.42x at equal quality. |

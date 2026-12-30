@@ -31,8 +31,18 @@ int main(int argc, char** argv)
                 }
             }
         }
+        // Preserve nonzero inactive values, active and inactive constant tiles
+        // and a distinct red channel in a transformed vector field.
+        auto vector = openvdb::VectorGrid::create(openvdb::Vec3f(.04f, .8f, 0.f));
+        vector->setName("color");
+        auto transform = openvdb::math::Transform::createLinearTransform(.145);
+        transform->postTranslate(openvdb::Vec3d(.02, -.03, -.25));
+        vector->setTransform(transform);
+        vector->tree().addTile(1, openvdb::Coord(-8, 0, 0), openvdb::Vec3f(.72f, .1f, 1.f), true);
+        vector->tree().addTile(1, openvdb::Coord(0, -8, 0), openvdb::Vec3f(.44f, .3f, .2f), false);
+        vector->tree().setValueOff(openvdb::Coord(-1, -3, 2), openvdb::Vec3f(.95f));
         openvdb::io::File file(argv[1]);
-        file.write(openvdb::GridPtrVec{grid});
+        file.write(openvdb::GridPtrVec{grid, vector});
     } catch (const std::exception& error) {
         std::cerr << error.what() << '\n';
         return 1;
