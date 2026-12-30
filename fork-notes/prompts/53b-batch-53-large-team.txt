@@ -1,0 +1,57 @@
+Batch 53, continued with the large team: complete native Metal parity.
+You were started in /Applications/MoonRay, so .codex/README.md there is loaded. All code is in /Applications/MoonRay/source/openmoonray-v2026.51.0. Never change source/openmoonray, installs or ~/coding/painterly-ofx.
+
+FIRST, one minute
+Say how many agent places you have. It must be 10: nine helpers and you. If it is fewer, stop and tell me, because then the setup did not load.
+Read .codex/README.md, AGENTS.md of the repository, the first section of fork-notes/HANDOVER.md and fork-notes/batch-53/checklist.tsv. Nothing else before the helpers run.
+
+THE GOAL, unchanged
+Done means: every scene feature the CPU renderer supports in this fork renders on native Metal, with no XPU fallback. The refuse() calls in NativeScene.cc, the returned reasons in NativeFilters.cc and findNativeObstacle in MetalGPUAccelerator.mm are the real list, not the rows in CAPABILITIES.md. Start by turning them into one checklist and work until it is empty.
+
+Order, hardest first:
+1. Volumes: homogeneous, heterogeneous and VDB, emission, lights and shadows through volumes, VDB light filters.
+2. Curves and hair: round and flat curves, all hair materials, motion blur.
+3. Glitter and Toon.
+4. Remaining combinations: clearcoat on glass, nested dielectrics, layered, filmed or subsurface children in Layer, Mix, Switch and TwoSided, light sets and films on all bases.
+5. Remaining maps, MaterialX nodes, instance attributes, large, mapped and deforming mesh lights, portals, distant and spot shaping.
+6. Native deep, secondary and labelled material layers, heat map, advanced Cryptomatte, checkpoint and resume.
+
+Rules
+- "Too much work" is not a reason to keep a fallback. If something is truly impossible on Metal, prove it, write one line and go on.
+- Do not simplify a material or remove a refusal without a matching CPU comparison.
+- One merge per feature. New shader code goes behind function constants.
+- Test each finished feature once against the CPU. Time Veiled Face once per numbered group. Fix it before the next group if it gets more than 5% slower.
+- No visible Houdini tests, long sessions, speed projects or long reports in this batch. One line per feature in results.tsv is enough.
+- Do not end the batch while the checklist has open items. If usage or context runs out, commit, write the next open item into HANDOVER.md and continue from there.
+- Scratch limit 500 MB. Keep 2 GB of disk free. One build or render at a time. No install, no push.
+- feature/volume-light-amount stays on hold.
+
+A couple more points:
+
+- Measure performance regressions against the **Batch 52 baseline**, not just the preceding feature group.
+- Keep explicit safety fallback for hardware limits, memory exhaustion and GPU failures.
+- Require representative CPU–Metal comparisons for complex feature combinations, not just individual features in isolation.
+
+THE TEAM, start all of them in the first minutes, with their roles
+The six worktrees exist in ~/coding/moonray-dev/batch-53, clean, on a shared base. HANDOVER.md names their commits and the reserved bits: 0-4 volumes, 5-9 curves, 10-15 glitter and Toon, 16-20 maps, 21-25 lights, 26-29 outputs. They stand on 6d7973e, while mac-houdini22 of the renderer is at 989fc3f: each builder merges it into its topic branch first.
+1. builder, volumes53: volumes and VDB.
+2. builder, curves53: curves and hair.
+3. builder, glitter53: glitter and Toon, then the material combinations.
+4. builder, maps53: maps, MaterialX and instance attributes.
+5. builder, lights53: mesh lights, portals, light shaping and filters.
+6. builder, outputs53: deep, render layers, Cryptomatte, checkpoint and resume.
+7. tester: the only one who builds the staged version and renders. Begins with the box absorption: scalar, vectorized and the mesh control at the pixel named in HANDOVER.md.
+8. scout: for each builder the CPU places of the next two checklist items, later the checklist and results.tsv.
+9. recovery first: the box boundary in the CPU code, box-integration.patch, boxhost.patch and the failed snapshot, for builder 1. Then paper_reader when a method is missing, witness when sheets are ready, challenger only when a builder is stuck or a comparison failed twice, and once at the end.
+When a builder has closed its group, it takes the next open item of another group in its own worktree. The combinations have 51 open items and the maps, geometry and lights 89: split those two among whoever is free.
+
+SHARED FILES
+All topics touch NativeScene.cc, NativeTypes.h, NativeSurface.h and Native.metal.h. Each feature lives in its own new file, and only a few lines go into the shared ones. You merge one topic at a time after its CPU comparison passed, and tell the others which lines moved.
+
+THE MAC
+Every compile goes through fork-notes/tools/one_at_a_time.py. SpektraSynthetic is developed at the same time by another Codex task: while it builds or tests, write code and use small compiles only. Never touch its folders or stop its programs.
+
+USAGE
+Tell me at 50% weekly usage, then keep going. At 80% commit, write the next open item into HANDOVER.md and stop. The other task spends the same allowance.
+
+REPORT, short: checklist items closed and open in each group, failures first, Veiled Face against the Batch 52 baseline, minutes, helpers by model, mean number of active helpers, failed builds, weekly usage before and after.
