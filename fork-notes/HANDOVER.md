@@ -1,3 +1,9 @@
+# Batch 53 Phase 1 in progress
+
+Next volume check when the owner writes `start testing`: at (48,36), six pixel samples, compare the unmodified 989fc3f scalar and vectorized box, closed mesh and clear controls first. Compare 233733d CPU results separately. The analytic box bypasses the Embree volume filter that collects entry and exit on the mesh. The axial Beer calculation is a diagnostic reference; use measured CPU pixels for acceptance. The prior b5dd384 snapshot failed and remains unmerged.
+
+Six renderer topics now include 989fc3f. The [qualification queue](batch-53/to-test.tsv) records gated candidates and prerequisites. Read the queue bottom up. The [combined glass scene](batch-53/scenes/coated-nested-glass.rdla) compares nested glass against its coated shell control. The [material graph scene](batch-53/scenes/layered-film-subsurface.rdla) exercises film, SSS, Layer, Mix, Switch, TwoSided and distinct light sets. Both passed RDL conversion. Picture checks and the 29.72 s Batch 52 warm timing comparison are pending.
+
 # Batch 53 restart
 
 Next open item is homogeneous box absorption. Renderer main is 989fc3f. The scratch build still contains the **failed, unmerged** b5dd384 snapshot of 478a020 plus bit 0 in NativeScene::extraFeatures(). Do not promote it. At pixel (48,36) of volume-box-absorption, pixel_samples 6, vectorized returned white and genuine Metal returned (0.742,0.483,0.255). Compare scalar, vectorized and the mesh control to isolate CPU box boundary handling before changing transport. Verify combinations before merging. Resume from the original topics, keeping the snapshot for reproduction.
