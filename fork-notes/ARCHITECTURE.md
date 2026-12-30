@@ -196,3 +196,5 @@ For a film on a physical layer, NativeScene compiles one response for air and on
 The ColorCorrect chain is linked in outer-to-inner order. The per-hit evaluator resolves mapped controls once and preserves HDR emission. Adjust uses the shared attribute offsets after AOV packing. Its presence evaluation runs for shadow tests as well as camera hits. Treat the two wrapper feature bits separately when specializing a pipeline.
 
 MetalGPUPoints uses static swept bounds and passes shutter time through the intersection payload in both execution modes. Native motion outputs use the point key delta and instance motion. Closest shadow traversal resets analytic hit data per cutout segment and retains linking.
+
+When a spatial walk program also needs entry attributes, NativeRenderer extends the per-path Walk stride by sizeof(WalkEntry). NativeWalk reconstructs primvar lookup from the mesh, triangle weights and instance override rows. Only the position changes at null or real collisions.

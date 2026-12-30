@@ -1327,3 +1327,22 @@ for label, lights in [('area',[key]), ('white',[env]), ('mixed',[env,key])]:
           [D(albedo='Rgb(.6,.5,.4)',specular=int(label=='mixed'),use_eon='false',
              diffuse_roughness=r) for r in (.15,.9,'bind(CheckerboardMap("/width"))')],
           lights, maps='CheckerboardMap("/width"){["num_u_tiles"]=7,["num_v_tiles"]=5}\n')
+
+# WalkInterior changes P alone. Keep the shading frame and primvars from entry.
+walk_entry_maps = ( 'AttributeMap("/entryP"){["map_type"]=1}\n'
+    'AttributeMap("/entryN"){["map_type"]=3}\n'
+    'CheckerboardMap("/fog"){["texture_coordinates"]=1,["input_texture_coordinates"]=bind(AttributeMap("/entryP")),'
+    '["color_A"]=Rgb(.15,.55,.3),["color_B"]=Rgb(.85,.25,.6)}\n' + attribute_decl('tint',3))
+for label, attr in [('frame','entryN'), ('attribute','tint')]:
+    name='walk-entry51-'+label
+    scene(name,[interior(walk_interior_density='bind(CheckerboardMap("/fog"),1)',
+                         walk_interior_color=from_map('AttributeMap',attr)),
+                interior(walk_fibers=.75,walk_fiber_direction='bind(AttributeMap("/entryN"))',
+                         walk_interior_color=from_map('CheckerboardMap','fog'))],[key,env],maps=walk_entry_maps)
+    if label == 'attribute':
+        with open(name+'.rdla') as stream:
+            data=stream.read().replace('RdlMeshGeometry("/g0"){',
+                'UserData("/t"){["color_key"]="tint",["color_values_0"]={Rgb(.9,.4,.7)}}\n'
+                'RdlMeshGeometry("/g0"){["primitive_attributes"]={UserData("/t")},')
+        with open(name+'.rdla','w') as stream:
+            stream.write(data)

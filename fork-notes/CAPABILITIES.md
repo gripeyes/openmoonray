@@ -59,7 +59,7 @@ The CPU column is the vectorized renderer.
 | Directional normal filtering | Numeric and Runtime | Runtime on metal, mixed dielectric, glass and underlying bases below coat, fuzz or physical layers | Individual interfaces use authored roughness |
 | Iridescence | Runtime | Runtime | DWA hue, RGB and HSV ramp, mapped thickness and base or coat targets |
 | Skin: physical random walk, forward scattering, exit index | Runtime | Runtime | |
-| DwaBase walk interior and fibers | Runtime | Runtime with UV maps and spatial fields sampled at collisions | Mixed surface and interior dependencies |
+| DwaBase walk interior and fibers | Runtime | Runtime with collision P, entry UVs, shading normals, fibers and authored RGB | Mixed instance overrides untested |
 | Skin diffusion and legacy walk | Runtime | Runtime | Up to 64 primary attempts, bounded crossings. Indirect paths continue from entry. |
 | Skin trace sets and crease attenuation | Runtime | Missing | Need exit eligibility and attenuation data |
 | Presence, opacity, own normals for coat and fuzz | Runtime | Runtime | |
