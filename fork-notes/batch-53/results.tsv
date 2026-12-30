@@ -1,3 +1,9 @@
 gate_id	verdict	feature	merge	evidence
 add.vdblightfilter.2f9f37528f	CLOSED	VdbLightFilter	30c4eec	7 vectorized/native Metal pairs across incremental builds incl point, box, quadratic, nested, blur, correlated spline and control. Max RGB mean shift 0.44%, residual 3.09%, no fallback. Float grid tested.
 -	VERIFIED	Extended feature key	989fc3f	Native transformed VDB tiles mean shift 0.37%, residual 2.51%, feature mask 8589934720. Clear control residual 0.41%, mask 0.
+-	FAILED	Box volume	-	b5dd384 staged native vs vectorized absorption, RGB mean shifts -4.37%, -8.89%, -13.12%. Unmerged.
+-	PARTIAL	VDB density export	-	eb15afd host only, unbuilt. Grid transport gated.
+-	PARTIAL	Round linear curves	-	da0b08b source only.
+-	PARTIAL	Curve motion	-	49df3b8 source only.
+-	PARTIAL	Toon diffuse ramps	-	28b19ed source only.
+-	PARTIAL	Glitter	-	066a960 and 263f3c9 disconnected source only.

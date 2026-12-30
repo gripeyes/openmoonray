@@ -1,3 +1,11 @@
+# Batch 53 restart
+
+Next open item is homogeneous box absorption. Renderer main is 989fc3f. The scratch build still contains the **failed, unmerged** b5dd384 snapshot of 478a020 plus bit 0 in NativeScene::extraFeatures(). Do not promote it. At pixel (48,36) of volume-box-absorption, pixel_samples 6, vectorized returned white and genuine Metal returned (0.742,0.483,0.255). Compare scalar, vectorized and the mesh control to isolate CPU box boundary handling before changing transport. Verify combinations before merging. Resume from the original topics, keeping the snapshot for reproduction.
+
+Six isolated worktrees in batch-53 share base 6d7973e. volumes53 ends at eb15afd with VDB host prep only. curves53 has da0b08b and 49df3b8. glitter53 has standalone Toon patch 28b19ed between unconnected glitter foundations. Fixtures are in curve-fixtures53 and glitter-fixtures53. maps53, lights53 and outputs53 are ready to start. Reserve extra word bits 0–4 for media and VDB filters (1 already live), 5–9 curves, 10–15 glitter and Toon, 16–20 maps, 21–25 lights, 26–29 outputs. Recheck slots after restart.
+
+Use [results](batch-53/results.tsv) with the [baseline checklist](batch-53/checklist.tsv). No numbered group finished. Compare each completed group against Batch 52 warm Veiled Face 29.72 s at 64 spp, maximum 31.206 s. Keep feature/volume-light-amount on hold.
+
 # Handover after batch 52
 
 The staged renderer is MoonRay 4625c52, pinned by eb98b00. Moonshine stays at ec0b72f. Batch 46 remains installed. **Hold promotion.** The [report and source map](batch-52/README.md), [54 paired comparisons](batch-52/results.tsv), [visible trials](batch-52/visible.tsv) and [capability matrix](CAPABILITIES.md) supersede earlier results. Changes started at superproject 255974a and renderer 2453710. All 16 renderer topics have separate local merges.
