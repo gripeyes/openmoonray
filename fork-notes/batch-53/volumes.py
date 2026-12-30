@@ -110,10 +110,11 @@ def scene(samples, *, receiver=None, medium=None, kind="box",
 }
 """
         else:
-            text += """local cardMaterial = DwaBaseMaterial("/cardMaterial") {
-    ["albedo"] = Rgb(0.65, 0.65, 0.65),
+            reflectance = DARK if receiver == "black" else (0.65, 0.65, 0.65)
+            text += f"""local cardMaterial = DwaBaseMaterial("/cardMaterial") {{
+    ["albedo"] = {vector("Rgb", reflectance)},
     ["specular"] = 0,
-}
+}}
 """
         geometry.append("card")
         assignments.append('{card, "", cardMaterial, lights}')
@@ -173,8 +174,11 @@ def volume_scenes(samples, grid):
     ["node_xform"] = {transform},
 }}
 """
+            options = cases[name].copy()
+            if name == "scattering":
+                options["receiver"] = "black"
             yield f"volume-vdb-{name}-{interpolation}", scene(
-                samples, volume_geometry=geometry, **cases[name])
+                samples, volume_geometry=geometry, **options)
 
 
 def filter_scenes(samples, grid):
