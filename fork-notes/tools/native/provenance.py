@@ -26,7 +26,7 @@ NATIVE_FALLBACK = re.compile(
 )
 NATIVE_FINISH = re.compile(r"\bNative Metal finished in \S+ s\b")
 TOTAL_TIME = re.compile(r"\bTotal time\s*=\s*(\d+):([0-5]\d):([0-5]\d(?:\.\d+)?)\s*$", re.MULTILINE)
-INPUT_FILE = re.compile(r'''["']([^"'\n]+\.(?:rdla|rdlb|exr|tx|tif|tiff|png|jpg|jpeg|vdb|ies|abc|obj|osl|oso))["']''', re.IGNORECASE)
+INPUT_FILE = re.compile(r'''["']([^"'\n]+\.(?:rdla|rdlb|exr|tx|tif|tiff|png|jpg|jpeg|ppm|vdb|ies|abc|obj|osl|oso))["']''', re.IGNORECASE)
 CONTROLLED_FLAGS = {"-in", "-out", "-exec_mode", "-threads", "-info"}
 RUNTIME_ENV = ("DYLD_", "MOONRAY_", "RDL2_", "REZ_MOONRAY_ROOT", "OIIO_", "OCIO")
 MODE_LOG = {
