@@ -99,7 +99,7 @@ local lights = LightSet("/lights") {{ key }}
 
 
 def scene(samples, *, receiver=None, medium=None, kind="box",
-          light=None, filter_definition="", filter_reference=""):
+          light=None, filter_definition="", filter_reference="", volume_geometry=None):
     text = settings(samples) + filter_definition + light_and_set(light, filter_reference)
     geometry, assignments = [], []
     if receiver:
@@ -119,7 +119,7 @@ def scene(samples, *, receiver=None, medium=None, kind="box",
         assignments.append('{card, "", cardMaterial, lights}')
     if medium:
         extinction, albedo, emission, center, size = medium
-        text += medium_geometry(kind, center, size)
+        text += volume_geometry or medium_geometry(kind, center, size)
         text += f"""local volume = BaseVolume("/volume") {{
     ["attenuation_color"] = {vector("Rgb", extinction)},
     ["diffuse_color"] = {vector("Rgb", albedo)},
@@ -134,7 +134,7 @@ def scene(samples, *, receiver=None, medium=None, kind="box",
     return text
 
 
-def volume_scenes(samples):
+def volume_scenes(samples, grid):
     centered = ((0, 0, 0), (1.3, 1.3, 1.2))
     shadowed = ((-1.05, 0.42, 0.1), (0.84, 0.78, 1.0))
     scatter = (0.65, 0.65, 0.65)
@@ -159,6 +159,22 @@ def volume_scenes(samples):
     for kind in ("box", "mesh"):
         for name, options in cases.items():
             yield f"volume-{kind}-{name}", scene(samples, kind=kind, **options)
+
+    for name in ("absorption", "shadow", "scattering"):
+        transform = "translate(0, 0, 0)"
+        if name == "shadow":
+            transform = "scale(0.48, 0.65, 1) * translate(-1.05, 0.42, 0.1)"
+        for index, interpolation in enumerate(("point", "linear", "quadratic")):
+            if name != "absorption" and interpolation != "linear":
+                continue
+            geometry = f"""local medium = VdbGeometry("/medium") {{
+    ["model"] = {json.dumps(str(grid), ensure_ascii=False)},
+    ["interpolation"] = {index},
+    ["node_xform"] = {transform},
+}}
+"""
+            yield f"volume-vdb-{name}-{interpolation}", scene(
+                samples, volume_geometry=geometry, **cases[name])
 
 
 def filter_scenes(samples, grid):
@@ -239,7 +255,7 @@ def main():
         parser.error("--samples must be positive")
     args.output.mkdir(parents=True, exist_ok=True)
     grid = (args.vdb or args.output / "density.vdb").resolve()
-    for fixtures in (volume_scenes(args.samples), filter_scenes(args.samples, grid)):
+    for fixtures in (volume_scenes(args.samples, grid), filter_scenes(args.samples, grid)):
         for name, text in fixtures:
             (args.output / f"{name}.rdla").write_text(text, encoding="utf-8")
 
