@@ -93,7 +93,7 @@ The CPU column is the vectorized renderer.
 | Classic 3D Perlin, RGB RampMap, checker, typed attributes | Runtime | Runtime, ten ramp points. Authored integer primvars untested |
 | Triplanar, hex, general layer maps | Runtime | Missing |
 | Displacement | Runtime | Runtime, it is done by the CPU in preparation |
-| Autobump | Runtime | Missing |
+| Autobump | Runtime | Runtime on non-instanced Normal, Vector, Combine and Switch displacement. Two position keys compiled, static tested. Native footprint approximation |
 
 ## 4. Geometry
 

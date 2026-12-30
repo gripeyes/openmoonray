@@ -1389,3 +1389,47 @@ for variant in ('open','reverse','vertex'):
     text=text.replace(token,decl+token+'["primitive_attributes"]={UserData("/dyeData")},["vertex_list_1"]='+end+',')
     with open(name+'.rdla','w') as stream:
         stream.write(text)
+
+for label,enabled in [('slope','true'),('control','false'),('checker','true')]:
+    name='bump51-'+label
+    bumpmap=map_node('NoiseMap_v2','relief',space=0,seed=3,frequency_multiplier=55,max_level=1)
+    source='NoiseMap_v2("/relief")'
+    if label=='checker':
+        bumpmap='CheckerboardMap("/relief"){["num_u_tiles"]=48,["num_v_tiles"]=24}\n'
+        source='CheckerboardMap("/relief")'
+    disp='NormalDisplacement("/disp"){["height"]=bind('+source+',.008),["zero_value"]=.5,["height_multiplier"]=.8,["bound_padding"]=.01,["autobump"]='+enabled+'}\n'
+    scene(name,[D(specular=1,roughness=.32,albedo='Rgb(.45,.32,.2)')],[key,env],maps=bumpmap+disp)
+    with open(name+'.rdla') as stream:
+        text=stream.read().replace('DwaBaseMaterial("/m0"),LightSet("/ls"),undef(),undef()',
+                                  'DwaBaseMaterial("/m0"),LightSet("/ls"),NormalDisplacement("/disp"),undef()')
+    assert text.count('NormalDisplacement("/disp")')==2
+    with open(name+'.rdla','w') as stream:
+        stream.write(text)
+
+for label, op, space, style in [('add',0,0,0), ('max',1,0,1), ('min',2,1,0)]:
+    name='bump51-'+label
+    decl=(map_node('NoiseMap_v2','fine',space=0,seed=5,frequency_multiplier=50,max_level=1)
+          +map_node('NoiseMap_v2','broad',space=6,seed=7,frequency_multiplier=10,max_level=1,color='true')
+          +'NormalDisplacement("/fineD"){["height"]=bind(NoiseMap_v2("/fine"),.01),["zero_value"]=.45}\n'
+          +'VectorDisplacement("/wideD"){["vector"]=bind(NoiseMap_v2("/broad")),["source_space"]=%d,["tangent_space_style"]=%d,["factor"]=.005}\n'%(space,style)
+          +'CombineDisplacement("/disp"){["operation"]=%d,["input_1"]=NormalDisplacement("/fineD"),["input_2"]=VectorDisplacement("/wideD"),["scale_1"]=.85,["scale_2"]=.6,["autobump"]=true,["bound_padding"]=.02}\n'%op)
+    scene(name,[D(specular=1,roughness=.32,albedo='Rgb(.45,.32,.2)')],[key,env],maps=decl)
+    with open(name+'.rdla') as stream:
+        text=stream.read().replace('DwaBaseMaterial("/m0"),LightSet("/ls"),undef(),undef()',
+                                  'DwaBaseMaterial("/m0"),LightSet("/ls"),CombineDisplacement("/disp"),undef()')
+    with open(name+'.rdla','w') as stream:
+        stream.write(text)
+
+for label, choice in [('cycle','65'),('mapped','bind(CheckerboardMap("/pick"),1)')]:
+    name='bump51-'+label
+    decl=(map_node('NoiseMap_v2','relief',space=0,seed=3,frequency_multiplier=55,max_level=1)
+          +'CheckerboardMap("/pick"){["num_u_tiles"]=7,["num_v_tiles"]=5}\n'
+          +'NormalDisplacement("/D0"){["height"]=bind(NoiseMap_v2("/relief"),-.008),["zero_value"]=.5,["height_multiplier"]=.8}\n'
+          +'NormalDisplacement("/D1"){["height"]=bind(NoiseMap_v2("/relief"),.008),["zero_value"]=.5,["height_multiplier"]=.8}\n'
+          +'SwitchDisplacement("/disp"){["choice"]='+choice+',["displacement0"]=NormalDisplacement("/D0"),["displacement1"]=NormalDisplacement("/D1"),["autobump"]=true,["bound_padding"]=.01}\n')
+    scene(name,[D(specular=1,roughness=.32,albedo='Rgb(.45,.32,.2)')],[key,env],maps=decl)
+    with open(name+'.rdla') as stream:
+        text=stream.read().replace('DwaBaseMaterial("/m0"),LightSet("/ls"),undef(),undef()',
+                                  'DwaBaseMaterial("/m0"),LightSet("/ls"),SwitchDisplacement("/disp"),undef()')
+    with open(name+'.rdla','w') as stream:
+        stream.write(text)

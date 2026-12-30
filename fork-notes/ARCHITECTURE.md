@@ -198,3 +198,5 @@ The ColorCorrect chain is linked in outer-to-inner order. The per-hit evaluator 
 MetalGPUPoints uses static swept bounds and passes shutter time through the intersection payload in both execution modes. Native motion outputs use the point key delta and instance motion. Closest shadow traversal resets analytic hit data per cutout segment and retains linking.
 
 When a spatial walk program also needs entry attributes, NativeRenderer extends the per-path Walk stride by sizeof(WalkEntry). NativeWalk reconstructs primvar lookup from the mesh, triangle weights and instance override rows. Only the position changes at null or real collisions.
+
+When autobump is enabled Mesh exposes read-only pre-displacement vertices. NativeScene packs them once per indexed mesh into the geometry attribute buffer. The specialized shader evaluates displacement at three smooth-surface locations using the graph program and fades slopes with the footprint. Scalars, vector frames, signed magnitude selection and sparse displacement switches share graph register scheduling.
