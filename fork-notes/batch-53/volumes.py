@@ -99,7 +99,7 @@ local lights = LightSet("/lights") {{ key }}
 
 
 def scene(samples, *, receiver=None, medium=None, kind="box",
-          light=None, filter_definition="", filter_reference="", volume_geometry=None):
+          light=None, filter_definition="", filter_reference="", volume_geometry=None, deep=False):
     text = settings(samples) + filter_definition + light_and_set(light, filter_reference)
     geometry, assignments = [], []
     if receiver:
@@ -130,6 +130,17 @@ def scene(samples, *, receiver=None, medium=None, kind="box",
 """
         geometry.append("medium")
         assignments.append('{medium, "", lights, volume}')
+    if deep:
+        # A hard foreground occluder, the medium against a card, and a clear card
+        # are visible in neighboring regions of the same deep image.
+        text += mesh("occluder", [(-2, -1.5, 0.9), (-0.3, -1.5, 0.9),
+                                  (-0.3, 1.5, 0.9), (-2, 1.5, 0.9)], [(0, 1, 2, 3)])
+        text += 'local front = DwaEmissiveMaterial("/front"){["emission"] = Rgb(0.2,0.6,0.8)}\n'
+        text += 'SceneVariables{["deep_format"] = 0}\n'
+        text += ('RenderOutput("/deep"){["output_type"] = "deep", ["result"] = 0, '
+                 '["file_name"] = "surface-volume-deep.exr", ["channel_format"] = 0}\n')
+        geometry.append("occluder")
+        assignments.append('{occluder, "", front, lights}')
     text += f'GeometrySet("/geometry") {array(geometry)}\n'
     text += f'Layer("/layer") {array(assignments)}\n'
     return text
@@ -157,6 +168,9 @@ def volume_scenes(samples, grid):
                              medium=((1.25, 0.8, 0.35), (0.65, 0.65, 0.65),
                                      EMISSION, *shadowed)),
     }
+    yield "deep-surface-control", scene(samples, receiver="emissive", deep=True)
+    yield "deep-surface-volume", scene(samples, receiver="emissive", deep=True, kind="mesh",
+                                       medium=((0.23, 0.56, 1.05), DARK, EMISSION, *centered))
     for kind in ("box", "mesh"):
         for name, options in cases.items():
             yield f"volume-{kind}-{name}", scene(samples, kind=kind, **options)
