@@ -71,3 +71,5 @@ Batch 50 extends [native shading, light filters, instance outputs and guided ren
 Batch 51 covers [native graph evaluation, layer transport, motion and rendering comparisons](batch-51/README.md).
 
 Batch 52 covers [native material composition, studio sampling, output routing and visible Houdini testing](batch-52/README.md).
+
+Batch 53 tracks [native Metal parity, source checks and pending CPU comparisons](batch-53/README.md).
