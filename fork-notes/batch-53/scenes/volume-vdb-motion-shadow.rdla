@@ -1,0 +1,61 @@
+SceneVariables {
+    ["image_width"] = 96,
+    ["image_height"] = 72,
+    ["pixel_samples"] = 256,
+    ["sampling_mode"] = 0,
+    ["sample_clamping_value"] = 0,
+    ["scene_scale"] = 1,
+    ["enable_motion_blur"] = true,
+    ["motion_steps"] = {-0.25, 0.25},
+    ["bsdf_samples"] = 1,
+    ["light_samples"] = 1,
+    ["volume_illumination_samples"] = 4,
+    ["max_volume_depth"] = 1,
+    ["max_diffuse_depth"] = 1,
+    ["lights_visible_in_camera"] = false,
+}
+PerspectiveCamera("/camera") {
+    ["node_xform"] = translate(0, 0, 5),
+    ["focal"] = 30,
+    ["mb_shutter_open"] = -0.25,
+    ["mb_shutter_close"] = 0.25,
+}
+local key = SphereLight("/key") {
+    ["node_xform"] = translate(0, 0, 4.2),
+    ["radius"] = 0.18,
+    ["intensity"] = 18,
+    ["normalized"] = true,
+}
+local lights = LightSet("/lights") { key }
+local card = RdlMeshGeometry("/card") {
+    ["vertex_list_0"] = {Vec3(-2.35, -1.72, -5.0), Vec3(2.35, -1.72, -5.0), Vec3(2.35, 1.72, -5.0), Vec3(-2.35, 1.72, -5.0)},
+    ["face_vertex_count"] = {4},
+    ["vertices_by_index"] = {0, 1, 2, 3},
+    ["is_subd"] = false,
+}
+local cardMaterial = DwaBaseMaterial("/cardMaterial") {
+    ["albedo"] = Rgb(0.65, 0.65, 0.65),
+    ["specular"] = 0,
+}
+local medium = VdbGeometry("/medium") {
+    ["model"] = "density.vdb",
+    ["interpolation"] = 1,
+    ["node_xform"] = blur(scale(0.48, 0.65, 1) * translate(0, 0, -0.5) * translate(-0.65, 0, 0), scale(0.48, 0.65, 1) * translate(0, 0, -0.5) * translate(0.65, 0, 0)),
+}
+local volume = BaseVolume("/volume") {
+    ["attenuation_color"] = Rgb(1.25, 0.8, 0.35),
+    ["diffuse_color"] = Rgb(0, 0, 0),
+    ["emission_color"] = Rgb(0, 0, 0),
+    ["anisotropy"] = 0,
+}
+local other = BoxGeometry("/other") {
+    ["size"] = Vec3(1.3, 1.3, 1.2),
+    ["node_xform"] = translate(0, 0, -3),
+}
+local otherVolume = BaseVolume("/otherVolume") {
+    ["attenuation_color"] = Rgb(0.44, 0.18, 0.30),
+    ["diffuse_color"] = Rgb(0, 0, 0),
+    ["emission_color"] = Rgb(0, 0, 0),
+}
+GeometrySet("/geometry") {card, medium, other}
+Layer("/layer") {{card, "", cardMaterial, lights}, {medium, "", lights, volume}, {other, "", lights, otherVolume}}

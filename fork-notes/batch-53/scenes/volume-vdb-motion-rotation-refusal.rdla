@@ -1,0 +1,45 @@
+SceneVariables {
+    ["image_width"] = 96,
+    ["image_height"] = 72,
+    ["pixel_samples"] = 256,
+    ["sampling_mode"] = 0,
+    ["sample_clamping_value"] = 0,
+    ["scene_scale"] = 1,
+    ["enable_motion_blur"] = true,
+    ["motion_steps"] = {-0.25, 0.25},
+    ["bsdf_samples"] = 1,
+    ["light_samples"] = 1,
+    ["volume_illumination_samples"] = 4,
+    ["max_volume_depth"] = 1,
+    ["max_diffuse_depth"] = 1,
+    ["lights_visible_in_camera"] = false,
+}
+PerspectiveCamera("/camera") {
+    ["node_xform"] = translate(0, 0, 5),
+    ["focal"] = 30,
+    ["mb_shutter_open"] = -0.25,
+    ["mb_shutter_close"] = 0.25,
+}
+local lights = LightSet("/lights") {}
+local card = RdlMeshGeometry("/card") {
+    ["vertex_list_0"] = {Vec3(-2.35, -1.72, -5.0), Vec3(2.35, -1.72, -5.0), Vec3(2.35, 1.72, -5.0), Vec3(-2.35, 1.72, -5.0)},
+    ["face_vertex_count"] = {4},
+    ["vertices_by_index"] = {0, 1, 2, 3},
+    ["is_subd"] = false,
+}
+local cardMaterial = DwaEmissiveMaterial("/cardMaterial") {
+    ["emission"] = Rgb(1, 1, 1),
+}
+local medium = VdbGeometry("/medium") {
+    ["model"] = "density.vdb",
+    ["interpolation"] = 1,
+    ["node_xform"] = blur(translate(0, 0, 0), translate(0, 0, 0) * rotate(25, 0, 1, 0)),
+}
+local volume = BaseVolume("/volume") {
+    ["attenuation_color"] = Rgb(0.23, 0.56, 1.05),
+    ["diffuse_color"] = Rgb(0, 0, 0),
+    ["emission_color"] = Rgb(0, 0, 0),
+    ["anisotropy"] = 0,
+}
+GeometrySet("/geometry") {card, medium}
+Layer("/layer") {{card, "", cardMaterial, lights}, {medium, "", lights, volume}}
