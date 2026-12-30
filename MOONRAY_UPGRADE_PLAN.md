@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 51 • ray termination | moonray from dc4f5c7 | f30df19 | Native transmission-only rule matches scalar. ISPC direct samples incorrectly illuminate diffuse receivers. |
 | Batch 51 • analytic cutouts and motion | moonray from 6ef7ec3 | dc4f5c7 | Four native cutout comparisons, swept moving points on Metal and XPU, four native motion vector checks. Callback experiment 658123d remains unmerged. |
 | Batch 51 • physical interface films and DWA wrappers | moonray from 9140e9c | 2235864, 5edd6f3, 6ef7ec3 | Six native film tests, four color stacks, ten adjustments. Fractional presence through ColorCorrect rejected as expected. |
 | Batch 51 • layered optical bases | moonray from 5023be2 | 9140e9c | Measured and filmed substrates, iridescent base selection and directional variance. Five native comparisons including matched filtering controls. |

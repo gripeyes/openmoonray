@@ -1,6 +1,6 @@
 # Handover for batch 51
 
-[Batch 51 runtime results, source map and outstanding conditions](batch-51/README.md) supersede earlier limits. MoonRay is pinned at dc4f5c7 and Moonshine at ec0b72f. The staged build matches the merged source. Keep the installation on batch 46. Native execution was verified per fixture across incremental builds. The last cold and warm Veiled Face timings at 802250b were 28.25 and 26.74 seconds, with matching pixels. Rough transmission outliers remain.
+[Batch 51 runtime results, source map and outstanding conditions](batch-51/README.md) supersede earlier limits. MoonRay is pinned at f30df19 and Moonshine at ec0b72f. The staged build matches the merged source. Keep the installation on batch 46. Native execution was verified per fixture across incremental builds. The last cold and warm Veiled Face timings at 802250b were 28.25 and 26.74 seconds, with matching pixels. Rough transmission outliers remain.
 
 The 190 paired native results span incremental candidates. Veiled Face at 6ef7ec3 matched 5023be2 and took 27.18 s on the repeat, an estimated 1.38× over CPU at equal quality.
 

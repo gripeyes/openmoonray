@@ -114,7 +114,8 @@ The CPU column is the vectorized renderer.
 | Curved clear-radius falloff | Runtime | Runtime for exponential up, exponential down and smooth |
 | Inward spheres and cylinders | Runtime | Runtime from inside and outside |
 | Textured distant caps and animated rods and barn doors | Runtime | Runtime, large glossy residuals |
-| Distant shaping, ray terminators | Runtime | Missing |
+| Distant shaping | Runtime | Missing |
+| Ray terminators | Scalar and vectorized differ | Runtime following scalar transmission-only semantics |
 | IES | Runtime | Runtime on rect, disk, spot and sphere with geometric light sampling |
 | Mesh and portal lights | Runtime | Missing |
 | Decay, intensity, rod, barn doors, color ramp, combine in five modes | Runtime | Runtime |

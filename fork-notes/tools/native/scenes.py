@@ -1310,3 +1310,14 @@ def mixed_motion51():
     assert n==1
     file.write_text(data)
 mixed_motion51()
+
+# A solid glass shell blocks the env unless transmission runs out of depth.
+for depth in (0, 1, 4):
+    name = 'terminal51-%d' % depth
+    scene(name, [gray, D(specular=1, transmission=1, roughness=0),
+                 D(specular=1, transmission=1, roughness=.24)],
+          [('EnvLight', '["ray_termination"]=true,["intensity"]=1,["color"]=Rgb(.2,.6,.8)')])
+    with open(name+'.rdla') as source:
+        text = source.read().replace('["max_depth"]=5','["max_depth"]=%d' % depth,1)
+    with open(name+'.rdla','w') as dest:
+        dest.write(text)
