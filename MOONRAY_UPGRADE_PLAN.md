@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 52 • mesh emitters | moonray from c272273 | 775701f | Seven native tests on small untextured emitters. Rigid light motion included. |
 | Batch 52 • close lights | moonray from 6adc876 | b38e853 | Rectangle and disk solid angle MIS. Four studio tests at 4 and 100 spp. |
 | Batch 52 • instance autobump | moonray from 407fc19 | 45ae089 | 10 native pairs. Matte mean shifts within 0.06%. Glossy fireflies remain. |
 | Batch 52 • DWA Layer and Mix | moonray from 2453710 | 3827819 | 11 native comparisons. Shared parameter programs with model and topology guards. |
