@@ -22,7 +22,9 @@ static NSString* excerpt(NSString* path, NSString* start, NSString* end)
 
 int main(int argc, char** argv)
 {
-    if (argc != 2) return 2;
+    if (argc != 2 && argc != 3) return 2;
+    const bool frustum = argc == 3 && std::string(argv[2]) == "frustum";
+    if (argc == 3 && !frustum) return 2;
     @autoreleasepool {
         NSString* dir = [NSString stringWithUTF8String:argv[1]];
         NSString* rows = excerpt([dir stringByAppendingPathComponent:@"NativeLight.h"],
@@ -44,7 +46,9 @@ int main(int argc, char** argv)
         if (!pipe) { NSLog(@"%@", error); return 1; }
         openvdb::initialize();
         auto grid = openvdb::FloatGrid::create(-.4f);
-        auto xf = openvdb::math::Transform::createLinearTransform(.25);
+        auto xf = frustum ? openvdb::math::Transform::createFrustumTransform(
+            openvdb::BBoxd(openvdb::Vec3d(-12),openvdb::Vec3d(20)),.65,5.,.25)
+            : openvdb::math::Transform::createLinearTransform(.25);
         xf->postTranslate(openvdb::Vec3d(2,-1,.5));
         grid->setTransform(xf);
         auto& tree = grid->tree();
@@ -63,8 +67,10 @@ int main(int argc, char** argv)
         for (int x=-17; x<=34; ++x)
             for (int y=-12; y<=19; ++y)
                 for (int z=-8; z<=18; ++z) {
-                    const openvdb::Vec3d index(x*.5,y*.5,z*.5);
-                    const auto world = grid->indexToWorld(index);
+                    const openvdb::Vec3d requested(x*.5,y*.5,z*.5);
+                    const openvdb::Vec3s world(grid->indexToWorld(requested));
+                    // Match the precise world position that the device actually receives.
+                    const auto index = grid->worldToIndex(openvdb::Vec3d(world));
                     for (int mode=0; mode<3; ++mode) {
                         queries.push_back({float(world.x()),float(world.y()),float(world.z()),float(mode)});
                         using namespace openvdb::tools;
@@ -93,12 +99,16 @@ int main(int argc, char** argv)
         if (command.status != MTLCommandBufferStatusCompleted) { NSLog(@"%@",command.error); return 1; }
         auto values = static_cast<const float*>(output.contents);
         std::array<float,3> worst{};
+        std::array<unsigned,3> over{};
         for (size_t i=0; i<refs.size(); ++i) {
             if (!std::isfinite(values[i])) return 1;
-            worst[i%3] = std::max(worst[i%3], std::abs(refs[i]-values[i]));
+            const float delta = std::abs(refs[i]-values[i]);
+            worst[i%3] = std::max(worst[i%3], delta);
+            if (delta > 1e-6f) ++over[i%3];
         }
         std::printf("%s: %zu lookups, maximum absolute errors point %.8g, box %.8g, quadratic %.8g\n",
                     device.name.UTF8String, refs.size(), worst[0], worst[1], worst[2]);
+        std::printf("over 1e-6: %u / %u / %u\n",over[0],over[1],over[2]);
         return *std::max_element(worst.begin(),worst.end()) > 1e-6f;
     }
 }
