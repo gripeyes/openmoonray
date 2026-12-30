@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 52 • projected textures | moonray from 6491624 | 472252d | Seven native comparisons for triplanar projections including hex tiling. |
 | Batch 52 • woven Fabric | moonray from 525adcc | f6e9f20 | Four native pairs and six proposal integrations. Legacy CPU sampling differs. |
 | Batch 52 • interface normals | moonray from cb4a90d | 450602a | Four native comparisons including a furnace, coat and layers. |
 | Batch 52 • mesh emitters | moonray from c272273 | 775701f | Seven native tests on small untextured emitters. Rigid light motion included. |
