@@ -62,7 +62,7 @@ The CPU column is the vectorized renderer.
 | DwaBase walk interior and fibers | Runtime | Runtime with collision P, entry UVs, shading normals, fibers and authored RGB | Mixed instance overrides untested |
 | Skin diffusion and legacy walk | Runtime | Runtime | Up to 64 primary attempts, bounded crossings. Indirect paths continue from entry. |
 | Subsurface trace sets | Runtime | Runtime on DwaBase walk and diffusion | Skin-specific tests pending |
-| Crease attenuation | Runtime | Missing |
+| Crease attenuation | Numeric and runtime | Runtime on sphere and smooth mesh, including mapped strength | Quantized triangle normals |
 | Presence, opacity, own normals for coat and fuzz | Runtime | Runtime | |
 | Light sets per lobe | Runtime | Runtime | Bounded to eight, noisy split-light tests |
 

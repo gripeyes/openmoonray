@@ -1456,3 +1456,19 @@ sided_scene('trace51-cards',[pair51,pair51],selector_decl('front51',D(presence=.
             selector_decl('back51',D(presence=.25,specular=0)))
 scene('trace51-cutouts',[choice51,dwa_family('ColorCorrect',input_material=front51)],[key,env],
       maps=selector_decl('front51',D(presence=.35,specular=0)))
+
+for label, strength in [('off',0),('on',65)]:
+    name='crease51-'+label
+    scene(name,[legacy_medium(.45,crease_attenuation=strength),
+                interior(crease_attenuation=strength)],[key,env])
+    with open(name+'.rdla') as stream:
+        text=stream.read()
+    obj='RdlMeshGeometry("/g1")'
+    first=text.index(obj)
+    text=(text[:first]+obj+'{["radius"]=.45,["node_xform"]=translate(.525,.45,0)}'+
+          text[text.index('\n',first):]).replace(obj,'SphereGeometry("/g1")')
+    with open(name+'.rdla','w') as stream:
+        stream.write(text)
+
+scene('crease51-map',[legacy_medium(.45,crease_attenuation='bind(CheckerboardMap("/strength"),80)')],
+      [key,env],maps='CheckerboardMap("/strength"){["num_u_tiles"]=7,["num_v_tiles"]=5}\n')
