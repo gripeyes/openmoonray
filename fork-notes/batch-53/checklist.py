@@ -134,7 +134,7 @@ def make_row(source, i, expression, reason, *, kind='gate', group=None, safety='
 
 
 def category(context, reason):
-    if reason in ('volumes', 'VDB', 'volume surface'):
+    if reason in ('volumes', 'VDB', 'volume surface') or reason.startswith(('unsupported VDB filter', 'VDB filter')):
         return 1
     if reason == 'curves':
         return 2
@@ -343,13 +343,17 @@ def return_rows(source):
             yield make_row(source, i, guard, reason, kind='indirect', group=group, safety=safety, guard='')
 
 
-def render(revision):
+def source_rows(revision):
     rows = list(scene_rows(Source(SCENE, revision)))
     rows.extend(return_rows(Source(FILTERS, revision)))
     rows.extend(return_rows(Source(METAL, revision)))
     ids = {row[0] for row in rows}
     if len(ids) != len(rows):
         raise ValueError('Gate IDs are not unique')
+    return rows
+
+
+def render(rows):
     output = io.StringIO(newline='')
     writer = csv.writer(output, delimiter='\t', lineterminator='\n', quoting=csv.QUOTE_NONE, quotechar=None)
     writer.writerow(('id', 'group', 'group_name', 'state', 'kind', 'source', 'line', 'function',
@@ -359,37 +363,69 @@ def render(revision):
     return output.getvalue()
 
 
-def report_closures(inventory, path):
-    """Print baseline gate IDs explicitly recorded CLOSED with evidence in results TSV."""
-    rows = csv.DictReader(io.StringIO(inventory), delimiter='\t', quoting=csv.QUOTE_NONE, quotechar=None)
-    gates = {row['id']: row for row in rows}
+def read_closures(path):
     with path.open(newline='') as stream:
         records = csv.DictReader(stream, delimiter='\t', quoting=csv.QUOTE_NONE, quotechar=None)
         required = {'gate_id', 'verdict', 'evidence'}
         if not required.issubset(records.fieldnames or []):
             raise ValueError(f'{path} requires gate_id, verdict and evidence columns')
+        closed = {}
         for record in records:
             if record['verdict'] != 'CLOSED':
                 continue
             gate_id = record['gate_id']
-            if gate_id not in gates or gates[gate_id]['state'] != 'OPEN' or record['evidence'].strip() in ('', '-'):
-                raise ValueError(f'{path}: closure requires a known OPEN gate and evidence: {gate_id}')
-            print(f"{gate_id}\t{record['evidence']}")
+            evidence = record['evidence'].strip()
+            if gate_id in closed or evidence in ('', '-'):
+                raise ValueError(f'{path}: duplicate closure or missing evidence for {gate_id}')
+            closed[gate_id] = evidence
+    return closed
+
+
+def working_rows(closed):
+    # The VDB branch changed the enclosing else-if chain of these five returns.
+    # Retain their Batch 52 IDs so evidence continues to refer to the same gates.
+    aliases = {
+        'add.cookie-image-storage-budget.5851a70d68': 'add.cookie-image-storage-budget.dea4539e77',
+        'add.more-than-128-nested-filter-groups.a0d0ddbe98': 'add.more-than-128-nested-filter-groups.32e5e873ec',
+        'add.too-many-live-light-filter-results.6b6eafd117': 'add.too-many-live-light-filter-results.f663b53097',
+        'add.problem.e856f532f5': 'add.problem.91ecbb9d35',
+        'add.unsupported-light-filter-class.38686ead70': 'add.unsupported-light-filter-class.73a4abd798',
+    }
+    rows = [(aliases.get(row[0], row[0]), *row[1:]) for row in source_rows('mac-houdini22')]
+    live = {row[0] for row in rows}
+    if len(live) != len(rows):
+        raise ValueError('Historical gate aliases collide')
+    previous = {row[0]: row for row in source_rows(BASELINE)}
+    for gate_id in closed:
+        row = previous.get(gate_id)
+        if gate_id in live or row is None or row[3] != 'OPEN':
+            raise ValueError(f'Closure requires a retired, previously OPEN gate: {gate_id}')
+        rows.append((*row[:3], 'CLOSED', *row[4:]))
+    return rows
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='fail if checklist.tsv needs regeneration')
     source = parser.add_mutually_exclusive_group()
-    source.add_argument('--revision', default=BASELINE, help='MoonRay git revision to inventory')
+    source.add_argument('--revision', help='inventory this revision alone (e.g. 4625c52 for the original baseline)')
     source.add_argument('--worktree', action='store_true', help='inventory current MoonRay files')
     parser.add_argument('--output', type=Path, default=OUTPUT, help='destination TSV')
     parser.add_argument('--closures', type=Path, help='report verified gate_id/verdict/evidence results')
     args = parser.parse_args()
-    generated = render(None if args.worktree else args.revision)
+    if args.worktree or args.revision:
+        rows = source_rows(args.revision)
+    else:
+        rows = working_rows(read_closures(args.closures or OUTPUT.with_name('results.tsv')))
     if args.closures:
-        report_closures(generated, args.closures)
-        return
+        known = {row[0] for row in rows if row[3] in ('OPEN', 'CLOSED')}
+        for gate_id, evidence in read_closures(args.closures).items():
+            if gate_id not in known:
+                raise ValueError(f'Unknown closure: {gate_id}')
+            print(f'{gate_id}\t{evidence}')
+        if not args.check:
+            return
+    generated = render(rows)
     if args.check:
         if generated != args.output.read_text():
             parser.exit(1, 'checklist.tsv differs from the native source inventory\n')
