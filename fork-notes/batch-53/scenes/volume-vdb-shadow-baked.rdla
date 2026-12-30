@@ -1,0 +1,53 @@
+SceneVariables {
+    ["image_width"] = 96,
+    ["image_height"] = 72,
+    ["pixel_samples"] = 64,
+    ["sampling_mode"] = 0,
+    ["sample_clamping_value"] = 0,
+    ["scene_scale"] = 1,
+    ["bsdf_samples"] = 1,
+    ["light_samples"] = 1,
+    ["volume_illumination_samples"] = 4,
+    ["max_volume_depth"] = 1,
+    ["max_diffuse_depth"] = 1,
+    ["lights_visible_in_camera"] = false,
+}
+PerspectiveCamera("/camera") {
+    ["node_xform"] = translate(0, 0, 5),
+    ["focal"] = 30,
+}
+local key = SphereLight("/key") {
+    ["node_xform"] = translate(-2.25, 1.25, 2.2),
+    ["radius"] = 0.18,
+    ["intensity"] = 18,
+    ["normalized"] = true,
+}
+local lights = LightSet("/lights") { key }
+local card = RdlMeshGeometry("/card") {
+    ["vertex_list_0"] = {Vec3(-2.35, -1.72, -1.5), Vec3(2.35, -1.72, -1.5), Vec3(2.35, 1.72, -1.5), Vec3(-2.35, 1.72, -1.5)},
+    ["face_vertex_count"] = {4},
+    ["vertices_by_index"] = {0, 1, 2, 3},
+    ["is_subd"] = false,
+}
+local cardMaterial = DwaBaseMaterial("/cardMaterial") {
+    ["albedo"] = Rgb(0.65, 0.65, 0.65),
+    ["specular"] = 0,
+}
+local medium = VdbGeometry("/medium") {
+    ["model"] = "density.vdb",
+    ["interpolation"] = 1,
+    ["node_xform"] = scale(0.48, 0.65, 1) * translate(-1.05, 0.42, 0.1),
+}
+local extinction = ConstantColorMap("/bakedExtinction") {
+    ["color_value"] = Rgb(0.65, 0.9, 0.48),
+}
+local volume = BaseVolume("/volume") {
+    ["bake_resolution_mode"] = 1,
+    ["bake_divisions"] = 29,
+    ["attenuation_color"] = bind(extinction, Rgb(1.25, 0.8, 0.35)),
+    ["diffuse_color"] = Rgb(0, 0, 0),
+    ["emission_color"] = Rgb(0, 0, 0),
+    ["anisotropy"] = 0,
+}
+GeometrySet("/geometry") {card, medium}
+Layer("/layer") {{card, "", cardMaterial, lights}, {medium, "", lights, volume}}
