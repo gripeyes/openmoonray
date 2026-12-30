@@ -1346,3 +1346,18 @@ for label, attr in [('frame','entryN'), ('attribute','tint')]:
                 'RdlMeshGeometry("/g0"){["primitive_attributes"]={UserData("/t")},')
         with open(name+'.rdla','w') as stream:
             stream.write(data)
+
+# Left-deep and right-deep groups exercise different live register counts.
+for order, levels in [('left',36),('right',13)]:
+    decl='IntensityLightFilter("/start"){["color"]=Rgb(.4,.6,.8)}\n'
+    decl+='IntensityLightFilter("/bias"){["color"]=Rgb(.01,.02,.03)}\n'
+    decl+='IntensityLightFilter("/gain"){["color"]=Rgb(.98,.97,.99)}\n'
+    ref='IntensityLightFilter("/start")'
+    for i in range(levels):
+        mode=(0,1,2,3,4)[i%5] if order=='left' else (0,3)[i%2]
+        child='IntensityLightFilter("/%s")'%('gain' if mode<2 else 'bias')
+        operands=[ref,child] if order=='left' else [child,ref]
+        ref='CombineLightFilter("/fold%d")'%i
+        decl+=ref+'{["mode"]=%d,["light_filters"]={%s}}\n'%(mode,','.join(operands))
+    scene('fold51-'+order,[gray,D(specular=1,roughness=.3)],
+          [('RectLight',key[1]+',["light_filters"]={'+ref+',IntensityLightFilter("/gain")}')],maps=decl)

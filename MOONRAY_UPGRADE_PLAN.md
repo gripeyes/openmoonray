@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 51 • nested lighting | moonray from e7191d4 | 3aa9f40 | Tested 36 and 13 levels natively. CPU comparisons within 0.05% in means. |
 | Batch 51 • mixed walk attributes | moonray from ffb5793 | e7191d4 | Two native comparisons combining collision position, entry normals and authored color. Up to 0.02% mean shift. |
 | Batch 51 • rough diffuse | moonray from f30df19 | ffb5793 | Legacy FlatDiffuse and mapped roughness matched three vectorized comparisons within 0.25% in means. Legacy MIS density is biased. |
 | Batch 51 • ray termination | moonray from dc4f5c7 | f30df19 | Native transmission-only rule matches scalar. ISPC direct samples incorrectly illuminate diffuse receivers. |

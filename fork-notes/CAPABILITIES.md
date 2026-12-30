@@ -119,7 +119,7 @@ The CPU column is the vectorized renderer.
 | IES | Runtime | Runtime on rect, disk, spot and sphere with geometric light sampling |
 | Mesh and portal lights | Runtime | Missing |
 | Decay, intensity, rod, barn doors, color ramp, combine in five modes | Runtime | Runtime |
-| Combine inside combine | Runtime | Runtime, eight group levels maximum |
+| Combine inside combine | Runtime | Runtime, 36 left and 13 right nested groups tested. Limits of 128 groups deep and 16 live partial results |
 | Path selection for intensity filters | Runtime | Runtime for all six indirect modes |
 | Cookie, VDB | Runtime | Runtime for original map projection, v2 image, spherical, blur and combined cookies. VDB missing |
 | Volume Amount | Source, held on a branch | Missing |
