@@ -6,7 +6,19 @@ The renderer switches are compile-time constants, off in the repository. The scr
 
 Next steps, each needing the owner's decision: settle the Batch 52 crash before installing anything newer than Batch 46, then test the remaining queue in groups. The crash happened while Houdini was quitting. The likely cause is the old test script, not MoonRay, but it is **not reproduced**, and the owner parked it on 30 December. Evidence, a small test and the exact next steps are in the [crash report](batch-52/quit-crash/README.md). The sections below are older and superseded where they disagree.
 
-# Batch 53 integration freeze
+**To resume.** The [test queue](batch-53/to-test.tsv) has a status column. Volumes, curves, hair, frustum filters and deep images are measured. Maps, lights, cameras, glitter, Toon, checkpoints and most outputs are open and have never been rendered together. Follow the [tools guide](batch-53/tools/README.md) and check that each fixture is not black before accepting a match. Measured features also need Houdini tests before their switches change.
+
+**Branches left out of the merge on purpose.** Everything else in renderer Batch 53 is in `ff7be28`.
+
+| Branch | Commit | Reason |
+|---|---|---|
+| `feature/metal-glitter53` | `4f9c58e` | Glitter lobe wiring is unfinished |
+| `feature/metal-lights53` | `8966803` | DWA selectors and subsurface fallback are staged and untested |
+| `feature/metal-box-check53` | `b5dd384` | Old comparison snapshot, superseded by the merge |
+| `feature/metal-analytic-motion` | `658123d` | Fails with a GPU command error on the M2 |
+| `feature/volume-light-amount` | `3f30e92` | On hold by earlier decision |
+
+## Historical Batch 53 integration freeze
 
 The owner stopped feature work. Continue on renderer branch `batch-53-together` in the Batch 53 `together` worktree. The signed integration head is `af29a06`, based on renderer main `989fc3f`. All six source worktrees and the dependent output branch are retained.
 
@@ -16,7 +28,7 @@ The incremental build at `af29a06` is incomplete. The heavy-gated pass compiled 
 
 The earlier failed analytic box is still the first picture comparison when the owner authorizes testing. Compare scalar, vectorized, closed mesh and clear controls on unmodified `989fc3f` at (48,36), six samples. Check the CPU boundary change `233733d` separately. The [queue](batch-53/to-test.tsv) records gated comparisons. The labelled secondary fixture needs distinct equivalent expression strings before testing because CPU material AOVs deduplicate by expression and LPE ID.
 
-# Batch 53 restart
+## Historical Batch 53 restart
 
 Next open item is homogeneous box absorption. Renderer main is 989fc3f. The scratch build still contains the **failed, unmerged** b5dd384 snapshot of 478a020 plus bit 0 in NativeScene::extraFeatures(). Do not promote it. At pixel (48,36) of volume-box-absorption, pixel_samples 6, vectorized returned white and genuine Metal returned (0.742,0.483,0.255). Compare scalar, vectorized and the mesh control to isolate CPU box boundary handling before changing transport. Verify combinations before merging. Resume from the original topics, keeping the snapshot for reproduction.
 

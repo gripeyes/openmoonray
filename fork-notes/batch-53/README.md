@@ -10,4 +10,4 @@ Status on 30 December 2026. All libraries of `batch-53-together` link, and the s
 
 The [results](results.tsv) hold every measurement, failures included. The [checklist](checklist.tsv) covers the native scene, filter and accelerator gates. Lit hair scenes are in [scenes/curve/lit](scenes/curve/lit). [volume-bounds-test.cc](volume-bounds-test.cc) checks the box and sphere bounds.
 
-Feature work stopped at the owner’s request. Seven topic cutoffs are combined on `batch-53-together` at `af29a06`. See the [integration handover](../HANDOVER.md).
+Feature work stopped at the owner’s request. Seven topic cutoffs are combined on `batch-53-together` at `af29a06`. Eight corrections follow, up to `fdc5576`. See the [handover](../HANDOVER.md) for branches left out, and the [tools guide](tools/README.md) to repeat the tests.

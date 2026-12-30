@@ -143,6 +143,19 @@ The CPU column is the vectorized renderer.
 | Checkpoint and resume from Houdini | Missing | Missing |
 | Nuke 18 beta terminal | DeepRead and flatten passed on CPU deep | Named Cryptomatte selection passed on native flat |
 
+## Batch 53 candidates, switched off
+
+Merged in `ff7be28` and unavailable in normal builds. Runtime evidence comes from `moonray` with the switches on, not Houdini.
+
+| Feature | State |
+| --- | --- |
+| Box, mesh, VDB and overlapping volumes | Runtime. Small unexplained red shift in overlapping scattering |
+| Glowing volumes that light other objects | Missing, falls back |
+| Curves, hair v3, hair maps and wrappers | Runtime. Multiple scattering lacks a useful fixture |
+| VDB frustum light filters | Runtime |
+| Deep images | Runtime against scalar CPU. IDs, presence and Nuke open |
+| Maps, lights, cameras, glitter, Toon, checkpoints | Compiled only |
+
 ## 7. Performance on the M2, Veiled Face
 
 See [Batch 52 measurements](batch-52/times.tsv). The state-output specialization at 6a905fd took 31.79 s first and 29.72 s warm, 64 spp. Its residual was 9.48%. Estimated equal-quality speed was 1.42× warm over the saved 16 spp vectorized run. The first run paid 1.95 s for programs. These are elapsed-time estimates on the saved benchmark crop, separate from visible HIP performance.

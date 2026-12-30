@@ -74,4 +74,4 @@ Batch 52 covers [native material composition, studio sampling, output routing an
 
 The [report on the crash at quit](batch-52/quit-crash/README.md) holds the evidence, the likely cause and the next steps. It is still open.
 
-Batch 53 tracks [native Metal parity, source checks and pending CPU comparisons](batch-53/README.md).
+Batch 53 tracks [native Metal parity, measurements and open tests](batch-53/README.md). Its [tools](batch-53/tools/README.md) rebuild and compare it.
