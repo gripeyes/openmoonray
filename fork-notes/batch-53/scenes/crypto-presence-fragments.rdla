@@ -1,0 +1,37 @@
+-- Center sees four depths. Two cards share an ID and have different normals.
+SceneVariables {
+    ["image_width"] = 96, ["image_height"] = 64, ["pixel_samples"] = 8,
+    ["sampling_mode"] = 0, ["deep_id_attribute_names"] = {"matte_id"},
+    ["cryptomatte_multi_presence"] = true
+}
+PerspectiveCamera("/camera"){["node_xform"] = translate(0,0,5), ["focal"] = 38}
+local sky = EnvLight("/sky"){["intensity"] = 1}
+local lights = LightSet("/lights"){sky}
+local geometry, assignments = {}, {}
+local function card(name, id, x, z, width, tilt, presence, color)
+    local attr = UserData("/" .. name .. "-id"){
+        ["float_key"] = "matte_id", ["float_values_0"] = {id}
+    }
+    local obj = RdlMeshGeometry("/" .. name){
+        ["vertex_list_0"] = {Vec3(-width,-1,0),Vec3(width,-1,0),Vec3(width,1,0),Vec3(-width,1,0)},
+        ["vertices_by_index"] = {0,1,2,3}, ["face_vertex_count"] = {4},
+        ["primitive_attributes"] = {attr}, ["is_subd"] = false,
+        ["node_xform"] = rotate(tilt,0,1,0)*translate(x,0,z)
+    }
+    local material = DwaBaseMaterial("/" .. name .. "-material"){
+        ["presence"] = presence, ["albedo"] = color, ["specular"] = 0
+    }
+    table.insert(geometry,obj)
+    table.insert(assignments,{obj,"",material,lights,undef(),undef()})
+end
+card("front",1.25,-0.45,0.8,0.8,14,0.25,Rgb(0.8,0.15,0.1))
+card("middle",2.5,0.45,0.0,0.95,-18,0.5,Rgb(0.1,0.8,0.15))
+card("repeat-id",1.25,0,-0.45,0.65,7,0.65,Rgb(0.7,0.55,0.1))
+card("back",5.0,0,-0.9,2,0,1,Rgb(0.12,0.16,0.8))
+GeometrySet("/geo")(geometry)
+Layer("/layer")(assignments)
+RenderOutput("/fragments"){
+    ["result"] = 13, ["channel_format"] = 0, ["file_name"] = "crypto-fragments.exr",
+    ["cryptomatte_depth"] = 6, ["cryptomatte_output_positions"] = true,
+    ["cryptomatte_output_normals"] = true
+}
