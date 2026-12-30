@@ -1472,3 +1472,23 @@ for label, strength in [('off',0),('on',65)]:
 
 scene('crease51-map',[legacy_medium(.45,crease_attenuation='bind(CheckerboardMap("/strength"),80)')],
       [key,env],maps='CheckerboardMap("/strength"){["num_u_tiles"]=7,["num_v_tiles"]=5}\n')
+
+for label, camera in [('perspective','PerspectiveCamera'),('ortho','OrthographicCamera')]:
+    name='derivatives51-'+label
+    scene(name,[gray],[key,env])
+    with open(name+'.rdla') as stream:
+        lines=stream.readlines()
+    for i,line in enumerate(lines):
+        if line.startswith('RdlMeshGeometry("/g0"){'):
+            lines[i]=sided_card('g0',0,False).replace('Vec2(1,1)','Vec2(.8,1)').replace('Vec2(0,1)','Vec2(-.2,1)')+'\n'
+    text=''.join(lines).replace('["image_width"]=320,["image_height"]=160','["image_width"]=160,["image_height"]=80')
+    if label=='ortho':
+        text=text.replace('PerspectiveCamera("/cam")',camera+'("/cam")').replace('["focal"]=26','["film_width_aperture"]=4.2')
+    with open(name+'.rdla','w') as stream:
+        stream.write(text)
+
+with open('derivatives51-perspective.rdla') as source:
+    uvskew=source.read().replace('Vec2(1,0),Vec2(.8,1)','Vec2(1,.4),Vec2(.8,1.4)')
+assert 'Vec2(.8,1.4)' in uvskew
+with open('derivatives51-skew.rdla','w') as stream:
+    stream.write(uvskew)

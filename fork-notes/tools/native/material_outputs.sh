@@ -15,7 +15,12 @@ import sys
 kind, stem = sys.argv[1:]
 def output(name, attrs):
     return f'\nRenderOutput("/{name}"){{{attrs},["channel_name"]="{name}",["file_name"]="{stem}-layers.exr"}}\n'
-if kind in ('camera-pan','camera-turn'):
+if kind.startswith('derivatives51-'):
+    text = Path(kind + '.rdla').read_text()
+    for name in ('dSdx','dSdy','dTdx','dTdy'):
+        text += output(name, f'["result"]="state variable",["state_variable"]="{name}",["channel_format"]="float"')
+    text += output('wire', '["result"]="wireframe",["channel_format"]="float"')
+elif kind in ('camera-pan','camera-turn'):
     text = Path('state-program.rdla').read_text()
     start = 'rotate(-14,1,0,0)*translate(0,1.4,4.2)'
     end = 'rotate(-14,1,0,0)*translate(.35,1.4,4.2)' if kind == 'camera-pan' else 'rotate(-19,1,0,0)*translate(.07,1.4,4.2)'
@@ -84,6 +89,8 @@ def means(mode):
                     for c in dict(color='RGB',normal='XYZ',roughness='XY')[prop]]
     if kind == 'specular-guides':
         expected = [n+'albedo.'+c for n in ('G','RG','TG','M','RM','TM','D') for c in 'RGB']
+    if kind.startswith('derivatives51-'):
+        expected = ['dSdx','dSdy','dTdx','dTdy','wire']
     if kind.startswith('camera-'):
         expected = [n+'.'+c for n in ('dPds','dPdt','motionvec') for c in ('XY' if n == 'motionvec' else 'XYZ')]
     if kind.startswith(('motion-', 'proj-')):
@@ -100,6 +107,12 @@ def means(mode):
     return dict(zip(channels, values))
 
 cpu, gpu = means('vectorized'), means('metal')
+if kind.startswith('derivatives51-'):
+    active = ['dSdx','dSdy','dTdy','wire']
+    if kind.endswith('-skew'): active.append('dTdx')
+    for c in active:
+        if abs(cpu[c]) < 1e-6 or abs(gpu[c] - cpu[c]) > max(.00002, .08 * abs(cpu[c])):
+            raise SystemExit(f'{c} differs or is empty: {cpu[c]} vs {gpu[c]}')
 error = max(abs(cpu[c]-gpu[c]) for c in cpu)
 print(f'{kind} maximum absolute channel mean difference {error:.6f}')
 if error > .002:

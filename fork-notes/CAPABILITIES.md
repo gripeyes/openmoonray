@@ -66,12 +66,13 @@ The CPU column is the vectorized renderer.
 | Presence, opacity, own normals for coat and fuzz | Runtime | Runtime | |
 | Light sets per lobe | Runtime | Runtime | Bounded to eight, noisy split-light tests |
 
+| dSdx, dSdy, dTdx, dTdy and wireframe | Runtime | Runtime on perspective and orthographic quads including skew UVs |
 | Motion vectors, dPds and dPdt | Runtime | Runtime for camera and mesh tests, outer instance motion |
 | Primary G, RG, TG, M, RM and TM albedo, color, normal, roughness and matte | Runtime | Runtime on glass and metal. Zero channels inconclusive |
 | Primary emission, D normal and matte, SS radius, normal, color and matte | Runtime | Runtime including both diffusion profiles and walks |
 | Unoccluded light paths | Runtime | Runtime on rect, total and diffuse |
 | Primary visibility ratios | Runtime | Runtime for default and labeled paths. Partial coverage for mixed lobes |
-| Other material layers, material labels, wires, heat map | Runtime | Missing |
+| Other material layers, material labels, heat map | Runtime | Missing |
 | --- | --- | --- |
 | USD Preview Surface | Runtime | Runtime, independent black, clamp, repeat and mirror. Constant normals refused |
 | Metal, Refractive, Emissive, Solid Dielectric | Runtime | Runtime for covered DWA controls |
@@ -137,7 +138,7 @@ The CPU column is the vectorized renderer.
 | Primary emission, D normal and matte, SS radius, normal, color and matte | Runtime | Runtime including both diffusion profiles and walks |
 | Unoccluded light paths | Runtime | Runtime on rect, total and diffuse |
 | Primary visibility ratios | Runtime | Runtime for default and labeled paths. Partial coverage for mixed lobes |
-| Other material layers, material labels, motion, wires, heat map | Runtime | Missing |
+| Other material layers, material labels, heat map | Runtime | Missing |
 | Adaptive sampling | Runtime | Runtime |
 | Denoising in Direct | Runtime with tagged D.albedo and N, OIDN 2.5.1 | Native Metal husk runtime with beauty, albedo and both guides. Visible IPR unqualified |
 | Denoising in Arras | Runtime | same |

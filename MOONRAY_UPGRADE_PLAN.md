@@ -8,6 +8,7 @@ Written 2026-12-26. Updated as each topic lands.
 
 | Topic | Repo and branch | Commits | State |
 |---|---|---|---|
+| Batch 51 • derivatives and wireframe | moonray from 4c16bc9 | 4cdf50c | All four primary UV derivatives and polygon wire output. Three native tests within 0.000010 absolute channel means. |
 | Batch 51 • crease attenuation | moonray from 3c24660 | 4c16bc9 | Shared stable principal frame fixed CPU black triangles. Numeric residual 3.55e-6 and three native comparisons. |
 | Batch 51 • subsurface membership | moonray from ca772e6 | 3c24660 | Six native cases covering trace sets, selected walks, diffusion and fractional cutouts. |
 | Batch 51 • native autobump | moonray from 4593c0e | ca772e6 | Eight native cases including vector and normal sums, magnitude selection and switches. Maximum channel mean shift 0.28%. |

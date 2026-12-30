@@ -215,3 +215,5 @@ For substrate-conductor use SECONDS_EACH=360 and pixel_samples 4. Use 6 for subs
 Run interface51-*, wrapper51-* and adjust51-* with pixel_samples 4. Exclude wrapper51-presence-reject from positive comparisons and require a nonzero harness exit identifying fractional presence. The adjustments use a mesh with fields, a mesh missing those fields and the unwrapped base.
 
 For analytic motion use material_outputs.sh with motion-points51-small motion-points51 motion-analytic51 motion-swept51. Check native completion even when the image exists. An XPU retry can produce a valid file.
+
+Run material_outputs.sh derivatives51-perspective derivatives51-ortho derivatives51-skew for polygon wire and UV derivatives. The skewed case requires nonzero dTdx. Compare channel means and inspect edges separately.
