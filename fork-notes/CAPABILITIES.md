@@ -1,6 +1,6 @@
 # What exists, and how far it is proven
 
-State after [batch 52](batch-52/README.md). **Installed is batch 46.** Batches 47–52 are locally merged and staged. Production qualification remains partial. One Direct Metal session crashed in Qt while Houdini was quitting. The cause is [likely the test script, not confirmed](batch-52/quit-crash/README.md). Later visible Direct and Arras sessions exited normally but retained blocked image checks. See [all visible attempts](batch-52/visible.tsv).
+State after [batch 52](batch-52/README.md). **Installed since 31 December is everything up to batch 53**, see the [install report](install-20261231/README.md). Production qualification remains partial. One Direct Metal session crashed in Qt while Houdini was quitting. The cause is [likely the test script, not confirmed](batch-52/quit-crash/README.md). Later visible Direct and Arras sessions exited normally but retained blocked image checks. See [all visible attempts](batch-52/visible.tsv).
 
 ## Words used here
 

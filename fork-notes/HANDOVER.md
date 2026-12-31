@@ -1,10 +1,14 @@
-# Handover on 30 December 2026
+# Handover on 31 December 2026
+
+**Installed for daily work.** Everything merged up to batch 53 is installed, with nodes for it and Direct as the default of the MoonRay node. Read the [install report](install-20261231/README.md) first: what was checked, timings and limits. All branches are on the GitHub forks `gripeyes`. The older hdMoonray `feature/houdini-plugin-light-filters` had diverged there, so the local copy is `backup/houdini-plugin-light-filters-20261231`. Next: use it, then a visible window session, then smoke straight from SOPs in the viewport.
+
+## State on 30 December 2026
 
 `batch-53-together` at `fdc5576` is merged into local renderer main as `ff7be28`, with identical source. Start new topics from there. It links and renders in a scratch build. Read the [Batch 53 report](batch-53/README.md) first. The local branches were backed up to the GitHub forks this week, except moonray_gui `h21-platform-alignment` and four `backup/pre-dco` branches.
 
 The renderer switches are compile-time constants, off in the repository. The scratch tools `cycle.sh` and `trial-build.py` build one copy with them off and one with them on. Do not switch a feature on before its queue entry has passed.
 
-Next steps, each needing the owner's decision: settle the Batch 52 crash before installing anything newer than Batch 46, then test the remaining queue in groups. The crash happened while Houdini was quitting. The likely cause is the old test script, not MoonRay, but it is **not reproduced**, and the owner parked it on 30 December. Evidence, a small test and the exact next steps are in the [crash report](batch-52/quit-crash/README.md). The sections below are older and superseded where they disagree.
+Next steps, each needing the owner's decision: settle the Batch 52 crash (the owner chose to install on 31 December with it open), then test the remaining queue in groups. The crash happened while Houdini was quitting. The likely cause is the old test script, not MoonRay, but it is **not reproduced**, and the owner parked it on 30 December. Evidence, a small test and the exact next steps are in the [crash report](batch-52/quit-crash/README.md). The sections below are older and superseded where they disagree.
 
 **To resume.** The [test queue](batch-53/to-test.tsv) has a status column. Volumes, curves, hair, frustum filters and deep images are measured. Maps, lights, cameras, glitter, Toon, checkpoints and most outputs are open and have never been rendered together. Follow the [tools guide](batch-53/tools/README.md) and check that each fixture is not black before accepting a match. Measured features also need Houdini tests before their switches change.
 
@@ -84,7 +88,7 @@ that were read and decided. Do not repeat research that is written down there.
 - **Code:** branch `mac-houdini22` in the super-repository and all 20 submodules. All finished work is merged and committed
   locally. GitHub has batch 43. Nothing after it was pushed, and nothing may be.
 - **Staged:** `~/coding/moonray-build/install` is built from exactly this source, batches 47 and 48 included.
-- **Installed:** `/Applications/MoonRay/installs/openmoonray` is batch 46. Switching needs the owner's yes.
+- **Installed:** `/Applications/MoonRay/installs/openmoonray` was batch 46 until 31 December. Switching needs the owner's yes.
 - **Window evidence:** see the partial batch 49 Direct run above.
 
 ### Batch 48 branches, all named `feature/metal-native`

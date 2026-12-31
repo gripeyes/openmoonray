@@ -29,7 +29,7 @@ Render to Disk, MPlay, Background and Controls are at the top, then the frame ra
 | Image Planes | alpha, depth, normal, position, albedo, five light passes, more render vars, pixel filter |
 | Advanced | USD paths, texture cache, scene scale, skip existing frames, wait |
 
-Render On: Auto (CPU), GPU (Metal), GPU + CPU (XPU), CPU (Vectorized), CPU (Scalar). GPU (Metal) falls back to
+Renderer: Direct (default) or Arras (Separate Process). Render On: Auto (CPU), GPU (Metal), GPU + CPU (XPU), CPU (Vectorized), CPU (Scalar). GPU (Metal) falls back to
 GPU + CPU for scenes it cannot draw. With Cryptomatte in Extra Render Vars the node uses the direct renderer. Auto leaves the choice to the viewport
 display option. Pixel filters: Box, Cubic and Quadratic B-Spline, Triangle, Gaussian, Blackman-Harris.
 
@@ -45,6 +45,10 @@ How it avoids conflicts with USD and Hydra:
 
 The first MoonRay settings node was removed because it wrote every setting on each cook and tracked render nodes
 through callbacks. Do not go back to that.
+
+## Volume box
+
+MoonRay Volume Box in the Tab menu makes a cube and a material with only a volume shader. Any closed mesh works the same way: a material with a volume output and no surface.
 
 ## Light filters
 

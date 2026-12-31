@@ -1,13 +1,13 @@
 # State, bugs, colour and next work
 
-Updated 29 December 2026 after batch 49. Installed is batch 46. Read this first. Commits per topic are in `../MOONRAY_UPGRADE_PLAN.md`, panels in `UI.md`.
+Updated 29 December 2026 after batch 49. Installed since 31 December is batch 53, see the [install report](install-20261231/README.md). Read this first. Commits per topic are in `../MOONRAY_UPGRADE_PLAN.md`, panels in `UI.md`.
 
 ## What is where
 
 | Place | Content |
 | --- | --- |
 | `mac-houdini22` in all 20 submodules | everything merged up to batch 49, clean. GitHub has it up to batch 43 |
-| Main install | everything up to batch 46, installed 29 December 2026. [Checks and faults](batch-46/README.md) |
+| Main install | everything up to batch 53, installed 31 December 2026. [Checks and limits](install-20261231/README.md) |
 | Not merged | Volume Amount on `feature/volume-light-amount` in moonray and scene_rdl2. Its test render timed out |
 
 "Merged, not built" in older plan rows is out of date for topics that are part of the installed build.

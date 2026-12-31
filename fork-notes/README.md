@@ -17,6 +17,7 @@ Findings, measurements and tools behind this fork. Upstream documentation stays 
 | `PRS.md` | Review notes for each topic branch, for possible upstream use |
 | `papers.tsv` | Papers read and the decision on each |
 | `results.tsv` | Every recorded test, including rejected and superseded ones |
+| `install-20261231/` | What is installed for daily work, how it was checked, limits |
 | `batch-NN/` | Report, code maps and final tables of each batch |
 | `prompts/` | The instructions given for each batch. `index.json` shows which were parked or replaced |
 | `tools/metal-kit` | Runs a scratch Metal library in an installed MoonRay and compares rays with Embree |

@@ -12,7 +12,7 @@ busy() { pgrep -x 'swift-frontend|husk|execComp|hindie|houdinifx' >/dev/null; }
 while busy; do sleep 5; done
 # Invoking Makefile2 directly bypasses CMake's normal dependency check.
 # Refresh changed source build rules before requesting the incremental targets.
-if find "$S" \( -name CMakeLists.txt -o -name '*.cmake' \) -newer "$O/Makefile" -print -quit | grep -q .; then
+if find "$S" \( -name CMakeLists.txt -o -name '*.cmake' -o -name '*.in' \) -newer "$O/Makefile" -print -quit | grep -q .; then
     bash "$MOONRAY_BUILD/configure.sh" > "$WORK/configure.log" 2>&1 || { tail -12 "$WORK/configure.log"; exit 1; }
 fi
 set -m; nice -n 10 make -f CMakeFiles/Makefile2 -C "$O" -j2 "$@" > "$L" 2>&1 & p=$!
@@ -23,11 +23,11 @@ while kill -0 $p 2>/dev/null; do
     sleep 3
 done
 wait $p; r=$?; echo "make exit $r"; grep -iE 'error[: ]|\*\*\*' "$L" | head -12; [ $r = 0 ] || exit $r
-cd "$O"; for d in moonray/materialx_shaders moonray/mcrt_denoise moonray/moonray/lib/rendering moonray/moonray/lib/application moonray/moonray/cmd moonray/hydra moonray/moonray_arras moonray/moonshine/lib/material/dwabase moonray/moonshine/dso/material; do
+cd "$O"; for d in moonray/materialx_shaders moonray/mcrt_denoise moonray/moonray/lib/rendering moonray/moonray/lib/application moonray/moonray/cmd moonray/hydra moonray/moonray_arras moonray/moonshine moonray/moonshine_usd; do
     cmake --install $d --prefix "$INST" > "$WORK/install.log" 2>&1 || { echo "staging failed in $d"; tail -3 "$WORK/install.log"; exit 1; }
 done
 # The Houdini nodes are generated files, nothing to compile
-for d in otls docs soho; do rsync -rc --exclude .DS_Store "$R/moonray_dcc_plugins/houdini/$d/" "$INST/plugin/houdini/$d/" || exit 1; done
+for d in otls docs soho python3.13libs toolbar; do rsync -rc --exclude .DS_Store "$R/moonray_dcc_plugins/houdini/$d/" "$INST/plugin/houdini/$d/" || exit 1; done
 if [ -n "$OIDN_SDK" ] || [ -d "$INST/lib/oidn-2.5.1" ]; then
     bash "$NATIVE_TOOLS/stage-oidn.sh" "${OIDN_SDK:-$INST/lib/oidn-2.5.1}" || exit 1
 fi

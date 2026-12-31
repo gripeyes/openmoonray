@@ -1,0 +1,3 @@
+source /Applications/MoonRay/source/openmoonray-v2026.51.0/fork-notes/tools/native/env.sh; W=$HOME/coding/moonray-dev/final; cd $W/promote; export HOUDINI_MAXTHREADS=4 HDMOONRAY_THREADS=4 HDMOONRAY_LOCAL_RESERVED_CORES=4 HDMOONRAY_INFO=1
+unset HOUDINI_PACKAGE_SKIP
+for r in HdMoonrayRendererDebugPlugin HdMoonrayRendererPlugin; do for m in vectorized xpu metal; do HDMOONRAY_EXEC_MODE=$m $HFS/bin/husk -R $r -j 4 -f 32 -o $W/out/speed-$r-$m.exr speed.usda > $W/out/speed-$r-$m.log 2>&1; echo "$r $m rc=$? $(grep -oE '(Render|Total) time  *= [0-9:.]+|pixel_samples  *= [0-9]+' $W/out/speed-$r-$m.log | tr -s ' ' | tr '\n' ' ')"; done; done
