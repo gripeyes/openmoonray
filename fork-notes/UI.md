@@ -7,7 +7,7 @@ Sources are in `moonray/moonray_dcc_plugins`. Generated files must match their s
 | **MoonRay** render node | `scripts/build_moonray_render.py` | `otls/Lop::DW_MOONRAY::moonray::1.hda` |
 | MoonRay RenderVars | `scripts/build_moonray_rendervars.py` | HDA |
 | MoonRay Light Filter, one menu entry per filter | `scripts/build_moonray_lightfilter.py`, `moonray_light_filter_state.py` | HDA with viewport handles |
-| MoonRay Atmosphere | `scripts/build_moonray_atmosphere.py` | HDA with a transform handle |
+| MoonRay Atmosphere | `scripts/build_moonray_atmosphere.py` | HDA with viewport handles from `scripts/moonray_atmosphere_state.py` |
 | MoonRay Weathering | `scripts/build_moonray_weathering.py` | SOP. Writes `weather_runoff`, `weather_pool`, `weather_deposit`, `weather_wear` and `weather_growth`, optional relief. Age, Growth and a Textures folder that saves the masks as images |
 | MoonRay tabs on Render Settings, lights, Render Geometry Settings, cameras | `scripts/update_hdas.py`, `solaris_panel_layout.py` | `soho/parameters/HdMoonrayRendererPlugin_*.ds` |
 | Material nodes | `update_hdas.py`, `solaris_panel_layout.py` | `otls/Vop::DW_MOONRAY::*.hda` |
@@ -58,6 +58,12 @@ MoonRay Atmosphere is one LOP that fills a box with even fog. It writes a cube, 
 | Glow | brightness that thick fog reaches by itself, scaled with the density |
 | Fit to Scene | puts the box around all geometry and the cameras |
 | Noise | off by default. A NoiseMap on the attenuation color, baked at an eighth of the noise size, at most about 4 million voxels |
+
+Handles, with the node selected and the Handles tool (Enter) on: the transform handle moves the box, a dot on each side resizes it with the other side fixed, a dot on a line sets Visibility, and with Noise on a dot on a ring sets Noise Size. Scrolling on a dot changes Visibility. They hide for transform orders other than Scale Rot Trans.
+
+The cube is marked as a plain polygon mesh. Without that husk subdivides it into hundreds of thousands of triangles, which is slow on the CPU and too much for the GPU. MoonRay Volume Box does not do that yet.
+
+GPU (Metal) draws even fog. Noise and Glow use GPU + CPU.
 
 Without a map BaseVolume is homogeneous, so nothing is baked and rays are not marched. Noise costs about twice as much. Light Samples in the Volumes tab of the MoonRay node is the main speed control. NoiseMap's `color` switch makes three separate noises, so gray noise between two values keeps it off and uses `color_A` and `color_B`.
 

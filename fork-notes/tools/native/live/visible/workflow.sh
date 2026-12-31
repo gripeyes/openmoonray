@@ -26,5 +26,5 @@ status=0; [ -n "$OCIO" ] || echo "No OCIO is set. The texture builder will ask f
 app=("$HOUDINI_INSTALL_DIR"/Houdini\ Indie\ *.app/Contents/MacOS/hindie)
 unset HFS  # Houdini finds itself, as when it starts from the Finder
 limit 230 "${app[0]}" -foreground > console.log 2>&1 || status=$?
-cat result.tsv; grep -hoE "Executing an? [a-z]+ render|Native Metal finished|cannot draw[^:]*: .{0,90}" console.log hydra.log | sort | uniq -c || true; echo "exit $status, crash logs: $(ls tmp | grep -ci crash)"
+cat result.tsv; grep -hoE "Executing an? [a-z]+ render|making the GPU programs|Rendering with native Metal|Native Metal finished|cannot draw[^:]*: .{0,90}" console.log hydra.log | sort | uniq -c || true; echo "exit $status, crash logs: $(ls tmp | grep -ci crash)"
 [ $status = 0 ] && grep -q FINISHED result.tsv && ! grep -q FAIL result.tsv && [ "$(ls tmp | grep -ci crash)" = 0 ]

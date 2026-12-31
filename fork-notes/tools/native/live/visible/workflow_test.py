@@ -52,6 +52,11 @@ def settle(viewer, seconds=20):
         yield 1.0
 
 
+def covered(viewer):
+    """macOS stops drawing a window that others cover, and then no picture means anything."""
+    return not viewer.qtParentWindow().window().windowHandle().isExposed()
+
+
 def change(viewer, name, action, smallest=.25, expected=None, extra=0):
     before = grab(viewer)
     try:
@@ -62,6 +67,8 @@ def change(viewer, name, action, smallest=.25, expected=None, extra=0):
         yield from settle(viewer)
         yield extra
         after = grab(viewer, name)
+        if covered(viewer):
+            return record('FAIL', name, 'other windows cover Houdini, not judged')
         if expected is None:
             good, text = delta(before, after) >= smallest, 'change %.2f' % delta(before, after)
         else:
@@ -86,7 +93,8 @@ def session():
     viewer.setIsCurrentTab()
     viewer.setPwd(stage)
     viewer.setViewportLayout(hou.geometryViewportLayout.Single)
-    viewer.qtParentWindow().raise_()
+    viewer.qtParentWindow().window().raise_()
+    viewer.qtParentWindow().window().activateWindow()
     for node in (sheet, hall):
         node.parm('execution_mode').set(os.environ['WORKFLOW_MODE'])
     sheet.setDisplayFlag(True)
@@ -96,11 +104,21 @@ def session():
     record('PASS' if 'Moonray (Direct)' in names else 'FAIL', 'renderers', names)
     yield 3.0
     stock = grab(viewer, 'before')
+    asked = time.monotonic()
     viewer.setHydraRenderer('Moonray (Direct)')
-    yield 4.0
+    returned = time.monotonic() - asked
+    # MoonRay writes this when it hands over a picture
+    log = Path(os.environ['HDM_LOG_FILE'])
+    while not (log.is_file() and 'EndResolve' in log.read_text()) and time.monotonic() - asked < 60:
+        yield .25
+    waited = time.monotonic() - asked
+    record('PASS' if waited < 60 else 'FAIL', 'first picture', 'after %.1f s, call %.1f s' % (waited, returned))
     yield from settle(viewer, 40)
     first = grab(viewer, 'materials')
     record('PASS' if delta(stock, first) > 2 else 'FAIL', 'direct', 'change %.1f' % delta(stock, first))
+
+    if os.environ.get('WORKFLOW_ONLY') == 'start':
+        return record('FINISHED', 'start only')
 
     library = stage.node('new_materials')
     control = library.node('graphite/texture_controls')
@@ -129,6 +147,11 @@ def session():
         viewer.enterCurrentNodeState()
         yield 1.0
         record('PASS' if viewer.currentState() == state else 'FAIL', 'handles', viewer.currentState())
+        if node == fog:
+            fog.parm('noise').set(1)
+            yield 1.5
+            grab(viewer, 'fog_handles')
+            fog.parm('noise').set(0)
     viewer.enterViewState()
     yield from change(viewer, 'fog_box', lambda: fog.parm('sz').set(6))
     fog.parm('sz').set(34)

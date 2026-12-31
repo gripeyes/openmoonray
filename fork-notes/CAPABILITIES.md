@@ -99,7 +99,8 @@ The CPU column is the vectorized renderer.
 | Instances | Runtime | Runtime for reference offsets, picking and nested float and RGB output overrides. Vec2f and Vec3f compiled. Unconsumed custom keys remain gated |
 | Analytic spheres, boxes and points | Runtime | Runtime including presence shadows and motion vectors on moving points and instanced spheres and boxes. Explicit point frames remain gated |
 | Curves, hair | Runtime | Missing |
-| Volumes | not tested by this fork since batch 38 | Missing |
+| Even fog in a box or closed mesh | Runtime | Runtime with beauty, alpha, depth and ids. Refused: maps or noise, a volume that lights other objects, more than one bounce, other render outputs |
+| VDB volumes | Runtime | Runtime without depth or ids, so husk only. The viewport always asks for them and falls back |
 | Motion blur | Runtime | Runtime for perspective zoom, stereo, orthographic, filter types 3–5, disk, polygon and image lenses, meshes and instances. Stationary and deforming mesh primvar RGB tested, including a biased shutter, varying integer and ID keys excluded. Rigid motion on rect, dome, distant and associated filters tested |
 
 ## 5. Lights and filters
@@ -149,7 +150,7 @@ Merged in `ff7be28` and unavailable in normal builds. Runtime evidence comes fro
 
 | Feature | State |
 | --- | --- |
-| Box, mesh, VDB and overlapping volumes | Runtime. Small unexplained red shift in overlapping scattering |
+| Overlapping scattering volumes | Refused, up to 0.74 percent darker red for an unknown reason. Box, mesh and VDB volumes are switched on since 31 December |
 | Glowing volumes that light other objects | Missing, falls back |
 | Curves, hair v3, hair maps and wrappers | Runtime. Multiple scattering lacks a useful fixture |
 | VDB frustum light filters | Runtime |

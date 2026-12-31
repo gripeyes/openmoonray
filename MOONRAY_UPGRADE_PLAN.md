@@ -282,6 +282,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Standalone shading | [Batch 32](fork-notes/batch-32/REPORT.md) | Numerically tested. ISPC faster end to end on all seven sizes. | No integration |
 | Resident path on M2 | [Prototype and tables](fork-notes/batch-32/resident/README.md) | Three scene means within two paired SE. Queue 1.99–2.34× faster at matched noise. Small white furnace discrepancy. | Standalone only. Next real geometry and production lights. |
 | MoonRay Atmosphere node, time limit and snapshots on the MoonRay node | moonray_dcc_plugins `feature/atmosphere-node` from 9e8d994 | 18ef361 and c4f610c, merged as 1425f5d. Tested in visible Houdini windows. | Installed 31 December 2026 |
+| Fast GPU start, even fog on the GPU, fog handles | moonray and hdMoonray `feature/gpu-start-and-fog`, moonray_dcc_plugins `feature/fog-handles` | moonray 731c16e, hdMoonray b64b0e8, moonray_dcc_plugins 01009d4. Compared with the CPU in husk, and an artist session in a visible window on GPU (Metal). | Installed 31 December 2026 |
 
 Changes made while porting stage 1:
 

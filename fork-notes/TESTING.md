@@ -234,7 +234,7 @@ For the private sculpture test, set WORK to batch scratch and pass the staged pr
 bash live/visible/run.sh direct metal "$INST" "$PROJECT"
 ```
 
-`live/visible/workflow.sh MODE PREFIX SHOWCASE.hip [PREFERENCES]` plays an artist session in a visible window: looks, fog, handles, every light filter, texture conversion, Render to Disk, save and quit with Direct open. MODE is set on the MoonRay node. The scene comes from `scripts/build_moonray_showcase.py` of the texture builder. Set ATB to that repository and OCIO to a config. With a preferences folder as the last argument the artist's own packages are loaded from a copy.
+`live/visible/workflow.sh MODE PREFIX SHOWCASE.hip [PREFERENCES]` plays an artist session in a visible window: looks, fog, handles, every light filter, texture conversion, Render to Disk, save and quit with Direct open. MODE is set on the MoonRay node. The scene comes from `scripts/build_moonray_showcase.py` of the texture builder. Set ATB to that repository and OCIO to a config. Keep Houdini uncovered: macOS stops drawing a covered window, and the test then says that it was not judged. The mouse is not simulated. `hython live/visible/fog_handles_test.py` checks the fog handles without a window. With a preferences folder as the last argument the artist's own packages are loaded from a copy.
 
 Before a run set HOUDINI_TEMP_DIR to a scratch folder, so that a crash log is kept. Houdini's log of the Batch 52 crash was lost from /tmp. Quit Houdini from a script only with hou.ui.postEventCallback, never from a Qt timer. The [crash report](batch-52/quit-crash/README.md) explains why and has a short quit test without MoonRay.
 
