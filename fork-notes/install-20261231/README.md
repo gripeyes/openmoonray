@@ -88,7 +88,7 @@ The full artist session on GPU (Metal) passes on the installed version: looks, l
 
 Open points:
 
-- Two earlier staged sessions failed. In one Houdini drew no new frames, probably because another window covered it. The other ran right after the programs were made, and the material sheet was empty for more than ten seconds. The cause was not found, and it did not return in five later starts.
+- Two earlier staged sessions failed. In one Houdini drew no new frames, probably because another window covered it. The other ran right after the programs were made, and the material sheet was empty for more than ten seconds. The cause was not found, and it did not return in the three later starts that were timed.
 - Until a first picture arrives Houdini may show an old picture from graphics memory.
 - The handles' arithmetic is checked, and they are drawn in the viewport. Dragging with a real mouse was not tested, simulated mouse events did not reach them.
 - The previous install is `openmoonray-before-live-20261231-202019`.
