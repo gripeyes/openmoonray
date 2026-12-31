@@ -281,6 +281,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Motion, quadrics and instances | [Regular rays](fork-notes/batch-32/fields/README.md) | 90dde09 and c74ddc4. Fourteen precision exceptions explained. 893e540. 750,435 Metal comparisons passed plus 3,229 retries requested. Complex motion still falls back. | Unmerged for Claude. Matched build needed for pictures |
 | Standalone shading | [Batch 32](fork-notes/batch-32/REPORT.md) | Numerically tested. ISPC faster end to end on all seven sizes. | No integration |
 | Resident path on M2 | [Prototype and tables](fork-notes/batch-32/resident/README.md) | Three scene means within two paired SE. Queue 1.99–2.34× faster at matched noise. Small white furnace discrepancy. | Standalone only. Next real geometry and production lights. |
+| MoonRay Atmosphere node, time limit and snapshots on the MoonRay node | moonray_dcc_plugins `feature/atmosphere-node` from 9e8d994 | 18ef361 and c4f610c, merged as 1425f5d. Tested in visible Houdini windows. | Installed 31 December 2026 |
 
 Changes made while porting stage 1:
 

@@ -32,10 +32,30 @@ These are equal samples, not equal noise. The GPU has more noise per sample, see
 
 ## Limits
 
-- No visible Houdini window was tested: the Mac was in use. The [batch 52 crash at quit](../batch-52/quit-crash/README.md) is still open.
+- Visible windows were tested later the same day, see below. The [batch 52 crash at quit](../batch-52/quit-crash/README.md) did not return in those sessions, but its cause is still not confirmed.
+- The first GPU (Metal) render of a new mix of shader features compiles its GPU programs. For the material sheet the viewport stayed empty for over a minute, and a first render to disk took 69 s instead of 14 s. The result is saved in `~/Library/Caches/MoonRay`, so later sessions start at once. The CPU does not have this wait.
 - A crash in Direct ends Houdini in the viewport. Renders to disk run in their own process.
 - The viewport reads volumes only from `.vdb` files. Smoke straight from SOPs fails there (`op:` path, read in `volume.cc`). Save it and load it with a Volume LOP. Render to Disk saves it by itself.
 - Maps that need a projector, a reference position or another node were only loaded, not judged.
 - Deep images, long sessions and Portal and Mesh lights were not repeated here.
+
+## Later on 31 December: Atmosphere, time limit and visible windows
+
+Only two node files changed in the install, from moonray_dcc_plugins `1425f5d`: the new MoonRay Atmosphere, and the MoonRay node with Limit Time and Save Snapshots. The renderer is the same, so the older backup stays valid.
+
+| Visible Houdini Indie, Direct | Result |
+|---|---|
+| Artist session, normal preferences, Render On Auto: looks, layers, fog, handles, seven filters, texture builder, Render to Disk, quit | all pass |
+| The same, GPU (Metal), first time | six picture checks failed while the GPU programs compiled |
+| The same, GPU (Metal), second time | all pass but the first fog picture, which was captured too early. The test now waits longer and was not repeated on the GPU |
+| Veiled Face, staged build, CPU and GPU, 28 live edit checks each | all pass. The runner's own log check could not confirm the engine on CPU, nor a full native frame on GPU |
+
+No crash logs in any of them. Fog falls back to GPU + CPU in GPU (Metal).
+
+Fog in a hall, 480x270, 25 samples, 4 threads, one run each:
+
+| No fog | Even fog | Even fog, 1 light sample instead of 4 | Fog with noise |
+|---|---|---|---|
+| 6.5 s | 22 s | 13 s | 51 s |
 
 `tools/make_scenes.py` makes the scenes in hython, `tools/accept.sh MODE direct SCENE...` renders them, `tools/render_node.py` presses the render node, `tools/speed.sh` times Veiled Face. They expect the scratch folder `final`.

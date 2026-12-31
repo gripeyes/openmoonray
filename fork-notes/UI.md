@@ -7,6 +7,7 @@ Sources are in `moonray/moonray_dcc_plugins`. Generated files must match their s
 | **MoonRay** render node | `scripts/build_moonray_render.py` | `otls/Lop::DW_MOONRAY::moonray::1.hda` |
 | MoonRay RenderVars | `scripts/build_moonray_rendervars.py` | HDA |
 | MoonRay Light Filter, one menu entry per filter | `scripts/build_moonray_lightfilter.py`, `moonray_light_filter_state.py` | HDA with viewport handles |
+| MoonRay Atmosphere | `scripts/build_moonray_atmosphere.py` | HDA with a transform handle |
 | MoonRay Weathering | `scripts/build_moonray_weathering.py` | SOP. Writes `weather_runoff`, `weather_pool`, `weather_deposit`, `weather_wear` and `weather_growth`, optional relief. Age, Growth and a Textures folder that saves the masks as images |
 | MoonRay tabs on Render Settings, lights, Render Geometry Settings, cameras | `scripts/update_hdas.py`, `solaris_panel_layout.py` | `soho/parameters/HdMoonrayRendererPlugin_*.ds` |
 | Material nodes | `update_hdas.py`, `solaris_panel_layout.py` | `otls/Vop::DW_MOONRAY::*.hda` |
@@ -21,13 +22,13 @@ Render to Disk, MPlay, Background and Controls are at the top, then the frame ra
 
 | Group | Settings |
 | --- | --- |
-| Common Settings | output picture, camera, resolution, Render On, denoise, uniform or adaptive sampling |
+| Common Settings | output picture, camera, resolution, Render On, denoise, uniform or adaptive sampling, Limit Time (stops each frame after so many seconds and saves it) |
 | Quality | light, surface and subsurface samples, light sampling, texture blur, fireflies |
 | Bounces | all, diffuse, glossy, mirror and glass, volume, hair, presence, subsurface, thresholds |
 | Camera and Scene | motion blur, depth of field, displacement, subsurface, shadows, subdivision limit |
 | Volumes | quality, samples, overlap |
 | Image Planes | alpha, depth, normal, position, albedo, five light passes, more render vars, pixel filter |
-| Advanced | USD paths, texture cache, scene scale, skip existing frames, wait |
+| Advanced | USD paths, texture cache, scene scale, snapshots of the unfinished picture, skip existing frames, wait |
 
 Renderer: Direct (default) or Arras (Separate Process). Render On: Auto (CPU), GPU (Metal), GPU + CPU (XPU), CPU (Vectorized), CPU (Scalar). GPU (Metal) falls back to
 GPU + CPU for scenes it cannot draw. With Cryptomatte in Extra Render Vars the node uses the direct renderer. Auto leaves the choice to the viewport
@@ -45,6 +46,20 @@ How it avoids conflicts with USD and Hydra:
 
 The first MoonRay settings node was removed because it wrote every setting on each cook and tracked render nodes
 through callbacks. Do not go back to that.
+
+## Atmosphere
+
+MoonRay Atmosphere is one LOP that fills a box with even fog. It writes a cube, a material and a BaseVolume shader. The camera may be inside.
+
+| Control | Meaning |
+| --- | --- |
+| Visibility | distance in scene units after which 5 percent of the view is left. Attenuation is 3 / Visibility |
+| Color, Scatter Direction | scattering color, and forward or backward scattering |
+| Glow | brightness that thick fog reaches by itself, scaled with the density |
+| Fit to Scene | puts the box around all geometry and the cameras |
+| Noise | off by default. A NoiseMap on the attenuation color, baked at an eighth of the noise size, at most about 4 million voxels |
+
+Without a map BaseVolume is homogeneous, so nothing is baked and rays are not marched. Noise costs about twice as much. Light Samples in the Volumes tab of the MoonRay node is the main speed control. NoiseMap's `color` switch makes three separate noises, so gray noise between two values keeps it off and uses `color_A` and `color_B`.
 
 ## Volume box
 
