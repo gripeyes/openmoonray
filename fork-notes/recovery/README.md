@@ -3,10 +3,12 @@
 Clone the recovery branch with its pinned submodules. This checks out the latest source, including the unfinished light-temperature and render-node changes.
 
 ```sh
-git clone --branch mac-houdini22 --recurse-submodules https://github.com/gripeyes/openmoonray.git
+GIT_LFS_SKIP_SMUDGE=1 git clone --branch mac-houdini22 --recurse-submodules https://github.com/gripeyes/openmoonray.git
 cd openmoonray
 git submodule status --recursive
 ```
+
+This restores the same Git LFS pointer state as the development checkout. To materialize the 93 upstream RATS test assets, run `git -C rats lfs pull` with Git LFS installed. The private release also contains the complete assets and their recorded SHA-256 values.
 
 All 20 submodule lines should start with a space. The superproject records the exact commits. The component repositories hold their source and history.
 
@@ -31,13 +33,14 @@ The [private recovery release](https://github.com/gripeyes/openmoonray-recovery-
 | `legacy` | Earlier source checkouts and Git databases, legacy bundles, runtime fixtures, probes and development files in the application folder |
 | `scratch` | Development batches, tests, original scenes, failed experiments, linked worktrees and reference outputs |
 | `build-work` | Build and test workspaces, staged installations, older Git bundles and trial checkouts |
+| `rats-lfs` | All 93 upstream test assets referenced by Git LFS in the pinned RATS revision, under their `rats/assets` paths |
 | `current-source` | Local source checkout and Git databases, including local branch names, reflogs and worktree metadata at the archival checkpoint |
 
-To recover a group, use an empty directory on a volume with enough space for both the downloaded parts and the extracted files. This example uses the GitHub CLI and Zstandard. The parts can also be downloaded through the release page.
+To recover a group, use an empty directory on a volume with enough space for both the downloaded parts and the extracted files. This example uses Python 3, Git credentials with access to the private repository, and Zstandard. The downloader verifies each part and can resume after an interruption. The parts can also be downloaded through the release page.
 
 ```sh
 group=install
-gh release download mac-houdini22-20270101 --repo gripeyes/openmoonray-recovery-private --pattern "$group.tar.zst.part*"
+python3 /path/to/openmoonray/fork-notes/recovery/download.py "$group" .
 awk -v prefix="$group.tar.zst.part" 'index($2, prefix) == 1' /path/to/openmoonray/fork-notes/recovery/SHA256SUMS > parts.sha256
 shasum -a 256 -c parts.sha256 &&
   mkdir recovered &&
@@ -53,3 +56,5 @@ When restoring the install at its original location, create this directory befor
 ```sh
 mkdir -p /Applications/MoonRay/source/openmoonray/building/macOS
 ```
+
+See the [verification report](VERIFICATION.md), [archive part index](archive-parts.tsv), [SHA-256 checksums](SHA256SUMS) and [RATS asset hashes and sizes](rats-lfs-pointers.tsv).
