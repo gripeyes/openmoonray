@@ -1,0 +1,5 @@
+model_auto_compact_token_limit = 110000
+tool_output_token_limit = 8000
+
+[agents]
+max_concurrent_threads_per_session = 2

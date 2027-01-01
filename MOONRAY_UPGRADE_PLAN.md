@@ -6,6 +6,8 @@ Written 2026-12-26. Updated as each topic lands.
 
 ## Progress
 
+The `mac-houdini22` recovery snapshot includes the unfinished light-temperature and render-node pins. The installed snapshot is `45c175c`. See [restore instructions](fork-notes/recovery/README.md) and [unfinished checks](fork-notes/UNFINISHED.md).
+
 **Installed on 31 December 2026:** everything merged up to batch 53, with batch 46 kept for rollback. [Report](fork-notes/install-20261231/README.md). Older hold: Batch 52 release hold. The incremental candidate matches MoonRay 4625c52. Keep Batch 46 installed. One Direct Metal run exited 139 in Qt while Houdini was quitting. The cause is likely the test script but not reproduced, see the [crash report](fork-notes/batch-52/quit-crash/README.md). Later Direct and Arras tests had genuine native passes but incomplete visible checks. The cold default material pipeline took 72.337 s. See the [report](fork-notes/batch-52/README.md) and [remaining capability limits](fork-notes/CAPABILITIES.md). Batch 53 merge ff7be28 was compiled in scratch but not staged. A real build must also cover mcrt_computation, moonray_gui, hdMoonray debug and the test targets, whose headers changed.
 
 | Topic | Repo and branch | Commits | State |

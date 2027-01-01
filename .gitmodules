@@ -1,80 +1,80 @@
 [submodule "arras/distributed/minicoord"]
 	path = arras/distributed/minicoord
-	url = https://github.com/OpenMoonRay/minicoord
+	url = https://github.com/OpenMoonRay/minicoord.git
 	branch = main
 [submodule "arras/arras4_core"]
 	path = arras/arras4_core
-	url = ../arras4_core
+	url = https://github.com/gripeyes/arras4_core.git
 	branch = main
 [submodule "moonray/scene_rdl2"]
 	path = moonray/scene_rdl2
-	url = ../scene_rdl2
+	url = https://github.com/gripeyes/scene_rdl2.git
 	branch = main
 [submodule "moonray/mcrt_denoise"]
 	path = moonray/mcrt_denoise
-	url = ../mcrt_denoise
+	url = https://github.com/gripeyes/mcrt_denoise.git
 	branch = main
 [submodule "moonray/moonray"]
 	path = moonray/moonray
-	url = ../moonray
+	url = https://github.com/gripeyes/moonray.git
 	branch = main
 [submodule "moonray/moonshine"]
 	path = moonray/moonshine
-	url = ../moonshine
+	url = https://github.com/gripeyes/moonshine.git
 	branch = main
 [submodule "moonray/moonshine_usd"]
 	path = moonray/moonshine_usd
-	url = ../moonshine_usd
+	url = https://github.com/gripeyes/moonshine_usd.git
 	branch = main
 [submodule "moonray/moonray_arras/mcrt_dataio"]
 	path = moonray/moonray_arras/mcrt_dataio
-	url = https://github.com/OpenMoonRay/mcrt_dataio
+	url = https://github.com/OpenMoonRay/mcrt_dataio.git
 	branch = main
 [submodule "moonray/moonray_arras/mcrt_computation"]
 	path = moonray/moonray_arras/mcrt_computation
-	url = ../mcrt_computation
+	url = https://github.com/gripeyes/mcrt_computation.git
 	branch = main
 [submodule "moonray/moonray_arras/mcrt_messages"]
 	path = moonray/moonray_arras/mcrt_messages
-	url = https://github.com/OpenMoonRay/mcrt_messages
+	url = https://github.com/OpenMoonRay/mcrt_messages.git
 	branch = main
 [submodule "moonray/moonray_gui"]
 	path = moonray/moonray_gui
-	url = https://github.com/OpenMoonRay/moonray_gui
+	url = https://github.com/OpenMoonRay/moonray_gui.git
 	branch = main
 [submodule "moonray/hydra/hdMoonray"]
 	path = moonray/hydra/hdMoonray
-	url = ../hdMoonray
+	url = https://github.com/gripeyes/hdMoonray.git
 	branch = main
 [submodule "arras/arras_render"]
 	path = arras/arras_render
-	url = https://github.com/OpenMoonRay/arras_render
+	url = https://github.com/OpenMoonRay/arras_render.git
 	branch = main
 [submodule "arras/distributed/arras4_node"]
 	path = arras/distributed/arras4_node
-	url = https://github.com/OpenMoonRay/arras4_node
+	url = https://github.com/OpenMoonRay/arras4_node.git
 	branch = main
 [submodule "cmake_modules"]
 	path = cmake_modules
-	url = ../cmake_modules
+	url = https://github.com/gripeyes/cmake_modules.git
 	branch = main
 [submodule "moonray/hydra/moonray_sdr_plugins"]
 	path = moonray/hydra/moonray_sdr_plugins
-	url = ../moonray_sdr_plugins
+	url = https://github.com/gripeyes/moonray_sdr_plugins.git
 	branch = main
 [submodule "moonray/moonray_dcc_plugins"]
 	path = moonray/moonray_dcc_plugins
-	url = ../moonray_dcc_plugins
+	url = https://github.com/gripeyes/moonray_dcc_plugins.git
 	branch = main
 [submodule "moonray/render_profile_viewer"]
 	path = moonray/render_profile_viewer
-	url = ../render_profile_viewer
+	url = https://github.com/gripeyes/render_profile_viewer.git
 	branch = main
 [submodule "rats"]
 	path = rats
-	url = https://github.com/OpenMoonRay/rats
+	url = https://github.com/OpenMoonRay/rats.git
 	branch = main
 [submodule "moonray/materialx_shaders"]
 	path = moonray/materialx_shaders
-	url = ../materialx_shaders
+	url = https://github.com/gripeyes/materialx_shaders.git
 	branch = main

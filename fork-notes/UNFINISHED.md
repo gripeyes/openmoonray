@@ -1,6 +1,6 @@
 # Unfinished work, 1 January 2027
 
-**The last finished and installed state is `mac-houdini22` at `45c175c`.** Go back to it if anything here causes trouble. Nothing on this page is merged into `mac-houdini22`.
+**The last finished and installed source snapshot is `45c175c`.** The recovery branch now pins the work in progress below. Those pins are newer than the installed build.
 
 ## In progress
 
@@ -23,7 +23,7 @@ Start from the superproject branch `wip/karma-light-temperature`. It pins the co
 3. Run the light fixture test. `TestFixtureLights.cc` already expects the new default, but has not been compiled.
 4. Render a white card under a 3866 K and a 10000 K light in Karma and MoonRay, and compare the numbers.
 5. Open the MoonRay node in Houdini and check that Light Sampling is greyed out on GPU (Metal) only.
-6. Merge both topics into `mac-houdini22`, move the pins, install, and remove the finished rows here.
+6. After verification, merge both component topics into their respective `mac-houdini22` branches, update the superproject pins, install and update this handover.
 
 The matching material work is in the texture builder repository, branch `fix/moonray-metals-and-menu`, file `UNFINISHED.md`.
 

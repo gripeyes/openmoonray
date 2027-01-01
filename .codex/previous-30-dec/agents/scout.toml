@@ -1,0 +1,5 @@
+name = "scout"
+description = "Search, inventory, run small tests and prepare tables."
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+developer_instructions = """Search, inventory, run small tests and prepare tables. Follow AGENTS.md and the assigned scope. Do not delegate. Return at most 15 lines."""

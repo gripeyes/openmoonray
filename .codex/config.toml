@@ -1,0 +1,8 @@
+# Loads when a Codex chat is started in /Applications/MoonRay. The rules are in README.md beside this file.
+# Owner, 30 December 2026: normal speed, no Fast mode, up to nine helpers beside the lead.
+service_tier = "default"
+model_auto_compact_token_limit = 110000
+tool_output_token_limit = 8000
+
+[agents]
+max_concurrent_threads_per_session = 9

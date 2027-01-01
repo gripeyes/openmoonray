@@ -1,0 +1,5 @@
+name = "builder"
+description = "Implement focused code and tests in the assigned files."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """Implement focused code and tests in the assigned files. Follow AGENTS.md and the assigned scope. Do not delegate. Return at most 15 lines."""

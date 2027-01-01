@@ -1,0 +1,5 @@
+name = "witness"
+description = "Review pictures and read paper methods for the first pass."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "medium"
+developer_instructions = """Review pictures and read paper methods for the first pass. Follow AGENTS.md and the assigned scope. Do not delegate. Return at most 15 lines."""
