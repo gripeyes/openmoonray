@@ -1,0 +1,60 @@
+SceneVariables {
+    ["scene_scale"] = 1,
+    ["image_width"] = 64,
+    ["image_height"] = 64,
+    ["frame"] = 1,
+    ["lock_frame_noise"] = true,
+    ["sampling_mode"] = 0,
+    ["pixel_samples"] = 4,
+    ["light_samples"] = 2,
+    ["bsdf_samples"] = 2,
+    ["bssrdf_samples"] = 2,
+    ["max_depth"] = 4,
+    ["max_diffuse_depth"] = 2,
+    ["enable_displacement"] = true,
+}
+local cam = PerspectiveCamera("cam") {
+    ["node_xform"] = translate(0,0,3.8),
+    ["focal"] = 40,
+    ["film_width_aperture"] = 24,
+    ["near"] = 0.0001,
+}
+local surface = SphereGeometry("surface") {
+    ["radius"] = 0.76,
+}
+GeometrySet("geo") {surface}
+local key = RectLight("key") {
+    ["color"] = Rgb(1,1,1),
+    ["node_xform"] = rotate(-43,1,0,0)*rotate(-30,0,1,0)*translate(-2.2,2.4,2.6),
+    ["width"] = 1.5,
+    ["height"] = 1.5,
+    ["intensity"] = 12,
+    ["visible_in_camera"] = 0,
+}
+local rim = RectLight("rim") {
+    ["color"] = Rgb(1,1,1),
+    ["node_xform"] = rotate(-14,1,0,0)*rotate(52,0,1,0)*translate(2.2,.65,.95),
+    ["width"] = 0.8,
+    ["height"] = 0.8,
+    ["intensity"] = 8,
+    ["visible_in_camera"] = 0,
+}
+local env = EnvLight("env") {
+    ["color"] = Rgb(0.62,0.72,1),
+    ["intensity"] = 0.32,
+    ["visible_in_camera"] = 0,
+}
+local lights = LightSet("lights") {key,rim,env}
+local material = DwaBaseMaterial("material") {
+    ["albedo"] = Rgb(0.38,0.23,0.13),
+    ["roughness"] = 0.35,
+    ["specular"] = 0.7,
+    ["show_fuzz"] = true,
+    ["fuzz"] = 0.8,
+    ["fuzz_albedo"] = Rgb(0.85,0.58,0.34),
+    ["fuzz_roughness"] = 0.38,
+    ["fuzz_density"] = 1.7,
+    ["fuzz_structure"] = 2,
+    ["fuzz_thread_angle"] = 40,
+}
+Layer("layer") {{surface,"",material,lights}}

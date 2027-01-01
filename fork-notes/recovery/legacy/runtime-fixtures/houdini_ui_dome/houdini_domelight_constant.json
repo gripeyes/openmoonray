@@ -1,0 +1,18 @@
+{
+  "attributes": {
+    "inputs:color": "(0.35, 0.5, 1)",
+    "inputs:exposure": "0.0",
+    "inputs:intensity": "3.0",
+    "inputs:texture:file": "@@",
+    "inputs:texture:format": "automatic"
+  },
+  "node_path": "/stage/domelight1",
+  "node_type": "Lop/domelight::3.0",
+  "prim_path": "/lights/domelight1",
+  "prim_type": "DomeLight_1",
+  "primtype_after": "UsdLuxDomeLight_1",
+  "primtype_before": "UsdLuxDomeLight_1",
+  "texture": false,
+  "texture_path": "",
+  "usd_path": "houdini_domelight_constant.usda"
+}

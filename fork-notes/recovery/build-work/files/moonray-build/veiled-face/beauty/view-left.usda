@@ -1,0 +1,57 @@
+#usda 1.0
+(
+    renderSettingsPrimPath = "/VeiledRender/Settings"
+    subLayers = [
+        @../stress.usdc@
+    ]
+)
+
+over "cameras"
+{
+    def Camera "veiled_face"
+    {
+        float2 clippingRange = (0.01, 100)
+        float focalLength = 48
+        float horizontalAperture = 36
+        double shutter:close = 0
+        double shutter:open = 0
+        float verticalAperture = 27
+        matrix4d xformOp:transform = ( (0.37139067635410367, 0, 0.9284766908852592, -0), (0.13760438640289546, 0.9889567422782009, -0.05504175456115819, 0), (-0.9182232834991303, 0.14820445979284208, 0.3672893133996521, 0), (-2.8199999999999994, 0.72, -0.04999999999999993, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+
+def "VeiledRender"
+{
+    def "Vars"
+    {
+        def RenderVar "beauty"
+        {
+            uniform token dataType = "color4f"
+            custom token driver:parameters:aov:husk:format = "color4f"
+            custom string driver:parameters:aov:husk:name = "C"
+            uniform string sourceName = "color"
+            uniform token sourceType = "raw"
+        }
+    }
+
+    def RenderProduct "Beauty"
+    {
+        rel orderedVars = </VeiledRender/Vars/beauty>
+        token productName = "/path/to/local-home/coding/moonray-build/veiled-face/beauty/view-left.exr"
+        uniform token productType = "raster"
+    }
+
+    def RenderSettings "Settings"
+    {
+        rel camera = </cameras/veiled_face>
+        custom int moonray:sceneVariable:bsdf_samples = 2
+        custom int moonray:sceneVariable:light_samples = 2
+        custom bool moonray:sceneVariable:lock_frame_noise = 1
+        custom int moonray:sceneVariable:max_depth = 6
+        custom int moonray:sceneVariable:pixel_samples = 3
+        rel products = </VeiledRender/Beauty>
+        uniform int2 resolution = (256, 192)
+    }
+}
+

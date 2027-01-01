@@ -1,0 +1,81 @@
+diff --git a/lib/rendering/rt/CMakeLists.txt b/lib/rendering/rt/CMakeLists.txt
+index 1ef9296..1306df1 100644
+--- a/lib/rendering/rt/CMakeLists.txt
++++ b/lib/rendering/rt/CMakeLists.txt
+@@ -42,30 +42,45 @@ if (MOONRAY_USE_METAL)
+     # ----------------------------------------
+     # compile Metal sources to air files
+     set(metalLib ${component}_metal)
+-
+-    add_library(${metalLib} STATIC)
+-
+     set(srcName gpu/Metal/MetalGPUPrograms.metal)
+ 
+-    target_sources(${metalLib}
+-        PRIVATE
+-            ${srcName}
+-    )
+-    set_source_files_properties(${srcName} 
+-        PROPERTIES 
+-            LANGUAGE METAL
+-            COMPILE_FLAGS "
+-                -std=metal3.1
+-                -ffast-math
+-                -gline-tables-only
+-                -frecord-sources"
+-    )
+-
+-    set_target_properties(${metalLib}
+-        PROPERTIES
+-            LINKER_LANGUAGE METAL)
+-
+-    add_dependencies(${component} ${metalLib})
++    if(CMAKE_GENERATOR STREQUAL "Xcode")
++        add_library(${metalLib} STATIC)
++
++
++        target_sources(${metalLib}
++            PRIVATE
++                ${srcName}
++        )
++        set_source_files_properties(${srcName} 
++            PROPERTIES 
++                LANGUAGE METAL
++                COMPILE_FLAGS "
++                    -std=metal3.1
++                    -ffast-math
++                    -gline-tables-only
++                    -frecord-sources"
++        )
++
++        set_target_properties(${metalLib}
++            PROPERTIES
++                LINKER_LANGUAGE METAL)
++
++        add_dependencies(${component} ${metalLib})
++        set(metalLibFile $<TARGET_FILE_DIR:${metalLib}>/default.metallib)
++    else()
++        # CMake's METAL language needs Xcode. Other generators call the compiler.
++        set(metalLibFile ${CMAKE_CURRENT_BINARY_DIR}/default.metallib)
++        file(GLOB metalHeaders CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/gpu/Metal/*.h
++             ${CMAKE_CURRENT_SOURCE_DIR}/gpu/*.h)
++        add_custom_command(
++            OUTPUT ${metalLibFile}
++            COMMAND xcrun -sdk macosx metal -std=metal3.1 -ffast-math -gline-tables-only
++                    ${CMAKE_CURRENT_SOURCE_DIR}/${srcName} -o ${metalLibFile}
++            DEPENDS ${srcName} ${metalHeaders}
++            VERBATIM)
++        add_custom_target(${metalLib} ALL DEPENDS ${metalLibFile})
++    endif()
+ endif()
+ 
+ 
+@@ -203,7 +218,7 @@ if(MOONRAY_USE_OPTIX)
+ elseif(MOONRAY_USE_METAL)
+     # install Metal lib files
+     install(
+-        FILES $<TARGET_FILE_DIR:${metalLib}>/default.metallib
++        FILES ${metalLibFile}
+         DESTINATION shaders
+     )
+ endif()

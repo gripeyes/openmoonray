@@ -1,0 +1,13 @@
+{"case": "fuzz-absorbing-sheen", "role": "default", "mode": "scalar", "mean": 0.044427757602193196, "rc": 0, "wall": 0.47455374999935884, "file": "5cdba36a309b1a9a83a0", "notes": ["00:00:00  431.4 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "fuzz-absorbing-sheen", "role": "default", "mode": "vectorized", "mean": 0.044374025848696874, "rc": 0, "wall": 0.30841591700027493, "file": "2a5f4a74a68a77188a14", "notes": ["00:00:00  483.3 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "fuzz-absorbing-sheen", "role": "default", "mode": "xpu", "mean": 0.044373925131215707, "rc": 0, "wall": 0.3455162920008661, "file": "ac4a915997187728ab80", "notes": ["00:00:00  639.5 MB | GPU bundled intersection ray utilization   = 100.00%"]}
+{"case": "fuzz-absorbing-sheen", "role": "default", "agreement": "vectorized", "relative_mean_rms": [0.0012094185346340708, 0.04439308434521991]}
+{"case": "fuzz-absorbing-sheen", "role": "default", "agreement": "xpu", "relative_mean_rms": [0.0012116855291124276, 0.04439283822480382]}
+{"case": "fuzz-absorbing-sheen", "role": "changed", "mode": "scalar", "mean": 0.04259325713557397, "rc": 0, "wall": 0.30964104199938447, "file": "28401f8e06efa8b9c81b", "notes": ["00:00:00  431.3 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "fuzz-absorbing-sheen", "role": "changed", "mode": "vectorized", "mean": 0.04253963073908077, "rc": 0, "wall": 0.31498979200023314, "file": "a2cd5b7ae7b20935ddd5", "notes": ["00:00:00  483.4 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "fuzz-absorbing-sheen", "role": "changed", "mode": "xpu", "mean": 0.04253953864603469, "rc": 0, "wall": 0.4408800840001277, "file": "be27f7af1a6dac437ef9", "notes": ["00:00:00  640.1 MB | GPU bundled intersection ray utilization   = 100.00%"]}
+{"case": "fuzz-absorbing-sheen", "role": "changed", "agreement": "vectorized", "relative_mean_rms": [0.0012590348825051835, 0.04514271663102201]}
+{"case": "fuzz-absorbing-sheen", "role": "changed", "agreement": "xpu", "relative_mean_rms": [0.0012611970333307192, 0.045142535830562706]}
+{"case": "fuzz-absorbing-sheen", "effect": "scalar", "relative_mean_rms": [0.041291763654726116, 0.07526292513856617]}
+{"case": "fuzz-absorbing-sheen", "effect": "vectorized", "relative_mean_rms": [0.04133938885488731, 0.07536969549228748]}
+{"case": "fuzz-absorbing-sheen", "effect": "xpu", "relative_mean_rms": [0.04133928832657119, 0.07536949268687321]}

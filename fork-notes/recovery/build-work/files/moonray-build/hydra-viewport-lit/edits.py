@@ -1,0 +1,25 @@
+from pxr import Gf, UsdGeom, UsdLux, UsdShade
+import hou
+
+node = hou.pwd()
+step = node.evalParm('edit_step')
+stage = node.editableStage()
+sphere = stage.GetPrimAtPath('/sphere')
+UsdGeom.Sphere(sphere).GetRadiusAttr().Set(0.7)
+camera = UsdGeom.Camera(stage.GetPrimAtPath('/shot_cam'))
+camera.GetFocalLengthAttr().Set(48)
+camera.ClearXformOpOrder()
+camera.AddTranslateOp(opSuffix='probeCenter').Set(Gf.Vec3d(0,0,7))
+front = UsdLux.RectLight.Define(stage, '/probe_front')
+front.CreateIntensityAttr(0.25 if step==1 else 2.8)
+front.CreateWidthAttr(2)
+front.CreateHeightAttr(2)
+front.AddTranslateOp().Set(Gf.Vec3d(-1,1,3))
+base = UsdShade.Shader(stage.GetPrimAtPath('/checkerboard/baseMtl'))
+base.GetInput('albedo').DisconnectSource()
+base.GetInput('albedo').Set(Gf.Vec3f(0.7,0.06,0.025) if step == 2 else Gf.Vec3f(0.16,0.42,0.7))
+if step == 3:
+    item=UsdGeom.Xform.Define(stage,'/probe_instance')
+    item.GetPrim().GetReferences().AddInternalReference('/sphere')
+    item.GetPrim().SetInstanceable(True)
+    item.AddTranslateOp().Set(Gf.Vec3d(1.7,0,0))

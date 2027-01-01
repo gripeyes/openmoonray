@@ -1,0 +1,152 @@
+#usda 1.0
+(
+    doc = """Generated from Composed Stage of root layer 
+"""
+    framesPerSecond = 24
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Render/Settings"
+    timeCodesPerSecond = 24
+)
+
+def HoudiniLayerInfo "HoudiniLayerInfo" (
+    customData = {
+        int HoudiniCreatorNode = 10
+        int[] HoudiniEditorNodes = [10, 91, 92, 112]
+        string HoudiniSaveControl = "Placeholder"
+    }
+)
+{
+}
+
+def Xform "Upstream"
+{
+}
+
+def Scope "Render"
+{
+    def Scope "Vars"
+    {
+        def RenderVar "denoise_normal" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [91]
+            }
+        )
+        {
+            uniform token dataType = "normal3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "normal3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "denoise_normal"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            custom string parameters:moonray:channel_name = "denoise_normal" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            custom token parameters:moonray:channel_suffix_mode = "rgb" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            custom token parameters:moonray:denoiser_input = "as normal" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            custom token parameters:moonray:state_variable = "N" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            uniform string sourceName = "denoise_normal" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+        }
+    }
+
+    def RenderProduct "Product"
+    {
+        rel orderedVars = </Render/Vars/denoise_normal>
+        token productName = "denoise_normal.exr"
+    }
+
+    def RenderSettings "Settings"
+    {
+        rel camera = </Camera>
+        custom string[] moonray:sceneVariable:deep_id_attribute_names = ["cryptoId"]
+        custom int moonray:sceneVariable:pixel_samples = 4
+        rel products = </Render/Product>
+        uniform int2 resolution = (32, 32)
+    }
+}
+
+def Camera "Camera"
+{
+    double shutter:close = 0.25
+    double shutter:open = -0.25
+    double3 xformOp:translate = (0, 0, 6)
+    uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+
+def Sphere "Sphere" (
+    prepend apiSchemas = ["MaterialBindingAPI"]
+)
+{
+    rel material:binding = </Material>
+    float primvars:cryptoId = 1 (
+        interpolation = "constant"
+    )
+    float primvars:test_float = 0.375 (
+        interpolation = "constant"
+    )
+    double3 xformOp:translate.timeSamples = {
+        0.75: (-0.1, 0, 0),
+        1.25: (0.1, 0, 0),
+    }
+    uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+
+def DomeLight "Dome"
+{
+    float inputs:intensity = 1
+}
+
+def Material "Material"
+{
+    token outputs:surface.connect = </Material/Shader.outputs:surface>
+
+    def Shader "Shader"
+    {
+        uniform token info:id = "UsdPreviewSurface"
+        color3f inputs:diffuseColor = (0.2, 0.5, 0.8)
+        color3f inputs:emissiveColor = (0.1, 0.02, 0.01)
+        float inputs:roughness = 0.4
+        token outputs:surface
+    }
+}
+

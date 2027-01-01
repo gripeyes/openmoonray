@@ -1,0 +1,21 @@
+# Dialog script for test::lf::1 automatically generated
+
+{
+    name	test::lf::1
+    script	test::lf::1
+    label	"Test LF"
+
+    output	lightfilter	filter	Filter
+    outputflags	filter	2
+    signature	"Default Inputs"	default	{ lightfilter }
+
+    outputoverrides	default
+    {
+	___begin	auto
+			(0)
+    }
+
+    help {
+    }
+
+}

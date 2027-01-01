@@ -1,0 +1,56 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/VeiledRender/Settings"
+    subLayers = [
+        @enhanced-study.usda@
+    ]
+)
+
+over "lights"
+{
+    def RectLight "VeiledFaceSoftKey"
+    {
+        color3f inputs:color = (1, 0.91, 0.8)
+        float inputs:height = 1.55
+        float inputs:intensity = 12
+        bool inputs:normalize = 1
+        float inputs:width = 1.2
+        custom float moonray:spread = 0.86
+        matrix4d xformOp:transform = ( (0.6705840278421122, 2.7755575615628914e-17, 0.7418335808003365, -0), (0.45301988222112816, 0.7918806458783656, -0.40950949805299736, 0), (-0.5874436550984311, 0.6106758900458267, 0.5310225130833277, 0), (-2.2800000000000002, 1.4099999999999997, 0.17999999999999983, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def RectLight "VeiledFaceBounce"
+    {
+        color3f inputs:color = (0.84, 0.93, 1)
+        float inputs:height = 1.1
+        float inputs:intensity = 4
+        bool inputs:normalize = 1
+        float inputs:width = 1.45
+        custom float moonray:spread = 0.96
+        matrix4d xformOp:transform = ( (0.8440233157334808, 0, -0.5363064818723161, 0), (-0.0777556333783767, 0.9894340613272714, -0.12236952138236332, 0), (0.5306399004750664, 0.1449835793647722, 0.835105417141088, -0), (-0.48, 0.7400000000000001, 0.8200000000000001, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+
+over "materials"
+{
+    over "VeiledFaceEnhanced"
+    {
+        over "Height"
+        {
+            color3f inputs:default_color = (0.5, 0.5, 0.5)
+            int inputs:use_default_color_when_missing = 1
+        }
+    }
+}
+
+over "VeiledRender"
+{
+    over "Beauty"
+    {
+        token productName = "/path/to/local-home/coding/moonray-build/veiled-face/beauty/art/studio-study.exr"
+    }
+}
+

@@ -1,0 +1,2788 @@
+[
+  {
+    "fixture": "N",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "N",
+        "channels": [
+          "N.x",
+          "N.y",
+          "N.z"
+        ],
+        "format": "float",
+        "min": [
+          -0.8392720818519592,
+          -0.8373352885246277,
+          0.0
+        ],
+        "max": [
+          0.8378538489341736,
+          0.8373973369598389,
+          0.9968744516372681
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "Ng",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "Ng",
+        "channels": [
+          "Ng.x",
+          "Ng.y",
+          "Ng.z"
+        ],
+        "format": "float",
+        "min": [
+          -0.8391632437705994,
+          -0.8372945785522461,
+          0.0
+        ],
+        "max": [
+          0.8377615809440613,
+          0.8373198509216309,
+          0.9968731999397278
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "P",
+    "exit": -6,
+    "parts": [
+      {
+        "name": "P",
+        "channels": [
+          "P.x",
+          "P.y",
+          "P.z"
+        ],
+        "format": "float",
+        "min": [
+          -0.7604316473007202,
+          -0.7600001096725464,
+          -5.527451038360596
+        ],
+        "max": [
+          0.7586674690246582,
+          0.7599137425422668,
+          0.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "St",
+    "exit": -6,
+    "parts": [
+      {
+        "name": "St",
+        "channels": [
+          "St.R",
+          "St.G"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.87468421459198,
+          0.813480019569397
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "Wp",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "Wp",
+        "channels": [
+          "Wp.x",
+          "Wp.y",
+          "Wp.z"
+        ],
+        "format": "float",
+        "min": [
+          -0.760431706905365,
+          -0.7600002288818359,
+          0.0
+        ],
+        "max": [
+          0.7586674690246582,
+          0.7599137425422668,
+          0.9815800786018372
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "Z",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "Z",
+        "channels": [
+          "Z.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          5.527451038360596
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "alpha",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "alpha",
+        "channels": [
+          "alpha.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "alpha_aux",
+    "exit": 139,
+    "parts": []
+  },
+  {
+    "fixture": "beauty",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "C",
+        "channels": [
+          "R",
+          "G",
+          "B",
+          "A"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.41143280267715454,
+          0.5937842130661011,
+          0.8637533783912659,
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "beauty_aux",
+    "exit": 139,
+    "parts": []
+  },
+  {
+    "fixture": "combined",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "C",
+        "channels": [
+          "R",
+          "G",
+          "B",
+          "A"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.4114328622817993,
+          0.5937842130661011,
+          0.8637533187866211,
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "alpha",
+        "channels": [
+          "alpha.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "depth",
+        "channels": [
+          "depth.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.8006216883659363
+        ],
+        "max": [
+          1.0000009536743164
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "Z",
+        "channels": [
+          "Z.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          5.527451038360596
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "N",
+        "channels": [
+          "N.x",
+          "N.y",
+          "N.z"
+        ],
+        "format": "float",
+        "min": [
+          -0.839272141456604,
+          -0.8373352885246277,
+          0.0
+        ],
+        "max": [
+          0.8378537893295288,
+          0.8373973369598389,
+          0.9968744516372681
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "Ng",
+        "channels": [
+          "Ng.x",
+          "Ng.y",
+          "Ng.z"
+        ],
+        "format": "float",
+        "min": [
+          -0.8391631841659546,
+          -0.8372945785522461,
+          0.0
+        ],
+        "max": [
+          0.8377615809440613,
+          0.8373199105262756,
+          0.996873140335083
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "P",
+        "channels": [
+          "P.x",
+          "P.y",
+          "P.z"
+        ],
+        "format": "float",
+        "min": [
+          -0.7604316473007202,
+          -0.7600001692771912,
+          -5.527451038360596
+        ],
+        "max": [
+          0.7586674690246582,
+          0.7599136829376221,
+          0.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "Wp",
+        "channels": [
+          "Wp.x",
+          "Wp.y",
+          "Wp.z"
+        ],
+        "format": "float",
+        "min": [
+          -0.7604316473007202,
+          -0.7600001692771912,
+          0.0
+        ],
+        "max": [
+          0.7586674690246582,
+          0.7599136829376221,
+          0.9815801382064819
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "St",
+        "channels": [
+          "St.R",
+          "St.G"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.8746842741966248,
+          0.813480019569397
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "dPds",
+        "channels": [
+          "dPds.R",
+          "dPds.G",
+          "dPds.B"
+        ],
+        "format": "float",
+        "min": [
+          -0.47704488039016724,
+          -0.478704035282135,
+          -0.02367718704044819
+        ],
+        "max": [
+          0.4770719110965729,
+          0.47788000106811523,
+          0.05109850689768791
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "dPdt",
+        "channels": [
+          "dPdt.R",
+          "dPdt.G",
+          "dPdt.B"
+        ],
+        "format": "float",
+        "min": [
+          -0.24671736359596252,
+          -0.24530154466629028,
+          -0.026073580607771873
+        ],
+        "max": [
+          0.24667707085609436,
+          0.24551887810230255,
+          0.26939263939857483
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "dSdx",
+        "channels": [
+          "dSdx.Z"
+        ],
+        "format": "float",
+        "min": [
+          -0.1617039293050766
+        ],
+        "max": [
+          0.16207683086395264
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "dSdy",
+        "channels": [
+          "dSdy.Z"
+        ],
+        "format": "float",
+        "min": [
+          -0.16261325776576996
+        ],
+        "max": [
+          0.163410022854805
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "dTdx",
+        "channels": [
+          "dTdx.Z"
+        ],
+        "format": "float",
+        "min": [
+          -0.771772027015686
+        ],
+        "max": [
+          0.7406770586967468
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "dTdy",
+        "channels": [
+          "dTdy.Z"
+        ],
+        "format": "float",
+        "min": [
+          -0.975008487701416
+        ],
+        "max": [
+          3.52482271194458
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "motionvec",
+        "channels": [
+          "motionvec.R",
+          "motionvec.G"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.09509226679801941,
+          0.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "denoise_albedo",
+        "channels": [
+          "denoise_albedo.R",
+          "denoise_albedo.G",
+          "denoise_albedo.B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.19199985265731812,
+          0.4799996018409729,
+          0.7679994106292725
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_albedo",
+        "channels": [
+          "material_albedo.R",
+          "material_albedo.G",
+          "material_albedo.B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.15778760612010956,
+          0.28646141290664673,
+          0.41833174228668213
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_emission",
+        "channels": [
+          "material_emission.R",
+          "material_emission.G",
+          "material_emission.B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.10000001639127731,
+          0.020000001415610313,
+          0.010000000707805157
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_normal",
+        "channels": [
+          "material_normal.x",
+          "material_normal.y",
+          "material_normal.z"
+        ],
+        "format": "float",
+        "min": [
+          -0.8392722010612488,
+          -0.8373352885246277,
+          0.0
+        ],
+        "max": [
+          0.8378539085388184,
+          0.8373974561691284,
+          0.9968744516372681
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_roughness",
+        "channels": [
+          "material_roughness.R",
+          "material_roughness.G"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.7000000476837158,
+          0.7000000476837158
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_pbr_validity",
+        "channels": [
+          "material_pbr_validity.R",
+          "material_pbr_validity.G",
+          "material_pbr_validity.B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_color",
+        "channels": [
+          "material_color.R",
+          "material_color.G",
+          "material_color.B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.24000000953674316,
+          0.5400000214576721,
+          0.8400000929832458
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_matte",
+        "channels": [
+          "material_matte.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_radius",
+        "channels": [
+          "material_radius.R",
+          "material_radius.G",
+          "material_radius.B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "nonzero": false,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_factor",
+        "channels": [
+          "material_factor.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          4.3136228173721564e-19
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "denoise_normal",
+        "channels": [
+          "denoise_normal.x",
+          "denoise_normal.y",
+          "denoise_normal.z"
+        ],
+        "format": "float",
+        "min": [
+          -0.839272141456604,
+          -0.8373352885246277,
+          0.0
+        ],
+        "max": [
+          0.8378537893295288,
+          0.8373973369598389,
+          0.9968744516372681
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "weight",
+        "channels": [
+          "weight.Z"
+        ],
+        "format": "float",
+        "min": [
+          16.0
+        ],
+        "max": [
+          16.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "heatmap",
+        "channels": [
+          "heatmap.Z"
+        ],
+        "format": "float",
+        "min": [
+          1.3092500239508809e-06
+        ],
+        "max": [
+          1.1577750228752848e-05
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "wireframe",
+        "channels": [
+          "wireframe.R",
+          "wireframe.G",
+          "wireframe.B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "beauty_aux",
+        "channels": [
+          "beauty_aux.R",
+          "beauty_aux.G",
+          "beauty_aux.B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "nonzero": false,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "alpha_aux",
+        "channels": [
+          "alpha_aux.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          0.0
+        ],
+        "nonzero": false,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "cryptomatte",
+        "channels": [
+          "cryptomatte.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          0.0
+        ],
+        "nonzero": false,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "custom_lpe",
+        "channels": [
+          "custom_lpe.R",
+          "custom_lpe.G",
+          "custom_lpe.B"
+        ],
+        "format": "float",
+        "min": [
+          0.5534067153930664,
+          0.9879295825958252,
+          1.0
+        ],
+        "max": [
+          1.0094001293182373,
+          1.1800061464309692,
+          1.6912447214126587
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "custom_material",
+        "channels": [
+          "custom_material.R",
+          "custom_material.G",
+          "custom_material.B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.15778760612010956,
+          0.28646141290664673,
+          0.41833174228668213
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "custom_primvar",
+        "channels": [
+          "custom_primvar.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          0.375
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "custom_visibility",
+        "channels": [
+          "custom_visibility.R",
+          "custom_visibility.G"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.3913043439388275,
+          0.3913043439388275
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "custom_extra",
+        "channels": [
+          "custom_extra.R",
+          "custom_extra.G",
+          "custom_extra.B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "combined_half",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "C",
+        "channels": [
+          "R",
+          "G",
+          "B",
+          "A"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.411376953125,
+          0.59375,
+          0.86376953125,
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "alpha",
+        "channels": [
+          "alpha.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "depth",
+        "channels": [
+          "depth.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.8006216883659363
+        ],
+        "max": [
+          1.0000009536743164
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "Z",
+        "channels": [
+          "Z.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          5.527451038360596
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "N",
+        "channels": [
+          "N.x",
+          "N.y",
+          "N.z"
+        ],
+        "format": "half",
+        "min": [
+          -0.83935546875,
+          -0.83740234375,
+          0.0
+        ],
+        "max": [
+          0.837890625,
+          0.83740234375,
+          0.9970703125
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "Ng",
+        "channels": [
+          "Ng.x",
+          "Ng.y",
+          "Ng.z"
+        ],
+        "format": "half",
+        "min": [
+          -0.83935546875,
+          -0.83740234375,
+          0.0
+        ],
+        "max": [
+          0.837890625,
+          0.83740234375,
+          0.9970703125
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "P",
+        "channels": [
+          "P.x",
+          "P.y",
+          "P.z"
+        ],
+        "format": "half",
+        "min": [
+          -0.76025390625,
+          -0.759765625,
+          -5.52734375
+        ],
+        "max": [
+          0.7587890625,
+          0.759765625,
+          0.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "Wp",
+        "channels": [
+          "Wp.x",
+          "Wp.y",
+          "Wp.z"
+        ],
+        "format": "half",
+        "min": [
+          -0.76025390625,
+          -0.759765625,
+          0.0
+        ],
+        "max": [
+          0.7587890625,
+          0.759765625,
+          0.9814453125
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "St",
+        "channels": [
+          "St.R",
+          "St.G"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.8746843338012695,
+          0.813480019569397
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "dPds",
+        "channels": [
+          "dPds.R",
+          "dPds.G",
+          "dPds.B"
+        ],
+        "format": "half",
+        "min": [
+          -0.47705078125,
+          -0.478759765625,
+          -0.023681640625
+        ],
+        "max": [
+          0.47705078125,
+          0.477783203125,
+          0.05108642578125
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "dPdt",
+        "channels": [
+          "dPdt.R",
+          "dPdt.G",
+          "dPdt.B"
+        ],
+        "format": "half",
+        "min": [
+          -0.2467041015625,
+          -0.245361328125,
+          -0.0260772705078125
+        ],
+        "max": [
+          0.2467041015625,
+          0.2454833984375,
+          0.269287109375
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "dSdx",
+        "channels": [
+          "dSdx.Z"
+        ],
+        "format": "float",
+        "min": [
+          -0.1617039293050766
+        ],
+        "max": [
+          0.16207684576511383
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "dSdy",
+        "channels": [
+          "dSdy.Z"
+        ],
+        "format": "float",
+        "min": [
+          -0.16261327266693115
+        ],
+        "max": [
+          0.163410022854805
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "dTdx",
+        "channels": [
+          "dTdx.Z"
+        ],
+        "format": "float",
+        "min": [
+          -0.771772027015686
+        ],
+        "max": [
+          0.7406770586967468
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "dTdy",
+        "channels": [
+          "dTdy.Z"
+        ],
+        "format": "float",
+        "min": [
+          -0.975008487701416
+        ],
+        "max": [
+          3.52482271194458
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "motionvec",
+        "channels": [
+          "motionvec.R",
+          "motionvec.G"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.09509226679801941,
+          0.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "denoise_albedo",
+        "channels": [
+          "denoise_albedo.R",
+          "denoise_albedo.G",
+          "denoise_albedo.B"
+        ],
+        "format": "half",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.1920166015625,
+          0.47998046875,
+          0.76806640625
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_albedo",
+        "channels": [
+          "material_albedo.R",
+          "material_albedo.G",
+          "material_albedo.B"
+        ],
+        "format": "half",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.1578369140625,
+          0.286376953125,
+          0.418212890625
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_emission",
+        "channels": [
+          "material_emission.R",
+          "material_emission.G",
+          "material_emission.B"
+        ],
+        "format": "half",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0999755859375,
+          0.0200042724609375,
+          0.01000213623046875
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_normal",
+        "channels": [
+          "material_normal.x",
+          "material_normal.y",
+          "material_normal.z"
+        ],
+        "format": "half",
+        "min": [
+          -0.83935546875,
+          -0.83740234375,
+          0.0
+        ],
+        "max": [
+          0.837890625,
+          0.83740234375,
+          0.9970703125
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_roughness",
+        "channels": [
+          "material_roughness.R",
+          "material_roughness.G"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.699999988079071,
+          0.699999988079071
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_pbr_validity",
+        "channels": [
+          "material_pbr_validity.R",
+          "material_pbr_validity.G",
+          "material_pbr_validity.B"
+        ],
+        "format": "half",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_color",
+        "channels": [
+          "material_color.R",
+          "material_color.G",
+          "material_color.B"
+        ],
+        "format": "half",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.239990234375,
+          0.5400390625,
+          0.83984375
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_matte",
+        "channels": [
+          "material_matte.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_radius",
+        "channels": [
+          "material_radius.R",
+          "material_radius.G",
+          "material_radius.B"
+        ],
+        "format": "half",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "nonzero": false,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "material_factor",
+        "channels": [
+          "material_factor.Z"
+        ],
+        "format": "float",
+        "min": [
+          -2.0031842158619532e-16
+        ],
+        "max": [
+          7.410076088438883e-39
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "denoise_normal",
+        "channels": [
+          "denoise_normal.x",
+          "denoise_normal.y",
+          "denoise_normal.z"
+        ],
+        "format": "half",
+        "min": [
+          -0.83935546875,
+          -0.83740234375,
+          0.0
+        ],
+        "max": [
+          0.837890625,
+          0.83740234375,
+          0.9970703125
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "weight",
+        "channels": [
+          "weight.Z"
+        ],
+        "format": "float",
+        "min": [
+          16.0
+        ],
+        "max": [
+          16.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "heatmap",
+        "channels": [
+          "heatmap.Z"
+        ],
+        "format": "float",
+        "min": [
+          9.706875516712898e-07
+        ],
+        "max": [
+          1.2344375136308372e-05
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "wireframe",
+        "channels": [
+          "wireframe.R",
+          "wireframe.G",
+          "wireframe.B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "beauty_aux",
+        "channels": [
+          "beauty_aux.R",
+          "beauty_aux.G",
+          "beauty_aux.B"
+        ],
+        "format": "half",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "nonzero": false,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "alpha_aux",
+        "channels": [
+          "alpha_aux.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          0.0
+        ],
+        "nonzero": false,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "cryptomatte",
+        "channels": [
+          "cryptomatte.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          0.0
+        ],
+        "nonzero": false,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "custom_lpe",
+        "channels": [
+          "custom_lpe.R",
+          "custom_lpe.G",
+          "custom_lpe.B"
+        ],
+        "format": "half",
+        "min": [
+          0.55322265625,
+          0.98779296875,
+          1.0
+        ],
+        "max": [
+          1.009765625,
+          1.1796875,
+          1.69140625
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "custom_material",
+        "channels": [
+          "custom_material.R",
+          "custom_material.G",
+          "custom_material.B"
+        ],
+        "format": "half",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.1578369140625,
+          0.286376953125,
+          0.418212890625
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "custom_primvar",
+        "channels": [
+          "custom_primvar.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          0.375
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "custom_visibility",
+        "channels": [
+          "custom_visibility.R",
+          "custom_visibility.G"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.3913043439388275,
+          0.3913043439388275
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      },
+      {
+        "name": "custom_extra",
+        "channels": [
+          "custom_extra.R",
+          "custom_extra.G",
+          "custom_extra.B"
+        ],
+        "format": "half",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "cryptomatte",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "cryptomatte",
+        "channels": [
+          "cryptomatte.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          0.0
+        ],
+        "nonzero": false,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "custom_extra",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "custom_extra",
+        "channels": [
+          "R",
+          "G",
+          "B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "custom_lpe",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "custom_lpe",
+        "channels": [
+          "R",
+          "G",
+          "B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.4114328622817993,
+          0.5937842130661011,
+          0.8637532591819763
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "custom_material",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "custom_material",
+        "channels": [
+          "R",
+          "G",
+          "B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.15778759121894836,
+          0.28646141290664673,
+          0.41833174228668213
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "custom_primvar",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "custom_primvar",
+        "channels": [
+          "custom_primvar.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          0.375
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "custom_visibility",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "custom_visibility",
+        "channels": [
+          "custom_visibility.R",
+          "custom_visibility.G"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.3913043439388275,
+          0.3913043439388275
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "dPds",
+    "exit": -6,
+    "parts": [
+      {
+        "name": "dPds",
+        "channels": [
+          "dPds.R",
+          "dPds.G",
+          "dPds.B"
+        ],
+        "format": "float",
+        "min": [
+          -0.47704485058784485,
+          -0.478704035282135,
+          -0.02367718517780304
+        ],
+        "max": [
+          0.4770719110965729,
+          0.47788000106811523,
+          0.05109850689768791
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "dPdt",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "dPdt",
+        "channels": [
+          "dPdt.R",
+          "dPdt.G",
+          "dPdt.B"
+        ],
+        "format": "float",
+        "min": [
+          -0.24671736359596252,
+          -0.24530154466629028,
+          -0.026073582470417023
+        ],
+        "max": [
+          0.24667707085609436,
+          0.24551887810230255,
+          0.26939260959625244
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "dSdx",
+    "exit": -6,
+    "parts": [
+      {
+        "name": "dSdx",
+        "channels": [
+          "dSdx.Z"
+        ],
+        "format": "float",
+        "min": [
+          -0.1617039293050766
+        ],
+        "max": [
+          0.16207683086395264
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "dSdy",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "dSdy",
+        "channels": [
+          "dSdy.Z"
+        ],
+        "format": "float",
+        "min": [
+          -0.16261325776576996
+        ],
+        "max": [
+          0.163410022854805
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "dTdx",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "dTdx",
+        "channels": [
+          "dTdx.Z"
+        ],
+        "format": "float",
+        "min": [
+          -0.771772027015686
+        ],
+        "max": [
+          0.7406770586967468
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "dTdy",
+    "exit": -6,
+    "parts": [
+      {
+        "name": "dTdy",
+        "channels": [
+          "dTdy.Z"
+        ],
+        "format": "float",
+        "min": [
+          -0.975008487701416
+        ],
+        "max": [
+          3.52482271194458
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "denoise_albedo",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "denoise_albedo",
+        "channels": [
+          "R",
+          "G",
+          "B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.19199985265731812,
+          0.4799996018409729,
+          0.7679994106292725
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "denoise_normal",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "denoise_normal",
+        "channels": [
+          "denoise_normal.x",
+          "denoise_normal.y",
+          "denoise_normal.z"
+        ],
+        "format": "float",
+        "min": [
+          -0.8392720818519592,
+          -0.8373352885246277,
+          0.0
+        ],
+        "max": [
+          0.8378539085388184,
+          0.8373973369598389,
+          0.9968744516372681
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "depth",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "depth",
+        "channels": [
+          "depth.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.8006216883659363
+        ],
+        "max": [
+          1.0000009536743164
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "heatmap",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "heatmap",
+        "channels": [
+          "heatmap.Z"
+        ],
+        "format": "float",
+        "min": [
+          1.057499957823893e-06
+        ],
+        "max": [
+          1.2529562809504569e-05
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "material_albedo",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "material_albedo",
+        "channels": [
+          "R",
+          "G",
+          "B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.15778759121894836,
+          0.28646138310432434,
+          0.41833174228668213
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "material_color",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "material_color",
+        "channels": [
+          "R",
+          "G",
+          "B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.24000000953674316,
+          0.5400000810623169,
+          0.8400000929832458
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "material_emission",
+    "exit": -6,
+    "parts": [
+      {
+        "name": "material_emission",
+        "channels": [
+          "R",
+          "G",
+          "B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.10000001639127731,
+          0.020000001415610313,
+          0.010000000707805157
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "material_factor",
+    "exit": -6,
+    "parts": [
+      {
+        "name": "material_factor",
+        "channels": [
+          "material_factor.Z"
+        ],
+        "format": "float",
+        "min": [
+          -2209096430256128.0
+        ],
+        "max": [
+          1.131296456661102e+34
+        ],
+        "nonzero": true,
+        "nan": [
+          11
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "material_matte",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "material_matte",
+        "channels": [
+          "material_matte.Z"
+        ],
+        "format": "float",
+        "min": [
+          0.0
+        ],
+        "max": [
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "material_normal",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "material_normal",
+        "channels": [
+          "material_normal.x",
+          "material_normal.y",
+          "material_normal.z"
+        ],
+        "format": "float",
+        "min": [
+          -0.839272141456604,
+          -0.8373352885246277,
+          0.0
+        ],
+        "max": [
+          0.8378538489341736,
+          0.8373974561691284,
+          0.9968745112419128
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "material_pbr_validity",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "material_pbr_validity",
+        "channels": [
+          "R",
+          "G",
+          "B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "material_radius",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "material_radius",
+        "channels": [
+          "R",
+          "G",
+          "B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "nonzero": false,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "material_roughness",
+    "exit": -6,
+    "parts": [
+      {
+        "name": "material_roughness",
+        "channels": [
+          "material_roughness.R",
+          "material_roughness.G"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.7000000476837158,
+          0.7000000476837158
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "motionvec",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "motionvec",
+        "channels": [
+          "motionvec.R",
+          "motionvec.G"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.09509226679801941,
+          0.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "weight",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "weight",
+        "channels": [
+          "weight.Z"
+        ],
+        "format": "float",
+        "min": [
+          16.0
+        ],
+        "max": [
+          16.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  },
+  {
+    "fixture": "wireframe",
+    "exit": 0,
+    "parts": [
+      {
+        "name": "wireframe",
+        "channels": [
+          "R",
+          "G",
+          "B"
+        ],
+        "format": "float",
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "nonzero": true,
+        "nan": [
+          0,
+          0,
+          0
+        ],
+        "crypto_metadata": []
+      }
+    ]
+  }
+]

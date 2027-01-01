@@ -1,0 +1,1881 @@
+#usda 1.0
+(
+    doc = """Generated from Composed Stage of root layer 
+"""
+    framesPerSecond = 24
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Render/Settings"
+    timeCodesPerSecond = 24
+)
+
+def HoudiniLayerInfo "HoudiniLayerInfo" (
+    customData = {
+        int HoudiniCreatorNode = 10
+        int[] HoudiniEditorNodes = [10, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29, 31, 32, 34, 35, 37, 38, 40, 41, 43, 44, 46, 47, 49, 50, 52, 53, 55, 56, 58, 59, 61, 62, 64, 65, 67, 68, 70, 71, 73, 74, 76, 77, 79, 80, 82, 83, 85, 86, 88, 89, 91, 92, 94, 95, 97, 98, 100, 101, 103, 104, 106, 107, 109, 110, 112]
+        string HoudiniSaveControl = "Placeholder"
+    }
+)
+{
+}
+
+def Xform "Upstream"
+{
+}
+
+def Scope "Render"
+{
+    def Scope "Vars"
+    {
+        def RenderVar "beauty" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [13]
+            }
+        )
+        {
+            uniform token dataType = "color4f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [13]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "color4f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "color"
+            uniform string sourceName = "color" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [13]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [13]
+                }
+            )
+        }
+
+        def RenderVar "alpha" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        {
+            uniform token dataType = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [16]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "alpha"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [16]
+                }
+            )
+            custom string parameters:moonray:channel_name = "alpha" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [16]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [16]
+                }
+            )
+            custom token parameters:moonray:result = "alpha" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [16]
+                }
+            )
+            uniform string sourceName = "alpha" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [16]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [16]
+                }
+            )
+        }
+
+        def RenderVar "depth" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [19]
+            }
+        )
+        {
+            uniform token dataType = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "depth"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+            custom string parameters:moonray:channel_name = "depth" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+            custom token parameters:moonray:math_filter = "min" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+            custom token parameters:moonray:result = "depth" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+            uniform string sourceName = "depth" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+        }
+
+        def RenderVar "Z" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [22]
+            }
+        )
+        {
+            uniform token dataType = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [22]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "Z"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [22]
+                }
+            )
+            custom string parameters:moonray:channel_name = "Z" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [22]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [22]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [22]
+                }
+            )
+            custom token parameters:moonray:state_variable = "depth" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [22]
+                }
+            )
+            uniform string sourceName = "Z" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [22]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [22]
+                }
+            )
+        }
+
+        def RenderVar "N" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [25]
+            }
+        )
+        {
+            uniform token dataType = "normal3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [25]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "normal3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "N"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [25]
+                }
+            )
+            custom string parameters:moonray:channel_name = "N" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [25]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [25]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [25]
+                }
+            )
+            custom token parameters:moonray:state_variable = "N" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [25]
+                }
+            )
+            uniform string sourceName = "N" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [25]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [25]
+                }
+            )
+        }
+
+        def RenderVar "Ng" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [28]
+            }
+        )
+        {
+            uniform token dataType = "normal3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [28]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "normal3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "Ng"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [28]
+                }
+            )
+            custom string parameters:moonray:channel_name = "Ng" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [28]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [28]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [28]
+                }
+            )
+            custom token parameters:moonray:state_variable = "Ng" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [28]
+                }
+            )
+            uniform string sourceName = "Ng" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [28]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [28]
+                }
+            )
+        }
+
+        def RenderVar "P" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [31]
+            }
+        )
+        {
+            uniform token dataType = "point3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [31]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "point3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "P"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [31]
+                }
+            )
+            custom string parameters:moonray:channel_name = "P" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [31]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [31]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [31]
+                }
+            )
+            custom token parameters:moonray:state_variable = "P" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [31]
+                }
+            )
+            uniform string sourceName = "P" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [31]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [31]
+                }
+            )
+        }
+
+        def RenderVar "Wp" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [34]
+            }
+        )
+        {
+            uniform token dataType = "point3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [34]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "point3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "Wp"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [34]
+                }
+            )
+            custom string parameters:moonray:channel_name = "Wp" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [34]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [34]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [34]
+                }
+            )
+            custom token parameters:moonray:state_variable = "Wp" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [34]
+                }
+            )
+            uniform string sourceName = "Wp" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [34]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [34]
+                }
+            )
+        }
+
+        def RenderVar "St" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [37]
+            }
+        )
+        {
+            uniform token dataType = "float2" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [37]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float2"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "St"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [37]
+                }
+            )
+            custom string parameters:moonray:channel_name = "St" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [37]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [37]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [37]
+                }
+            )
+            custom token parameters:moonray:state_variable = "St" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [37]
+                }
+            )
+            uniform string sourceName = "St" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [37]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [37]
+                }
+            )
+        }
+
+        def RenderVar "dPds" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [40]
+            }
+        )
+        {
+            uniform token dataType = "float3" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [40]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float3"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "dPds"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [40]
+                }
+            )
+            custom string parameters:moonray:channel_name = "dPds" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [40]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [40]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [40]
+                }
+            )
+            custom token parameters:moonray:state_variable = "dPds" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [40]
+                }
+            )
+            uniform string sourceName = "dPds" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [40]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [40]
+                }
+            )
+        }
+
+        def RenderVar "dPdt" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [43]
+            }
+        )
+        {
+            uniform token dataType = "float3" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [43]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float3"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "dPdt"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [43]
+                }
+            )
+            custom string parameters:moonray:channel_name = "dPdt" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [43]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [43]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [43]
+                }
+            )
+            custom token parameters:moonray:state_variable = "dPdt" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [43]
+                }
+            )
+            uniform string sourceName = "dPdt" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [43]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [43]
+                }
+            )
+        }
+
+        def RenderVar "dSdx" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [46]
+            }
+        )
+        {
+            uniform token dataType = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [46]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "dSdx"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [46]
+                }
+            )
+            custom string parameters:moonray:channel_name = "dSdx" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [46]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [46]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [46]
+                }
+            )
+            custom token parameters:moonray:state_variable = "dSdx" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [46]
+                }
+            )
+            uniform string sourceName = "dSdx" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [46]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [46]
+                }
+            )
+        }
+
+        def RenderVar "dSdy" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [49]
+            }
+        )
+        {
+            uniform token dataType = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [49]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "dSdy"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [49]
+                }
+            )
+            custom string parameters:moonray:channel_name = "dSdy" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [49]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [49]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [49]
+                }
+            )
+            custom token parameters:moonray:state_variable = "dSdy" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [49]
+                }
+            )
+            uniform string sourceName = "dSdy" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [49]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [49]
+                }
+            )
+        }
+
+        def RenderVar "dTdx" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [52]
+            }
+        )
+        {
+            uniform token dataType = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [52]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "dTdx"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [52]
+                }
+            )
+            custom string parameters:moonray:channel_name = "dTdx" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [52]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [52]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [52]
+                }
+            )
+            custom token parameters:moonray:state_variable = "dTdx" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [52]
+                }
+            )
+            uniform string sourceName = "dTdx" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [52]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [52]
+                }
+            )
+        }
+
+        def RenderVar "dTdy" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [55]
+            }
+        )
+        {
+            uniform token dataType = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [55]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "dTdy"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [55]
+                }
+            )
+            custom string parameters:moonray:channel_name = "dTdy" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [55]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [55]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [55]
+                }
+            )
+            custom token parameters:moonray:state_variable = "dTdy" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [55]
+                }
+            )
+            uniform string sourceName = "dTdy" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [55]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [55]
+                }
+            )
+        }
+
+        def RenderVar "motionvec" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [58]
+            }
+        )
+        {
+            uniform token dataType = "float2" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [58]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float2"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "motionvec"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [58]
+                }
+            )
+            custom string parameters:moonray:channel_name = "motionvec" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [58]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [58]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [58]
+                }
+            )
+            custom token parameters:moonray:state_variable = "motionvec" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [58]
+                }
+            )
+            uniform string sourceName = "motionvec" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [58]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [58]
+                }
+            )
+        }
+
+        def RenderVar "denoise_albedo" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [61]
+            }
+        )
+        {
+            uniform token dataType = "color3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [61]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "color3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "denoise_albedo"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [61]
+                }
+            )
+            custom string parameters:moonray:channel_name = "denoise_albedo" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [61]
+                }
+            )
+            custom token parameters:moonray:channel_suffix_mode = "rgb" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [61]
+                }
+            )
+            custom token parameters:moonray:denoiser_input = "as albedo" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [61]
+                }
+            )
+            custom string parameters:moonray:material_aov = "D.albedo" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [61]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [61]
+                }
+            )
+            custom token parameters:moonray:result = "material aov" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [61]
+                }
+            )
+            uniform string sourceName = "denoise_albedo" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [61]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [61]
+                }
+            )
+        }
+
+        def RenderVar "material_albedo" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [64]
+            }
+        )
+        {
+            uniform token dataType = "color3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [64]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "color3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "material_albedo"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [64]
+                }
+            )
+            custom string parameters:moonray:channel_name = "material_albedo" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [64]
+                }
+            )
+            custom string parameters:moonray:material_aov = "albedo" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [64]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [64]
+                }
+            )
+            custom token parameters:moonray:result = "material aov" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [64]
+                }
+            )
+            uniform string sourceName = "material_albedo" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [64]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [64]
+                }
+            )
+        }
+
+        def RenderVar "material_emission" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [67]
+            }
+        )
+        {
+            uniform token dataType = "color3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [67]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "color3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "material_emission"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [67]
+                }
+            )
+            custom string parameters:moonray:channel_name = "material_emission" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [67]
+                }
+            )
+            custom string parameters:moonray:material_aov = "emission" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [67]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [67]
+                }
+            )
+            custom token parameters:moonray:result = "material aov" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [67]
+                }
+            )
+            uniform string sourceName = "material_emission" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [67]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [67]
+                }
+            )
+        }
+
+        def RenderVar "material_normal" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [70]
+            }
+        )
+        {
+            uniform token dataType = "normal3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [70]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "normal3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "material_normal"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [70]
+                }
+            )
+            custom string parameters:moonray:channel_name = "material_normal" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [70]
+                }
+            )
+            custom string parameters:moonray:material_aov = "normal" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [70]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [70]
+                }
+            )
+            custom token parameters:moonray:result = "material aov" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [70]
+                }
+            )
+            uniform string sourceName = "material_normal" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [70]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [70]
+                }
+            )
+        }
+
+        def RenderVar "material_roughness" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [73]
+            }
+        )
+        {
+            uniform token dataType = "float2" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [73]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float2"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "material_roughness"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [73]
+                }
+            )
+            custom string parameters:moonray:channel_name = "material_roughness" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [73]
+                }
+            )
+            custom string parameters:moonray:material_aov = "roughness" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [73]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [73]
+                }
+            )
+            custom token parameters:moonray:result = "material aov" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [73]
+                }
+            )
+            uniform string sourceName = "material_roughness" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [73]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [73]
+                }
+            )
+        }
+
+        def RenderVar "material_pbr_validity" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [76]
+            }
+        )
+        {
+            uniform token dataType = "color3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [76]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "color3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "material_pbr_validity"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [76]
+                }
+            )
+            custom string parameters:moonray:channel_name = "material_pbr_validity" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [76]
+                }
+            )
+            custom string parameters:moonray:material_aov = "pbr_validity" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [76]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [76]
+                }
+            )
+            custom token parameters:moonray:result = "material aov" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [76]
+                }
+            )
+            uniform string sourceName = "material_pbr_validity" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [76]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [76]
+                }
+            )
+        }
+
+        def RenderVar "material_color" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [79]
+            }
+        )
+        {
+            uniform token dataType = "color3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [79]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "color3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "material_color"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [79]
+                }
+            )
+            custom string parameters:moonray:channel_name = "material_color" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [79]
+                }
+            )
+            custom string parameters:moonray:material_aov = "color" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [79]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [79]
+                }
+            )
+            custom token parameters:moonray:result = "material aov" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [79]
+                }
+            )
+            uniform string sourceName = "material_color" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [79]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [79]
+                }
+            )
+        }
+
+        def RenderVar "material_matte" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [82]
+            }
+        )
+        {
+            uniform token dataType = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [82]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "material_matte"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [82]
+                }
+            )
+            custom string parameters:moonray:channel_name = "material_matte" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [82]
+                }
+            )
+            custom string parameters:moonray:material_aov = "matte" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [82]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [82]
+                }
+            )
+            custom token parameters:moonray:result = "material aov" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [82]
+                }
+            )
+            uniform string sourceName = "material_matte" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [82]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [82]
+                }
+            )
+        }
+
+        def RenderVar "material_radius" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [85]
+            }
+        )
+        {
+            uniform token dataType = "color3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [85]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "color3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "material_radius"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [85]
+                }
+            )
+            custom string parameters:moonray:channel_name = "material_radius" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [85]
+                }
+            )
+            custom string parameters:moonray:material_aov = "radius" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [85]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [85]
+                }
+            )
+            custom token parameters:moonray:result = "material aov" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [85]
+                }
+            )
+            uniform string sourceName = "material_radius" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [85]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [85]
+                }
+            )
+        }
+
+        def RenderVar "material_factor" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [88]
+            }
+        )
+        {
+            uniform token dataType = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [88]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "material_factor"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [88]
+                }
+            )
+            custom string parameters:moonray:channel_name = "material_factor" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [88]
+                }
+            )
+            custom string parameters:moonray:material_aov = "fresnel.factor" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [88]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [88]
+                }
+            )
+            custom token parameters:moonray:result = "material aov" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [88]
+                }
+            )
+            uniform string sourceName = "material_factor" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [88]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [88]
+                }
+            )
+        }
+
+        def RenderVar "denoise_normal" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [91]
+            }
+        )
+        {
+            uniform token dataType = "normal3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "normal3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "denoise_normal"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            custom string parameters:moonray:channel_name = "denoise_normal" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            custom token parameters:moonray:channel_suffix_mode = "rgb" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            custom token parameters:moonray:denoiser_input = "as normal" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            custom token parameters:moonray:result = "state variable" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            custom token parameters:moonray:state_variable = "N" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            uniform string sourceName = "denoise_normal" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [91]
+                }
+            )
+        }
+
+        def RenderVar "weight" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [94]
+            }
+        )
+        {
+            uniform token dataType = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [94]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "weight"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [94]
+                }
+            )
+            custom string parameters:moonray:channel_name = "weight" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [94]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [94]
+                }
+            )
+            custom token parameters:moonray:result = "weight" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [94]
+                }
+            )
+            uniform string sourceName = "weight" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [94]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [94]
+                }
+            )
+        }
+
+        def RenderVar "heatmap" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [97]
+            }
+        )
+        {
+            uniform token dataType = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [97]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "heatmap"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [97]
+                }
+            )
+            custom string parameters:moonray:channel_name = "heatmap" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [97]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [97]
+                }
+            )
+            custom token parameters:moonray:result = "time per pixel" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [97]
+                }
+            )
+            uniform string sourceName = "heatmap" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [97]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [97]
+                }
+            )
+        }
+
+        def RenderVar "wireframe" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [100]
+            }
+        )
+        {
+            uniform token dataType = "color3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [100]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "color3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "wireframe"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [100]
+                }
+            )
+            custom string parameters:moonray:channel_name = "wireframe" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [100]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [100]
+                }
+            )
+            custom token parameters:moonray:result = "wireframe" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [100]
+                }
+            )
+            uniform string sourceName = "wireframe" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [100]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [100]
+                }
+            )
+        }
+
+        def RenderVar "beauty_aux" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [103]
+            }
+        )
+        {
+            uniform token dataType = "color3f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [103]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "color3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "beauty_aux"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [103]
+                }
+            )
+            custom string parameters:moonray:channel_name = "beauty_aux" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [103]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [103]
+                }
+            )
+            custom token parameters:moonray:result = "beauty aux" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [103]
+                }
+            )
+            uniform string sourceName = "beauty_aux" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [103]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [103]
+                }
+            )
+        }
+
+        def RenderVar "alpha_aux" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [106]
+            }
+        )
+        {
+            uniform token dataType = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [106]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "alpha_aux"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [106]
+                }
+            )
+            custom string parameters:moonray:channel_name = "alpha_aux" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [106]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [106]
+                }
+            )
+            custom token parameters:moonray:result = "alpha aux" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [106]
+                }
+            )
+            uniform string sourceName = "alpha_aux" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [106]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [106]
+                }
+            )
+        }
+
+        def RenderVar "cryptomatte" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [109]
+            }
+        )
+        {
+            uniform token dataType = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [109]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "cryptomatte"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [109]
+                }
+            )
+            custom string parameters:moonray:channel_name = "cryptomatte" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [109]
+                }
+            )
+            custom token parameters:moonray:math_filter = "average" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [109]
+                }
+            )
+            custom token parameters:moonray:result = "cryptomatte" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [109]
+                }
+            )
+            uniform string sourceName = "cryptomatte" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [109]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [109]
+                }
+            )
+        }
+
+        def RenderVar "custom_lpe"
+        {
+            uniform token dataType = "color3f"
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "color3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "custom_lpe"
+            custom string parameters:moonray:channel_format = "float"
+            custom string parameters:moonray:channel_name = "custom_lpe"
+            custom string parameters:moonray:lpe = "C.*"
+            custom string parameters:moonray:math_filter = "average"
+            custom string parameters:moonray:result = "light aov"
+            uniform string sourceName = "moonray_custom_custom_lpe"
+            uniform token sourceType = "lpe"
+        }
+
+        def RenderVar "custom_material"
+        {
+            uniform token dataType = "color3f"
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "color3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "custom_material"
+            custom string parameters:moonray:channel_format = "float"
+            custom string parameters:moonray:channel_name = "custom_material"
+            custom string parameters:moonray:material_aov = "albedo"
+            custom string parameters:moonray:math_filter = "average"
+            custom string parameters:moonray:result = "material aov"
+            uniform string sourceName = "moonray_custom_custom_material"
+            uniform token sourceType = "shader"
+        }
+
+        def RenderVar "custom_primvar"
+        {
+            uniform token dataType = "float"
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "custom_primvar"
+            custom string parameters:moonray:channel_format = "float"
+            custom string parameters:moonray:channel_name = "custom_primvar"
+            custom string parameters:moonray:math_filter = "average"
+            custom string parameters:moonray:primitive_attribute = "test_float"
+            custom string parameters:moonray:primitive_attribute_type = "FLOAT"
+            custom string parameters:moonray:result = "primitive attribute"
+            uniform string sourceName = "moonray_custom_custom_primvar"
+            uniform token sourceType = "raw"
+        }
+
+        def RenderVar "custom_visibility"
+        {
+            uniform token dataType = "float2"
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float2"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "custom_visibility"
+            custom string parameters:moonray:channel_format = "float"
+            custom string parameters:moonray:channel_name = "custom_visibility"
+            custom string parameters:moonray:math_filter = "average"
+            custom string parameters:moonray:result = "visibility aov"
+            custom string parameters:moonray:visibility_aov = "C[<T.><RS>]*[<R[DG]><TD>][LO]"
+            uniform string sourceName = "moonray_custom_custom_visibility"
+            uniform token sourceType = "raw"
+        }
+
+        def RenderVar "custom_extra"
+        {
+            uniform token dataType = "color3f"
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "color3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "custom_extra"
+            custom string parameters:moonray:channel_format = "float"
+            custom string parameters:moonray:channel_name = "custom_extra"
+            custom string parameters:moonray:lpe = "C'U:bg_white'"
+            custom string parameters:moonray:math_filter = "average"
+            custom string parameters:moonray:result = "light aov"
+            uniform string sourceName = "moonray_custom_custom_extra"
+            uniform token sourceType = "lpe"
+        }
+    }
+
+    def RenderProduct "Product"
+    {
+        rel orderedVars = [
+            </Render/Vars/beauty>,
+            </Render/Vars/alpha>,
+            </Render/Vars/depth>,
+            </Render/Vars/Z>,
+            </Render/Vars/N>,
+            </Render/Vars/Ng>,
+            </Render/Vars/P>,
+            </Render/Vars/Wp>,
+            </Render/Vars/St>,
+            </Render/Vars/dPds>,
+            </Render/Vars/dPdt>,
+            </Render/Vars/dSdx>,
+            </Render/Vars/dSdy>,
+            </Render/Vars/dTdx>,
+            </Render/Vars/dTdy>,
+            </Render/Vars/motionvec>,
+            </Render/Vars/denoise_albedo>,
+            </Render/Vars/material_albedo>,
+            </Render/Vars/material_emission>,
+            </Render/Vars/material_normal>,
+            </Render/Vars/material_roughness>,
+            </Render/Vars/material_pbr_validity>,
+            </Render/Vars/material_color>,
+            </Render/Vars/material_matte>,
+            </Render/Vars/material_radius>,
+            </Render/Vars/material_factor>,
+            </Render/Vars/denoise_normal>,
+            </Render/Vars/weight>,
+            </Render/Vars/heatmap>,
+            </Render/Vars/wireframe>,
+            </Render/Vars/beauty_aux>,
+            </Render/Vars/alpha_aux>,
+            </Render/Vars/cryptomatte>,
+            </Render/Vars/custom_lpe>,
+            </Render/Vars/custom_material>,
+            </Render/Vars/custom_primvar>,
+            </Render/Vars/custom_visibility>,
+            </Render/Vars/custom_extra>,
+        ]
+        token productName = "combined.exr"
+    }
+
+    def RenderSettings "Settings"
+    {
+        rel camera = </Camera>
+        custom string[] moonray:sceneVariable:deep_id_attribute_names = ["cryptoId"]
+        custom int moonray:sceneVariable:pixel_samples = 4
+        rel products = </Render/Product>
+        uniform int2 resolution = (32, 32)
+    }
+}
+
+def Camera "Camera"
+{
+    double shutter:close = 0.25
+    double shutter:open = -0.25
+    double3 xformOp:translate = (0, 0, 6)
+    uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+
+def Sphere "Sphere" (
+    prepend apiSchemas = ["MaterialBindingAPI"]
+)
+{
+    rel material:binding = </Material>
+    float primvars:cryptoId = 1 (
+        interpolation = "constant"
+    )
+    float primvars:test_float = 0.375 (
+        interpolation = "constant"
+    )
+    double3 xformOp:translate.timeSamples = {
+        0.75: (-0.1, 0, 0),
+        1.25: (0.1, 0, 0),
+    }
+    uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+
+def DomeLight "Dome"
+{
+    float inputs:intensity = 1
+}
+
+def Material "Material"
+{
+    token outputs:surface.connect = </Material/Shader.outputs:surface>
+
+    def Shader "Shader"
+    {
+        uniform token info:id = "UsdPreviewSurface"
+        color3f inputs:diffuseColor = (0.2, 0.5, 0.8)
+        color3f inputs:emissiveColor = (0.1, 0.02, 0.01)
+        float inputs:roughness = 0.4
+        token outputs:surface
+    }
+}
+

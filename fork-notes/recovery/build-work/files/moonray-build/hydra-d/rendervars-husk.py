@@ -1,0 +1,47 @@
+from pathlib import Path
+import sys
+import hou
+from pxr import Gf, Sdf, Usd, UsdGeom, UsdRender
+source, out = map(Path, sys.argv[1:3])
+if len(sys.argv)>3:
+    hou.hda.installFile(sys.argv[3], change_oplibraries_file=False, force_use_assets=True)
+net=hou.node('/stage')
+incoming=net.createNode('sublayer')
+incoming.parm('filepath1').set(str(source))
+vars=net.createNode('DW_MOONRAY::moonrayrendervars::1')
+vars.setInput(0,incoming)
+assert not vars.stage().GetPrimAtPath('/Render/Vars/beauty')
+vars.parm('enable_beauty').set(1)
+vars.parm('enable_depth').set(1)
+vars.parm('custom_count').set(1)
+vars.parm('custom_name1').set('testCustom')
+vars.parm('custom_source1').set('C.*')
+vars.parm('custom_precision1').set('half')
+stage=vars.stage()
+assert not vars.errors(),vars.errors()
+for k,n,f in [('beauty','C','color4f'),('depth','depth','float'),('testCustom','testCustom','color3h')]:
+    prim=stage.GetPrimAtPath('/Render/Vars/'+k)
+    a=prim.GetAttribute('driver:parameters:aov:husk:name')
+    assert a and a.GetTypeName()==Sdf.ValueTypeNames.String and a.Get()==n,prim
+    a=prim.GetAttribute('driver:parameters:aov:husk:format')
+    assert a and a.GetTypeName()==Sdf.ValueTypeNames.Token and a.Get()==f,prim
+print('RenderVars source',vars.type().definition().libraryFilePath())
+print('Beauty, depth, custom half driver fields passed')
+vars.parm('custom_count').set(0)
+stage=Usd.Stage.Open(vars.stage().Flatten())
+cam=UsdGeom.Camera(stage.GetPrimAtPath('/shot_cam'))
+cam.CreateShutterOpenAttr().Set(-0.25)
+cam.CreateShutterCloseAttr().Set(0.25)
+sphere=UsdGeom.Xformable(stage.GetPrimAtPath('/sphere'))
+motion=sphere.AddTranslateOp(opSuffix='motionTest')
+motion.Set(Gf.Vec3d(-0.3,0,0),0.75)
+motion.Set(Gf.Vec3d(0.3,0,0),1.25)
+settings=UsdRender.Settings.Define(stage,'/Render/Settings')
+settings.CreateCameraRel().SetTargets([cam.GetPath()])
+settings.CreateResolutionAttr().Set(Gf.Vec2i(128,128))
+product=UsdRender.Product.Define(stage,'/Render/Product')
+product.CreateProductTypeAttr().Set('raster')
+product.CreateProductNameAttr().Set('hda-aov.exr')
+product.CreateOrderedVarsRel().SetTargets(['/Render/Vars/beauty','/Render/Vars/depth'])
+settings.CreateProductsRel().SetTargets([product.GetPath()])
+assert stage.Export(str(out))

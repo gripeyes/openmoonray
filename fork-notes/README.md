@@ -1,5 +1,7 @@
 # Fork notes
 
+[Restore the mac-houdini22 source, installed build and development archives](recovery/README.md).
+
 Findings, measurements and tools behind this fork. Upstream documentation stays in `docs/`. What is merged, open or needs a build is in `../MOONRAY_UPGRADE_PLAN.md`, the only state page. Rules for agents are in `../AGENTS.md`.
 
 | File | What it holds |

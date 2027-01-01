@@ -1,0 +1,189 @@
+#usda 1.0
+(
+    doc = """Generated from Composed Stage of root layer 
+
+
+Generated from Composed Stage of root layer 
+"""
+)
+
+def Camera "shot_cam"
+{
+    float focalLength = 50
+    double shutter:close = 0.25
+    double shutter:open = -0.25
+    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0.5, 10, 1) )
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+}
+
+def DistantLight "d_light"
+{
+    float intensity = 1
+    bool normalize = 1
+    matrix4d xformOp:transform = ( (0, 0, 1, 0), (0, 1, 0, 0), (-1, 0, 0, 0), (-10, 0, 0, 1) )
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+}
+
+def Sphere "sphere" (
+    apiSchemas = ["MaterialBindingAPI"]
+)
+{
+    rel material:binding = </checkerboard>
+    double3 xformOp:translate:motionTest.timeSamples = {
+        0.75: (-0.3, 0, 0),
+        1.25: (0.3, 0, 0),
+    }
+    uniform token[] xformOpOrder = ["xformOp:translate:motionTest"]
+}
+
+def Material "checkerboard"
+{
+    color4f outputs:moonray:surface.connect = </checkerboard/baseMtl.outputs:surface>
+
+    def Shader "baseMtl"
+    {
+        uniform token info:id = "DwaBaseMaterial"
+        color3f inputs:albedo.connect = </checkerboard/checkerboardMap.outputs:out>
+        color4f outputs:surface
+    }
+
+    def Shader "checkerboardMap"
+    {
+        uniform token info:id = "CheckerboardMap"
+        color3f inputs:color_A = (0, 1, 0)
+        color3f inputs:color_B = (0, 0, 1)
+        int inputs:num_u_tiles = 24
+        int inputs:num_v_tiles = 24
+        color3f outputs:out
+    }
+}
+
+def HoudiniLayerInfo "HoudiniLayerInfo" (
+    customData = {
+        int HoudiniCreatorNode = 13
+        int[] HoudiniEditorNodes = [13, 14, 19, 20, 112]
+        string HoudiniSaveControl = "Placeholder"
+    }
+)
+{
+}
+
+def Scope "Render"
+{
+    def Scope "Vars"
+    {
+        def RenderVar "beauty" (
+            apiSchemas = ["HuskRenderVarAPI"]
+            customData = {
+                int[] HoudiniPrimEditorNodes = [13]
+            }
+        )
+        {
+            uniform token dataType = "color4f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [13]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "color4f"
+            token driver:parameters:aov:husk:format = "color4f" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [13]
+                }
+            )
+            string driver:parameters:aov:husk:name = "C" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [13]
+                }
+            )
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "color"
+            uniform string sourceName = "color" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [13]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [13]
+                }
+            )
+        }
+
+        def RenderVar "depth" (
+            apiSchemas = ["HuskRenderVarAPI"]
+            customData = {
+                int[] HoudiniPrimEditorNodes = [19]
+            }
+        )
+        {
+            uniform token dataType = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "float"
+            token driver:parameters:aov:husk:format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+            string driver:parameters:aov:husk:name = "depth" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "depth"
+            custom token parameters:moonray:channel_format = "float" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+            custom string parameters:moonray:channel_name = "depth" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+            custom token parameters:moonray:math_filter = "min" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+            custom token parameters:moonray:result = "depth" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+            uniform string sourceName = "depth" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+            uniform token sourceType = "raw" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [19]
+                }
+            )
+        }
+    }
+
+    def RenderSettings "Settings"
+    {
+        rel camera = </shot_cam>
+        rel products = </Render/Product>
+        uniform int2 resolution = (128, 128)
+    }
+
+    def RenderProduct "Product"
+    {
+        rel orderedVars = [
+            </Render/Vars/beauty>,
+            </Render/Vars/depth>,
+        ]
+        token productName = "hda-aov.exr"
+        uniform token productType = "raster"
+    }
+}
+

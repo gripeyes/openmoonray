@@ -1,0 +1,7 @@
+# Default dialog script for test::lf::1
+{
+    name	test::lf::1
+    script	test::lf::1
+    label	"Test LF"
+    output	lightfilter	filter	Filter
+}

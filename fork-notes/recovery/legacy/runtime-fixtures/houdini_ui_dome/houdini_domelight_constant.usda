@@ -1,0 +1,347 @@
+#usda 1.0
+(
+    doc = """Generated from Composed Stage of root layer 
+"""
+    framesPerSecond = 24
+    metersPerUnit = 1
+    timeCodesPerSecond = 24
+)
+
+def HoudiniLayerInfo "HoudiniLayerInfo" (
+    customData = {
+        int HoudiniCreatorNode = 14
+        int[] HoudiniEditorNodes = [14, 15, 16, 17, 18, 19]
+        string HoudiniSaveControl = "Placeholder"
+    }
+)
+{
+}
+
+def Xform "cameras"
+{
+    def Camera "camera1" (
+        apiSchemas = ["HoudiniViewportGuideAPI", "HoudiniCameraPlateAPI"]
+        customData = {
+            int[] HoudiniPrimEditorNodes = [14]
+        }
+    )
+    {
+        float2 clippingRange = (1, 1000000) (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        float exposure = 0 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        float focalLength = 0.45 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        float focusDistance = 5 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        float fStop = 0 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        float horizontalAperture = 0.36 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        float horizontalApertureOffset = 0 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        asset houdini:backgroundimage = @@ (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        asset houdini:foregroundimage = @@ (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        float houdini:guidescale = 1 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        uniform bool houdini:inviewermenu = 1 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        token projection = "perspective" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        double shutter:close = 0.25 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        double shutter:open = -0.25 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        float verticalAperture = 0.2025 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        float verticalApertureOffset = 0 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 0.9659258262890683, -0.25881904510252074, 0), (0, 0.25881904510252074, 0.9659258262890683, 0), (0, 1.2, 6, 1) ) (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [14]
+            }
+        )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+
+def Xform "World"
+{
+    def Sphere "sphere" (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [15]
+        }
+    )
+    {
+        float3[] extent = [(-1, -1, -1), (1, 1, 1)]
+        double radius = 1 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [15]
+            }
+        )
+        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) ) (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [15]
+            }
+        )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+
+def Xform "lights"
+{
+    def DomeLight_1 "domelight1" (
+        apiSchemas = ["HoudiniViewportGuideAPI"]
+        customData = {
+            int[] HoudiniPrimEditorNodes = [16]
+        }
+    )
+    {
+        custom rel filters
+        float houdini:guidescale = 1 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        uniform bool houdini:inviewermenu = 0 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        color3f inputs:color = (0.35, 0.5, 1) (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        float inputs:diffuse = 1 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        bool inputs:enableColorTemperature = 0 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        float inputs:exposure = 0 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        float inputs:intensity = 3 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        bool inputs:normalize = 0 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        float inputs:specular = 1 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        asset inputs:texture:file = @@ (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        token inputs:texture:format = "automatic" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        rel light:filters
+        custom token moonray:class = "EnvLight" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        uniform token poleAxis = "scene" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        rel portals
+        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) ) (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [16]
+            }
+        )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+
+def Scope "Render"
+{
+    def Scope "Products"
+    {
+        def Scope "Vars"
+        {
+            def RenderVar "color" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [17]
+                }
+            )
+            {
+                uniform token dataType = "color4f" (
+                    customData = {
+                        int[] HoudiniPrimEditorNodes = [17]
+                    }
+                )
+                custom int driver:parameters:aov:clearValue = 0 (
+                    customData = {
+                        int[] HoudiniPrimEditorNodes = [17]
+                    }
+                )
+                custom token driver:parameters:aov:format = "float" (
+                    customData = {
+                        int[] HoudiniPrimEditorNodes = [17]
+                    }
+                )
+                custom bool driver:parameters:aov:multiSampled = 0 (
+                    customData = {
+                        int[] HoudiniPrimEditorNodes = [17]
+                    }
+                )
+                custom string driver:parameters:aov:name = "color" (
+                    customData = {
+                        int[] HoudiniPrimEditorNodes = [17]
+                    }
+                )
+                uniform string sourceName = "color" (
+                    customData = {
+                        int[] HoudiniPrimEditorNodes = [17]
+                    }
+                )
+                uniform token sourceType = "raw" (
+                    customData = {
+                        int[] HoudiniPrimEditorNodes = [17]
+                    }
+                )
+            }
+        }
+
+        def RenderProduct "product" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [18]
+            }
+        )
+        {
+            rel orderedVars = </Render/Products/Vars/color>
+            token productName = "houdini_domelight_constant.exr" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [18]
+                }
+            )
+            uniform token productType = "raster" (
+                customData = {
+                    int[] HoudiniPrimEditorNodes = [18]
+                }
+            )
+        }
+    }
+
+    def RenderSettings "RenderSettings" (
+        customData = {
+            int[] HoudiniPrimEditorNodes = [19]
+        }
+    )
+    {
+        uniform token aspectRatioConformPolicy = "expandAperture" (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [19]
+            }
+        )
+        rel camera = </cameras/camera1>
+        uniform float4 dataWindowNDC = (0, 0, 1, 1) (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [19]
+            }
+        )
+        uniform bool disableDepthOfField = 0 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [19]
+            }
+        )
+        uniform bool disableMotionBlur = 0 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [19]
+            }
+        )
+        uniform token[] includedPurposes = ["default"] (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [19]
+            }
+        )
+        uniform token[] materialBindingPurposes = ["full", "allPurpose"] (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [19]
+            }
+        )
+        uniform float pixelAspectRatio = 1 (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [19]
+            }
+        )
+        rel products = </Render/Products/product>
+        uniform int2 resolution = (2048, 1152) (
+            customData = {
+                int[] HoudiniPrimEditorNodes = [19]
+            }
+        )
+    }
+}
+

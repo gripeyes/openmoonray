@@ -1,0 +1,13 @@
+{"case": "physical-layer-walk-small", "role": "default", "mode": "scalar", "mean": 0.027267522087034497, "rc": 0, "wall": 0.32118733399966004, "file": "2c26a732ff5b716f944b", "notes": ["00:00:00  431.0 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "physical-layer-walk-small", "role": "default", "mode": "vectorized", "mean": 0.02580721572242813, "rc": 0, "wall": 0.30718883400004415, "file": "286589b63d40d5b99436", "notes": ["00:00:00  434.6 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "physical-layer-walk-small", "role": "default", "mode": "xpu", "mean": 0.02580721572242813, "rc": 0, "wall": 0.329874000000018, "file": "e1b56e526e9450621b19", "notes": ["00:00:00  444.6 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "physical-layer-walk-small", "role": "default", "agreement": "vectorized", "relative_mean_rms": [0.05355478799816329, 0.9636699035052728]}
+{"case": "physical-layer-walk-small", "role": "default", "agreement": "xpu", "relative_mean_rms": [0.05355478799816329, 0.9636699035052728]}
+{"case": "physical-layer-walk-small", "role": "changed", "mode": "scalar", "mean": 0.0271858162444308, "rc": 0, "wall": 3.425575082999785, "file": "9e1c3a20a7b41b0df933", "notes": ["00:00:03  431.2 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "physical-layer-walk-small", "role": "changed", "mode": "vectorized", "mean": 0.025801162593779736, "rc": 0, "wall": 3.4952860000003056, "file": "efaee41ba3c79361895a", "notes": ["00:00:03  434.6 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "physical-layer-walk-small", "role": "changed", "mode": "xpu", "mean": 0.025801162593779736, "rc": 0, "wall": 3.598702166000294, "file": "eb4332fc3e5be9814880", "notes": ["00:00:03  444.6 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "physical-layer-walk-small", "role": "changed", "agreement": "vectorized", "relative_mean_rms": [0.050932943789566025, 1.012512854620207]}
+{"case": "physical-layer-walk-small", "role": "changed", "agreement": "xpu", "relative_mean_rms": [0.050932943789566025, 1.012512854620207]}
+{"case": "physical-layer-walk-small", "effect": "scalar", "relative_mean_rms": [0.0029964527888856844, 0.3213750213968606]}
+{"case": "physical-layer-walk-small", "effect": "vectorized", "relative_mean_rms": [0.00023455179022406278, 0.336044593882398]}
+{"case": "physical-layer-walk-small", "effect": "xpu", "relative_mean_rms": [0.00023455179022406278, 0.336044593882398]}

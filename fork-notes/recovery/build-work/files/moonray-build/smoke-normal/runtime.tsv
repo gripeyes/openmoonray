@@ -1,0 +1,27 @@
+native-scalar.log
+72558	libtbb	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbb.12.15.dylib
+72558	libtbbmalloc	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbbmalloc.2.15.dylib
+native-vectorized.log
+72566	libtbb	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbb.12.15.dylib
+72566	libtbbmalloc	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbbmalloc.2.15.dylib
+native-xpu.log
+72570	libtbb	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbb.12.15.dylib
+72570	libtbbmalloc	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbbmalloc.2.15.dylib
+solaris-scalar.log
+72575	libOpenImageDenoise	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libOpenImageDenoise.2.3.3.dylib
+72575	libtbb	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbb.12.15.dylib
+72575	libtbbmalloc	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbbmalloc.2.15.dylib
+72647	libtbb	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbb.12.15.dylib
+72647	libtbbmalloc	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbbmalloc.2.15.dylib
+solaris-vectorized.log
+72655	libOpenImageDenoise	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libOpenImageDenoise.2.3.3.dylib
+72655	libtbb	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbb.12.15.dylib
+72655	libtbbmalloc	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbbmalloc.2.15.dylib
+72671	libtbb	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbb.12.15.dylib
+72671	libtbbmalloc	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbbmalloc.2.15.dylib
+solaris-xpu.log
+72675	libOpenImageDenoise	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libOpenImageDenoise.2.3.3.dylib
+72675	libtbb	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbb.12.15.dylib
+72675	libtbbmalloc	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbbmalloc.2.15.dylib
+72693	libtbb	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbb.12.15.dylib
+72693	libtbbmalloc	1	/Applications/Houdini/Houdini22.0.508/Frameworks/Houdini.framework/Versions/22.0/Libraries/libtbbmalloc.2.15.dylib

@@ -1,0 +1,75 @@
+SceneVariables {
+    ["scene_scale"] = 1,
+    ["image_width"] = 64,
+    ["image_height"] = 64,
+    ["frame"] = 1,
+    ["lock_frame_noise"] = true,
+    ["sampling_mode"] = 0,
+    ["pixel_samples"] = 4,
+    ["light_samples"] = 2,
+    ["bsdf_samples"] = 2,
+    ["bssrdf_samples"] = 2,
+    ["max_depth"] = 4,
+    ["max_diffuse_depth"] = 2,
+    ["enable_displacement"] = true,
+}
+local cam = PerspectiveCamera("cam") {
+    ["node_xform"] = translate(0,0,3.8),
+    ["focal"] = 40,
+    ["film_width_aperture"] = 24,
+    ["near"] = 0.0001,
+}
+local surface = SphereGeometry("surface") {
+    ["radius"] = 0.76,
+}
+GeometrySet("geo") {surface}
+local key = RectLight("key") {
+    ["color"] = Rgb(1,1,1),
+    ["node_xform"] = rotate(-43,1,0,0)*rotate(-30,0,1,0)*translate(-2.2,2.4,2.6),
+    ["width"] = 1.5,
+    ["height"] = 1.5,
+    ["intensity"] = 12,
+    ["visible_in_camera"] = 0,
+}
+local rim = RectLight("rim") {
+    ["color"] = Rgb(1,1,1),
+    ["node_xform"] = rotate(-14,1,0,0)*rotate(52,0,1,0)*translate(2.2,.65,.95),
+    ["width"] = 0.8,
+    ["height"] = 0.8,
+    ["intensity"] = 8,
+    ["visible_in_camera"] = 0,
+}
+local env = EnvLight("env") {
+    ["color"] = Rgb(0.62,0.72,1),
+    ["intensity"] = 0.32,
+    ["visible_in_camera"] = 0,
+}
+local lights = LightSet("lights") {key,rim,env}
+local material = DwaBaseMaterial("material") {
+    ["albedo"] = Rgb(0.38,0.23,0.13),
+    ["roughness"] = 0.23,
+    ["specular"] = 1,
+    ["metallic"] = 1,
+    ["metallic_color"] = Rgb(0.67,0.34,0.18),
+    ["metallic_edge_color"] = Rgb(0.9,0.8,0.7),
+    ["layer_1_mask"] = 1,
+    ["layer_1_ior"] = 1.46,
+    ["layer_1_roughness"] = 0.18,
+    ["layer_1_thickness_mm"] = 0.65,
+    ["layer_1_absorption"] = Rgb(0.9,0.6,0.4),
+    ["layer_2_mask"] = 1,
+    ["layer_2_ior"] = 1.6,
+    ["layer_2_roughness"] = 0.33,
+    ["layer_2_thickness_mm"] = 0.42,
+    ["layer_2_absorption"] = Rgb(0.51,0.79,0.93),
+    ["layer_3_mask"] = 1,
+    ["layer_3_ior"] = 1.43,
+    ["layer_3_roughness"] = 0.42,
+    ["layer_3_thickness_mm"] = 0.15,
+    ["layer_3_absorption"] = Rgb(0.83,0.78,0.68),
+    ["physical_layers"] = true,
+    ["film_target"] = 3,
+    ["film_thickness_nm"] = 465,
+    ["film_ior"] = 1.38,
+}
+Layer("layer") {{surface,"",material,lights}}

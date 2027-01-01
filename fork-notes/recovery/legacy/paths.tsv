@@ -1,0 +1,23 @@
+path	description	recovery
+archives	Empty directory	-
+building	Symlink	source/openmoonray/building
+openmoonray	Symlink	source/openmoonray
+backup/pre-v2026.51.0-20261226	Full December Git backup with 21 bundles	refs.tsv, reflog-oids.tsv, bundles/
+backup/pre-cleanup-rpath-fix	Pre-fix installed Hydra binaries	Raw backup
+source/build	CMake and CTest configuration cache	Raw backup
+source/hdm10-h22-config	Generated and adapted USD CMake setup	shims/hdm10-h22-config
+source/hdm10-h22-minimal-pxr	Minimal USD CMake setup	shims/hdm10-h22-minimal-pxr
+source/hdm10-h22-compat-include/tbb	TBB shim	shims/hdm10-h22-compat-include/tbb
+runtime-fixtures/hdm10-nick-hdas	Generated class catalog, node definitions and HDAs	Raw backup
+runtime-fixtures/houdini22-clean-pref	Empty preference sandbox	-
+runtime-fixtures/logs	Raw render logs	Raw backup
+runtime-fixtures/out	Rendered EXR output	Raw backup
+runtime-fixtures/moonray_rendervars/preview_setup.hip	Houdini scene	Raw backup
+runtime-fixtures/moonray_rendervars/roundtrip.hip	Houdini scene	Raw backup
+h22-lightfilter-connector-probe.hda	Connector probe	hda-source/h22-lightfilter-connector-probe
+backup/h22-lightfilter-connector-probe_bak1.hda	Earlier connector probe	hda-source/h22-lightfilter-connector-probe_bak1
+render	Render output	Raw backup
+tmp/pdfs	Downloaded references and raster page extracts	Raw backup
+source/hdm10-h22-compat-include/scene_rdl2/common/arm/avx2neon.h	Existing scene_rdl2 Git blob	dd321d3d640f5e7971d88177b324c7283afd1fd5
+source/hdm10-h22-compat-include/scene_rdl2/common/arm/emulation.h	Existing scene_rdl2 Git blob	ba2cbe4bb2e83b20e8b6c886b8a7dad1c8fe62d7
+source/hdm10-h22-compat-include/scene_rdl2/common/arm/sse2neon.h	Existing scene_rdl2 Git blob	643391dd83811c60ca4d8c48fe99f2f07805dff5

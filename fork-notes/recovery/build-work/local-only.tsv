@@ -1,0 +1,48 @@
+source	path	bytes	sha256	disposition
+moonray-build	feature-smoke/colour/chart.tx	1580	ce816b1a269f83b635e57786494ba2d6531baf1d9d92d6f2d2e8f77a714ce0b4	local scene dependency or asset copy; excluded from Git
+moonray-build	feature-smoke/materials/assets/c.tx	34733	a5e08d8ce94c620558f9568bd6da70804333f21925ed64813260216c982e5823	local scene dependency or asset copy; excluded from Git
+moonray-build	feature-smoke/materials/assets/n.tx	315563	063af0484483575785f692af5734c50e334b5724f71e22d6c1befb635b8bc7b1	local scene dependency or asset copy; excluded from Git
+moonray-build	feature-smoke/materials/assets/slopes.tx	756980	3d1d7d4c2f323bf3dc54c95b0451fd6a759b0f6a85d168f9718edd87f10abe86	local scene dependency or asset copy; excluded from Git
+moonray-build	hydra-viewport/Hydra-viewport.hip	1262951	f1d42b5df6920df87671a4883c7c1629aa9003f1ea6155b0ebe2456918f3cb19	local scene dependency or asset copy; excluded from Git
+moonray-build	hydra-viewport-lit/Hydra-lit.hip	1262951	f1d42b5df6920df87671a4883c7c1629aa9003f1ea6155b0ebe2456918f3cb19	local scene dependency or asset copy; excluded from Git
+moonray-build	ui-build01/MoonRay-panels.hip	1262951	f1d42b5df6920df87671a4883c7c1629aa9003f1ea6155b0ebe2456918f3cb19	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/Veiled Face - MoonRay.hiplc	14808621	47bff491cd952abe4886cdcd67cc590c07597bf90681e489ca0a71e32a473a60	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/.automated_texture_builder/automated_texture_manifest.json	8344	d35122d863e305d5bad1c295ffbf24671a5551948a94c3869f50656e9e636fb7	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled.geo.usd	2368678	c74e6e310a98701c5242f4af28d27a9fcab4b419cec8b57552e7102567c9051f	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled.material.usda	23108	65002647240c49dc0252de22ce384c1887da11a22c99f98bf80d35964905e4ff	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled.usd	299	d9f58a86a145c6e7b7310236b23d5b7f37ec839983d8377e8773682679154570	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled_textures/DefaultMaterial_Base_color_sRGB Encoded Rec.709 (sRGB)_1001.png	13485498	8cbd9ffba0c7b2acf1233759a4c85905aa8f57b987d772fdefaf775a56c6c8c8	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled_textures/DefaultMaterial_Base_color_sRGB Encoded Rec.709 (sRGB)_1002.png	1884017	7198f97e37f887bda2181c76ec2fcb09021b5142dcac91af906dbd2348e0d27d	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled_textures/DefaultMaterial_Base_metalness_Raw_1001.png	16411	f790625c24510389aba626a3b4ea80806ad5012b1f838bfbee3b69dd87e3a70e	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled_textures/DefaultMaterial_Base_metalness_Raw_1002.png	16411	f790625c24510389aba626a3b4ea80806ad5012b1f838bfbee3b69dd87e3a70e	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled_textures/DefaultMaterial_Height_Raw_1001.png	7782235	e4802130e497325fd502c9feb471ee7a40511c54550294cbb4d511a0409fe616	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled_textures/DefaultMaterial_Height_Raw_1002.png	1331908	7640f1d3e66f2d530acd0550dbe81e9379272da9ba2806d1167d50f33d4ea682	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled_textures/DefaultMaterial_Mixed_AO_Raw_1001.png	4567901	34146062f1774c14f28b780152149547ee125ede76178e3ba3a8dba384b49d88	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled_textures/DefaultMaterial_Mixed_AO_Raw_1002.png	289583	f097d9c5b0c87d1a045de91ab0a03c5ed82854db12f3e2663b48f8da23beeb44	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled_textures/DefaultMaterial_Normal_OpenGL_Raw_1001.png	53010798	bf3673e7d4403d8953ec96b74f0669c24084c8a00af40d4b68c5c32bbde25580	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled_textures/DefaultMaterial_Normal_OpenGL_Raw_1002.png	6038131	fa958efd40a42abcc3c875671f9347cd993fea399ac78f65a7228f548819ad49	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled_textures/DefaultMaterial_Normal_Raw_1001.png	30976018	166b7790855c8463b3279bb1728345dbed30d723c15174758c6be49b9f9cb7e5	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled_textures/DefaultMaterial_Normal_Raw_1002.png	2664915	f2cea5d52b2c8f4494fddad14cb2601f00c5359900f8c8ea5231eec103eb91ae	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled_textures/DefaultMaterial_Specular_roughness_Raw_1001.png	6082016	edcd8696ec17ea6ca95d018715e37893684e9153852a371622de7df62081b38e	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/Untitled_textures/DefaultMaterial_Specular_roughness_Raw_1002.png	802586	166aae075982c9aa96de6f300293e2a29d27056de4a1cebd99edf23b7157c90d	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Base_color_sRGB_Encoded_Rec.709_sRGB_1001.tx	40505524	cc515dbe2a9426ac661724db0ed4355a1a9f1451928be2ee905228769d980209	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Base_color_sRGB_Encoded_Rec.709_sRGB_1002.tx	7277208	0f546e79ef7e00f96b592e1b1376d1e566580726f6536c432fceb8483d4ebeb9	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Base_metalness_Raw_1001.tx	183031	40e102e55ba54b1fb7d1b9fe4b0c8b4c7fff44eea911a10eb67107573189279a	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Base_metalness_Raw_1002.tx	183031	41d413577696010dd8e1102edded54a6e01553bb9553f5eaa8274df4b3dcb3b5	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Height_Raw_1001.tx	20671084	d0fcf45dfbcb639244aafab01556f30b756081a61a625ab7737c3c487f8d64a7	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Height_Raw_1002.tx	4064669	9462c64c5451a673da678db1ec0a92733963322bff56c5091614890e566a9f0a	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Normal_OpenGL_Raw_1001.tx	70540718	f5b648e043abe6af78e48c0a6b0a8d0fbb1fc7aa0e065d99241dbe102aa123b4	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Normal_OpenGL_Raw_1002.tx	8945721	04bccf013a3212963530eb406312f61f7b1390df807efbc957c4e5482b26e849	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Specular_roughness_Raw_1001.tx	8302610	e6003617662c6fe5e325c968a10d84cabf021fbd49d30a1df8d0cda59bf6d71d	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Specular_roughness_Raw_1002.tx	1432262	f518e7de136da1bc1002c0b39351ad6c64015032ed2836554d1c062490cc0575	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/tx/automated_texture_manifest.json	8301	d08bca337107662f5be7374a4494502497c405bc8edce9bcec9ae26742d1e41a	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/asset/veiledface-lp-final.obj	4120228	245776d960b982ed1971709ea6cc217481c3da6b06e618a3659a1f571cfd70e9	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/panels/otls/Vop::DW_MOONRAY::DwaBaseMaterial::1.hda	87887	42d249763a075ec86291b693ec9df1617f3f02728da7e0ab8930db0686fafef3	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/panels/otls/Vop::DW_MOONRAY::DwaFabricMaterial::1.hda	38650	f532f0c69987d169b06951390f4175b0e5aa2dd401ae1f3afbe21a726ff4caad	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/panels/otls/Vop::DW_MOONRAY::DwaMetalMaterial::1.hda	51190	38e7382707d6c7916451f408a3f2948524b7c27bf81e10b5d5acd46b498980ff	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/renders/enhanced-working.usdc	27384585	7fe8ec5e6839934ab1b76eef6c588e0d6ac17b7de3b1afb69a7e23398f480d67	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/stress-camera.hiplc	14781187	6ef4f0f66882fc4282c2a140910af6a361c9ce6637e3aa24f3ec7ce5571d8baf	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/stress.usdc	27380321	b0fe6ad4488346bf3af4921b58245153cce23cfff9e3f166f38672c962d63820	local scene dependency or asset copy; excluded from Git
+moonray-build	veiled-face/veildface-init3.hiplc	14874881	0eafe5cc054cf2ad6d75ff44d0e231e9b59b03062201fa1f9c2b104eee4663ee	local scene dependency or asset copy; excluded from Git
+moonray-try	livetest/veiled-test.hiplc	16267400	3fa627a438fe44fa1aae250fcefe69768fad1dd8e567ee55bdd45b2ea3eb368a	local scene dependency or asset copy; excluded from Git
+moonray-try	livetest/veiled.usdc	27381678	7685cb476041271e0b2beb358a4bf95f164beb084d6d6449079bb7c6945123e0	local scene dependency or asset copy; excluded from Git

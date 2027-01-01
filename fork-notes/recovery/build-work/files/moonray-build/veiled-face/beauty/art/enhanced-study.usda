@@ -1,0 +1,172 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/VeiledRender/Settings"
+    subLayers = [
+        @/path/to/local-home/coding/moonray-build/veiled-face/beauty/art/front-study.usda@
+    ]
+)
+
+over "materials"
+{
+    def Material "VeiledFaceEnhanced" (
+        prepend references = </materials/DefaultMaterial>
+    )
+    {
+        token outputs:moonray:displacement.connect = </materials/VeiledFaceEnhanced/Displacement.outputs:out>
+        token outputs:moonray:surface.connect = </materials/VeiledFaceEnhanced/DwaBase.outputs:out>
+
+        def Shader "Albedo"
+        {
+            uniform token info:id = "ImageMap"
+            string inputs:source_color_space = "srgb_texture"
+            asset inputs:texture = @/path/to/local-home/coding/moonray-build/veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Base_color_sRGB_Encoded_Rec.709_sRGB_<UDIM>.tx@
+            float3 outputs:out
+        }
+
+        def Shader "Roughness"
+        {
+            uniform token info:id = "ImageMap"
+            string inputs:source_color_space = "raw"
+            asset inputs:texture = @/path/to/local-home/coding/moonray-build/veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Specular_roughness_Raw_<UDIM>.tx@
+            float3 outputs:out
+        }
+
+        def Shader "RoughnessRed"
+        {
+            uniform token info:id = "MultiChannelToFloatMap"
+            float3 inputs:input.connect = </materials/VeiledFaceEnhanced/Roughness.outputs:out>
+            float3 outputs:out
+        }
+
+        def Shader "Metalness"
+        {
+            uniform token info:id = "ImageMap"
+            string inputs:source_color_space = "raw"
+            asset inputs:texture = @/path/to/local-home/coding/moonray-build/veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Base_metalness_Raw_<UDIM>.tx@
+            float3 outputs:out
+        }
+
+        def Shader "MetalnessRed"
+        {
+            uniform token info:id = "MultiChannelToFloatMap"
+            float3 inputs:input.connect = </materials/VeiledFaceEnhanced/Metalness.outputs:out>
+            float3 outputs:out
+        }
+
+        def Shader "Height"
+        {
+            uniform token info:id = "ImageMap"
+            string inputs:source_color_space = "raw"
+            asset inputs:texture = @/path/to/local-home/coding/moonray-build/veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Height_Raw_<UDIM>.tx@
+            float3 outputs:out
+        }
+
+        def Shader "HeightRed"
+        {
+            uniform token info:id = "MultiChannelToFloatMap"
+            float3 inputs:input.connect = </materials/VeiledFaceEnhanced/Height.outputs:out>
+            float3 outputs:out
+        }
+
+        def Shader "Normal"
+        {
+            uniform token info:id = "ImageNormalMap"
+            asset inputs:tangent_space_normal_texture = @/path/to/local-home/coding/moonray-build/veiled-face/asset/tx/Untitled_textures/DefaultMaterial_Normal_OpenGL_Raw_<UDIM>.tx@
+            float3 outputs:out
+        }
+
+        def Shader "DwaBase"
+        {
+            uniform token info:id = "DwaBaseMaterial"
+            float3 inputs:albedo.connect = </materials/VeiledFaceEnhanced/Albedo.outputs:out>
+            float inputs:clearcoat = 0.14
+            float inputs:clearcoat_refractive_index = 1.44
+            float inputs:clearcoat_roughness = 0.38
+            token inputs:input_normal.connect = </materials/VeiledFaceEnhanced/Normal.outputs:out>
+            float inputs:input_normal_dial = 0.75
+            float inputs:metallic.connect = </materials/VeiledFaceEnhanced/MetalnessRed.outputs:out>
+            float3 inputs:metallic_color.connect = </materials/VeiledFaceEnhanced/Albedo.outputs:out>
+            float inputs:refractive_index = 1.5
+            float inputs:roughness.connect = </materials/VeiledFaceEnhanced/RoughnessRed.outputs:out>
+            int inputs:show_clearcoat = 1
+            token outputs:out
+        }
+
+        def Shader "Displacement"
+        {
+            uniform token info:id = "NormalDisplacement"
+            int inputs:autobump = 1
+            float inputs:height.connect = </materials/VeiledFaceEnhanced/HeightRed.outputs:out>
+            float inputs:height_multiplier = 0.006
+            float inputs:zero_value = 0.5
+            float3 outputs:out
+        }
+    }
+}
+
+over "sopcreate1"
+{
+    over "sculpt" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding:full = </materials/VeiledFaceEnhanced>
+    }
+}
+
+over "lights"
+{
+    over "light1"
+    {
+        color3f inputs:color = (1, 0.94, 0.86)
+        float inputs:exposure = 2.15
+        custom float moonray:cone_softness = 0.3
+        custom float moonray:emission_focus = 1.4
+        custom color3f moonray:focus_tint = (0.17, 0.13, 0.1)
+        custom float moonray:spread = 0.75555557
+        custom bool moonray:use_shaping = 1
+    }
+
+    over "light2"
+    {
+        color3f inputs:color = (0.87, 0.94, 1)
+        float inputs:exposure = 1.85
+        custom float moonray:cone_softness = 0.42
+        custom float moonray:emission_focus = 0.5
+        custom color3f moonray:focus_tint = (0.14, 0.17, 0.2)
+        custom float moonray:spread = 0.8666667
+        custom bool moonray:use_shaping = 1
+    }
+
+    over "light3"
+    {
+        color3f inputs:color = (0.96, 0.98, 1)
+        float inputs:exposure = 2
+        custom float moonray:cone_softness = 0.32
+        custom float moonray:emission_focus = 1.25
+        custom color3f moonray:focus_tint = (0.1, 0.12, 0.16)
+        custom float moonray:spread = 0.7111111
+        custom bool moonray:use_shaping = 1
+    }
+
+    over "light4"
+    {
+        color3f inputs:color = (1, 0.92, 0.84)
+        float inputs:exposure = 1.65
+        custom float moonray:cone_softness = 0.38
+        custom float moonray:emission_focus = 1.85
+        custom color3f moonray:focus_tint = (0.12, 0.08, 0.05)
+        custom float moonray:spread = 0.54444444
+        custom bool moonray:use_shaping = 1
+    }
+}
+
+over "VeiledRender"
+{
+    over "Beauty"
+    {
+        token productName = "/path/to/local-home/coding/moonray-build/veiled-face/beauty/art/enhanced-study.exr"
+    }
+}
+

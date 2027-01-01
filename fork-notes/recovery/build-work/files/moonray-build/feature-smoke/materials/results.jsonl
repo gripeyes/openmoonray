@@ -1,0 +1,88 @@
+{"case": "skin-controlled-artist", "role": "default", "mode": "scalar", "mean": 10.434466849997781, "rc": 0, "wall": 0.8454433340002652, "file": "3bd46102d9def56ba1b3", "notes": ["00:00:01  432.0 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "skin-controlled-artist", "role": "default", "mode": "vectorized", "mean": 10.420689365392718, "rc": 0, "wall": 0.4218873750005514, "file": "160ce96a51c7635337be", "notes": ["00:00:00  481.8 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "skin-controlled-artist", "role": "default", "mode": "xpu", "mean": 10.4206753439967, "rc": 0, "wall": 0.4392290840005444, "file": "6a9d02151d65ca275e36", "notes": ["00:00:00  624.3 MB | GPU bundled intersection ray utilization   = 100.00%"]}
+{"case": "skin-controlled-artist", "role": "default", "agreement": "vectorized", "relative_mean_rms": [0.001320382229693435, 0.21455585322608944]}
+{"case": "skin-controlled-artist", "role": "default", "agreement": "xpu", "relative_mean_rms": [0.0013217259874741206, 0.2145558492108571]}
+{"case": "skin-controlled-artist", "old_default": [0.09370837215980725, 0.2983153094895113], "rc": 0, "wall": 0.4251106659994548, "file": "c43097352734ec72f280", "notes": ["00:00:00  431.5 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "skin-controlled-artist", "role": "changed", "mode": "scalar", "mean": 13.458823417765283, "rc": 0, "wall": 0.4106824999998935, "file": "2e7e1596dcc74a725e40", "notes": ["00:00:00  432.0 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "skin-controlled-artist", "role": "changed", "mode": "vectorized", "mean": 13.482655596959072, "rc": 0, "wall": 0.40642566599944985, "file": "acc880258f15e6353669", "notes": ["00:00:00  481.8 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "skin-controlled-artist", "role": "changed", "mode": "xpu", "mean": 13.482722081575522, "rc": 0, "wall": 0.44028624999918975, "file": "aa42dd9492b95705bd7d", "notes": ["00:00:00  625.1 MB | GPU bundled intersection ray utilization   = 100.00%"]}
+{"case": "skin-controlled-artist", "role": "changed", "agreement": "vectorized", "relative_mean_rms": [-0.001770747594647195, 0.21470742657735323]}
+{"case": "skin-controlled-artist", "role": "changed", "agreement": "xpu", "relative_mean_rms": [-0.0017756874481830907, 0.2147084900605173]}
+{"case": "skin-controlled-artist", "effect": "scalar", "relative_mean_rms": [-0.289842941785583, 0.6728373241680783]}
+{"case": "skin-controlled-artist", "effect": "vectorized", "relative_mean_rms": [-0.29383528519093893, 0.6774251189016718]}
+{"case": "skin-controlled-artist", "effect": "xpu", "relative_mean_rms": [-0.2938434061610844, 0.6774399399946082]}
+{"case": "skin-controlled-physical", "role": "default", "mode": "scalar", "mean": 10.434466849997781, "rc": 0, "wall": 0.8454433340002652, "file": "3bd46102d9def56ba1b3", "notes": ["00:00:01  432.0 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "skin-controlled-physical", "role": "default", "mode": "vectorized", "mean": 10.420689365392718, "rc": 0, "wall": 0.4218873750005514, "file": "160ce96a51c7635337be", "notes": ["00:00:00  481.8 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "skin-controlled-physical", "role": "default", "mode": "xpu", "mean": 10.4206753439967, "rc": 0, "wall": 0.4392290840005444, "file": "6a9d02151d65ca275e36", "notes": ["00:00:00  624.3 MB | GPU bundled intersection ray utilization   = 100.00%"]}
+{"case": "skin-controlled-physical", "role": "default", "agreement": "vectorized", "relative_mean_rms": [0.001320382229693435, 0.21455585322608944]}
+{"case": "skin-controlled-physical", "role": "default", "agreement": "xpu", "relative_mean_rms": [0.0013217259874741206, 0.2145558492108571]}
+{"case": "skin-controlled-physical", "old_default": [0.09370837215980725, 0.2983153094895113], "rc": 0, "wall": 0.4251106659994548, "file": "c43097352734ec72f280", "notes": ["00:00:00  431.5 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "skin-controlled-physical", "role": "changed", "mode": "scalar", "mean": 3.6379382539082514, "rc": 0, "wall": 0.41383945899997343, "file": "086c7f12423fe401ab3c", "notes": ["00:00:00  432.0 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "skin-controlled-physical", "role": "changed", "mode": "vectorized", "mean": 3.6089154241644743, "rc": 0, "wall": 0.4113902079998297, "file": "cc6e91c6624932c8180b", "notes": ["00:00:00  481.6 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "skin-controlled-physical", "role": "changed", "mode": "xpu", "mean": 3.6089062264628686, "rc": 0, "wall": 0.4366881249998187, "file": "c94f94355222b7f75f7a", "notes": ["00:00:00  626.5 MB | GPU bundled intersection ray utilization   = 100.00%"]}
+{"case": "skin-controlled-physical", "role": "changed", "agreement": "vectorized", "relative_mean_rms": [0.007977823623751113, 0.7171657085606694]}
+{"case": "skin-controlled-physical", "role": "changed", "agreement": "xpu", "relative_mean_rms": [0.00798035189690036, 0.7171661111403564]}
+{"case": "skin-controlled-physical", "effect": "scalar", "relative_mean_rms": [0.6513537005573959, 1.53795800328123]}
+{"case": "skin-controlled-physical", "effect": "vectorized", "relative_mean_rms": [0.6536778616441881, 1.5414175264465244]}
+{"case": "skin-controlled-physical", "effect": "xpu", "relative_mean_rms": [0.6536782782948957, 1.5414174472456095]}
+{"case": "skin-moisture", "role": "default", "mode": "scalar", "mean": 13.486029744686485, "rc": 0, "wall": 0.40932024999983696, "file": "06857fec49f77c664e41", "notes": ["00:00:00  431.9 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "skin-moisture", "role": "default", "mode": "vectorized", "mean": 13.502306995494033, "rc": 0, "wall": 0.4127632919999087, "file": "d8cc0eed6b651426794e", "notes": ["00:00:00  481.8 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "skin-moisture", "role": "default", "mode": "xpu", "mean": 13.502088033283295, "rc": 0, "wall": 0.4394874580002579, "file": "9db2d873c6aaec7bc7d0", "notes": ["00:00:00  628.1 MB | GPU bundled intersection ray utilization   = 100.00%"]}
+{"case": "skin-moisture", "role": "default", "agreement": "vectorized", "relative_mean_rms": [-0.0012069712966457735, 0.17329315227354886]}
+{"case": "skin-moisture", "role": "default", "agreement": "xpu", "relative_mean_rms": [-0.0011907350718351097, 0.17329807611130146]}
+{"case": "skin-moisture", "role": "changed", "mode": "scalar", "mean": 17.868178152394876, "rc": 0, "wall": 0.41030420799961576, "file": "5ce32e497742c55416b0", "notes": ["00:00:00  432.0 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "skin-moisture", "role": "changed", "mode": "vectorized", "mean": 18.26948496391128, "rc": 0, "wall": 0.4096406669996213, "file": "b8f4e01dc2fcb00e75c5", "notes": ["00:00:00  483.6 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "skin-moisture", "role": "changed", "mode": "xpu", "mean": 18.269265494539656, "rc": 0, "wall": 0.5670069170000716, "file": "b91a58369e6a9e1346fe", "notes": ["00:00:00  644.0 MB | GPU bundled intersection ray utilization   = 100.00%"]}
+{"case": "skin-moisture", "role": "changed", "agreement": "vectorized", "relative_mean_rms": [-0.022459302123234024, 0.8517923692346421]}
+{"case": "skin-moisture", "role": "changed", "agreement": "xpu", "relative_mean_rms": [-0.02244701942883997, 0.8517530425055129]}
+{"case": "skin-moisture", "effect": "scalar", "relative_mean_rms": [-0.3249398444664533, 4.467818863124265]}
+{"case": "skin-moisture", "effect": "vectorized", "relative_mean_rms": [-0.3530639593669543, 4.793430428951124]}
+{"case": "skin-moisture", "effect": "xpu", "relative_mean_rms": [-0.35306964741342534, 4.79348475240519]}
+{"case": "walk-interior-color", "role": "default", "mode": "scalar", "mean": 13.486029744686485, "rc": 0, "wall": 0.40932024999983696, "file": "06857fec49f77c664e41", "notes": ["00:00:00  431.9 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "walk-interior-color", "role": "default", "mode": "vectorized", "mean": 13.502306995494033, "rc": 0, "wall": 0.4127632919999087, "file": "d8cc0eed6b651426794e", "notes": ["00:00:00  481.8 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "walk-interior-color", "role": "default", "mode": "xpu", "mean": 13.502088033283295, "rc": 0, "wall": 0.4394874580002579, "file": "9db2d873c6aaec7bc7d0", "notes": ["00:00:00  628.1 MB | GPU bundled intersection ray utilization   = 100.00%"]}
+{"case": "walk-interior-color", "role": "default", "agreement": "vectorized", "relative_mean_rms": [-0.0012069712966457735, 0.17329315227354886]}
+{"case": "walk-interior-color", "role": "default", "agreement": "xpu", "relative_mean_rms": [-0.0011907350718351097, 0.17329807611130146]}
+{"case": "walk-interior-color", "role": "changed", "mode": "scalar", "mean": 7.2480906186852865, "rc": 0, "wall": 0.7027984579999611, "file": "bb38f79b1d9c0062f636", "notes": ["00:00:01  432.2 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "walk-interior-color", "role": "changed", "mode": "vectorized", "mean": 7.263257771452895, "rc": 0, "wall": 0.4169746670004315, "file": "04f3ca01cb00c52eb597", "notes": ["00:00:00  482.0 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "walk-interior-color", "role": "changed", "mode": "xpu", "mean": 7.263003482162617, "rc": 0, "wall": 0.5525514170003589, "file": "ba4765c10fd9c299ed85", "notes": ["00:00:00  627.6 MB | GPU bundled intersection ray utilization   = 100.00%"]}
+{"case": "walk-interior-color", "role": "changed", "agreement": "vectorized", "relative_mean_rms": [-0.0020925721773548704, 0.3567284084840015]}
+{"case": "walk-interior-color", "role": "changed", "agreement": "xpu", "relative_mean_rms": [-0.0020574885527624726, 0.3567360192160843]}
+{"case": "walk-interior-color", "effect": "scalar", "relative_mean_rms": [0.46254822539294455, 0.8937865222844346]}
+{"case": "walk-interior-color", "effect": "vectorized", "relative_mean_rms": [0.46207283141489996, 0.8939437471490104]}
+{"case": "walk-interior-color", "effect": "xpu", "relative_mean_rms": [0.4620829412266485, 0.8939638264555]}
+{"case": "walk-interior-density", "role": "default", "mode": "scalar", "mean": 13.486029744686485, "rc": 0, "wall": 0.40932024999983696, "file": "06857fec49f77c664e41", "notes": ["00:00:00  431.9 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "walk-interior-density", "role": "default", "mode": "vectorized", "mean": 13.502306995494033, "rc": 0, "wall": 0.4127632919999087, "file": "d8cc0eed6b651426794e", "notes": ["00:00:00  481.8 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "walk-interior-density", "role": "default", "mode": "xpu", "mean": 13.502088033283295, "rc": 0, "wall": 0.4394874580002579, "file": "9db2d873c6aaec7bc7d0", "notes": ["00:00:00  628.1 MB | GPU bundled intersection ray utilization   = 100.00%"]}
+{"case": "walk-interior-density", "role": "default", "agreement": "vectorized", "relative_mean_rms": [-0.0012069712966457735, 0.17329315227354886]}
+{"case": "walk-interior-density", "role": "default", "agreement": "xpu", "relative_mean_rms": [-0.0011907350718351097, 0.17329807611130146]}
+{"case": "walk-interior-density", "role": "changed", "mode": "scalar", "mean": 13.79889864819116, "rc": 0, "wall": 0.5699346250003146, "file": "7a6461a6bc9c013e31c9", "notes": ["00:00:00  432.2 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "walk-interior-density", "role": "changed", "mode": "vectorized", "mean": 13.805634853639845, "rc": 0, "wall": 0.5395316670001193, "file": "fd5633d02b9d44cdc9ea", "notes": ["00:00:00  482.2 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "walk-interior-density", "role": "changed", "mode": "xpu", "mean": 13.805337552731032, "rc": 0, "wall": 0.5700495829996726, "file": "850ebcbe057837701f62", "notes": ["00:00:00  625.6 MB | GPU bundled intersection ray utilization   = 100.00%"]}
+{"case": "walk-interior-density", "role": "changed", "agreement": "vectorized", "relative_mean_rms": [-0.0004881697895192187, 0.17682336119725003]}
+{"case": "walk-interior-density", "role": "changed", "agreement": "xpu", "relative_mean_rms": [-0.0004666245259157879, 0.17682869560387304]}
+{"case": "walk-interior-density", "effect": "scalar", "relative_mean_rms": [-0.02319948194003836, 0.19387650024529446]}
+{"case": "walk-interior-density", "effect": "vectorized", "relative_mean_rms": [-0.022464891240218214, 0.2056823795129928]}
+{"case": "walk-interior-density", "effect": "xpu", "relative_mean_rms": [-0.022459453582306096, 0.20567480743667396]}
+{"case": "physical-layers", "role": "default", "mode": "scalar", "mean": 0.031364300515084174, "rc": 0, "wall": 0.3017794160004996, "file": "c4c770cc6eeef59ab5eb", "notes": ["00:00:00  431.2 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "physical-layers", "role": "default", "mode": "vectorized", "mean": 0.03133295462257971, "rc": 0, "wall": 0.3060964590004005, "file": "c430de08ecbe9efe0bd2", "notes": ["00:00:00  481.5 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "physical-layers", "role": "default", "mode": "xpu", "mean": 0.03133276208393454, "rc": 0, "wall": 0.3378572080000595, "file": "efb68273bdcd6d0248f0", "notes": ["00:00:00  625.0 MB | GPU bundled intersection ray utilization   = 100.00%"]}
+{"case": "physical-layers", "role": "default", "agreement": "vectorized", "relative_mean_rms": [0.0009994130903503281, 0.04420446182515581]}
+{"case": "physical-layers", "role": "default", "agreement": "xpu", "relative_mean_rms": [0.00100555187368085, 0.04420521062573987]}
+{"case": "physical-layers", "old_default": [7.856394713460913e-06, 0.003754465506833862], "rc": 0, "wall": 0.4139861250005197, "file": "a39f43ccbe57a336cb28", "notes": ["00:00:00  430.7 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "physical-layers", "role": "changed", "mode": "scalar", "mean": 0.013878672513897072, "rc": 0, "wall": 0.4096239999998943, "file": "c513cd6e711a173b1d47", "notes": ["00:00:00  431.2 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "physical-layers", "role": "changed", "mode": "vectorized", "mean": 0.013855296763836122, "rc": 0, "wall": 0.41079995800009783, "file": "af571d366837554e58a6", "notes": ["00:00:00  483.1 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "physical-layers", "role": "changed", "mode": "xpu", "mean": 0.013855235025497828, "rc": 0, "wall": 0.43603704099950846, "file": "cdfbd19017f22d444da3", "notes": ["00:00:00  641.6 MB | GPU bundled intersection ray utilization   = 100.00%"]}
+{"case": "physical-layers", "role": "changed", "agreement": "vectorized", "relative_mean_rms": [0.0016842929349001642, 0.09933800263337192]}
+{"case": "physical-layers", "role": "changed", "agreement": "xpu", "relative_mean_rms": [0.00168874136743085, 0.09930430637082559]}
+{"case": "physical-layers", "effect": "scalar", "relative_mean_rms": [0.5575009712962563, 1.0462755867099045]}
+{"case": "physical-layers", "effect": "vectorized", "relative_mean_rms": [0.5578043331460523, 1.0461370706104591]}
+{"case": "physical-layers", "effect": "xpu", "relative_mean_rms": [0.557803586278724, 1.0461374920148754]}
+{"case": "physical-layer-walk", "role": "default", "mode": "scalar", "mean": 0.026005393571930806, "rc": 0, "wall": 0.40529970900024637, "file": "4786ef624e9e35cd5f5c", "notes": ["00:00:00  431.2 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "physical-layer-walk", "role": "default", "mode": "vectorized", "mean": 0.025966436589669684, "rc": 0, "wall": 0.41055429100015317, "file": "22943c486a5958be9892", "notes": ["00:00:00  481.0 MB | GPU bundled intersection ray utilization   =  0.00%"]}
+{"case": "physical-layer-walk", "role": "default", "mode": "xpu", "mean": 0.02596632796197203, "rc": 0, "wall": 0.4303434160001416, "file": "999654b796499df53dd5", "notes": ["00:00:00  632.1 MB | GPU bundled intersection ray utilization   = 99.78%"]}
+{"case": "physical-layer-walk", "role": "default", "agreement": "vectorized", "relative_mean_rms": [0.0014980347116595964, 0.058257192786592964]}
+{"case": "physical-layer-walk", "role": "default", "agreement": "xpu", "relative_mean_rms": [0.0015022118335074669, 0.0582431946254993]}
+{"case": "physical-layer-walk", "role": "changed", "mode": "scalar", "mean": null, "rc": 124, "wall": 60.00918920799995, "file": "71b379b94880f3fa10d7", "notes": []}
+{"case": "physical-layer-walk", "role": "changed", "mode": "vectorized", "mean": null, "rc": 124, "wall": 60.01425150000068, "file": "4b12135ea0bb33cc9e8c", "notes": []}

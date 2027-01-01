@@ -1,0 +1,109 @@
+#usda 1.0
+(
+    doc = """Generated from Composed Stage of root layer 
+
+
+Generated from Composed Stage of root layer 
+"""
+    framesPerSecond = 24
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Render/Settings"
+    timeCodesPerSecond = 24
+)
+
+def HoudiniLayerInfo "HoudiniLayerInfo" (
+    customData = {
+        int HoudiniCreatorNode = 10
+        int[] HoudiniEditorNodes = [10, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29, 31, 32, 34, 35, 37, 38, 40, 41, 43, 44, 46, 47, 49, 50, 52, 53, 55, 56, 58, 59, 61, 62, 64, 65, 67, 68, 70, 71, 73, 74, 76, 77, 79, 80, 82, 83, 85, 86, 88, 89, 91, 92, 94, 95, 97, 98, 100, 101, 103, 104, 106, 107, 109, 110, 112]
+        string HoudiniSaveControl = "Placeholder"
+    }
+)
+{
+}
+
+def Xform "Upstream"
+{
+}
+
+def Scope "Render"
+{
+    def Scope "Vars"
+    {
+        def RenderVar "custom_extra"
+        {
+            uniform token dataType = "color3f"
+            custom int driver:parameters:aov:clearValue = 0
+            custom token driver:parameters:aov:format = "color3f"
+            custom bool driver:parameters:aov:multiSampled = 0
+            custom string driver:parameters:aov:name = "custom_extra"
+            custom string parameters:moonray:channel_format = "float"
+            custom string parameters:moonray:channel_name = "custom_extra"
+            custom string parameters:moonray:lpe = "C'U:bg_white'"
+            custom string parameters:moonray:math_filter = "average"
+            custom string parameters:moonray:result = "light aov"
+            uniform string sourceName = "moonray_custom_custom_extra"
+            uniform token sourceType = "lpe"
+        }
+    }
+
+    def RenderProduct "Product"
+    {
+        rel orderedVars = </Render/Vars/custom_extra>
+        token productName = "custom_extra.exr"
+    }
+
+    def RenderSettings "Settings"
+    {
+        rel camera = </Camera>
+        custom string[] moonray:sceneVariable:deep_id_attribute_names = ["cryptoId"]
+        custom int moonray:sceneVariable:pixel_samples = 4
+        rel products = </Render/Product>
+        uniform int2 resolution = (32, 32)
+    }
+}
+
+def Camera "Camera"
+{
+    double shutter:close = 0.25
+    double shutter:open = -0.25
+    double3 xformOp:translate = (0, 0, 6)
+    uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+
+def Sphere "Sphere" (
+    apiSchemas = ["MaterialBindingAPI"]
+)
+{
+    rel material:binding = </Material>
+    float primvars:cryptoId = 1 (
+        interpolation = "constant"
+    )
+    float primvars:test_float = 0.375 (
+        interpolation = "constant"
+    )
+    double3 xformOp:translate.timeSamples = {
+        0.75: (-0.1, 0, 0),
+        1.25: (0.1, 0, 0),
+    }
+    uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+
+def DomeLight "Dome"
+{
+    float inputs:intensity = 1
+}
+
+def Material "Material"
+{
+    token outputs:surface.connect = </Material/Shader.outputs:surface>
+
+    def Shader "Shader"
+    {
+        uniform token info:id = "UsdPreviewSurface"
+        color3f inputs:diffuseColor = (0.2, 0.5, 0.8)
+        color3f inputs:emissiveColor = (0.1, 0.02, 0.01)
+        float inputs:roughness = 0.4
+        token outputs:surface
+    }
+}
+

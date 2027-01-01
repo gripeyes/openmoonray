@@ -1,0 +1,8 @@
+SceneVariables {image_width=64,image_height=64,scene_scale=1,pixel_samples=4,lock_frame_noise=true}
+PerspectiveCamera("cam"){node_xform=translate(0,0,4),focal=40,near=.001,film_width_aperture=24}
+local wall=RdlMeshGeometry("wall"){vertex_list_0={Vec3(-2,-2,0),Vec3(2,-2,0),Vec3(2,2,0),Vec3(-2,2,0)},face_vertex_count={4},vertices_by_index={0,1,2,3},uv_list={Vec2(0,0),Vec2(1,0),Vec2(1,1),Vec2(0,1)},is_subd=false}
+GeometrySet("geo"){wall}
+local tex=ImageMap("texture"){gamma=0,texture="/path/to/local-home/coding/moonray-build/feature-smoke/colour/chart.tx",source_color_space="srgb_texture"}
+local m=DwaBaseMaterial("matte"){albedo=bind(tex),show_specular=false}
+local l=LightSet("lights"){DistantLight("light"){intensity=3}}
+Layer("layer"){{wall,"",m,l}}

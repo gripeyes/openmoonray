@@ -1,0 +1,22 @@
+\set noalias = 1
+#
+#  Creation script for test::lf::1 operator
+#
+
+if ( "$arg1" == "" ) then
+    echo This script is intended as a creation script
+    exit
+endif
+
+# Node $arg1
+opcf $arg1
+
+# Node output1
+opadd -n suboutput suboutput1
+oplocate -x 5.0 -y 1.0 suboutput1
+
+# Node input1
+opadd -n subinput subinput1
+oplocate -y 1.0 subinput1
+
+opcf ..

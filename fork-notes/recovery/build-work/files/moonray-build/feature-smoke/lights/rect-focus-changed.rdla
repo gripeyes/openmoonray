@@ -1,0 +1,21 @@
+SceneVariables {
+ scene_scale=1, image_width=64, image_height=64, sampling_mode=0, pixel_samples=4,
+ lock_frame_noise=true, light_samples=2, bsdf_samples=2, max_depth=4
+}
+PerspectiveCamera("cam"){node_xform=translate(0,0.5,6),focal=40,film_width_aperture=24,near=0.001}
+local floor=RdlMeshGeometry("floor"){
+ vertex_list_0={Vec3(-5,-1,5),Vec3(5,-1,5),Vec3(5,-1,-5),Vec3(-5,-1,-5)},
+ face_vertex_count={4},vertices_by_index={0,1,2,3},is_subd=false
+}
+local ball=SphereGeometry("ball"){}
+local inst=RdlInstancerGeometry("instances"){
+ references={ball},ref_indices={0,0},positions={Vec3(-0.65,-0.3,0),Vec3(0.65,-0.5,-0.6)},
+ scales={Vec3(.7,.7,.7),Vec3(.5,.5,.5)}
+}
+GeometrySet("geo"){floor,ball,inst}
+local matte=DwaBaseMaterial("matte"){albedo=Rgb(.45,.48,.5),show_specular=false}
+local warm=DwaBaseMaterial("warm"){albedo=Rgb(.7,.3,.12),roughness=.4}
+
+local key=RectLight("key"){color=Rgb(1,.95,.9),intensity=18,width=2,height=1.5,node_xform=rotate(-45,1,0,0)*rotate(-25,0,1,0)*translate(-3,4,4),use_shaping=true,spread=.55,emission_focus=7}
+local lights=LightSet("lights"){key}
+Layer("layer"){{floor,"",matte,lights},{ball,"",warm,lights},{inst,"",undef(),lights}}
