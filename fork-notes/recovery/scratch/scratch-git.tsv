@@ -1,0 +1,37 @@
+type	scratch_path	branch	commit
+linked-worktree	batch-53/curves53	feature/metal-curves53	c1e27ada88bb351220f0534514ff6fb645b7c51f
+linked-worktree	batch-53/glitter53	feature/metal-glitter53	4f9c58e1346eef2f294d063c2f9fb99380d28f82
+linked-worktree	batch-53/lights53	feature/metal-lights53	89668035a0c5b19b5365ffcba7b4be2b88d14782
+linked-worktree	batch-53/maps53	feature/metal-maps53	3ac90c32bf2eb815cda986449e8a786c708445c1
+linked-worktree	batch-53/outputs53	feature/metal-outputs53	c1f6b195eb5b116be6d2c29fdc7c2e427cb2482a
+linked-worktree	batch-53/together	batch-53-together	fdc5576e99cb54437caade87cab0b471ea89cc84
+linked-worktree	batch-53/volumes53	feature/metal-volumes53	bd792e8d952032796d22a0c22ce9eb7f978fb9d7
+shallow-pin-cache	batch-43/remote-pins/arras-arras4_core		4cf85babbdf6742303bb05f5775cb3d3fe2e0a5f
+shallow-pin-cache	batch-43/remote-pins/arras-arras_render		c41d3cd65105644ab6b1c5e42c93fe4e1b360683
+shallow-pin-cache	batch-43/remote-pins/arras-distributed-arras4_node		e5ccf1abe34d172203cc8febd027c850a1d9a843
+shallow-pin-cache	batch-43/remote-pins/arras-distributed-minicoord		0b9ad46536db0c0e2dfa632cd079807026fd9b8f
+shallow-pin-cache	batch-43/remote-pins/cmake_modules		330fe28821196509bc239d8d389a36a867283c58
+shallow-pin-cache	batch-43/remote-pins/moonray-hydra-hdMoonray		aafb2ef2cb7875502b2011c831527014a25e0e23
+shallow-pin-cache	batch-43/remote-pins/moonray-hydra-moonray_sdr_plugins		2d2a609d9ca8443dbea1ae0fa9e93d332a82566b
+shallow-pin-cache	batch-43/remote-pins/moonray-materialx_shaders		6adc8e2971b118331ba68eb3fe834e087f90a61b
+shallow-pin-cache	batch-43/remote-pins/moonray-mcrt_denoise		398e612489c8d5d39d5871bd6349f5a9d47c2414
+shallow-pin-cache	batch-43/remote-pins/moonray-moonray		437cedefabf7189c1314d3c492a0e4b66b22ed8e
+shallow-pin-cache	batch-43/remote-pins/moonray-moonray_arras-mcrt_computation		45c9de5b109df65935cb8363c7dc7a2fa0020413
+shallow-pin-cache	batch-43/remote-pins/moonray-moonray_arras-mcrt_dataio		1083380e9b6b1a0e345561715103339319868b3b
+shallow-pin-cache	batch-43/remote-pins/moonray-moonray_arras-mcrt_messages		263e412dba4054a9211220219971ad0e4be2a030
+shallow-pin-cache	batch-43/remote-pins/moonray-moonray_dcc_plugins		f087a6ef800324b7a75a5ae9a94ee29fdf4c328f
+shallow-pin-cache	batch-43/remote-pins/moonray-moonray_gui		7809e5dc1ddedf10a21568ec260f8520703f5174
+shallow-pin-cache	batch-43/remote-pins/moonray-moonshine		b19f515801f036cea1004b5cedc176021b8cfc44
+shallow-pin-cache	batch-43/remote-pins/moonray-moonshine_usd		754c103ac92f00c916812e5b38a1d30683d87dd8
+shallow-pin-cache	batch-43/remote-pins/moonray-render_profile_viewer		d82f1767528c92175c2d1b76a56ab60c7e8c2b75
+shallow-pin-cache	batch-43/remote-pins/moonray-scene_rdl2		71cd1894015f768171cdc3df9dd9d9d7e39ee1f7
+shallow-pin-cache	batch-43/remote-pins/openmoonray		acb5f8e23657936dda1d304a8c3481fb80602342
+shallow-pin-cache	batch-43/remote-pins/rats		ee0534bae3e2186128153b0eb08c8101540e9dc3
+shallow-pin-cache	batch-43/upstream-pin-check/arras4_node		e5ccf1abe34d172203cc8febd027c850a1d9a843
+shallow-pin-cache	batch-43/upstream-pin-check/arras_render		c41d3cd65105644ab6b1c5e42c93fe4e1b360683
+shallow-pin-cache	batch-43/upstream-pin-check/mcrt_dataio		1083380e9b6b1a0e345561715103339319868b3b
+shallow-pin-cache	batch-43/upstream-pin-check/mcrt_denoise		empty
+shallow-pin-cache	batch-43/upstream-pin-check/mcrt_messages		263e412dba4054a9211220219971ad0e4be2a030
+shallow-pin-cache	batch-43/upstream-pin-check/minicoord		0b9ad46536db0c0e2dfa632cd079807026fd9b8f
+shallow-pin-cache	batch-43/upstream-pin-check/moonray_gui		7809e5dc1ddedf10a21568ec260f8520703f5174
+shallow-pin-cache	batch-43/upstream-pin-check/rats		ee0534bae3e2186128153b0eb08c8101540e9dc3
