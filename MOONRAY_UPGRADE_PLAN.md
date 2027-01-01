@@ -283,7 +283,7 @@ Written 2026-12-26. Updated as each topic lands.
 | Resident path on M2 | [Prototype and tables](fork-notes/batch-32/resident/README.md) | Three scene means within two paired SE. Queue 1.99–2.34× faster at matched noise. Small white furnace discrepancy. | Standalone only. Next real geometry and production lights. |
 | MoonRay Atmosphere node, time limit and snapshots on the MoonRay node | moonray_dcc_plugins `feature/atmosphere-node` from 9e8d994 | 18ef361 and c4f610c, merged as 1425f5d. Tested in visible Houdini windows. | Installed 31 December 2026 |
 | Fast GPU start, even fog on the GPU, fog handles | moonray and hdMoonray `feature/gpu-start-and-fog`, moonray_dcc_plugins `feature/fog-handles` | moonray 731c16e, hdMoonray b64b0e8, moonray_dcc_plugins 01009d4. Compared with the CPU in husk, and an artist session in a visible window on GPU (Metal). | Installed 31 December 2026 |
-| 2027-01-01 | **Unfinished, only on branch `wip/karma-light-temperature`.** hdMoonray `aaad66c` and moonray_dcc_plugins `dc8fc0d`, `44a5169`: blackbody light temperature as in USD and Karma by default, Light Sampling disabled on the render node for native Metal. Next: build, compare a 3866 K light with Karma, run the light fixture test, install, then merge into `mac-houdini22` | Not built, rendered or installed |  |
+| **UNFINISHED:** light temperature as in Karma, Light Sampling disabled for native Metal | hdMoonray and moonray_dcc_plugins `feature/karma-light-temperature`, superproject `wip/karma-light-temperature` | hdMoonray aaad66c, moonray_dcc_plugins dc8fc0d and 44a5169 | **Not built, rendered, installed or merged.** [How to finish](fork-notes/UNFINISHED.md) |
 
 Changes made while porting stage 1:
 

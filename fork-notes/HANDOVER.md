@@ -1,3 +1,5 @@
+**Unfinished work on this branch, 1 January 2027:** see [UNFINISHED.md](UNFINISHED.md). It is not built, rendered, installed or merged.
+
 # Handover on 31 December 2026
 
 **Installed for daily work.** Everything merged up to batch 53 is installed, with nodes for it and Direct as the default of the MoonRay node. Read the [install report](install-20261231/README.md) first: what was checked, timings and limits. All branches are on the GitHub forks `gripeyes`. The older hdMoonray `feature/houdini-plugin-light-filters` had diverged there, so the local copy is `backup/houdini-plugin-light-filters-20261231`. Visible window sessions passed, and MoonRay Atmosphere is installed. GPU programs are made ahead with `tools/precompile_gpu.sh`, and even fog draws on the GPU. Next: use it, then noise fog on the GPU, then smoke straight from SOPs in the viewport.
